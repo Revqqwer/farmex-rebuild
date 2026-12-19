@@ -1,4 +1,11 @@
-# Güncel durum — 25 Ekim 2026
+# Güncel durum — 20 Aralık 2026
+
+Son yerel profil aşaması: profil JSON nesnelerindeki tekrar eden alanlar
+ayrıştırma sırasında reddedilir. v1/v2/v3 yükleme ve kayıt biçimleri, geçerli
+belgeler için korunur. Hatalı belge, mevcut profil metadatasını değiştirmez.
+5040 Python testi ve tam yerel GUI1037 kontrol/11form/18sekme geçti.
+PROFILE_JSON_UNIQUE_FIELDS_VALIDATION.json güncel profil doğrulamasıdır.
+25 Ekim davranış ve panel kanıtları aşağıda kendi tarihsel kapsamlarıyla korunur.
 
 Son panel aşaması: Koordinata Git düğmesi gerçek X/Y Text alanlarına ve
 açık helper/float gözlemlerine bağlandı.5039 Python testi ve yeni tam

@@ -9,6 +9,15 @@ from route_catalog import ROUTE_COMBO_PATHS
 from route_load_runtime import EDITOR_PATH as ROUTE_EDITOR_PATH
 
 
+def _unique_profile_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError('Profil alanı birden fazla kez tanımlanmış: ' + key)
+        fields[key] = value
+    return fields
+
+
 def atomic_json_write(path, data):
     destination = Path(path).absolute()
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -163,7 +172,8 @@ class Profiles:
         return result
 
     def load_document(self, path):
-        data = json.loads(Path(path).read_text(encoding='utf-8'))
+        data = json.loads(Path(path).read_text(encoding='utf-8'),
+                          object_pairs_hook=_unique_profile_fields)
         choices={};directory='';codepage=1254;bounds=dict(self.static_bounds)
         if isinstance(data, dict) and type(data.get('version')) is int and data['version'] in (2,3):
             keys={'version','values','lists'} if data['version']==2 else {'version','values','lists','route_choices','route_directory'}

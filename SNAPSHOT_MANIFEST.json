@@ -743,8 +743,8 @@
     },
     {
       "path": "farmex_rebuild/CURRENT_STATUS.md",
-      "size": 12344,
-      "sha256": "de35fb5c62c000af2c75b75d190976086021bfa33a347db8a1383bc949aa8408"
+      "size": 12837,
+      "sha256": "499999af262d7bab8b5bd39c2a7b6d81e8cddd651150f36587b615166a33191d"
     },
     {
       "path": "farmex_rebuild/DC_FULL_CHAIN.md",
@@ -3148,8 +3148,8 @@
     },
     {
       "path": "farmex_rebuild/profiles.py",
-      "size": 10822,
-      "sha256": "28a2658f2ac065a68fcd52c4c50d0003911f9cbdcee246f85782a794d8b3a24d"
+      "size": 11130,
+      "sha256": "9cfd1dc617290e8bca4770f8832807fe94c5ee4feafccc5250b1ca3a75573623"
     },
     {
       "path": "farmex_rebuild/protection_fields.json",
@@ -6613,8 +6613,8 @@
     },
     {
       "path": "farmex_rebuild/test_route_profile_choices.py",
-      "size": 8238,
-      "sha256": "00c0af8e76d8ef13189f74c47aeff4887263de25c0e9d24cd2d2be15aeac538a"
+      "size": 9628,
+      "sha256": "2e76ea0990eec0ad7c5c1aefa88a766074486b19f49e2029eb09e9fdd586bb76"
     },
     {
       "path": "farmex_rebuild/test_route_progress.py",
@@ -7985,6 +7985,26 @@
       "path": "verification/quest_read_composition_full_gui_20261025.log",
       "size": 21838,
       "sha256": "28d30337b0bddc69b40171845ddf1d43138165bf474c765c66d11858d6d87fc8"
+    },
+    {
+      "path": "farmex_rebuild/PROFILE_JSON_UNIQUE_FIELDS_VALIDATION.json",
+      "size": 1132,
+      "sha256": "b64698410735ccc17e4da0ce9953da603eb8869a6b5482e38b1e019c5aa936e5"
+    },
+    {
+      "path": "analysis/FarmexBot_yerel_inceleme_20261220.md",
+      "size": 2722,
+      "sha256": "7b37ad682f1d968d599db03bfabad413d24dbc945dfd4ae1b187b5387b2b8068"
+    },
+    {
+      "path": "verification/profile_json_unique_fields_full_tests_20261220.log",
+      "size": 5147,
+      "sha256": "aa37fe36acb09ed69075450ebde9db1ab817201999670a432a4056b1deaf8fe7"
+    },
+    {
+      "path": "verification/profile_json_unique_fields_full_gui_20261220.log",
+      "size": 22247,
+      "sha256": "f7c161aa236ba9a94c87ae1e11641d9f23b756e6cd7482756f5e69a37f99ba31"
     }
   ]
 }

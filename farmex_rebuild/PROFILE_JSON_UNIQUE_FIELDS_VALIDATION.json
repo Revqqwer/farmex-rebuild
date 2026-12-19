@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-19T22:44:24.448680+00:00",
+  "scope": "Local profile JSON duplicate object keys; reject before profile metadata or UI state mutation; historical source/native evidence is not revalidated.",
+  "tests": 5040,
+  "new_tests": 1,
+  "targeted_tests": 36,
+  "GUI_controls": 1037,
+  "GUI_forms": 11,
+  "GUI_tabs": 18,
+  "new_GUI_run": true,
+  "targeted_GUI_check": "Hidden Application.load rejected duplicate root keys; original values/lists identity and route metadata preserved.",
+  "live_game_io_performed": false,
+  "source_files": {
+    "farmex_rebuild/profiles.py": "9cfd1dc617290e8bca4770f8832807fe94c5ee4feafccc5250b1ca3a75573623",
+    "farmex_rebuild/test_route_profile_choices.py": "2e76ea0990eec0ad7c5c1aefa88a766074486b19f49e2029eb09e9fdd586bb76"
+  },
+  "logs_sha256": {
+    "verification/profile_json_unique_fields_full_tests_20261220.log": "aa37fe36acb09ed69075450ebde9db1ab817201999670a432a4056b1deaf8fe7",
+    "verification/profile_json_unique_fields_full_gui_20261220.log": "f7c161aa236ba9a94c87ae1e11641d9f23b756e6cd7482756f5e69a37f99ba31"
+  }
+}

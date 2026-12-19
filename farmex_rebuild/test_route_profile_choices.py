@@ -54,6 +54,30 @@ class RouteProfileChoicesTests(unittest.TestCase):
                 path.write_text(json.dumps(data),encoding='utf-8')
                 with self.assertRaises(ValueError):self.p.load_document(path)
                 self.assertEqual((self.p.route_choices,self.p.bounds,self.p.route_directory,self.values),before)
+    def test_duplicate_json_fields_are_rejected_without_changing_metadata(self):
+        self.install()
+        self.p.route_directory='old'
+        self.p.route_codepage=65001
+        before=(dict(self.p.route_choices),dict(self.p.bounds),
+                self.p.route_directory,self.p.route_codepage,dict(self.values))
+        supply=json.dumps(self.supply)
+        list_path=json.dumps(next(iter(self.p.list_defaults)))
+        examples=(
+            '{"version": 1, "version": 2, "values": {}, "lists": {}}',
+            '{"version": 1, "values": {'+supply+': 0, '+supply+': -1}}',
+            '{"version": 2, "values": {}, "lists": {'+list_path+': [], '+list_path+': []}}',
+            '{"version": 3, "values": {}, "lists": {}, "route_choices": {}, '
+            '"route_directory": "first", "route_directory": "second"}',
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'duplicate.json'
+            for raw in examples:
+                with self.subTest(raw=raw):
+                    path.write_text(raw,encoding='utf-8')
+                    with self.assertRaisesRegex(ValueError,'Profil alanı birden fazla kez'):
+                        self.p.load_document(path)
+                    self.assertEqual((self.p.route_choices,self.p.bounds,
+                        self.p.route_directory,self.p.route_codepage,self.values),before)
     def test_legacy_load_clears_dynamic_metadata_and_bounds(self):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'old.json'
