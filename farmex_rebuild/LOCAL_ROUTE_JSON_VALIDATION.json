@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-19T22:51:21.815800+00:00",
+  "scope": "Owned JSON duplicate fields, finite route numbers, mining catalog schema and unique names; no runtime or game effects.",
+  "tests": 5043,
+  "new_tests": 3,
+  "targeted_tests": 78,
+  "new_GUI_run": true,
+  "GUI_controls": 1037,
+  "GUI_forms": 11,
+  "GUI_tabs": 18,
+  "targeted_GUI_check": "Malformed route imports preserve active route; valid import replaces route and stops own simulation.",
+  "live_game_io_performed": false,
+  "source_files": {
+    "farmex_rebuild/json_documents.py": "ffe5cf31e412c479127aeeebd5aedf0f686330629775b6893ea00ad099fad42f",
+    "farmex_rebuild/profiles.py": "db708e989699a73982a1c86248d26fd8b29de59219a091a4d37a55e6149ca18a",
+    "farmex_rebuild/routes.py": "f700670d0ffe0cbf01a508721033d2c7aac056c5f527937e005508081a251bb7",
+    "farmex_rebuild/route_ui.py": "dc83ff3fbca8b29921fbfb02601825ebe9e9ce91e69ec37160ab4b3746bbe6b1",
+    "farmex_rebuild/mining_engine.py": "58493681d43cc62be2ce25952b61067b6627584c6aaeb5af8450263e1b19dd45",
+    "farmex_rebuild/test_routes.py": "b33b19c7ff36654f4bae4f671241fd7d5e20bf0ed31249333d09efbb78929b4f",
+    "farmex_rebuild/test_mining_engine.py": "3a2bf49ae733d9e3baa5ba932a62bb5d46bfaa145f93f50a25378c2a5944e3b3"
+  },
+  "logs_sha256": {
+    "verification/local_route_json_validation_full_tests_20261220.log": "247772537e45b97828acddbfa25630d1d85c36a67d9e0be5474d71185382b4ec",
+    "verification/local_route_json_validation_full_gui_20261220.log": "f7c161aa236ba9a94c87ae1e11641d9f23b756e6cd7482756f5e69a37f99ba31"
+  }
+}

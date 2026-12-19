@@ -1,10 +1,9 @@
-import json
 import ntpath
 from pathlib import Path
 from dataclasses import replace
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
-from routes import RouteStep, RouteRunner, route_to_data, route_from_data
+from routes import RouteStep, RouteRunner, route_to_data, route_from_json
 from profiles import atomic_json_write
 from special_routes import SPECIAL_COMMANDS, SpecialRouteSnapshot
 from source_route_ini import import_source_route
@@ -189,8 +188,7 @@ class RoutePage:
         path = filedialog.askopenfilename(filetypes=[('Rota', '*.json')])
         if path:
             try:
-                with open(path, encoding='utf-8') as stream:
-                    new_steps = route_from_data(json.load(stream))
+                new_steps = route_from_json(Path(path).read_text(encoding='utf-8'))
                 self.steps = new_steps
                 self.edited()
             except (ValueError, OSError) as error:

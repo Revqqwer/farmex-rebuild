@@ -6,6 +6,7 @@ no unverified game coordinate layout or distance formula is assumed here.
 import math
 from dataclasses import dataclass, replace
 from typing import Optional
+from json_documents import load_unique_json
 from special_routes import (SPECIAL_COMMANDS, SpecialCommand, SpecialRouteSnapshot,
                             SpecialRouteState, special_route_step,source_half_health_threshold)
 from npc_route_engine import NpcRouteObservation
@@ -13,7 +14,12 @@ from mining_npc_pipeline import replay_mining_npc
 
 
 def finite_number(value):
-    return type(value) in (float, int) and math.isfinite(value)
+    if type(value) not in (float, int):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
 
 
 @dataclass(frozen=True)
@@ -219,3 +225,7 @@ def route_from_data(data):
             raise ValueError('Rota alanları geçersiz')
         result.append(RouteStep(**row))
     return result
+
+
+def route_from_json(text):
+    return route_from_data(load_unique_json(text, 'Rota'))

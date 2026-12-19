@@ -1,5 +1,6 @@
+import json
 import unittest
-from routes import RouteStep, RouteRunner, route_to_data, route_from_data
+from routes import RouteStep, RouteRunner, route_to_data, route_from_data, route_from_json
 
 
 class RouteTests(unittest.TestCase):
@@ -89,6 +90,30 @@ class RouteTests(unittest.TestCase):
                      {'version': 1, 'steps': [{'command': 'Town', 'seconds': 3}]}]:
             with self.assertRaises(ValueError):
                 route_from_data(data)
+
+    def test_json_import_rejects_duplicate_document_and_step_fields(self):
+        route = [RouteStep('Koordinat', 1.5, 7), RouteStep('Bekle', seconds=3)]
+        self.assertEqual(route_from_json(json.dumps(route_to_data(route))), route)
+        for malformed in (
+            '{"version": 2, "version": 1, "steps": [{"command": "Bekle", "seconds": 1}]}',
+            '{"version": 1, "steps": [{"command": "Koordinat", "x": 1, "x": 2, "y": 3}]}',
+        ):
+            with self.subTest(malformed=malformed):
+                with self.assertRaisesRegex(ValueError, 'Rota alanı birden fazla kez'):
+                    route_from_json(malformed)
+
+    def test_unrepresentable_number_is_a_validation_error(self):
+        huge = 10 ** 400
+        with self.assertRaises(ValueError):
+            RouteStep('Koordinat', huge, 1)
+        with self.assertRaises(ValueError):
+            route_from_json(json.dumps({'version': 1, 'steps': [
+                {'command': 'Koordinat', 'x': 1, 'y': huge}]}))
+        runner = RouteRunner()
+        runner.start([RouteStep('Koordinat', 1, 2)])
+        with self.assertRaises(ValueError):
+            runner.tick(0, distance=huge)
+        self.assertIsNone(runner.last_tick)
 
 
 if __name__ == '__main__':

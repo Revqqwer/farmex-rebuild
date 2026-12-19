@@ -1,16 +1,26 @@
 """Confirmed mining fragments and recovered route data, without game actions."""
-import json
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Optional, Tuple
+from json_documents import load_unique_json
 
 
 def load_mining_routes(path=None):
     path = Path(path) if path else Path(__file__).with_name('mining_routes.json')
-    data = json.loads(path.read_text(encoding='utf-8'))
-    if data.get('schema_version') != 1:
+    data = load_unique_json(path.read_text(encoding='utf-8'), 'Maden rota kataloğu')
+    if not isinstance(data, dict) or type(data.get('schema_version')) is not int or data['schema_version'] != 1:
         raise ValueError('Unknown mining route schema')
-    return {r['name']: r for r in data['routes']}
+    if not isinstance(data.get('routes'), list):
+        raise ValueError('Invalid mining route catalog')
+    routes = {}
+    for route in data['routes']:
+        if not isinstance(route, dict) or type(route.get('name')) is not str or not route['name']:
+            raise ValueError('Mining route requires a nonempty name')
+        name = route['name']
+        if name in routes:
+            raise ValueError('Duplicate mining route name: ' + name)
+        routes[name] = route
+    return routes
 
 
 def route_records(name, catalog=None):

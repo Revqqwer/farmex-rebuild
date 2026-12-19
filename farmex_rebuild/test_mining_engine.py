@@ -1,4 +1,6 @@
 import unittest
+import tempfile
+from pathlib import Path
 from mining_engine import (load_mining_routes, route_records, stop_mining,
                            crash_wait_complete, select_start_coordinate,
                            route_browser, MiningRunner, MiningRunnerConfig,
@@ -13,6 +15,25 @@ class MiningTests(unittest.TestCase):
         self.assertEqual(sum(r['declared_count'] for r in routes.values()), 435)
         self.assertEqual(sum(r['initialized_count'] for r in routes.values()), 427)
         self.assertEqual(routes['EMCMiningRoute4']['initialized_count'], 8)
+
+    def test_catalog_rejects_duplicate_fields_and_route_names(self):
+        valid = '{"schema_version": 1, "routes": [{"name": "Example"}]}'
+        malformed = (
+            ('{"schema_version": 0, "schema_version": 1, "routes": []}', 'birden fazla kez'),
+            ('{"schema_version": true, "routes": []}', 'Unknown mining route schema'),
+            ('{"schema_version": 1, "routes": [{"name": "Example"}, {"name": "Example"}]}',
+             'Duplicate mining route name'),
+            ('{"schema_version": 1, "routes": [{"name": ""}]}', 'nonempty name'),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'routes.json'
+            path.write_text(valid, encoding='utf-8')
+            self.assertEqual(load_mining_routes(path), {'Example': {'name': 'Example'}})
+            for raw, message in malformed:
+                with self.subTest(raw=raw):
+                    path.write_text(raw, encoding='utf-8')
+                    with self.assertRaisesRegex(ValueError, message):
+                        load_mining_routes(path)
 
     def test_actual_first_coordinate(self):
         r = route_records('EMCMiningRoute1')[0]

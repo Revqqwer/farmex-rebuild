@@ -1,5 +1,13 @@
 # Güncel durum — 20 Aralık 2026
 
+Son yerel rota/katalog aşaması: profil, rota ve maden kataloğu benzersiz
+JSON alanı denetimini ortak kullanır. Aşırı büyük rota sayıları doğrulama
+hatası üretir; maden kayıt adları benzersizdir ve şema sürümü exact int
+olarak denetlenir. 5043 Python testi ve tam yerel GUI1037 kontrol/11form/18sekme
+geçti. LOCAL_ROUTE_JSON_VALIDATION.json güncel doğrulama kaydıdır.
+İndirilen 20 Aralık paketinin Loader ve Stephan kimlikleri tarihsel Ekim
+kanıtından farklıdır; kimlik özeti yerel inceleme raporunda kaydedilmiştir.
+
 Son yerel profil aşaması: profil JSON nesnelerindeki tekrar eden alanlar
 ayrıştırma sırasında reddedilir. v1/v2/v3 yükleme ve kayıt biçimleri, geçerli
 belgeler için korunur. Hatalı belge, mevcut profil metadatasını değiştirmez.

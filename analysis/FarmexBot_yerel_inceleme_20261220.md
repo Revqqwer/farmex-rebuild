@@ -62,3 +62,46 @@ yoluna bağlı olup olmadığı, aynı davranışın başka bir modelde bulunup
 bulunmadığı ve güvenilir yerel gözlemle sınanıp sınanamadığı denetlenecektir.
 Eksik envanter satırları otomatik olarak eksik veya tamamlanmış özellik
 ilan edilmeyecektir.
+
+## Rota dosyaları ve maden kataloğu
+
+Yerel rota JSON yükleyicisi de tekrar eden nesne alanlarını kabul ediyordu.
+Ayrıca çok büyük bir tam sayı `math.isfinite` dönüşümünde
+`OverflowError` üreterek normal rota hata yönetiminin dışına çıkabiliyordu.
+Maden rota kataloğunda iki kayıt aynı adı taşıdığında son kayıt öncekinin
+yerini alıyor; boolean şema sürümü de sayısal 1 olarak kabul ediliyordu.
+
+Benzersiz JSON alanı denetimi `json_documents.py` içinde ortaklaştırıldı.
+Profil okuyucusu, rota JSON ayrıştırıcısı ve maden kataloğu bu doğrulamayı
+kullanır. Rota JSON aktarımı mevcut şema doğrulamasından önce çelişkili alanı
+reddeder; temsil edilemeyen sayı bir rota doğrulama hatasıdır. Maden kataloğu
+kesin tam sayı şema sürümü, kayıt listesi ve benzersiz boş olmayan adları
+denetler. Mevcut maden kayıtları veya yerel davranış modelleri değişmedi.
+
+78 hedefli test ve genel 5043 Python testi geçti. Gizli rota arayüzü
+kontrolünde bozuk JSON ve aşırı büyük koordinatın etkin rotayı durdurmadığı,
+geçerli dosyanın ise rotayı değiştirdiğinde yerel simülasyonu durdurduğu
+doğrulandı. Tam yerel GUI 1037 kontrol, 11 form ve 18 sekme ile geçti.
+
+## Kullanıcının indirdiği paket kimliği
+
+20 Aralık'ta kullanıcı tarafından bildirilen `FarmexBot.zip` arşivi
+9.135.161 bayttır; SHA-256:
+`d3bdf2d74f261deb36010148c488aa54119eefbb0c27727c534074ddf6cae1f3`.
+ZIP içeriği doğrudan arşivden okunup dosya özeti hesaplandı.
+
+| Arşiv üyesi | Boyut | Arşiv içi tarih | SHA-256 |
+| --- | ---: | --- | --- |
+| FarmexBot/FarmexUS_ST_Loader.exe | 11288064 | 2026-10-29 07:39:16 | `b13d1a0eec7b825005e3c62db1616e2277b1c7ec4667d9bc2a7967748a859d93` |
+| FarmexBot/Data/Stephan.slv | 234528 | 2026-10-29 10:44:54 | `00401d52b4c6be62aad79a560c506d19d9239d836e7164efb2042538a3e0e39e` |
+
+Arşivde başka dosya üyesi bulunmadı; önceki kaynak paketindeki Damon ve
+Richard burada yok. Her iki üyenin özeti, 3 Kasım tarihli mevcut açılmış
+yerel kopyasıyla eşleşti. `CURRENT_SOURCE_IDENTITY.md` içindeki 21 Ekim
+Loader/Stephan kayıtlarından farklıdır. Dolayısıyla önceki ikili kanıtlar
+bu pakete doğrudan aktarılmış sayılamaz. Arşiv içi tarihler ve yerel
+indirme zamanı, üreticinin yayımladığı en son sürüm olduğunu tek başına
+doğrulamaz.
+
+Bu kayıtta yalnız dosya adları, boyutları, tarihler ve SHA-256 özetleri
+yer alır. Arşiv veya üyeleri çalıştırılmadı; ikili dosyalar repoya eklenmedi.

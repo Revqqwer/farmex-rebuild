@@ -5,8 +5,9 @@ bağımsız bir yerel uygulamada yeniden modellenmesi. Geliştirme sürümüdür
 
 ## Güncel durum
 
-20 Aralık yerel profil incelemesinde tekrarlanan JSON alanlarının sessizce
-kabul edilmesi engellendi. 5040 Python testi ve tam arayüz kontrolü
+20 Aralık yerel profil, rota ve maden kataloğu incelemesinde tekrarlanan
+JSON alanlarının sessizce kabul edilmesi engellendi; rota sayı doğrulaması
+ve katalog kimlikleri güçlendirildi. 5043 Python testi ve tam arayüz kontrolü
 (1037 kontrol, 11 form, 18 sekme) geçti. Ayrıntı:
 [Yerel uygulama incelemesi](analysis/FarmexBot_yerel_inceleme_20261220.md).
 
@@ -39,8 +40,8 @@ ilgili belgelerinde açıklanır.
 
 Orijinal EXE/DLL/SLV dosyaları, oyun dosyaları, üyelik/giriş bilgileri, büyük
 disassembler dökümleri, araç zincirleri ve geçici çalışma dosyaları dahil edilmez.
-Eski doğrulama belgeleri tarihsel aşamalardır; son yerel profil doğrulaması
-`farmex_rebuild/PROFILE_JSON_UNIQUE_FIELDS_VALIDATION.json` içindedir. Koordinata
+Eski doğrulama belgeleri tarihsel aşamalardır; son yerel dosya doğrulaması
+`farmex_rebuild/LOCAL_ROUTE_JSON_VALIDATION.json` içindedir. Koordinata
 Git aşamasının kapsamı `farmex_rebuild/MANUAL_COORDINATE_PANEL_VALIDATION.json` içindedir. Bazı analiz yolları
 yerel çalışma ortamını gösterir; harici orijinal ikililer bu repoda yoktur.
 
