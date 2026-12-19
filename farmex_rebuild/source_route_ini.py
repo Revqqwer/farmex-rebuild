@@ -4,11 +4,11 @@ Absolute path validation, row budget and atomic RouteStep adaptation are own
 workbench policy. No game actions. Explicit text codec is not a claim about
 the original process's RTL codepage/locale/exception behavior.
 """
-import ctypes,sys,ntpath,re
+import ctypes,sys,re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
-from name_codec import WindowsNameCodec
+from name_codec import WindowsNameCodec, is_explicit_windows_path, encode_exact_windows_path
 from routes import RouteStep
 from special_routes import SPECIAL_COMMANDS
 from supply_routes import SupplyRouteDecision
@@ -25,15 +25,14 @@ class SourceRouteLoad:
 
 def read_source_route_ini(path,*,max_rows=10000):
     if sys.platform!='win32':raise OSError('Windows profile APIs required')
-    if type(path) is not str or not ntpath.isabs(path) or '\0' in path:
+    if not is_explicit_windows_path(path):
         raise ValueError('Explicit absolute local route file path required')
     if type(max_rows) is not int or max_rows<1:raise ValueError('Positive local row budget required')
     if not Path(path).is_file():return SourceRouteLoad('file_missing_preserve')
     kernel=ctypes.WinDLL('kernel32',use_last_error=True)
     kernel.GetACP.argtypes=[];kernel.GetACP.restype=ctypes.c_uint
     # A API filename follows our host's measured ACP; never guess from UTF8.
-    encoded,used=WindowsNameCodec(kernel.GetACP()).encode(path)
-    if used:raise ValueError('Route filename cannot be represented by host ACP')
+    encoded=encode_exact_windows_path(path,WindowsNameCodec(kernel.GetACP()))
     kernel.GetPrivateProfileIntA.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p]
     kernel.GetPrivateProfileIntA.restype=ctypes.c_uint
     kernel.GetPrivateProfileStringA.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_char_p,

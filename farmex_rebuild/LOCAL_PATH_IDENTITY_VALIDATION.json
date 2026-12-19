@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-19T23:27:13.519411+00:00",
+  "scope": "Owned path validation and lossless ACP path conversion before local Windows profile API calls; no change to native gameplay or live process.",
+  "tests": 5046,
+  "new_tests": 3,
+  "targeted_tests": 72,
+  "new_GUI_run": true,
+  "GUI_controls": 1037,
+  "GUI_forms": 11,
+  "GUI_tabs": 18,
+  "observed_host_acp": 1254,
+  "local_filename_regression": "Best-fit filename conversions are rejected; two owned test files remain byte-identical after attempted read/write.",
+  "live_game_io_performed": false,
+  "source_files": {
+    "farmex_rebuild/merchant_bank_route.py": "6dd09995cd80da572b4b8a65c450dcca9f9e7b4737088034f3fc87e9e5badd14",
+    "farmex_rebuild/name_cfg_codec.py": "a88b0b0cf7856fa0084742666ab42f7f86a87ede3c7ad011423002f05fe8836d",
+    "farmex_rebuild/name_codec.py": "69d31dbab991cc578d59e62dafeb829c5f627b99a8060563a9f5fac0b4771153",
+    "farmex_rebuild/route_load_runtime.py": "9276a731f4e63831a0ec7da95c22c1c55f32f87a3960fe1a460e64211703512d",
+    "farmex_rebuild/route_save_runtime.py": "46e58a8e2130d45cf56c7c219143391365042494a83b65321b8504c397b32966",
+    "farmex_rebuild/route_ui.py": "2657db2fcbeac1e594d1ff8f152800625e9dc20e81152638a995baf94911580a",
+    "farmex_rebuild/source_route_ini.py": "44d909605125ab20b2dca4537d8b53bd0a44fb27736f6e675d0facbb467ef1a3",
+    "farmex_rebuild/source_route_save.py": "9678e75ac2d220828eefd166a37aae5876bfb33e91487fc0ebb09610c654d155",
+    "farmex_rebuild/test_name_codec.py": "580394f0e0e62da877f9493ed8f56ed71f429b6ce0bbf36e7ae5a5c4094b3556",
+    "farmex_rebuild/test_source_route_ini.py": "236bf8f7a997f04af6f0182f26912cfe54de0146db377aead92cee559ac8f8bd",
+    "farmex_rebuild/test_source_route_save.py": "225f23941391e6494a18619a6c593693a28e481ec47766db88ddbc501a9521cb"
+  },
+  "logs_sha256": {
+    "verification/local_path_identity_full_tests_20261220.log": "6043799ad24f7d49221c1f8d279edfc69ab50354fc90d01e605bd2d89c5ad500",
+    "verification/local_path_identity_full_gui_20261220.log": "f7c161aa236ba9a94c87ae1e11641d9f23b756e6cd7482756f5e69a37f99ba31"
+  }
+}

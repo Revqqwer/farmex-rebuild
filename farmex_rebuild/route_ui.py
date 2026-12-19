@@ -1,4 +1,3 @@
-import ntpath
 from pathlib import Path
 from dataclasses import replace
 import tkinter as tk
@@ -7,7 +6,7 @@ from routes import RouteStep, RouteRunner, route_to_data, route_from_json
 from profiles import atomic_json_write
 from special_routes import SPECIAL_COMMANDS, SpecialRouteSnapshot
 from source_route_ini import import_source_route
-from name_codec import WindowsNameCodec
+from name_codec import WindowsNameCodec, is_explicit_windows_path
 from supply_configuration import compile_supply_panel
 from supply_routes import compile_supply_route_lists,SupplyRouteState,route_codec_fixture
 from supply_route_start import plan_panel_route_choice,import_panel_route_choice
@@ -245,7 +244,7 @@ class RoutePage:
         try:
             if self.configuration_reader is None:raise ValueError('Kaynak panel bağlantısı gerekli')
             directory=self.supply_directory.get()
-            if not ntpath.isabs(directory):raise ValueError('Mutlak rota klasörü gerekli')
+            if not is_explicit_windows_path(directory):raise ValueError('Mutlak rota klasörü gerekli')
             codec=WindowsNameCodec(int(self.source_codepage.get()))
             prefix=codec.encode(directory.rstrip('\\/')+'\\')[0]
             values,profile_lists=self.configuration_reader()
@@ -275,7 +274,7 @@ class RoutePage:
                 choice=plan_global_route_choice(kind,observed,self.supply_route_state,**kwargs)
                 if kind=='Mine' and choice.cyclic is not None and choice.cyclic.selected_index is not None:
                     check_directory=self.mine_check_directory.get()
-                    if not ntpath.isabs(check_directory):raise ValueError('Maden liste kontrolü için ayrı mutlak klasör gerekli')
+                    if not is_explicit_windows_path(check_directory):raise ValueError('Maden liste kontrolü için ayrı mutlak klasör gerekli')
                     check_prefix=codec.encode(check_directory.rstrip('\\/')+'\\')[0]
                     obs=route_codec_fixture(mine.names[choice.cyclic.selected_index],check_prefix,codec)
                     obs=replace(obs,file_exists_byte=int(Path(obs.path_unicode).is_file()))

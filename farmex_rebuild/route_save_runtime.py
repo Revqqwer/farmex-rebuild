@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 import ntpath
-from name_codec import WindowsNameCodec
+from name_codec import WindowsNameCodec, is_explicit_windows_path
 from source_route_save import write_source_route_rows
 
 NAME_PATH='frmMain/RotaPanel/GroupBox21/txtrotaname'
@@ -48,7 +48,7 @@ def save_source_route_panel(read_name,read_count,read_context,read_row,writer=wr
         if not isinstance(context,RouteSaveContext) or not isinstance(context.codec,WindowsNameCodec):
             raise ValueError('Selected route directory and explicit Windows codec required')
         directory=context.directory
-        if type(directory) is not str or not directory or '\0' in directory or not ntpath.isabs(directory):
+        if not is_explicit_windows_path(directory):
             return RouteSaveResult('directory_required')
         if not Path(directory).is_dir():return RouteSaveResult('directory_missing')
         filename=name()+'.R'

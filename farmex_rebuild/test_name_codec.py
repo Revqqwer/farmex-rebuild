@@ -1,5 +1,5 @@
 import sys,unittest
-from name_codec import WindowsNameCodec,convert_name_chain
+from name_codec import WindowsNameCodec,convert_name_chain,is_explicit_windows_path,encode_exact_windows_path
 from item_name import ItemNameObservation,plan_item_name
 from loot_classifier import LootListObservation,LootMetadataObservation
 from loot_name_cache import LootCacheRow,classify_loot_with_name_cache
@@ -24,6 +24,21 @@ class NameCodecTests(unittest.TestCase):
     def test_default_substitution_is_reported_for_unrepresentable_input(self):
         data,used=WindowsNameCodec(1254).encode('\U0001f600')
         self.assertTrue(used);self.assertTrue(data)
+    def test_exact_path_rejects_best_fit_without_default_substitution(self):
+        codec=WindowsNameCodec(1254)
+        accepted=r'C:\owned\İsim.R'
+        self.assertEqual(codec.decode(encode_exact_windows_path(accepted,codec)),accepted)
+        ambiguous=r'C:\owned\name'+'\uff0f'+'piece.R'
+        converted,used=codec.encode(ambiguous)
+        self.assertFalse(used)
+        self.assertNotEqual(codec.decode(converted),ambiguous)
+        with self.assertRaisesRegex(ValueError,'losslessly'):
+            encode_exact_windows_path(ambiguous,codec)
+    def test_explicit_windows_path_requires_drive_or_unc_share(self):
+        for path in (r'\folder\file.R',r'C:folder\file.R','file.R','C:\\bad\0.R'):
+            self.assertFalse(is_explicit_windows_path(path),path)
+        for path in (r'C:\folder\file.R',r'\\server\share\file.R'):
+            self.assertTrue(is_explicit_windows_path(path),path)
     def test_invalid_utf8_uses_explicit_local_flags0_policy(self):
         p=convert_name_chain(b'\xff',65001)
         self.assertEqual(p.compare_unicode,'\ufffd')

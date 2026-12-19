@@ -6,7 +6,7 @@ directory context and codepage identity are not certified.
 from dataclasses import dataclass
 from pathlib import Path
 import ctypes,ntpath,sys
-from name_codec import WindowsNameCodec
+from name_codec import WindowsNameCodec, is_explicit_windows_path, encode_exact_windows_path
 from route_save_runtime import RouteSaveContext
 
 EDITOR_PATH='frmMain/RotaPanel/cmbRouteEdit'
@@ -31,11 +31,11 @@ class WindowsRouteReader:
     """Explicit local path, host-ACP filename and real Windows A profile API."""
     def __init__(self,path):
         if sys.platform!='win32':raise OSError('Windows profile APIs required')
+        if not is_explicit_windows_path(path):raise ValueError('Explicit absolute local route path required')
         self.path=path
         self.kernel=ctypes.WinDLL('kernel32',use_last_error=True)
         self.kernel.GetACP.argtypes=[];self.kernel.GetACP.restype=ctypes.c_uint
-        self.filename,used=WindowsNameCodec(self.kernel.GetACP()).encode(path)
-        if used:raise ValueError('Route filename cannot be represented by host ACP')
+        self.filename=encode_exact_windows_path(path,WindowsNameCodec(self.kernel.GetACP()))
         self.kernel.GetPrivateProfileIntA.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p]
         self.kernel.GetPrivateProfileIntA.restype=ctypes.c_uint
         self.kernel.GetPrivateProfileStringA.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_char_p,ctypes.c_void_p,ctypes.c_uint,ctypes.c_char_p]
@@ -89,7 +89,7 @@ def load_source_route_choice(selected,context,sink,*,reader_factory=WindowsRoute
         if not isinstance(context,RouteSaveContext) or not isinstance(context.codec,WindowsNameCodec):
             raise ValueError('Selected own directory and explicit Windows codec required')
         directory=context.directory
-        if type(directory) is not str or not directory or '\0' in directory or not ntpath.isabs(directory):
+        if not is_explicit_windows_path(directory):
             return RouteLoadResult('directory_required',False)
         if selected in ('.','..') or ntpath.basename(selected)!=selected or any(c in selected for c in '<>:"/\\|?*\0'):
             raise ValueError('Route selection must stay inside selected directory')

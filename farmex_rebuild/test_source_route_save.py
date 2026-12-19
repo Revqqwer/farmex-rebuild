@@ -1,3 +1,4 @@
+import ctypes
 import sys
 import tempfile
 import unittest
@@ -5,6 +6,8 @@ from pathlib import Path
 
 from source_route_save import write_source_route_calls,write_source_route_ini,write_source_route_dynamic_calls
 from source_route_ini import read_source_route_ini
+from name_codec import WindowsNameCodec
+from route_load_runtime import WindowsRouteReader
 
 
 class SourceRouteWriteBoundaryTests(unittest.TestCase):
@@ -74,6 +77,29 @@ class SourceRouteWriteBoundaryTests(unittest.TestCase):
 
 @unittest.skipUnless(sys.platform=='win32','Real owned Windows A profile API fixture')
 class SourceRouteNativeWriterTests(unittest.TestCase):
+    def test_lossy_native_filename_cannot_redirect_read_or_replace_other_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            actual=root/('name'+'\uff0f'+'piece.R')
+            target=root/'name'/'piece.R'
+            target.parent.mkdir()
+            actual.write_bytes(b'[Count]\nValue=1\n[ROUTE]\nISLEM0=Original\n')
+            target.write_bytes(b'preserve different file')
+            codec=WindowsNameCodec(ctypes.windll.kernel32.GetACP())
+            converted,used=codec.encode(str(actual))
+            if not used and codec.decode(converted)==str(actual):
+                self.skipTest('Host codepage can represent this filename exactly')
+            before_actual=actual.read_bytes()
+            before_target=target.read_bytes()
+            with self.assertRaisesRegex(ValueError,'losslessly'):
+                read_source_route_ini(str(actual))
+            with self.assertRaisesRegex(ValueError,'losslessly'):
+                WindowsRouteReader(str(actual))
+            with self.assertRaisesRegex(ValueError,'losslessly'):
+                write_source_route_ini(str(actual),((b'Town',b'0',b'0'),))
+            self.assertEqual(actual.read_bytes(),before_actual)
+            self.assertEqual(target.read_bytes(),before_target)
+
     def test_real_writer_reader_roundtrip_and_previous_file_replacement(self):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'round trip.R'

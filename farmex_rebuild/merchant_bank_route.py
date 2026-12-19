@@ -3,10 +3,9 @@ from dataclasses import dataclass
 from global_route_choices import ROUTE_GLOBALS,plan_global_route_choice,compile_panel_route_name
 from supply_routes import SupplyRouteState
 from supply_route_start import import_panel_route_choice
-from name_codec import WindowsNameCodec
+from name_codec import WindowsNameCodec, is_explicit_windows_path
 from route_start_state import RouteStartDecision
 from source_unicode import utf16_key
-import ntpath
 
 @dataclass(frozen=True)
 class MerchantBankRouteInputs:
@@ -46,7 +45,7 @@ def merchant_bank_route_inputs_from_panel(combo_texts,directory,codec,*,state=Su
     filename=compile_panel_route_name(kind,combo_texts,codec)[ROUTE_GLOBALS[kind]]
     prefix=None
     if filename and directory is not None:
-        if type(directory) is not str or not ntpath.isabs(directory):raise ValueError('Mutlak rota klasörü gerekli')
+        if not is_explicit_windows_path(directory):raise ValueError('Mutlak rota klasörü gerekli')
         text=directory.rstrip('\\/')+'\\';prefix,used=codec.encode(text)
         if used or utf16_key(codec.decode(prefix))!=utf16_key(text):
             raise ValueError('Rota klasörü seçilen kod sayfasında kayıpsız temsil edilemiyor')

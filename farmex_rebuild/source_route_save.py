@@ -8,10 +8,9 @@ managed-string/codepage/error and UI semantics remain outside this adapter.
 from dataclasses import dataclass
 from pathlib import Path
 import ctypes
-import ntpath
 import sys
 
-from name_codec import WindowsNameCodec
+from name_codec import WindowsNameCodec, is_explicit_windows_path, encode_exact_windows_path
 
 
 @dataclass(frozen=True)
@@ -98,15 +97,14 @@ def write_source_route_rows(path,count,read_row):
     """Actual A API adapter for a cached count and fresh reached row reader."""
     if type(count) is not int or not 0<=count<=0x7fffffff:raise ValueError('Nonnegative signed route count required')
     if not callable(read_row):raise ValueError('Reached route row reader required')
-    if type(path) is not str or not ntpath.isabs(path) or '\0' in path:
+    if not is_explicit_windows_path(path):
         raise ValueError('Explicit absolute NUL-free local route path required')
     if not count:return SourceRouteSave('empty_rows_preserve',True)
     if sys.platform!='win32':raise OSError('Windows profile APIs required')
     if not Path(path).parent.is_dir():return SourceRouteSave('parent_missing',True)
     kernel=ctypes.WinDLL('kernel32',use_last_error=True)
     kernel.GetACP.argtypes=[];kernel.GetACP.restype=ctypes.c_uint
-    encoded,used=WindowsNameCodec(kernel.GetACP()).encode(path)
-    if used:raise ValueError('Route filename cannot be represented by host ACP')
+    encoded=encode_exact_windows_path(path,WindowsNameCodec(kernel.GetACP()))
     kernel.WritePrivateProfileStringA.argtypes=[ctypes.c_char_p]*4
     kernel.WritePrivateProfileStringA.restype=ctypes.c_int
     crt=ctypes.CDLL('msvcrt',use_errno=True)

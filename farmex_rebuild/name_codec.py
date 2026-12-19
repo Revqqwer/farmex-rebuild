@@ -6,7 +6,22 @@ No implicit CP_ACP: caller must supply a concrete codepage for the fixture.
 """
 import ctypes,sys
 from dataclasses import dataclass
+from pathlib import PureWindowsPath
 from typing import Optional
+from source_unicode import utf16_key
+
+
+def is_explicit_windows_path(path):
+    return type(path) is str and '\0' not in path and PureWindowsPath(path).is_absolute()
+
+
+def encode_exact_windows_path(path, codec):
+    if not is_explicit_windows_path(path):
+        raise ValueError('Explicit absolute NUL-free Windows path required')
+    encoded, used = codec.encode(path)
+    if used or utf16_key(codec.decode(encoded)) != utf16_key(path):
+        raise ValueError('Path cannot be represented losslessly by host ACP')
+    return encoded
 
 class WindowsNameCodec:
     def __init__(self,code_page):

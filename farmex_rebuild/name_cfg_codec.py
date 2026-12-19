@@ -5,9 +5,9 @@ codec paths are reported unresolved rather than silently emulated.
 """
 from dataclasses import dataclass
 from pathlib import Path
-import os,tempfile,ntpath
+import os,tempfile
 import ctypes,sys
-from name_codec import WindowsNameCodec
+from name_codec import WindowsNameCodec, is_explicit_windows_path
 from delphi_list_text import plan_crlf_set_text,plan_stable_get_text,plan_list_stream_bytes
 
 PREAMBLES=((65001,b'\xef\xbb\xbf'),(1200,b'\xff\xfe'),(1201,b'\xfe\xff'))
@@ -93,7 +93,7 @@ def encode_name_cfg(document):
     return NameCfgCodecResult(stream.complete,'cfg_bytes_encoded',document,stream.payload,len(preamble) if document.flags_byte&2 else 0,stream.missing)
 
 def _path(path):
-    if type(path) is not str or not ntpath.isabs(path) or '\0' in path:raise ValueError('Explicit absolute local CFG path required')
+    if not is_explicit_windows_path(path):raise ValueError('Explicit absolute local CFG path required')
     return Path(path)
 
 def read_name_cfg(path,default_codepage,*,max_bytes=1048576,**kwargs):

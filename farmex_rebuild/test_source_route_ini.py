@@ -70,7 +70,7 @@ class SourceRouteIniTests(unittest.TestCase):
         p=import_source_route(str(self.path),self.codec)
         self.assertTrue(p.complete);self.assertFalse(p.changed)
     def test_relative_or_nul_paths_and_invalid_budgets_rejected(self):
-        for path in ('relative.R','C:\\x\0.R'):
+        for path in ('relative.R',r'\folder\route.R',r'C:folder\route.R','C:\\x\0.R'):
             with self.assertRaises(ValueError):read_source_route_ini(path)
         with self.assertRaises(ValueError):read_source_route_ini(str(self.path),max_rows=0)
 

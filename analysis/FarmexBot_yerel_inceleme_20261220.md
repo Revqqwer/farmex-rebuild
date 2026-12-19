@@ -105,3 +105,24 @@ doğrulamaz.
 
 Bu kayıtta yalnız dosya adları, boyutları, tarihler ve SHA-256 özetleri
 yer alır. Arşiv veya üyeleri çalıştırılmadı; ikili dosyalar repoya eklenmedi.
+
+## Yerel Windows dosya yolu kimliğinin korunması
+
+Rota okuma/yazma adaptörleri host ANSI kod sayfasıyla dosya yolu üretirken
+yalnız yedek karakter kullanımı bayrağını denetliyordu. Kendi Windows
+1254/1252 dönüşüm örneklerinde bazı Unicode karakterler farklı ANSI
+karakterlere eşlendiği hâlde bayrak false kaldı. Böyle bir dönüşüm,
+istenen Unicode yolundan farklı bir dosyaya işaret edebilir.
+
+`name_codec.py` içine iki açık yerel yol kontrolü eklendi. Yolun
+drive/share tabanı ile mutlak olması gerekir. Host ACP dönüşümünden sonra
+UTF-16 kimliği özgün dosya yoluyla birebir eşleşmelidir. Rota okuyucuları ve
+yazıcısı, değiştirilmiş dosya yolunu Windows profil API'lerine veya dosya
+kaldırma yordamına iletmez. Yerel CFG, rota klasörü ve ekran girişleri de
+aynı mutlak yol kuralını kullanır.
+
+Kendi geçici klasöründeki iki farklı dosya ile yapılan regresyon, kayıplı
+adı okuma/yazma için reddetti ve her iki dosyanın içeriğini korudu.
+Geçerli Türkçe dosya yolu dönüşümü ve mevcut rota API sırası korundu.
+72 hedefli test, genel 5046 Python testi ve tam yerel GUI1037 kontrol/11form/18sekme
+geçti.

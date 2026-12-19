@@ -1,5 +1,11 @@
 # Güncel durum — 20 Aralık 2026
 
+Son yerel dosya yolu aşaması: rota okuma/yazma öncesinde mutlak Windows
+yolu ve kayıpsız host ANSI dönüşümü denetlenir. Kayıplı ad başka dosyaya
+yönlendirilmez; yerel CFG ve rota klasörü kontrolleri aynı mutlak yol
+kuralını kullanır. 5046 Python testi ve tam yerel GUI1037 kontrol/11form/18sekme
+geçti. LOCAL_PATH_IDENTITY_VALIDATION.json güncel doğrulama kaydıdır.
+
 Son yerel rota/katalog aşaması: profil, rota ve maden kataloğu benzersiz
 JSON alanı denetimini ortak kullanır. Aşırı büyük rota sayıları doğrulama
 hatası üretir; maden kayıt adları benzersizdir ve şema sürümü exact int
