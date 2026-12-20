@@ -8,8 +8,8 @@ bağımsız bir yerel uygulamada yeniden modellenmesi. Geliştirme sürümüdür
 20 Aralık yerel profil, rota ve maden kataloğu incelemesinde tekrarlanan
 JSON alanlarının sessizce kabul edilmesi engellendi; rota sayı doğrulaması,
 katalog kimlikleri ve Windows dosya yolu dönüşümleri güçlendirildi.
-5046 Python testi ve tam arayüz kontrolü
-(1037 kontrol, 11 form, 18 sekme) geçti. Ayrıntı:
+5051 Python testi geçti. Dosya yolu aşamasındaki tam arayüz kontrolü
+(1037 kontrol, 11 form, 18 sekme) kendi kapsamıyla korunur. Ayrıntı:
 [Yerel uygulama incelemesi](analysis/FarmexBot_yerel_inceleme_20261220.md).
 
 25 Ekim aşamasında Koordinata Git düğmesi gerçek X/Y metinlerine ve açık yardımcı/float gözlemlerine bağlandı. Önceki Pet ve görev bağları korunur.387 giriş yolu ve136 dış düzenlenebilir yol, özellik tamamlanma sayısı değildir. Oyun hareketi yürütülmedi; otomatik gözlem ve canlı uyumluluk açık. Ayrıntı: farmex_rebuild/MANUAL_COORDINATE_PANEL.md.
@@ -32,6 +32,13 @@ GUI doğrulaması kendi uygulamasını açar; oyuna bağlanmaz. Bazı native ref
 deneyleri ayrıca Windows derleyicisi veya dış fixture gerektirir; kapsamları
 ilgili belgelerinde açıklanır.
 
+Repo kökünde kaynak ve kanıt envanterinin SHA-256/size değerlerini
+Git tarafından izlenen dosyalarla karşılaştırmak için:
+
+```powershell
+python farmex_rebuild/verify_snapshot_manifest.py --check-git
+```
+
 ## İçerik
 
 - `farmex_rebuild/`: uygulama, testler, yerel modeller ve aşama belgeleri.
@@ -41,8 +48,9 @@ ilgili belgelerinde açıklanır.
 
 Orijinal EXE/DLL/SLV dosyaları, oyun dosyaları, üyelik/giriş bilgileri, büyük
 disassembler dökümleri, araç zincirleri ve geçici çalışma dosyaları dahil edilmez.
-Eski doğrulama belgeleri tarihsel aşamalardır; son yerel dosya doğrulaması
-`farmex_rebuild/LOCAL_PATH_IDENTITY_VALIDATION.json` içindedir. Koordinata
+Eski doğrulama belgeleri tarihsel aşamalardır; son envanter doğrulaması
+`farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json` içindedir. Dosya yolu
+doğrulaması `farmex_rebuild/LOCAL_PATH_IDENTITY_VALIDATION.json` içindedir. Koordinata
 Git aşamasının kapsamı `farmex_rebuild/MANUAL_COORDINATE_PANEL_VALIDATION.json` içindedir. Bazı analiz yolları
 yerel çalışma ortamını gösterir; harici orijinal ikililer bu repoda yoktur.
 

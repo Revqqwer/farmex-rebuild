@@ -1,5 +1,12 @@
 # Güncel durum — 20 Aralık 2026
 
+Son kanıt envanteri aşaması: `verify_snapshot_manifest.py --check-git`
+yayınlanan dosya boyutlarını, SHA-256 değerlerini ve Git izleme kapsamını
+denetler. Yinelenen, geçersiz, eksik veya değiştirilmiş kayıtlar raporlanır.
+5051 Python testi geçti. Yeni komut GUI import zincirine eklenmedi;
+5046 tam yerel GUI kaydı kendi kapsamıyla korunur.
+SNAPSHOT_MANIFEST_VALIDATION.json güncel envanter doğrulamasıdır.
+
 Son yerel dosya yolu aşaması: rota okuma/yazma öncesinde mutlak Windows
 yolu ve kayıpsız host ANSI dönüşümü denetlenir. Kayıplı ad başka dosyaya
 yönlendirilmez; yerel CFG ve rota klasörü kontrolleri aynı mutlak yol

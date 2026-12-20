@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-20T05:43:59.617625+00:00",
+  "scope": "Read-only snapshot hash, size and tracked file inventory validation. No changes to application or live game interfaces.",
+  "tests": 5051,
+  "new_tests": 5,
+  "targeted_tests": 5,
+  "new_GUI_run": false,
+  "previous_GUI_validation": "LOCAL_PATH_IDENTITY_VALIDATION.json",
+  "baseline_manifest_entries_verified": 1608,
+  "snapshot_manifest_entries": 1612,
+  "source_files": {
+    "farmex_rebuild/verify_snapshot_manifest.py": "a453abb73fc1ebbe6fe2d413485c23d98a1ea037c89f63207db327ffebfc2075",
+    "farmex_rebuild/test_snapshot_manifest.py": "b5aeeee98b66e369805e7ba301b6a46232d33226946fc5e853ee0f87d29df0ad"
+  },
+  "test_log_sha256": "72a0b9afbc753498617d884e3a5e02476202fed537a03612063875c444dfad1b"
+}

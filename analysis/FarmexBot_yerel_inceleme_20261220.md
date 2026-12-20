@@ -126,3 +126,17 @@ adı okuma/yazma için reddetti ve her iki dosyanın içeriğini korudu.
 Geçerli Türkçe dosya yolu dönüşümü ve mevcut rota API sırası korundu.
 72 hedefli test, genel 5046 Python testi ve tam yerel GUI1037 kontrol/11form/18sekme
 geçti.
+
+## Yayınlanan kanıt envanterinin yeniden denetlenmesi
+
+`SNAPSHOT_MANIFEST.json` var olan kaynak ve kanıt dosyalarının boyut ve
+SHA-256 değerlerini listeler. Bu kaydı yeniden denetleyen, salt okunur
+`farmex_rebuild/verify_snapshot_manifest.py` komutu eklendi.
+Dosya yollarının kanonik ve kök içinde kalması, benzersiz alanlar ve
+Windows'ta aynı ada dönüşen kayıtlar denetlenir. `--check-git` seçeneği
+izlenen dosya envanterindeki eksik/fazla kayıtları da bildirir.
+
+Beş yeni test, geçerli kayıt, değiştirilmiş/eksik dosya, yinelenen yol,
+kök dışı yol, bozuk özet ve Git envanteri uyuşmazlıklarını kapsar.
+5051 Python testi geçti. Bu bağımsız doğrulayıcı arayüz davranışına
+bağlanmadı; 5046 aşamasındaki tam GUI kaydı önceki kapsamını korur.
