@@ -1,0 +1,94 @@
+import socket
+import struct
+import threading
+import unittest
+
+from cryptography.hazmat.primitives.asymmetric.rsa import generate_private_key
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+
+import damon_session as d
+import farmex_auth_client as base
+from farmex_auth_client import oaep_sha1_padding
+
+
+class DamonSessionTests(unittest.TestCase):
+    def test_seal_open_roundtrip(self):
+        key = bytes(range(32))
+        aad = bytes(range(16))
+        frame = d.seal_frame(key, aad, seq=42, frame_type=d.TYPE2_HEARTBEAT,
+                             payload=b"hello", nonce=bytes(12))
+        opened = d.open_frame(frame, key, aad)
+        self.assertIsNotNone(opened)
+        self.assertEqual(opened.frame_type, 2)
+        self.assertEqual(opened.seq, 42)
+        self.assertEqual(opened.payload, b"hello")
+        self.assertIsNone(d.open_frame(frame, bytes(32), aad))
+        self.assertIsNone(d.open_frame(frame[:-1] + b"\x00", key, aad))
+
+    def test_seal_matches_pcap_sizes(self):
+        # 112B istek: ctLen=75 -> payload 73; 60B yanit: ctLen=23 -> payload 21
+        key, aad = bytes(32), bytes(16)
+        req = d.seal_frame(key, aad, seq=1, frame_type=2, payload=bytes(73))
+        resp = d.seal_frame(key, aad, seq=1, frame_type=0xC9, payload=bytes(21))
+        self.assertEqual(len(req), 112)
+        self.assertEqual(len(resp), 60)
+        self.assertEqual(struct.unpack_from("<H", req, 17)[0], 75)
+        self.assertEqual(struct.unpack_from("<H", resp, 17)[0], 23)
+
+    def test_type1_plaintext_layout(self):
+        pt = d.build_type1_plaintext(bytes(range(32)), bytes(range(16, 32)),
+                                     1, 0, ["ab", "cd", ""])
+        self.assertEqual(pt[:32], bytes(range(32)))
+        self.assertEqual(pt[32:48], bytes(range(16, 32)))
+        self.assertEqual(pt[48], 1)
+        self.assertEqual(pt[49], 0)
+        self.assertEqual(pt[50:], b"\x02ab\x02cd\x00")
+
+    def test_login_type1_end_to_end_fake_server(self):
+        priv = generate_private_key(65537, 2048)
+        server_sock, client_sock = socket.socketpair()
+
+        def serve_once():
+            with server_sock:
+                data = b""
+                while len(data) < 265:
+                    chunk = server_sock.recv(265 - len(data))
+                    if not chunk:
+                        break
+                    data += chunk
+                self.assertEqual(data[:2], b"\xaa\x55")
+                self.assertEqual(data[4], d.TYPE1_LOGIN)
+                ct = data[7:263]
+                pt = priv.decrypt(ct, oaep_sha1_padding())
+                key32, aad16 = pt[:32], pt[32:48]
+                self.assertEqual(pt[48], 1)
+                self.assertEqual(pt[49], 0)
+                fields = []
+                pos = 50
+                for _ in range(6):
+                    ln = pt[pos]
+                    fields.append(pt[pos + 1:pos + 1 + ln].decode())
+                    pos += 1 + ln
+                self.assertEqual(fields[0], "kullanici")
+                self.assertEqual(fields[1], "sifre")
+                payload = b"\x01" + bytes(range(32, 64))
+                frame = d.seal_frame(key32, aad16, seq=7, frame_type=1,
+                                     payload=payload, nonce=bytes(12))
+                server_sock.sendall(frame)
+
+        thread = threading.Thread(target=serve_once)
+        thread.start()
+        try:
+            result = d.login_type1(
+                "kullanici", "sifre", public_key=priv.public_key(),
+                sock_factory=lambda: client_sock)
+        finally:
+            thread.join(timeout=5)
+            client_sock.close()
+        self.assertEqual(result.status, base.STATUS_OK)
+        self.assertEqual(result.session_key, bytes(range(32, 64)))
+        self.assertEqual(result.frame_type, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

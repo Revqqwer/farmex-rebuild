@@ -1,0 +1,203 @@
+# Damon lisans oturumu: tip-1 girisi + AES-GCM muhurlu frame'ler.
+#
+# Kanitlanan duzen (Damon 0x5002e0 muhurleyici / 0x50051c acici,
+# pcap farmex_login2.pcapng ile dogrulandi):
+# - Muhurlu frame: AA55 | obfLen(2) | tip(1) | nonce(12) | ctLen(u16le) |
+#   ciphertext | tag(16) | 55AA   (toplam 37+ctLen).
+# - Duz metin: [u16le seq][payload]; seq frame'de yer almaz, yalniz
+#   duz metin one kilidir (u16@17 ctLen pcap'ta dogrulandi:
+#   istek 112B -> ctLen 75, yanit 60B -> ctLen 23).
+# - AES-GCM anahtar/AAD cagiridan gelir (Damon'da globaller
+#   0x5631ae (32B) / 0x5631ce (16B)); nonce rastgele.
+# - Tip-1 giris frame'i loader ile ayni RSA-OAEP 265B duzenindedir
+#   (tip=1, ctLen=0x100) ancak duz metin farklidir (kurucu 0x500684):
+#   [32B anahtar][16B AAD][bayt1][bayt2]
+#   [u8+str][u8+str][u8+str][u8+str][u8+str][u8+str]
+#   Alanlar: global dize A/B, iki yerel dize, yerel IP, son alan.
+# - Yanit ayni muhur formatindadir; duz metin [u16 seq][payload].
+
+import secrets
+import socket
+import struct
+from dataclasses import dataclass
+
+import farmex_auth_client as base
+from farmex_auth_client import (
+    AESGCM, SERVER_HOST, SERVER_PORT, obfuscate_length, deobfuscate_length,
+    build_request_frame, rsa_encrypt)
+from cryptography.exceptions import InvalidTag
+
+TYPE1_LOGIN = 0x01
+TYPE2_HEARTBEAT = 0x02
+TYPE6 = 0x06
+TYPE16 = 0x10
+RESP_HEARTBEAT = 0xC9
+
+
+@dataclass(frozen=True)
+class SealedFrame:
+    frame_type: int
+    seq: int
+    payload: bytes
+
+
+@dataclass(frozen=True)
+class DamonLoginResult:
+    status: int            # 0x0C basari kabul edilir; digerleri hata kodu olarak islenir
+    session_key: bytes | None = None
+    payload_prefix: bytes = b""   # hata ayriminda ilk 4 bayt (gunluge basilmaz)
+    frame_type: int | None = None
+
+
+def seal_frame(key32, aad16, seq, frame_type, payload, nonce=None):
+    """Damon 0x5002e0 ile ayni muhur: duz metin [u16 seq][payload]."""
+    if nonce is None:
+        nonce = secrets.token_bytes(12)
+    plain = struct.pack("<H", seq & 0xFFFF) + payload
+    sealed = AESGCM(key32).encrypt(nonce, plain, aad16)
+    ct, tag = sealed[:-16], sealed[-16:]
+    body = (
+        b"\xaa\x55\x00\x00"
+        + bytes([frame_type])
+        + nonce
+        + struct.pack("<H", len(ct))
+        + ct
+        + tag
+        + b"\x55\xaa"
+    )
+    obf = obfuscate_length(len(body)) & 0xFFFF
+    return body[:2] + struct.pack("<H", obf) + body[4:]
+
+
+def open_frame(frame, key32, aad16):
+    """Damon 0x50051c ile ayni acma. Basarisizda None doner."""
+    if len(frame) < 0x25 or frame[0] != 0xAA or frame[1] != 0x55:
+        return None
+    if frame[-2:] != b"\x55\xaa":
+        return None
+    frame_type = frame[4]
+    nonce = frame[5:17]
+    ct_len = struct.unpack_from("<H", frame, 17)[0]
+    if 19 + ct_len + 0x12 != len(frame):
+        return None
+    ct = frame[19:19 + ct_len]
+    tag = frame[19 + ct_len:35 + ct_len]
+    try:
+        plain = AESGCM(key32).decrypt(nonce, ct + tag, aad16)
+    except (InvalidTag, ValueError):
+        return None
+    if len(plain) < 2:
+        return None
+    seq = struct.unpack_from("<H", plain, 0)[0]
+    return SealedFrame(frame_type=frame_type, seq=seq, payload=plain[2:])
+
+
+def local_ip_string():
+    """Damon 0x50002d yardimcisi: gethostname->gethostbyname->inet_ntoa."""
+    import socket as _s
+    try:
+        host = _s.gethostname()
+        ip = _s.gethostbyname(host)
+        return ip
+    except Exception:
+        return "127.0.0.1"
+
+
+def build_type1_plaintext(key32, aad16, byte1, byte2, fields):
+    """[32B key][16B aad][b1][b2]([u8len][bytes])* duzenini kurar."""
+    if len(key32) != 32 or len(aad16) != 16:
+        raise ValueError("key32 32, aad16 16 bayt olmali")
+    out = bytearray(key32 + aad16)
+    out.append(byte1 & 0xFF)
+    out.append(byte2 & 0xFF)
+    for f in fields:
+        b = f.encode("ascii") if isinstance(f, str) else bytes(f)
+        if len(b) > 255:
+            raise ValueError("alan 255 bayttan uzun olamaz")
+        out.append(len(b))
+        out += b
+    return bytes(out)
+
+
+def _recv_exact(sock, n):
+    buf = b""
+    while len(buf) < n:
+        chunk = sock.recv(n - len(buf))
+        if not chunk:
+            raise ConnectionError("sunucu baglantiyi kapatti")
+        buf += chunk
+    return buf
+
+
+def login_type1(user_id, password, mode_byte=1, flag_byte=0, fields_tail=None,
+                host=SERVER_HOST, port=SERVER_PORT, timeout=5.0,
+                public_key=None, sock_factory=None):
+    """Tip-1 RSA girisi. fields_tail verilmezse Damon varsayilanlari:
+    [ID][PW]["Undefined"]["Undefined"][yerelIP][""].
+    Yanit muhur frame'i istek anahtari/AAD'si ile acilir."""
+    key32 = secrets.token_bytes(32)
+    aad16 = secrets.token_bytes(16)
+    if fields_tail is None:
+        fields_tail = ["Undefined", "Undefined", local_ip_string(), ""]
+    fields = [user_id, password] + list(fields_tail)
+    plain = build_type1_plaintext(key32, aad16, mode_byte, flag_byte, fields)
+    try:
+        ct = rsa_encrypt(plain, public_key)
+    except Exception:
+        return DamonLoginResult(status=5)
+    frame = build_request_frame(ct, TYPE1_LOGIN)
+    own = sock_factory is None
+    sock = None
+    try:
+        sock = socket.create_connection((host, port), timeout=timeout) if own \
+            else sock_factory()
+        sock.settimeout(timeout)
+        sock.sendall(frame)
+        header = _recv_exact(sock, 4)
+        if header[0] != 0xAA or header[1] != 0x55:
+            return DamonLoginResult(status=5)
+        total = deobfuscate_length(struct.unpack_from("<H", header, 2)[0])
+        if not (4 < total <= 0x200):
+            return DamonLoginResult(status=5)
+        body = _recv_exact(sock, total - 4)
+    except Exception:
+        return DamonLoginResult(status=5)
+    finally:
+        if own and sock is not None:
+            try:
+                sock.close()
+            except Exception:
+                pass
+    opened = open_frame(header + body, key32, aad16)
+    if opened is None:
+        return DamonLoginResult(status=5)
+    payload = opened.payload
+    if payload and payload[0] == 1 and len(payload) >= 33:
+        return DamonLoginResult(
+            status=base.STATUS_OK, session_key=payload[1:33],
+            payload_prefix=payload[:1], frame_type=opened.frame_type)
+    err = payload[1] if len(payload) >= 2 else None
+    status = {0x66: 6, 0x67: 7, 0x68: 8}.get(err, 5)
+    return DamonLoginResult(status=status, payload_prefix=payload[:4],
+                            frame_type=opened.frame_type)
+
+
+class DamonSession:
+    """Kurulmus Damon oturumu: tip 2/6/0x10 muhurleri + 0xc9 yanit acma."""
+
+    def __init__(self, key32, aad16=None):
+        # Tip-1 yanit anahtari yeni oturum anahtaridir; AAD tip-1
+        # istegindeki 16B rastgele degerden turetilir (cagirici verir).
+        self.key = key32
+        self.aad = aad16 if aad16 is not None else bytes(16)
+        self.seq = 0
+
+    def next_seq(self):
+        self.seq = (self.seq + 1) & 0xFFFF
+        return self.seq
+
+    def seal(self, frame_type, payload):
+        return seal_frame(self.key, self.aad, self.next_seq(), frame_type, payload)
+
+    def open(self, frame):
+        return open_frame(frame, self.key, self.aad)
