@@ -1,0 +1,87 @@
+# Damon/Richard statik analizi — 21 Aralık 2026
+
+Kapsam: Çözülmüş `Damon.bin` (düz metni `Richard.bin` ile birebir aynı,
+SHA-256 `98ea19c1…d71fe`) üzerinde çevrimdışı statik analiz. PE32,
+imagebase `0x400000`, giriş RVA `0x2590`, 7 bölüm. Adresler VA'dır
+(tercih edilen taban). Eski Damon çözümlemesiyle (20 Aralık bağlantı
+raporu) karşılaştırma kullanım kalıplarına göredir.
+
+## 1. İlgili importlar (özet)
+
+- KERNEL32: `OpenProcess`, `ReadProcessMemory`, `WriteProcessMemory`,
+  `VirtualAllocEx`, `VirtualFreeEx`, `VirtualProtect`,
+  `FlushInstructionCache`, `CreateRemoteThread`,
+  `CreateToolhelp32Snapshot`, `Process32First`, `Process32Next`,
+  `GetProcAddress`, `LoadLibraryA`, `FindWindow` ailesi USER32'de.
+- WS2_32 tam soket kümesi, ADVAPI32 servis API'leri, IPHLPAPI
+  `GetAdaptersInfo`.
+- Exportlar arasında Delphi form sembolleri var (`_frmMain`,
+  `_frmBlackList`, `_frmCaptcha`, `_frmCoordList`, `_frmDCWindow`,
+  `_frmMiningRoutes`, `_frmNoticeNickList`, `_frmPMList`,
+  `_frmReturnRoutes`, `_frmSupplyRoutes`).
+
+## 2. Süreç bulma / açma
+
+- İşlev `0x45ca20`: `CreateToolhelp32Snapshot(2, 0)` (`TH32CS_SNAPPROCESS`)
+  çağrısı `0x45cadd`; `PROCESSENTRY32.dwSize=0x128` (`0x45cb27`),
+  `Process32First` çağrısı `0x45cb3e`.
+- Eşleşmede `OpenProcess(0x1FFFFF, FALSE, pid)` — `PROCESS_ALL_ACCESS`,
+  çağrı `0x45cbd8`. İkinci bir bağlanma kümesi de var
+  (`0x46e34c` snapshot, `0x46e925` OpenProcess, pencere yoluyla
+  `FindWindowA`/`GetWindowThreadProcessId` çağrıları `0x46e8fb` civarı).
+
+## 3. Bellek okuma sarmalayıcıları
+
+- `0x45ea88`: DWORD `ReadProcessMemory` sarmalayıcısı
+  (`RPM(handle, addr, &out, 4, NULL)`); 16 çağrı noktası var
+  (bağlanma zincirleri `0x45cd11…` ve `0x46e74b…`).
+- `0x45eaa8`: BYTE `ReadProcessMemory` sarmalayıcısı (1 bayt).
+- Yerel (aynı süreç) okuma yardımcıları da var: önce
+  `VirtualProtect(addr, size, 0x40, &old)` sonra doğrudan bellek
+  okuması yapan işlevler `0x45eac8` (bayt) ve `0x45eb30` (DWORD).
+  Damon oyun süreci içinde çalıştığı için oyun verisinin çoğu bu
+  yolla okunur.
+- Kök/offset zinciri örneği (`0x4073f4`): `[0x55e5e4]` kökünden
+  DWORD okunur, Sonuca `[0x55e740]`/`[0x55e744]` offsetleri eklenerek
+  zincir sürdürülür.
+
+## 4. Global eşlemesi (eski → yeni)
+
+Kullanım kalıplarıyla doğrulanan karşılıklar (.data kayması +0xA768):
+
+| Eski Damon | Yeni Damon | Kanıt |
+|---:|---:|---|
+| `0x553e7c` kök | `0x55e5e4` | RPM çağrısına ilk argüman olarak itiliyor (`0x45cd05`) |
+| `0x553e84` oyun bağlamı | `0x55e5ec` | uzak çağrı stub'ında ve yerel yardımcıda bağlam tabanı |
+| `0x553e90` oyun işlevi | `0x55e5f8` | stub'da çağrılan işlev işaretçisi kaynağı |
+| `0x553fec` offset | `0x55e754` | kök okuması sonucuna ekleniyor (`0x45cd2b`) |
+| `0x553fe8` offset | `0x55e750` | bitişik global (aynı kalıp) |
+
+Bağlam/işlev globallerinin **yazıcıları** (atama zinciri) bu turda
+izole edilemedi; görülen erişimler okuma yönlüdür.
+
+## 5. Uzak çağrı (remote call) yolu
+
+- Ham çalıştırıcı `0x465534`: `VirtualAllocEx(h, NULL, size, 0x1000, 0x40)`
+  → `WriteProcessMemory` → `CreateRemoteThread` → `WaitForSingleObject(-1)`
+  → `CloseHandle` → `VirtualFreeEx(..., 0x8000)`.
+- Kurucu `0x4655b0`: 26 baytlık stub şablonunu `0x52b69c` adresinden
+  yığın kopyasına alır, veri tamponunu önce uzaktan ayırılmış belleğe
+  yazar, sonra şablonu yamalar ve ham çalıştırıcıyı çağırır.
+  Yama ofsetleri: `+3` bağlam değeri (`[0x55e5ec]` içeriği),
+  `+8` uzunluk, `+13` uzak tampon adresi, `+18` işlev değeri
+  (`[0x55e5f8]` içeriği). Şablon düzeni eskiyle aynıdır:
+  `pushal; mov ecx,[ctx]; push len; push buf; mov edi,fn; call edi; popal; ret`.
+  Aynı şablonun ikinci bir kopyası `0x52b6b6` adresinde de var.
+- Kurucu yalnızca iki noktadan çağrılıyor: `0x46e7f3` ve `0x46eae7`
+  (ikinci bağlanma/paket kümesi). `PacketSystem::SendPacketInfo`
+  RTTI dizeleri de mevcuttur; uzak çağrı yolu paket gönderimiyle
+  ilişkili görünmektedir (doğrudan kanıt sonraki turda).
+
+## 6. Açık kalanlar
+
+- Bağlam/işlev globallerinin (`0x55e5ec`/`0x55e5f8`) atama zinciri.
+- `0x4612a7` üçüncü RPM çağrı noktasının sarmalayıcı bağlamı.
+- Paket gönderim işlevinin uzak çağrı kurucusunu hangi veri yapısıyla
+  çağırdığı ve oyun işlev adresinin kesin türetimi.
+- Pcap tip `0x02`/`0xc9` fazının bu akıştaki yeri.

@@ -1,5 +1,15 @@
 # Güncel durum — 20 Aralık 2026
 
+Son statik aşama: çözülmüş Damon/Richard PE'si incelendi. Süreç bulma
+(`0x45ca20`, snapshot + `OpenProcess(0x1FFFFF)`), RPM DWORD/BYTE
+sarmalayıcıları (`0x45ea88`/`0x45eaa8`), yerel bellek okuma yardımcıları
+ve uzak çağrı kurucusu (`0x4655b0`, 26B stub şablonu `0x52b69c`) eski
+Damon çözümlemesiyle aynı kalıplarda doğrulandı; .data globallerinin
+yeni karşılıkları Eski→Yeni +0xA768 kaymasıyla eşlendi (kök
+`0x55e5e4`, bağlam `0x55e5ec`, işlev `0x55e5f8`, offset `0x55e754`).
+Ayrıntı `analysis/FarmexBot_damon_statik_20261221.md` raporundadır;
+bağlam/işlev globallerinin atama zinciri açıktır.
+
 Son aşama: lisans girişi `ConnectionPage`e bağlandı. Kullanıcı adı ve
 maskeli şifre alanları ayrı bekleyen iş olarak `farmex_auth_client.login`i
 arka planda çağırır; başarıda oturum anahtarı yalnız bellekte saklanır,
