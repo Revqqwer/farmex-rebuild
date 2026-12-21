@@ -204,6 +204,13 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   Koordinasyon gereken adım: kullanıcı ekran başında hazır olduğunda
   izleyici yükseltilerek başlatılır, kullanıcı aynı anda launcher'dan
   oyunu başlatır.
+- İzleyici koşusunda KO çocuğu 0,3s içinde yakalandı ancak
+  VirtualAllocEx yine erişim reddi verdi (koruma doğumda devrede).
+  Stephan'ın gerçek dizisi çözümlendi: `CreateProcessA` çağrısı
+  (`0x40f43d`) dwCreationFlags=0 ile normal açar; ardından manuel
+  eşleme (`0x412a46` OpenProcess, `0x412a60` VirtualAllocEx) yapılır.
+  Askıda açma Stephan'da yok; bizim askıdaki başarımız ve normal
+  açıştaki yarış penceresi farklı yollardır.
 - Tek örnekte resume-sonrası (2s) enjeksiyonunda KO pencereleri normal
   oluştu ve Salvatore, başlığı beklenen Loader.exe yolu olan bir
   diyalog gösterdi; diyalog kapatıldıktan sonra da lisans bağlantısı
