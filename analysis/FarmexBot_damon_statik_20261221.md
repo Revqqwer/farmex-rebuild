@@ -193,6 +193,11 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
 - Damon tek başına eşlendiğinde ilk saniyelerde görünür pencere
   oluşmadı; tam akış Salvatore üzerinden (tip 9/10 oturumu + Damon
   çözme/eşleme) sürmelidir.
+- Salvatore askıdaki ikinci KO örneğine eşlenip resume edildiğinde
+  süreç 30 saniye ayakta kaldı ancak pencere oluşmadı ve lisans
+  sunucusuna TCP bağlantısı görülmedi; ikinci örnek muhtemelen tekil
+  örnek kilidine takılıyor (ana KO çalışırken). Tam akış gözlemi için
+  ana oyun kapatılmış tek örnek gerekir.
 
 ## 9. Açık kalanlar
 
