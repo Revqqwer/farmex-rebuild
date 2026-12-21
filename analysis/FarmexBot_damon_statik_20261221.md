@@ -78,10 +78,29 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   RTTI dizeleri de mevcuttur; uzak çağrı yolu paket gönderimiyle
   ilişkili görünmektedir (doğrudan kanıt sonraki turda).
 
-## 6. Açık kalanlar
+## 6. Paket/bağlanma kümeleri ve global yazıcı araması
 
-- Bağlam/işlev globallerinin (`0x55e5ec`/`0x55e5f8`) atama zinciri.
+- Uzak çağrı kurucusunun iki çağrı noktası da bağlanma işlevlerinin
+  içinde: `0x46e52c` (süreç tarama yolu) ve `0x46e998` (pencere listesi
+  yolu). İkisinde de önce bağlam globali üzerinden RPM ile bayt
+  denetimi (`[0x55e5ec]` RPM adresi olarak okunur, `+0x55e960` offsetli
+  bayt `1` olmalı) ve iki alanı sıfır denetimi yapılır; koşul sağlanırsa
+  kurucu `0x4655b0`, 1 baytlık yerel arabellek (bir ayar baytı kopyası)
+  ile çağrılır. Yani kurucunun bu kullanımları paket gönderimi değil,
+  bayt yazdıran tek baytlık uzak çağrılardır.
+- İşlev globalinin kullanımı `0x4e91fb` çevresinde de doğrulandı:
+  DWORD okumasıyla karşılaştırılan değer `[0x55e5f8]+0x3D` adresidir.
+- Yazıcı araması (negatif sonuç): `0x55e5ec`/`0x55e5f8` için Damon ve
+  Salvatore içinde doğrudan store opcode kalıpları, global bölgeye
+  anlık yükleme/`lea` kalıpları ve Damon global RVA sabitleri
+  (`0x15e5e4`, `0x15e5ec`, `0x15e5f8`, `0x15e754`) bulunamadı.
+  Globaller .data BSS bölgesindedir (dosyada ilk değerleri sıfırdır).
+  Atama, hesaplanmış adresleme ya da enjektör tarafından toplu yazma
+  yoluyla yapılıyor olmalı; kesin zincir açık kaldı.
+
+## 7. Açık kalanlar
+
+- Bağlam/işlev globallerinin (`0x55e5ec`/`0x55e5f8`) atama zinciri
+  (yukarıdaki negatif arama sonuçlarıyla daraltıldı).
 - `0x4612a7` üçüncü RPM çağrı noktasının sarmalayıcı bağlamı.
-- Paket gönderim işlevinin uzak çağrı kurucusunu hangi veri yapısıyla
-  çağırdığı ve oyun işlev adresinin kesin türetimi.
 - Pcap tip `0x02`/`0xc9` fazının bu akıştaki yeri.
