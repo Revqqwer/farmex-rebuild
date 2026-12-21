@@ -152,14 +152,21 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   dize havuzunda ayrıca `"Default"`, `"PC"`, `"127.0.0.1"` değerleri
   bulunur.
 - Alan kaynakları (bu tur): `[ebp-0xc]` yerel dizesi `0x500751`
-  çağrısıyla doldurulur; bu yardımcı (`0x50002d`) önce 256 baytlık
-  arabelleği `0x50ed2e` ile yoklar (olasılıkla `GetComputerNameA`),
-  bulamazsa `0x50ed28`/`0x50ed40` zinciriyle sistem bilgisi toplar.
+  çağrısıyla doldurulur; bu yardımcı (`0x50002d`) yerelin IP adresini
+  üretir: `gethostname` (256B arabellek) → `gethostbyname` →
+  `inet_ntoa`; başarısızlıkta havuz sabiti `"127.0.0.1"` kullanılır.
   `[0x562d14]`/`[0x562d18]` yalnızca tip `1` kurucusu ve bir yazıcı
   temizleme işlevi (`0x4a18xx`) tarafından okunur; doğrudan yazımları
   (`A3` moffs) yoktur, yazıcıları dolaylı atama olmalıdır.
-  `[0x55e5ae]` baytı 40 kez okunur (özellik bayrağı); doğrudan
-  `mov byte [addr], imm8` yazımı yoktur.
+  `[0x55e5ae]` baytı 40 kez okunur (özellik bayrağı); yazıcısı
+  `0x49ffeb` adresindeki `mov [0x55e5ae], al` akışıdır
+  (`0x4a237c(0x55e5a4)` dönüşü), ardından değer `2` ise
+  `[0x55e5b0]=0x10097f`, değer `1` ise `[0x55e5b0]=0x1009d4`
+  seçim sabitleri yazılır.
+- Referans sınıflandırması: kök global `0x55e5e4` 240 kez
+  (232 `push [addr]`, 8 `mov reg,[addr]`) okunur; yazma kalıbı yoktur.
+  Blok tabanı `0x55e5c0`'a doğrudan yüklemeler ve yakınında taban+offset
+  yazımları da bulunamadı.
 - `0x55e5c0` blok tabanı 38 kez doğrudan yüklenir (çoğu okuma);
   blok içi alanlara taban+offset yazımları bulunamadı.
 - Pcap'taki 112B tip `0x02` istemci frame'leri bu mühürleyicinin
