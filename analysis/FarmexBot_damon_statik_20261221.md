@@ -198,6 +198,12 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   sunucusuna TCP bağlantısı görülmedi; ikinci örnek muhtemelen tekil
   örnek kilidine takılıyor (ana KO çalışırken). Tam akış gözlemi için
   ana oyun kapatılmış tek örnek gerekir.
+- Salvatore, BOT kimliğini `Settings.ini` dosyasından okur:
+  dizge havuzunda `Settings.ini` + `BOT`/`ID` ve `BOT`/`PW` çiftleri
+  vardır; okuma `GetPrivateProfileStringA` çağrısı (`0x403f60`)
+  içeren profil sarmalayıcısı üzerinden yapılır. Canlı akış
+  denemesinde Settings.ini'nin bulunabilir olması gerekir
+  (çalısma dizini ya da KO dizinine geçici kopya).
 
 ## 9. Açık kalanlar
 
