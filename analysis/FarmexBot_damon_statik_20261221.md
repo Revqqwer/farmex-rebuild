@@ -143,6 +143,15 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   (`0x5631ae`/`0x5631ce`) üretilir; düz metin bu arabelleklerin
   kopyalarıyla başlar, ardından bayt ve uzunluk-önekli dize alanları
   eklenir; şifreleme `0x4c6260` ile yapılır.
+- Tip `1` kurucusu `0x500684` işlevidir. Düz metin düzeni (kanıtlı):
+  `[32B anahtar][16B AAD][bayt @0x55e5ae][bayt @0x562d1c]`, ardından
+  `[u8 uzunluk + dize]` alanları: global dize değişkenleri
+  `[0x562d14]` ve `[0x562d18]`, sonra yerel dizeler
+  `[ebp-4]`, `[ebp-8]`, `[ebp-0xc]`, `[ebp-0x10]`. Yerel dizelerden
+  ikisi başlıkta havuzlanmış `"Undefined"` sabitleriyle ilklenir;
+  dize havuzunda ayrıca `"Default"`, `"PC"`, `"127.0.0.1"` değerleri
+  bulunur. Alanların anlambilimi (kimlik/makine bilgileri vb.) bu
+  turda kesinleştirilmedi.
 - Pcap'taki 112B tip `0x02` istemci frame'leri bu mühürleyicinin
   ürünüdür (düz metin 75B); 60B tip `0xc9` sunucu yanıtlarının
   ayrıştırması `0x50051c` açıcısı ve `0x5016a0` alıcısı üzerinden
