@@ -18,8 +18,8 @@ davranış modelleri büyük ölçüde hazırdır.
 | Damon süreç bulma + RPM sarmalayıcıları | Statik çözümlendi | Damon statik raporu §2–3 (`0x45ca20`, `0x45ea88`) |
 | Damon uzak çağrı kurucusu | Statik çözümlendi | Damon statik raporu §5 (`0x4655b0`, 26B stub) |
 | Damon lisans akışı (tip 1 giriş, tip 2/6/0x10 mühür, `0xc9` yanıt) | Statik çözümlendi; tip-1 canlıda mühürlü yanıt alındı ancak alan doğrulaması (tip 105/106) henüz geçilemedi | Damon statik raporu §7; `damon_session.py` |
-| Manual-map enjektör + uzak çağrı | Çalışıyor (dummy + askıdaki KO'da Salvatore eşlemesi) | `manual_map.py`; dummy ExitProcess ve sistem DLL testleri |
-| KO süreç koruması | Harici VM işlemleri reddediliyor (yöneticiyle bile); enjeksiyon askıda başlatılan sürece yapılmalı | Canlı prob: VAEx/NtAlloc tümü erişim reddi; askıda eşleme başarılı |
+| Manual-map enjektör + uzak çağrı | Çalışıyor (dummy + askıdaki KO'ya Salvatore ve Damon eşlemesi; süreçler ayakta kaldı) | `manual_map.py`; dummy ExitProcess ve sistem DLL testleri |
+| KO süreç koruması | Harici VM işlemleri reddediliyor (yöneticiyle bile); enjeksiyon askıda başlatılan sürece yapılmalı; resume sonrası harici okuma da kapalı | Canlı prob: VAEx/NtAlloc tümü erişim reddi; askıda eşleme başarılı |
 | Kök/bağlam/işlev globallerinin yazıcıları | Açık (negatif aramalar daralttı) | Damon statik raporu §6 |
 | Güncel KO istemci profili (hash→offset) | Kayıtlı değil | `FarmexBot_canli_baglanti_durumu.md` (kimlik `ecc420d7…`) |
 | Canlı oyun verisi/eylem | Doğrulanmadı | Aynı rapor (salt-okuma/HP-MP/eylem kabul kanıtları yok) |
@@ -29,7 +29,7 @@ davranış modelleri büyük ölçüde hazırdır.
 Yaklaşık mesafe (kanıt ağırlıklı tahmin, 21 Aralık akşamı güncellemesi):
 - **Bağlantı protokolü bilgisi: ~%85** (tip-1 alan doğrulaması ve
   heartbeat yük içeriği dışında zincir çözümlendi).
-- **Canlı bağlantı uygulaması: ~%45** (lisans tipleri 7–10 ve enjektör +
+- **Canlı bağlantı uygulaması: ~%50** (lisans tipleri 7–10, enjektör ve
   uzak çağrı canlı çalışıyor; Damon oturumu ve oyun içi zincir canlıda
   henüz doğrulanmadı).
 - **Genel bot yeniden yapımı: ~%40** (özellikler çevrimdışı modellenmiş,

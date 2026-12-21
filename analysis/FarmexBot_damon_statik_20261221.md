@@ -180,7 +180,21 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   yapılır. Yani pcap, giriş sonrası Damon tarafı dönemsel akışı
   yakalamıştır; giriş frame'i (tip 1, 265B) yakalama dışında kalmıştır.
 
-## 8. Açık kalanlar
+## 8. Canlı enjeksiyon bulguları (21 Aralık akşamı)
+
+- Kendi `manual_map.py` enjektörümüz (Salvatore stub'ı yeniden
+  kullanıldı) iki sistem DLL'sini ve askıda başlatılan KO sürecine
+  Salvatore ile Damon görüntülerini sorunsuz eşledi; süreçler ayakta
+  kaldı, ana KO oturumuna dokunulmadı.
+- Çalışan KO'ya harici bellek işlemleri (tahsis dahil) yöneticiyle
+  bile reddediliyor; askıda başlatılan örneğe resume sonrası da
+  harici okuma yapılamıyor (koruma devreye giriyor). Bu, orijinal
+  tasarımın neden süreç içi okumaya dayandığını doğrular.
+- Damon tek başına eşlendiğinde ilk saniyelerde görünür pencere
+  oluşmadı; tam akış Salvatore üzerinden (tip 9/10 oturumu + Damon
+  çözme/eşleme) sürmelidir.
+
+## 9. Açık kalanlar
 
 - Bağlam/işlev globallerinin (`0x55e5ec`/`0x55e5f8`) atama zinciri
   (yukarıdaki negatif arama sonuçlarıyla daraltıldı).

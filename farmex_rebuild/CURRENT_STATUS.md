@@ -2,10 +2,12 @@
 
 Son canlı aşama: `damon_session.py` (tip-1 + mühür/aç) ve
 `manual_map.py` (enjektör + uzak çağrı) eklendi. Enjektör dummy WOW64
-hedeflerde ve askıda başlatılan KO sürecinde Salvatore eşlemesiyle
-canlı doğrulandı; çalışan KO'ya harici VM işlemleri koruma nedeniyle
-reddediliyor. Tip-1 girişte sunucu mühürlü yanıt (tip 105/106) veriyor;
-alan doğrulaması henüz geçilemedi. Ayrıntı yol haritası raporundadır.
+hedeflerde, sistem DLL'lerinde ve askıda başlatılan KO sürecinde
+Salvatore ve Damon görüntüleriyle canlı doğrulandı; çalışan KO'ya
+harici VM işlemleri koruma nedeniyle reddediliyor (enjeksiyon askıda
+başlatılan sürece yapılmalı). Tip-1 girişte sunucu mühürlü yanıt
+(tip 105/106) veriyor; alan doğrulaması henüz geçilemedi. Ayrıntı yol
+haritası raporundadır.
 
 Son statik aşama: çözülmüş Damon/Richard PE'si incelendi. Süreç bulma
 (`0x45ca20`, snapshot + `OpenProcess(0x1FFFFF)`), RPM DWORD/BYTE
