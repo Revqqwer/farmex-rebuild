@@ -121,3 +121,27 @@ def launch_and_inject(exe_path, cwd, image_bytes, args="", kernel32_base="auto")
         except Exception:
             pass
         raise
+
+
+def launch_resume_first(exe_path, cwd, image_bytes, args="", delay=2.0,
+                        kernel32_base="auto"):
+    """Askida baslat -> resume -> bekle -> enjekte (canli gozlemli yol).
+
+    Askida dogrudan enjeksiyon pencere olusumunu kilitledigi icin
+    once surecin kendi baslangicini yapmasi beklenir.
+    """
+    import time as _time
+    process = SuspendedProcess(exe_path, cwd, args)
+    try:
+        process.resume()
+        _time.sleep(delay)
+        base_hint = reference_kernel32_base() if kernel32_base == "auto" else kernel32_base
+        remote_base = mm.manual_map(process.pid, image_bytes, kernel32_base=base_hint)
+        return process, remote_base
+    except Exception:
+        try:
+            process.terminate(1)
+            process.close()
+        except Exception:
+            pass
+        raise

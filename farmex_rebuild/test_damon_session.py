@@ -44,6 +44,19 @@ class DamonSessionTests(unittest.TestCase):
         self.assertEqual(pt[49], 0)
         self.assertEqual(pt[50:], b"\x02ab\x02cd\x00")
 
+    def test_type6_type16_seal_roundtrip(self):
+        session = d.DamonSession(bytes(range(32)), bytes(range(16)))
+        f6 = session.seal_type6(123456)
+        o6 = session.open(f6)
+        self.assertIsNotNone(o6)
+        self.assertEqual(o6.frame_type, d.TYPE6)
+        self.assertEqual(o6.payload, struct.pack("<Q", 123456))
+        f16 = session.seal_type16(2, 6, 0, "ver1")
+        o16 = session.open(f16)
+        self.assertIsNotNone(o16)
+        self.assertEqual(o16.frame_type, d.TYPE16)
+        self.assertEqual(o16.payload, bytes([2, 6, 0, 4]) + b"ver1")
+
     def test_login_type1_end_to_end_fake_server(self):
         priv = generate_private_key(65537, 2048)
         server_sock, client_sock = socket.socketpair()

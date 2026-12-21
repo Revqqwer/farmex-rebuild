@@ -209,6 +209,18 @@ class DamonSession:
     def open(self, frame):
         return open_frame(frame, self.key, self.aad)
 
+    def seal_type6(self, elapsed_ms):
+        """Tip-6 zamanlayici mesaji (kurucu 0x5013e4: gecen sure)."""
+        return self.seal(TYPE6, struct.pack("<Q", elapsed_ms & 0xFFFFFFFFFFFFFFFF))
+
+    def seal_type16(self, byte0=2, byte1=6, byte2=0, text=""):
+        """Tip-0x10 mesaji: [b0][b1][b2][u8 len][dize] (kurucu 0x5014d0)."""
+        raw = text.encode("ascii") if isinstance(text, str) else bytes(text)
+        if len(raw) > 255:
+            raise ValueError("metin 255 bayttan uzun olamaz")
+        payload = bytes([byte0 & 0xFF, byte1 & 0xFF, byte2 & 0xFF, len(raw)]) + raw
+        return self.seal(TYPE16, payload)
+
 
 def _recv_frame(sock):
     header = _recv_exact(sock, 4)
