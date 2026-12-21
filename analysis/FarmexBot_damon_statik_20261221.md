@@ -130,8 +130,27 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   Tüm doğrudan/hesaplanmış yazıcı formları elendikten sonra atama
   zinciri, bulunan kanıtlarla hâlâ izole edilemedi.
 
-## 7. Açık kalanlar
+## 7. Damon lisans protokolü ve pcap tip `0x02` fazı
+
+- Genel mühürleyici `0x5002e0`: AES-GCM ile frame kurar
+  (`AA55 | obfLen | tip(1) | seq(u16) | nonce(12) | ctLen(u16) |
+  ciphertext | tag(16) | 55AA`, toplam `37+ctLen`); anahtar ve AAD
+  argümanlardan gelir, nonce rastgele üretilir (`0x4c64f4`).
+  Çağrı tipleri: `2` (`0x501311`), `6` (`0x5013d1`), `0x10` (`0x50166f`);
+  ortak sıra sayacı globali `[0x5631e0]` her çağrıda artar.
+- Damon'un kendi girişi tip `1` frame kullanır (RSA-OAEP, 265B):
+  önce 32B anahtar ve 16B AAD rastgele arabellekleri
+  (`0x5631ae`/`0x5631ce`) üretilir; düz metin bu arabelleklerin
+  kopyalarıyla başlar, ardından bayt ve uzunluk-önekli dize alanları
+  eklenir; şifreleme `0x4c6260` ile yapılır.
+- Pcap'taki 112B tip `0x02` istemci frame'leri bu mühürleyicinin
+  ürünüdür (düz metin 75B); 60B tip `0xc9` sunucu yanıtlarının
+  ayrıştırması `0x50051c` açıcısı ve `0x5016a0` alıcısı üzerinden
+  yapılır. Yani pcap, giriş sonrası Damon tarafı dönemsel akışı
+  yakalamıştır; giriş frame'i (tip 1, 265B) yakalama dışında kalmıştır.
+
+## 8. Açık kalanlar
 
 - Bağlam/işlev globallerinin (`0x55e5ec`/`0x55e5f8`) atama zinciri
   (yukarıdaki negatif arama sonuçlarıyla daraltıldı).
-- Pcap tip `0x02`/`0xc9` fazının bu akıştaki yeri.
+- Tip `1` giriş düz metnindeki dize alanlarının tam anlambilimi.
