@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-20",
+  "scope": "static_only",
+  "game_process_accessed": false,
+  "modules_executed": false,
+  "loader": {
+    "path": "C:\\Users\\hakan\\Downloads\\FarmexBot\\FarmexUS_ST_Loader.exe",
+    "size": 11288064,
+    "sha256": "b13d1a0eec7b825005e3c62db1616e2277b1c7ec4667d9bc2a7967748a859d93",
+    "module_loaded_into_self": "Data\\Stephan.slv",
+    "module_load_function": "0x40a425",
+    "fmx1_check": "0x767ca6",
+    "fmx1_compare_call": "0x40a595",
+    "aes_gcm_decrypt": "0x40c274",
+    "key_global": "0x778c9c",
+    "key_ready_flag": "0x768aec",
+    "manual_mapper": "0x40bb34",
+    "mapper_uses_getcurrentprocess": "0x40bb4c",
+    "virtualallocex": ["0x40bb66", "0x40bbf0"],
+    "writeprocessmemory": ["0x40bb7f", "0x40bbcb", "0x40bc72", "0x40bc94"],
+    "createremotethread": "0x40bcae",
+    "worker_range": "0x40b97c-0x40bb2c",
+    "network": {
+      "host": "185.106.209.68",
+      "host_va": "0x768b67",
+      "wsa_startup": "0x40c3b0",
+      "connect": "0x40c528",
+      "send": "0x40c738",
+      "recv": "0x40c834",
+      "key_copy": "0x40e397",
+      "extra_4byte_global": "0x768af0",
+      "extra_2byte_global": "0x768af4"
+    },
+    "bcrypt_api_strings": "0x76888d-0x768946",
+    "bcrypt_dll_string": "0x768956"
+  },
+  "old_decoded_damon": {
+    "path": "C:\\Users\\hakan\\OneDrive\\Masaüstü\\ChaosMakro\\Farmex-Static\\decoded.bin",
+    "sha256": "79cf88f661dcfd6e797c6106cb2e91a4816f310cbcce2ae0b8832ce13dbba873",
+    "base": "0x400000",
+    "entry_rva": "0x2578",
+    "game_access": {
+      "create_toolhelp_snapshot": "0x45e36e",
+      "process32first": "0x45e3ac",
+      "process32next": "0x45e476",
+      "findwindowa": "0x45b8af",
+      "getwindowthreadprocessid": "0x45b8ce",
+      "openprocess": "0x45b8dd",
+      "openprocess_access": "0x1fffff",
+      "readprocessmemory_wrappers": ["0x45db9c", "0x45dbbc", "0x45dbdc", "0x45dc44"],
+      "writeprocessmemory_wrapper": "0x45dca8",
+      "root_global": "0x553e7c",
+      "offset_globals": ["0x553fec", "0x553fe8"],
+      "context_global": "0x553e84",
+      "game_function_global": "0x553e90"
+    },
+    "remote_stub": {
+      "builder": "0x464834",
+      "writer": "0x4647b8",
+      "template_va": "0x523360",
+      "template_len": 26,
+      "call_site": "0x46dbcb",
+      "bytes": "60 8b 0d <ctx> 68 <len> 68 <remoteBuf> bf <fn> ff d7 61 c3"
+    },
+    "steam_branch": {
+      "function": "0x4a199c",
+      "steam_api_string": "0x53664f",
+      "fileexists": "0x506360",
+      "return_steam": 2,
+      "return_us": 1
+    },
+    "knight_online_string": "0x5364d9",
+    "knight_online_string_use": "MessageBoxA title with 'Please restart the game!'"
+  },
+  "current_slv": {
+    "format": "FMX1",
+    "header": "4-byte magic + 12-byte nonce + 16-byte GCM tag + ciphertext",
+    "decrypt_key": "32-byte AES-GCM key from license server response",
+    "statically_decryptable": false,
+    "files": {
+      "Damon.slv": "cf30116d1e27bf0e65f3215d547454a2beb76ff3ce0a89345118caf79464d470",
+      "Richard.slv": "b4ddfd23d9eb4d672cf60b932ba20a7974b0ce7cfe14c57e49cb1e1c3352712f",
+      "Salvatore.slv": "22b5fded8262c6a9731a9dec6d6b0390716078945a1ddb962b0a0d2a1c3b6cdd",
+      "Stephan.slv": "c8fb69149cf927b81208ad02ef7979f9fd2dd48d9297b6aa7755590f30df9b31"
+    }
+  },
+  "conclusion": "Farmex game interaction is in-process memory access plus remote function call, not a game-server socket. Loader only decrypts and maps Stephan into itself; game process access is present in the old decoded Damon module.",
+  "open_items": [
+    "Exact setter of 0x553e84/0x553e90",
+    "Full license/update protocol at 0x40c997 and 0x40cb1c",
+    "Current module behavior (encrypted FMX1)",
+    "Dynamic verification with a legitimate license"
+  ]
+}
