@@ -213,7 +213,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   (`[0x55e5c0]`) yüklemesi sonrası taban+offset yazımları yok; .data
   işlev tablolarındaki 41 işlevin ilk 0x400 baytında global
   referansı yok. Eski offset yuvalarının kaydırılmış karşılıklarındaki
-  değerler dizge sabitleridir, offset değildir.
+  değerler dizge sabitleridir, offset değildir. Global adreslerinin
+  anlık yükleme (`mov reg,imm`) ve `lea` kalıpları da yok; tek
+  bulunan store kalıpları mod sabitleridir (`0x49fffd`/`0x4a0011`).
 - Salvatore diyalog yolu ikilide ASCII/UTF-16 olarak yoktur; Salvatore
   yol türetmeyi `GetModuleFileNameA(NULL)` ve komut satırı üzerinden
   yapar (`0x4099e4`, `0x40d7df` çevresi). Tam kurulum çözümlenmedi.
