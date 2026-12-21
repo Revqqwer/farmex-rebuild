@@ -201,7 +201,13 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   [u8 uzunluk][dize @0x5132dc]`; ardından mühürlenir (çıkış arabelleği
   `0x56321b`, üst sınır 0x100). Bayt alanları global yapı alanlarıdır.
   Yazıcıları bulundu: `0x413d47` dalında `[0x5132e0]=2`,
-  `[0x5132e4]=6`, `[0x5132e8]=0` yazılır.
+  `[0x5132e4]=6`, `[0x5132e8]=0` yazılır. Dize `[0x5132dc]` aynı
+  bölgede `0x45ffc8` ayar okuyucusuyla doldurulur (`0x413cc3` ataması);
+  komşu bayt `[0x5132d8]` de `0x4602a8` ile ayarlanır.
+- Salvatore pencere bekleme işlevi (`0x408bf8` gövdesi): 20 sn / 30 sn
+  zaman aşımılı döngülerle KO penceresi ve alt kontrolleri arar;
+  UI dizgeleri `Static`/`Button`/`start`/`Update Completed`/
+  `Downloading` (0x77 ön ekli saklama) launcher durumunu doğrular.
 - Ayar bayrak yapısı `0x55e5a4` çevresindedir: mod seçimi (`0x49ffeb`)
   sonrası `0x4a20b0` yardımcısıyla Settings.ini `[SETTINGS]` anahtarları
   okunur (`MULTICLIENT`→`[0x55e5ac]`, `ONLYGAME`→`[0x55e5ad]`,
