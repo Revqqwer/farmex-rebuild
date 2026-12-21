@@ -119,9 +119,16 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   global bölgeye `lea` kalıpları da tarandı: sonuç yok.
 - Damon giriş noktası (`0x402590`) standart C++Builder DLL girişidir;
   süreç ekleme dalı başlatma yardımcılarını (`0x50c18c`, `0x50b358`,
-  `0x50ef42`, `0x50b444`) çağırır. Bu zincirdeki tekil birim
-  başlatma işlevleri bu turda tek tek izlenmedi; global yazıcıları
-  orada hesaplanmış adresleme kullanıyor olmalıdır.
+  `0x50ef42`, `0x50b444`) çağırır. Bunlar CRT başlatma yapıştırıcısıdır
+  (küçük `mov [reg], değer` atamaları ve kayıt yardımcıları).
+  Damon'un kendi işlev işaretçi tabloları `.data` içinde
+  `0x52f010`/`0x52f058` (16'şar kayıt, `0x46axxx`–`0x46cxxx`
+  kümesi) adreslerinde bulundu.
+- Bölüm-ofseti sabitleriyle yazma da arandı: Damon ve Salvatore
+  içinde `0x4e5e4`/`0x4e5ec`/`0x4e5f8` (bölüm içi ofsetler) ve
+  `0x15e5e4`/`0x15e5ec`/`0x15e5f8` (RVA'lar) değerleri hiç geçmiyor.
+  Tüm doğrudan/hesaplanmış yazıcı formları elendikten sonra atama
+  zinciri, bulunan kanıtlarla hâlâ izole edilemedi.
 
 ## 7. Açık kalanlar
 
