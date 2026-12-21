@@ -37,9 +37,19 @@ tag(+0x10,16B) + ciphertext(+0x20). AAD 16 bayttır ve dize sonundaki
 NUL baytını da içerir.
 
 | Dosya | Anahtar kaynağı | AAD | Düz boyut | SHA-256 |
-|---|---|---|---:|---|
-| `Stephan.slv` | loader giriş oturumu | `FARMEX-LOADER-1\0` | 233.984 | `ff3676d6b0e37473c73b31fdb58e71f63fcf94f1511894f0b158eee971b224b4` |
-| `Salvatore.slv` | Stephan giriş oturumu | `FARMEX-SALVAT-1\0` | 123.904 | `d6b0a42991d5eefa071ae2ac23e2660435f6ebdb765e553641f86e944e000950` |
+|---|---:|---|---:|---|
+| `Stephan.slv` | loader giriş oturumu (tip 7) | `FARMEX-LOADER-1\0` (16B) | 233.984 | `ff3676d6b0e37473c73b31fdb58e71f63fcf94f1511894f0b158eee971b224b4` |
+| `Salvatore.slv` | Stephan giriş oturumu (tip 8) | `FARMEX-SALVAT-1\0` (16B) | 123.904 | `d6b0a42991d5eefa071ae2ac23e2660435f6ebdb765e553641f86e944e000950` |
+| `Damon.slv` | Salvatore giriş oturumu (tip 9) | `FARMEX-DAMON-1\0\0` (17B) | 2.064.896 | `98ea19c1502efdea47025c170b3ebbbde51cee9dc77c82ac0a5baa73968d71fe` |
+| `Richard.slv` | Salvatore giriş oturumu (tip 10) | `FARMEX-RICHARD-1` (15B) | 2.064.896 | `98ea19c1502efdea47025c170b3ebbbde51cee9dc77c82ac0a5baa73968d71fe` |
+
+Giriş tipleri 7/8/9/10 aynı hesapla durum 12 verdi; her tip kendi
+oturum anahtarını döndürür (tipler arası anahtarlar farklıdır).
+`Damon.slv` ve `Richard.slv` düz metinleri birebir aynı PE'dir.
+Yerel `Settings.ini` alanları loader giriş alanlarıyla uyumludur:
+BOT kimliği loader kimliğiyle aynıdır; `TOTALHOUR=24` ve Dec20
+kaydındaki `REMAINTIME` biçimi, DWORD alanının saniye olduğu
+yorumunu destekler (canlı yanıtta 7816; yaklaşık 2,17 saat).
 
 Çözülmüş PE başlık özetleri:
 
@@ -53,11 +63,15 @@ NUL baytını da içerir.
   `BORLNDMM.DLL`, `KERNEL32.DLL`, `SHELL32.DLL`, `USER32.DLL`,
   `WS2_32.DLL`, `CC32260MT.DLL`.
 
+- `Damon.bin` / `Richard.bin` (aynı PE): PE32 (`0x014c`), 7 bölüm,
+  giriş RVA `0x2590`, imagebase `0x400000`; 17 import DLL'si
+  (Delphi/VCL + `KERNEL32`, `USER32`, `WS2_32`, `ADVAPI32` vb.).
+
 ## 4. Açık kalanlar
 
-- `Damon.slv` / `Richard.slv` için AAD ve anahtar zinciri doğrulanmadı
-  (güncel Stephan imajında yalnız `Salvatore.slv` enjeksiyonu görülmüştü).
-- Salvatore içi oyun bellek/offset zinciri ve uzak çağrı yolu henüz
-  incelenmedi; çözülmüş PE artık yerel statik analize hazır.
+- Salvatore'un oyun içindeki giriş (tipler 9/10) + Damon/Richard
+  çözme ve manuel eşleme zinciri ile Damon/Richard içi oyun
+  bellek/offset zinciri henüz incelenmedi; çözülmüş PE'ler artık
+  yerel statik analize hazır.
 - Pcap'taki 112B tip `0x02` / 60B tip `0xc9` fazının anlamı (oturum
   sonrası dönemsel akış olasılığı) netleşmedi.
