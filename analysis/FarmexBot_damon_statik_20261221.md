@@ -198,6 +198,13 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   sunucusuna TCP bağlantısı görülmedi; ikinci örnek muhtemelen tekil
   örnek kilidine takılıyor (ana KO çalışırken). Tam akış gözlemi için
   ana oyun kapatılmış tek örnek gerekir.
+- Zamanlama bulguları (tek örnek, canlı): askıda eşleme KO pencere
+  oluşumunu engelliyor; resume sonrası 2. saniyede eşleme sağlıklı
+  (pencereler oluşuyor, Salvatore Loader.exe yolu başlıklı diyalog
+  gösteriyor, Damon sessiz kalıyor). Doğum anında normal açış +
+  anında eşleme tahsisi geçti ancak pencereler yine oluşmadı.
+  Salvatore diyalog başlığındaki Loader.exe yolu ikilide dizge olarak
+  yok; çalışma zamanında Stephan bağlamından geliyor olmalıdır.
 - Launcher çocuğuna erken enjeksiyon denemeleri: launcher GUI
   etkileşimi (başlat düğmesi) olmadan KO çocuğu doğmadı; izleyici
   betiği arka planda başlatılamadı (UAC onayı beklenirken zaman aşımı).
