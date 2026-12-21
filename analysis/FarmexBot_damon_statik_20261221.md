@@ -227,6 +227,8 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   değerler dizge sabitleridir, offset değildir. Global adreslerinin
   anlık yükleme (`mov reg,imm`) ve `lea` kalıpları da yok; tek
   bulunan store kalıpları mod sabitleridir (`0x49fffd`/`0x4a0011`).
+  Yapı işaretçisi üzerinden yazım adayları da Damon'un VCL nesne
+  alanları çıktı; Salvatore'da Damon RVA sabitleri yoktur.
 - Sürüm yardımcısı `0x45ed64`: exe dosya sürümünü `a.b.c.d` dizgesi
   olarak döndürür; çağrı noktaları (`0x473a07`/`0x473a2d`) iki dosyanın
   sürümlerini karşılaştırıp dal seçer. Dalların devamı dize işleme
