@@ -9,6 +9,9 @@ yoksa sayfa yine açılır ve deneme durum 5 döner. 5066 Python testi geçti
 PKCS#1'den OAEP-SHA1'e düzeltildi (BCrypt `dwFlags=4` değeri
 `BCRYPT_PAD_OAEP`dur; `BCRYPT_PAD_PKCS1=2`dir) ve canlı lisans denemesi
 durum 12 ile doğrulandı; kimlik bilgisi ve oturum anahtarı kaydedilmedi.
+Aynı akışla `Stephan.slv` ve `Salvatore.slv` FMX1 AES-GCM çözümleri de
+doğrulandı (16B NUL-dahil AAD); ayrıntı
+`analysis/FarmexBot_canli_dogrulama_20261221.md` raporundadır.
 Önceki VALIDATION kayıtlarındaki
 `connection_ui.py` hashleri bu aşamadan öncedir.
 
