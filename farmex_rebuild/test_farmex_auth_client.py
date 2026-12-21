@@ -5,6 +5,8 @@ import unittest
 
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.asymmetric.rsa import generate_private_key
+
+from farmex_auth_client import oaep_sha1_padding
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 import farmex_auth_client as c
@@ -49,7 +51,7 @@ class FarmexAuthClientTests(unittest.TestCase):
                                bytes(range(32)), bytes(range(16)))
         ct = c.rsa_encrypt(pt, priv.public_key())
         self.assertEqual(len(ct), 256)
-        opened = priv.decrypt(ct, padding.PKCS1v15())
+        opened = priv.decrypt(ct, oaep_sha1_padding())
         self.assertEqual(opened, pt)
 
     def test_default_public_key_is_embedded_modulus(self):
@@ -107,7 +109,7 @@ class FarmexAuthClientTests(unittest.TestCase):
                 self.assertEqual(data[:2], b"\xaa\x55")
                 self.assertEqual(data[4], c.MSG_TYPE_LOADER)
                 ct = data[7:263]
-                pt = priv.decrypt(ct, padding.PKCS1v15())
+                pt = priv.decrypt(ct, oaep_sha1_padding())
                 key32, aad16 = pt[:32], pt[32:48]
                 id_len = pt[48]
                 uid = pt[49:49 + id_len].decode()

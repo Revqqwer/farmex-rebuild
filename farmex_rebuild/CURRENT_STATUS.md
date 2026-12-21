@@ -5,8 +5,11 @@ maskeli şifre alanları ayrı bekleyen iş olarak `farmex_auth_client.login`i
 arka planda çağırır; başarıda oturum anahtarı yalnız bellekte saklanır,
 ekranda gösterilmez, şifre alanı deneme sonunda temizlenir. `cryptography`
 yoksa sayfa yine açılır ve deneme durum 5 döner. 5066 Python testi geçti
-(5051 önceki + 10 auth istemcisi + 5 yeni GUI testi). Canlı lisans
-sunucusu denemesi yapılmadı. Önceki VALIDATION kayıtlarındaki
+(5051 önceki + 10 auth istemcisi + 5 yeni GUI testi). İstek RSA dolgusu
+PKCS#1'den OAEP-SHA1'e düzeltildi (BCrypt `dwFlags=4` değeri
+`BCRYPT_PAD_OAEP`dur; `BCRYPT_PAD_PKCS1=2`dir) ve canlı lisans denemesi
+durum 12 ile doğrulandı; kimlik bilgisi ve oturum anahtarı kaydedilmedi.
+Önceki VALIDATION kayıtlarındaki
 `connection_ui.py` hashleri bu aşamadan öncedir.
 
 Son kanıt envanteri aşaması: `verify_snapshot_manifest.py --check-git`

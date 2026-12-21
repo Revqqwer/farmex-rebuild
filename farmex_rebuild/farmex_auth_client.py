@@ -3,8 +3,10 @@
 # Kanitlanan protokol (loader 0x400000 tabanli dump + Stephan 0x03c70000):
 # - Istek duz metni: [32B rand][16B rand][u8 idLen][ID][u8 pwLen][PW]
 #   (loader 0x40dd2e-0x40dec2, Stephan 0x3c871f0 bolumu).
-# - Istek sifreleme: RSA-2048 PKCS#1 v1.5. BCrypt tarafinda
-#   BCRYPT_PKCS1_PADDING_INFO.pszAlgId=L"SHA1", dwFlags=BCRYPT_PAD_PKCS1(4)
+# - Istek sifreleme: RSA-2048 OAEP (MGF1-SHA1, bos label). BCrypt tarafinda
+#   BCRYPT_OAEP_PADDING_INFO.pszAlgId=L"SHA1", dwFlags=BCRYPT_PAD_OAEP(4)
+#   (NOT: 4 degeri PKCS#1 degildir; BCRYPT_PAD_PKCS1=2, BCRYPT_PAD_OAEP=4.
+#   Yerel BCrypt deneyi ile dogrulandi: OAEP-SHA1 cozumu duz metni birebir verir.)
 #   (loader 0x40c1f0 / 0x40c221, init 0x40be18 icinde
 #   BCryptImportKeyPair(RSA, RSAPUBLICBLOB @0x7685f4, 0x11b);
 #   Stephan karsiligi blob @0x3c9635c, ayni modulus).
@@ -37,6 +39,7 @@ import socket
 import struct
 from dataclasses import dataclass
 
+from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicNumbers
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -115,9 +118,15 @@ def default_public_key():
 
 
 def rsa_encrypt(plaintext, public_key=None):
-    """RSA-2048 PKCS#1 v1.5. BCrypt PAD_PKCS1 ile ayni sema; cikis 256B."""
+    """RSA-2048 OAEP-SHA1 (MGF1-SHA1, bos label); BCrypt PAD_OAEP ile ayni sema; cikis 256B."""
     key = public_key if public_key is not None else default_public_key()
-    return key.encrypt(plaintext, padding.PKCS1v15())
+    return key.encrypt(plaintext, oaep_sha1_padding())
+
+
+def oaep_sha1_padding():
+    """BCrypt BCRYPT_PAD_OAEP + pszAlgId=L"SHA1" karsiligi (MGF1-SHA1, label bos)."""
+    return padding.OAEP(mgf=padding.MGF1(hashes.SHA1()),
+                        algorithm=hashes.SHA1(), label=None)
 
 
 def obfuscate_length(length):
