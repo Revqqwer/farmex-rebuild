@@ -11,7 +11,9 @@ Ayrıntı `analysis/FarmexBot_damon_statik_20261221.md` raporundadır;
 bağlam/işlev globallerinin atama zinciri açıktır (Damon/Salvatore
 içinde doğrudan store ve RVA sabiti aramaları negatif sonuç verdi;
 Salvatore manuel-map işlevi `0x40a818` Damon globallerine yazma
-içermiyor). Damon tarafı lisans akışı da çözümlendi: tip 1 RSA
+içermiyor). Bire bir bağlantı hedefi için kapsamlı yol haritası ve
+süre tahminleri `analysis/FarmexBot_yol_haritasi_20261221.md`
+raporundadır. Damon tarafı lisans akışı da çözümlendi: tip 1 RSA
 girişi ve AES-GCM mühürleyici `0x5002e0` ile tip 2/6/0x10 frame'leri
 (pcap tip `0x02` fazı bu akıştandır).
 

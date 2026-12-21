@@ -167,6 +167,11 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   (232 `push [addr]`, 8 `mov reg,[addr]`) okunur; yazma kalıbı yoktur.
   Blok tabanı `0x55e5c0`'a doğrudan yüklemeler ve yakınında taban+offset
   yazımları da bulunamadı.
+- Seçim sabiti `[0x55e5b0]` yalnızca yazılır (2 durum,
+  `0x49fffd`/`0x4a0011`); dosya içinde okuması bulunamadı. Mod
+  belirleyici `0x4a237c(0x55e5a4)` işlevi grafikten ve dosya
+  yardımcılarından dize işleme ile bayrak üretir; tam anlambilimi
+  (US/Steam ya da sürüm seçimi) bu turda kesinleşmedi.
 - `0x55e5c0` blok tabanı 38 kez doğrudan yüklenir (çoğu okuma);
   blok içi alanlara taban+offset yazımları bulunamadı.
 - Pcap'taki 112B tip `0x02` istemci frame'leri bu mühürleyicinin
