@@ -239,7 +239,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
 - Karşılaştırılan iki yol global dizelerden (`[0x55e5c8]`,
   `[0x55e5b8]`) kurulur. Salvatore bekleme akışı sonunda dört pencere
   metni çıkarımı ve kendini yineleme dalı vardır. Damon başlatma
-  tablosundaki 41 işlevin tam gövdeleri tarandı; yazıcı bulunamadı.
+  tablosundaki 41 işlevin tam gövdeleri STL/dize yardımcılarıdır;
+  yazıcı bulunamadı. Salvatore'da TForm kurucusu doğrudan çağrılmaz;
+  diyalog formu içsel ya da dinamik çözümlemeyle oluşur.
 - Stephan KO'yu komut satırsız açar: `CreateProcessA` çağrısı
   (`0x40f43d`, sarmalayıcı `0x40f3a4`) lpApplicationName=ctx+0x24
   (exe yolu), lpCommandLine=NULL, dwCreationFlags=0 kullanır.
