@@ -97,6 +97,19 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   Globaller .data BSS bölgesindedir (dosyada ilk değerleri sıfırdır).
   Atama, hesaplanmış adresleme ya da enjektör tarafından toplu yazma
   yoluyla yapılıyor olmalı; kesin zincir açık kaldı.
+- Salvatore manuel-map işlevi `0x40a818` çözümlendi: argümanlar
+  (çözülmüş PE arabelleği, hedef PID); `OpenProcess(0x1FFFFF)` →
+  `VirtualAllocEx(SizeOfImage, 0x3000, 0x40)` → başlık ve bölüm
+  yazmaları → 24 baytlık bağlam (görüntü tabanı, NT başlığı, import
+  dizini, reloc dizini, çözümlenmiş `LoadLibraryA`/`GetProcAddress`)
+  ve 432 baytlık stub (`0x40a660` kaynağı) yazımı →
+  `CreateRemoteThread` → `WaitForSingleObject(-1)`. Salvatore'un
+  dört `WriteProcessMemory` noktası yalnızca bu akıştadır; Damon
+  globallerine Salvatore tarafından ek yazma yoktur.
+- Damon içinde taban+offset store kalıpları (`[reg+0x5e4/0x5ec/0x5f8]`)
+  tarandı: bulunan 11 aday, `0x4f1a6d` ve `0x4f93de` örneklerinde
+  görüldüğü gibi uzak nesne alanlarına yazmalardır, bu globallerle
+  ilgili değildir.
 
 ## 7. Açık kalanlar
 
