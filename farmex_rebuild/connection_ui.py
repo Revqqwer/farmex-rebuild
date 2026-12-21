@@ -4,6 +4,29 @@ from tkinter import ttk
 from game_provider import ReadOnlyGameProvider, Observation, find_game_processes, ProcessDiscoveryError
 from native_ipc import NativeVitalsProvider
 
+try:
+    import farmex_auth_client
+except Exception:  # cryptography yoksa sayfa yine açılır; lisans denemesi durum 5 döner
+    farmex_auth_client = None
+
+_LICENSE_STATUS_MESSAGES = {
+    1: 'Kullanici Adi Bos',
+    2: 'Sifre Bos',
+    3: 'Kullanici Adi Desteklenmeyen Karakterler',
+    4: 'Sifre Desteklenmeyen Karakterler',
+    5: 'Baglanti Hatasi',
+    6: 'Kullanici Bulunamadi',
+    7: 'Sifre Hatali',
+    8: 'Hesabinizda Sure Kalmadi',
+    0x0C: 'Giris Basarili',
+}
+
+
+def _license_status_message(status):
+    if farmex_auth_client is not None:
+        return farmex_auth_client.STATUS_MESSAGES.get(status, 'Bilinmeyen Hata')
+    return _LICENSE_STATUS_MESSAGES.get(status, 'Bilinmeyen Hata')
+
 
 class ConnectionPage:
     def __init__(self, frame, status):
@@ -11,6 +34,28 @@ class ConnectionPage:
         self.executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
         self.pending = None
         self.pending_mode = None
+        self.license_pending = None
+        self.license_auth_result = None
+        self.license_session_key = None
+        ttk.Label(frame, text='Lisans girişi (kendi hesabınız)', padding=10).pack(anchor='w')
+        license_form = ttk.Frame(frame)
+        license_form.pack(anchor='w', padx=10, pady=5)
+        ttk.Label(license_form, text='Kullanıcı adı:').pack(side='left')
+        self.license_user = tk.StringVar()
+        ttk.Entry(license_form, textvariable=self.license_user, width=24).pack(side='left', padx=5)
+        ttk.Label(license_form, text='Şifre:').pack(side='left')
+        self.license_password = tk.StringVar()
+        ttk.Entry(license_form, textvariable=self.license_password, width=24,
+                  show='*').pack(side='left', padx=5)
+        self.license_button = ttk.Button(frame, text='Lisans ile giriş yap',
+                                         command=self.license_login)
+        self.license_button.pack(anchor='w', padx=10, pady=5)
+        ttk.Label(frame, text='Şifre yalnız bu denemede kullanılır; deneme sonunda alan temizlenir '
+                              've oturum anahtarı ekranda gösterilmez.',
+                  wraplength=950, padding=10).pack(anchor='w')
+        self.license_result = tk.StringVar(value='Lisans girişi bekleniyor.')
+        ttk.Label(frame, textvariable=self.license_result, wraplength=950,
+                  padding=10).pack(anchor='w')
         ttk.Label(frame, text='Mevcut oyun oturumunu kontrol et', padding=10).pack(anchor='w')
         ttk.Label(frame, text='Bu kontrol yalnız HP/MP okumayı dener. Oyun eylemleri henüz etkin değildir.',
                   padding=10, wraplength=950).pack(anchor='w')
@@ -73,6 +118,56 @@ class ConnectionPage:
         self.result.set('Mevcut oturum kontrol ediliyor…')
         self.pending = self.executor.submit(observe)
         self.frame.after(100, self.poll)
+
+    def _license_login_call(self, user_id, password):
+        if farmex_auth_client is None:
+            return None
+        return farmex_auth_client.login(user_id, password)
+
+    def license_login(self):
+        if getattr(self, 'license_pending', None) is not None:
+            return
+        user_id = self.license_user.get().strip()
+        password = self.license_password.get()
+        self.license_button.state(['disabled'])
+        self.license_result.set('Lisans sunucusuna bağlanılıyor…')
+        self.license_pending = self.executor.submit(
+            self._license_login_call, user_id, password)
+        self.frame.after(100, self.license_poll)
+
+    def license_poll(self):
+        if not self.license_pending.done():
+            self.frame.after(100, self.license_poll)
+            return
+        try:
+            result = self.license_pending.result()
+            status = getattr(result, 'status', 5) if result is not None else 5
+            message = _license_status_message(status)
+            if status == 0x0C:
+                self.license_auth_result = result
+                self.license_session_key = getattr(result, 'session_key', None)
+                text = 'Durum %s: %s' % (status, message)
+                if getattr(result, 'field_dword', None) is not None:
+                    text += '\nAlan(dword)=%s Alan(word)=%s' % (
+                        result.field_dword, result.field_word)
+                self.status.set('Lisans oturumu hazır')
+            else:
+                self.license_auth_result = None
+                self.license_session_key = None
+                text = 'Durum %s: %s' % (status, message)
+                if getattr(result, 'error_byte', None) is not None:
+                    text += ' (hata bayti: 0x%02X)' % result.error_byte
+                self.status.set('Lisans girişi başarısız')
+            self.license_result.set(text)
+        except Exception as error:
+            self.license_auth_result = None
+            self.license_session_key = None
+            self.license_result.set('Lisans girişi tamamlanamadı: ' + str(error))
+            self.status.set('Lisans girişi tamamlanamadı')
+        finally:
+            self.license_pending = None
+            self.license_password.set('')
+            self.license_button.state(['!disabled'])
 
     def poll(self):
         if not self.pending.done():
