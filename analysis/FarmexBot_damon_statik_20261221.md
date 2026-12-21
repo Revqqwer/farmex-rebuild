@@ -208,6 +208,11 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   zaman aşımılı döngülerle KO penceresi ve alt kontrolleri arar;
   UI dizgeleri `Static`/`Button`/`start`/`Update Completed`/
   `Downloading` (0x77 ön ekli saklama) launcher durumunu doğrular.
+- Salvatore diyalog başlığındaki yol (`...\FarmexBot\Loader.exe`)
+  ikilide dizge olarak yoktur ve Salvatore'da MessageBox importu
+  bulunmaz; diyalog Delphi formu ya da dinamik çözümlemedir. Beklenen
+  yola FarmexUS_ST_Loader.exe kopyası `Loader.exe` adıyla konuldu;
+  canlı akışta etkisi sınanacak.
 - Ayar bayrak yapısı `0x55e5a4` çevresindedir: mod seçimi (`0x49ffeb`)
   sonrası `0x4a20b0` yardımcısıyla Settings.ini `[SETTINGS]` anahtarları
   okunur (`MULTICLIENT`→`[0x55e5ac]`, `ONLYGAME`→`[0x55e5ad]`,
