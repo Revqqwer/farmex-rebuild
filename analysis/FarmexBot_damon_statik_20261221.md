@@ -198,6 +198,12 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   sunucusuna TCP bağlantısı görülmedi; ikinci örnek muhtemelen tekil
   örnek kilidine takılıyor (ana KO çalışırken). Tam akış gözlemi için
   ana oyun kapatılmış tek örnek gerekir.
+- Launcher çocuğuna erken enjeksiyon denemeleri: launcher GUI
+  etkileşimi (başlat düğmesi) olmadan KO çocuğu doğmadı; izleyici
+  betiği arka planda başlatılamadı (UAC onayı beklenirken zaman aşımı).
+  Koordinasyon gereken adım: kullanıcı ekran başında hazır olduğunda
+  izleyici yükseltilerek başlatılır, kullanıcı aynı anda launcher'dan
+  oyunu başlatır.
 - Tek örnekte resume-sonrası (2s) enjeksiyonunda KO pencereleri normal
   oluştu ve Salvatore, başlığı beklenen Loader.exe yolu olan bir
   diyalog gösterdi; diyalog kapatıldıktan sonra da lisans bağlantısı
