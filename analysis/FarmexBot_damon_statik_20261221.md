@@ -229,7 +229,8 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   bulunan store kalıpları mod sabitleridir (`0x49fffd`/`0x4a0011`).
 - Sürüm yardımcısı `0x45ed64`: exe dosya sürümünü `a.b.c.d` dizgesi
   olarak döndürür; çağrı noktaları (`0x473a07`/`0x473a2d`) iki dosyanın
-  sürümlerini karşılaştırıp dal seçer.
+  sürümlerini karşılaştırıp dal seçer. Dalların devamı dize işleme
+  yapar; bu bölgede kök global referansı yoktur.
 - Salvatore diyalog yolu ikilide ASCII/UTF-16 olarak yoktur; Salvatore
   yol türetmeyi `GetModuleFileNameA(NULL)` ve komut satırı üzerinden
   yapar (`0x4099e4`, `0x40d7df` çevresi). Tam kurulum çözümlenmedi.

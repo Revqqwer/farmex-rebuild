@@ -221,6 +221,18 @@ class DamonSession:
         payload = bytes([byte0 & 0xFF, byte1 & 0xFF, byte2 & 0xFF, len(raw)]) + raw
         return self.seal(TYPE16, payload)
 
+    def heartbeat_payload(self, fields):
+        return b"".join(bytes([len(f.encode())]) + f.encode() for f in fields)
+
+    def heartbeat_once(self, sock, fields):
+        """Tip-2 heartbeat gonderir, yaniti acar. Basari: tip 120."""
+        frame = self.seal(TYPE2_HEARTBEAT, self.heartbeat_payload(fields))
+        sock.sendall(frame)
+        resp = self.open(_recv_frame(sock))
+        if resp is None:
+            return None
+        return resp
+
 
 def _recv_frame(sock):
     header = _recv_exact(sock, 4)

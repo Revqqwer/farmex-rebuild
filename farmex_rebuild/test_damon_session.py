@@ -57,6 +57,36 @@ class DamonSessionTests(unittest.TestCase):
         self.assertEqual(o16.frame_type, d.TYPE16)
         self.assertEqual(o16.payload, bytes([2, 6, 0, 4]) + b"ver1")
 
+    def test_heartbeat_once_fake_server(self):
+        session = d.DamonSession(bytes(range(32)), bytes(range(16)))
+        server_sock, client_sock = socket.socketpair()
+
+        def serve():
+            with server_sock:
+                header = server_sock.recv(4)
+                total = base.deobfuscate_length(struct.unpack_from("<H", header, 2)[0])
+                body = b""
+                while len(body) < total - 4:
+                    body += server_sock.recv(total - 4 - len(body))
+                opened = d.open_frame(header + body, session.key, session.aad)
+                self.assertIsNotNone(opened)
+                self.assertEqual(opened.frame_type, d.TYPE2_HEARTBEAT)
+                resp = d.seal_frame(session.key, session.aad, seq=9,
+                                    frame_type=120, payload=bytes(21),
+                                    nonce=bytes(12))
+                server_sock.sendall(resp)
+
+        thread = threading.Thread(target=serve)
+        thread.start()
+        try:
+            resp = session.heartbeat_once(client_sock, ["kullanici", "sifre"])
+        finally:
+            thread.join(timeout=5)
+            client_sock.close()
+        self.assertIsNotNone(resp)
+        self.assertEqual(resp.frame_type, 120)
+        self.assertEqual(len(resp.payload), 21)
+
     def test_login_type1_end_to_end_fake_server(self):
         priv = generate_private_key(65537, 2048)
         server_sock, client_sock = socket.socketpair()
