@@ -186,6 +186,16 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   [u16 4167 sabit][u16 1 sabit]...`. Oturum kurulumu
   `damon_session.establish_session` ile doğrulanmıştır; bayrak 0 ve
   11+ değerlerinde bağlantı kapanır, 2+ değerlerinde tip 106 döner.
+- Heartbeat yanıt yükü yapısı: 4463 bayt, entropi ~4,8 bit/bayt;
+  212 adet ≥6 karakterli ASCII dizge (16 hex karakterli kayıtlar,
+  önek baytlarıyla) ve 117 adet 19 baytlık NUL-ayrılmış parça.
+  Başlık: `[u16 değişken][u16 ~4167][u16 1][u16 0]...`. Bütünlük
+  verisi (istemci dosya hash'leri) olduğu tahmin ediliyor; içerik
+  repoya alınmadı.
+- Stephan KO'yu komut satırsız açar: `CreateProcessA` çağrısı
+  (`0x40f43d`, sarmalayıcı `0x40f3a4`) lpApplicationName=ctx+0x24
+  (exe yolu), lpCommandLine=NULL, dwCreationFlags=0 kullanır.
+  Doğrudan açışta NullParam diyalogu normal davranıştır.
 
 ## 8. Canlı enjeksiyon bulguları (21 Aralık akşamı)
 

@@ -27,10 +27,10 @@ davranış modelleri büyük ölçüde hazırdır.
 | GUI lisans girişi | Bağlandı | `connection_ui.py` (offline testli) |
 
 Yaklaşık mesafe (kanıt ağırlıklı tahmin, 21 Aralık gecesi güncellemesi):
-- **Bağlantı protokolü bilgisi: ~%90** (tip-1 oturumu ve heartbeat
+- **Bağlantı protokolü bilgisi: ~%92** (tip-1 oturumu ve heartbeat
   canlı doğrulandı; heartbeat yük içeriği ve tip-1 bayt alanlarının
   tam anlambilimi dışında zincir çözümlendi).
-- **Canlı bağlantı uygulaması: ~%55** (lisans tipleri 1 ve 7–10,
+- **Canlı bağlantı uygulaması: ~%60** (lisans tipleri 1 ve 7–10,
   enjektör ve uzak çağrı canlı çalışıyor; oyun içi zincir canlıda
   henüz doğrulanmadı).
 - **Genel bot yeniden yapımı: ~%40** (özellikler çevrimdışı modellenmiş,
