@@ -200,6 +200,11 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
 - Tip `0x10` düzeni: `[bayt @0x5132e0][bayt @0x5132e4][bayt @0x5132e8]
   [u8 uzunluk][dize @0x5132dc]`; ardından mühürlenir (çıkış arabelleği
   `0x56321b`, üst sınır 0x100). Bayt alanları global yapı alanlarıdır.
+- Global yazıcıları için ek negatif aramalar: blok değeri
+  (`[0x55e5c0]`) yüklemesi sonrası taban+offset yazımları yok; .data
+  işlev tablolarındaki 41 işlevin ilk 0x400 baytında global
+  referansı yok. Eski offset yuvalarının kaydırılmış karşılıklarındaki
+  değerler dizge sabitleridir, offset değildir.
 - Salvatore diyalog yolu ikilide ASCII/UTF-16 olarak yoktur; Salvatore
   yol türetmeyi `GetModuleFileNameA(NULL)` ve komut satırı üzerinden
   yapar (`0x4099e4`, `0x40d7df` çevresi). Tam kurulum çözümlenmedi.
