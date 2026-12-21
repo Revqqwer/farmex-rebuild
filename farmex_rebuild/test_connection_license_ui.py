@@ -32,11 +32,14 @@ def make_page(user='  kullanici-1 ', password='sifre123'):
     page.license_pending = None
     page.license_auth_result = None
     page.license_session_key = None
+    page.damon_pending = None
+    page.damon_session_obj = None
     page.license_user = _Var(user)
     page.license_password = _Var(password)
     page.license_result = _Var('')
     page.status = _Var('')
     page.license_button = MagicMock()
+    page.damon_button = MagicMock()
     page.frame = MagicMock()
     page.executor = SimpleNamespace(submit=_immediate)
     return page
@@ -46,6 +49,35 @@ class ConnectionLicenseUiTests(unittest.TestCase):
     def require_client(self):
         if connection_ui.farmex_auth_client is None:
             self.skipTest('cryptography yok; farmex_auth_client yuklenemedi')
+
+    def test_damon_login_success(self):
+        self.require_client()
+        if connection_ui.damon_session is None:
+            self.skipTest('damon_session yuklenemedi')
+        page = make_page()
+        fake_session = object()
+        with patch.object(connection_ui.damon_session, 'establish_session',
+                          return_value=(fake_session, 0x0C, bytes(4463))) as est:
+            page.damon_login()
+            est.assert_called_once_with('kullanici-1', 'sifre123')
+        page.damon_poll()
+        self.assertIs(page.damon_session_obj, fake_session)
+        self.assertIn('4463', page.license_result.value)
+        self.assertEqual(page.license_password.value, '')
+        self.assertIsNone(page.damon_pending)
+
+    def test_damon_login_failure(self):
+        self.require_client()
+        if connection_ui.damon_session is None:
+            self.skipTest('damon_session yuklenemedi')
+        page = make_page()
+        with patch.object(connection_ui.damon_session, 'establish_session',
+                          return_value=(None, 5, b"")):
+            page.damon_login()
+        page.damon_poll()
+        self.assertIsNone(page.damon_session_obj)
+        self.assertIn('Baglanti Hatasi', page.license_result.value)
+        self.assertEqual(page.license_password.value, '')
 
     def test_license_login_success(self):
         self.require_client()

@@ -9,6 +9,11 @@ try:
 except Exception:  # cryptography yoksa sayfa yine açılır; lisans denemesi durum 5 döner
     farmex_auth_client = None
 
+try:
+    import damon_session
+except Exception:
+    damon_session = None
+
 _LICENSE_STATUS_MESSAGES = {
     1: 'Kullanici Adi Bos',
     2: 'Sifre Bos',
@@ -37,6 +42,8 @@ class ConnectionPage:
         self.license_pending = None
         self.license_auth_result = None
         self.license_session_key = None
+        self.damon_pending = None
+        self.damon_session_obj = None
         ttk.Label(frame, text='Lisans girişi (kendi hesabınız)', padding=10).pack(anchor='w')
         license_form = ttk.Frame(frame)
         license_form.pack(anchor='w', padx=10, pady=5)
@@ -49,7 +56,10 @@ class ConnectionPage:
                   show='*').pack(side='left', padx=5)
         self.license_button = ttk.Button(frame, text='Lisans ile giriş yap',
                                          command=self.license_login)
-        self.license_button.pack(anchor='w', padx=10, pady=5)
+        self.license_button.pack(side='left', anchor='w', padx=10, pady=5)
+        self.damon_button = ttk.Button(frame, text='Damon oturumu kur',
+                                       command=self.damon_login)
+        self.damon_button.pack(side='left', anchor='w', padx=5, pady=5)
         ttk.Label(frame, text='Şifre yalnız bu denemede kullanılır; deneme sonunda alan temizlenir '
                               've oturum anahtarı ekranda gösterilmez.',
                   wraplength=950, padding=10).pack(anchor='w')
@@ -123,6 +133,47 @@ class ConnectionPage:
         if farmex_auth_client is None:
             return None
         return farmex_auth_client.login(user_id, password)
+
+    def _damon_login_call(self, user_id, password):
+        if damon_session is None:
+            return (None, 5, b"")
+        return damon_session.establish_session(user_id, password)
+
+    def damon_login(self):
+        if getattr(self, 'damon_pending', None) is not None:
+            return
+        user_id = self.license_user.get().strip()
+        password = self.license_password.get()
+        self.damon_button.state(['disabled'])
+        self.license_result.set('Damon oturumu kuruluyor…')
+        self.damon_pending = self.executor.submit(
+            self._damon_login_call, user_id, password)
+        self.frame.after(100, self.damon_poll)
+
+    def damon_poll(self):
+        if not self.damon_pending.done():
+            self.frame.after(100, self.damon_poll)
+            return
+        try:
+            session, status, hb_payload = self.damon_pending.result()
+            if session is not None and status == 0x0C:
+                self.damon_session_obj = session
+                self.license_result.set(
+                    'Damon oturumu hazır (heartbeat yükü %d bayt)' % len(hb_payload))
+                self.status.set('Damon oturumu hazır')
+            else:
+                self.damon_session_obj = None
+                message = _license_status_message(status)
+                self.license_result.set('Durum %s: %s' % (status, message))
+                self.status.set('Damon oturumu kurulamadı')
+        except Exception as error:
+            self.damon_session_obj = None
+            self.license_result.set('Damon oturumu tamamlanamadı: ' + str(error))
+            self.status.set('Damon oturumu tamamlanamadı')
+        finally:
+            self.damon_pending = None
+            self.license_password.set('')
+            self.damon_button.state(['!disabled'])
 
     def license_login(self):
         if getattr(self, 'license_pending', None) is not None:

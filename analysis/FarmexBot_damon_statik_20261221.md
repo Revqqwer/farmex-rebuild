@@ -236,6 +236,8 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
 - Salvatore diyalog yolu ikilide ASCII/UTF-16 olarak yoktur; Salvatore
   yol türetmeyi `GetModuleFileNameA(NULL)` ve komut satırı üzerinden
   yapar (`0x4099e4`, `0x40d7df` çevresi). Tam kurulum çözümlenmedi.
+- Kök/bağlam/işlev ve dize globalleri .data BSS bölgesindedir (dosya
+  ham alanında karşılıkları yoktur); ilk değerleri sıfırdır.
 - Karşılaştırılan iki yol global dizelerden (`[0x55e5c8]`,
   `[0x55e5b8]`) kurulur. Salvatore bekleme akışı sonunda dört pencere
   metni çıkarımı ve kendini yineleme dalı vardır. Damon başlatma
