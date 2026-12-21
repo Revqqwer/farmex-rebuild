@@ -197,6 +197,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   FILETIME benzeri çifti taban alır ve geçen süreyi (1000'e bölünmüş)
   döndürür. Tip `0x10` yükü alan yazıcılarıyla kurulur (`0x5014d0`
   işlevi, bayt yazıcısı `0x4fff43` ile birden çok alan).
+- Tip `0x10` düzeni: `[bayt @0x5132e0][bayt @0x5132e4][bayt @0x5132e8]
+  [u8 uzunluk][dize @0x5132dc]`; ardından mühürlenir (çıkış arabelleği
+  `0x56321b`, üst sınır 0x100). Bayt alanları global yapı alanlarıdır.
 - Salvatore diyalog yolu ikilide ASCII/UTF-16 olarak yoktur; Salvatore
   yol türetmeyi `GetModuleFileNameA(NULL)` ve komut satırı üzerinden
   yapar (`0x4099e4`, `0x40d7df` çevresi). Tam kurulum çözümlenmedi.
