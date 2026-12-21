@@ -191,7 +191,15 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   önek baytlarıyla) ve 117 adet 19 baytlık NUL-ayrılmış parça.
   Başlık: `[u16 değişken][u16 ~4167][u16 1][u16 0]...`. Bütünlük
   verisi (istemci dosya hash'leri) olduğu tahmin ediliyor; içerik
-  repoya alınmadı.
+  repoya alınmadı. Kayıt düzeni: `[0x10][16 hex][u16le değer][0x00]`
+  (çoğunlukla); bazı kayıtlarda ek bayt bulunur.
+- Tip `6` yükü zamanlayıcı değeridir: kurucu `0x5013e4`, ilk çağrıdaki
+  FILETIME benzeri çifti taban alır ve geçen süreyi (1000'e bölünmüş)
+  döndürür. Tip `0x10` yükü alan yazıcılarıyla kurulur (`0x5014d0`
+  işlevi, bayt yazıcısı `0x4fff43` ile birden çok alan).
+- Salvatore diyalog yolu ikilide ASCII/UTF-16 olarak yoktur; Salvatore
+  yol türetmeyi `GetModuleFileNameA(NULL)` ve komut satırı üzerinden
+  yapar (`0x4099e4`, `0x40d7df` çevresi). Tam kurulum çözümlenmedi.
 - Stephan KO'yu komut satırsız açar: `CreateProcessA` çağrısı
   (`0x40f43d`, sarmalayıcı `0x40f3a4`) lpApplicationName=ctx+0x24
   (exe yolu), lpCommandLine=NULL, dwCreationFlags=0 kullanır.
