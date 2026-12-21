@@ -200,6 +200,15 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
 - Tip `0x10` düzeni: `[bayt @0x5132e0][bayt @0x5132e4][bayt @0x5132e8]
   [u8 uzunluk][dize @0x5132dc]`; ardından mühürlenir (çıkış arabelleği
   `0x56321b`, üst sınır 0x100). Bayt alanları global yapı alanlarıdır.
+  Yazıcıları bulundu: `0x413d47` dalında `[0x5132e0]=2`,
+  `[0x5132e4]=6`, `[0x5132e8]=0` yazılır.
+- Ayar bayrak yapısı `0x55e5a4` çevresindedir: mod seçimi (`0x49ffeb`)
+  sonrası `0x4a20b0` yardımcısıyla Settings.ini `[SETTINGS]` anahtarları
+  okunur (`MULTICLIENT`→`[0x55e5ac]`, `ONLYGAME`→`[0x55e5ad]`,
+  `SAVECPU`→`[0x55e5a4]`); `[0x55e5c4]` ini yolu değişkenidir.
+- Attach devamı (`0x45cd2b` sonrası): kök zincirinden iki dize RPM ile
+  okunur ve sabit dize (`0x52a558`) ile karşılaştırılır; eşleşmede
+  ilgili nesnenin sanal yöntemi çağrılır.
 - Global yazıcıları için ek negatif aramalar: blok değeri
   (`[0x55e5c0]`) yüklemesi sonrası taban+offset yazımları yok; .data
   işlev tablolarındaki 41 işlevin ilk 0x400 baytında global
