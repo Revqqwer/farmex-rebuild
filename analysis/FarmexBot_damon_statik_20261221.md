@@ -232,6 +232,12 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   içeren profil sarmalayıcısı üzerinden yapılır. Canlı akış
   denemesinde Settings.ini'nin bulunabilir olması gerekir
   (çalısma dizini ya da KO dizinine geçici kopya).
+- Stephan tarafında paylaşılan bellek API'si (Create/OpenFileMapping,
+  MapViewOfFile) kullanılmaz; manuel eşleme `0x412a00` işleviyle aynı
+  24 bayt bağlam düzenindedir. Salvatore'un Loader.exe başlıklı
+  diyalogu ikilide dizge olarak yoktur; çalışma zamanında üretilir.
+  Salvatore ayrıca KO penceresini `FindWindow` ile bekler
+  (`0x408ce4` çevresi, 20 sn zaman aşımı).
 
 ## 9. Açık kalanlar
 
