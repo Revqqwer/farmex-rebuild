@@ -150,8 +150,18 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   `[ebp-4]`, `[ebp-8]`, `[ebp-0xc]`, `[ebp-0x10]`. Yerel dizelerden
   ikisi başlıkta havuzlanmış `"Undefined"` sabitleriyle ilklenir;
   dize havuzunda ayrıca `"Default"`, `"PC"`, `"127.0.0.1"` değerleri
-  bulunur. Alanların anlambilimi (kimlik/makine bilgileri vb.) bu
-  turda kesinleştirilmedi.
+  bulunur.
+- Alan kaynakları (bu tur): `[ebp-0xc]` yerel dizesi `0x500751`
+  çağrısıyla doldurulur; bu yardımcı (`0x50002d`) önce 256 baytlık
+  arabelleği `0x50ed2e` ile yoklar (olasılıkla `GetComputerNameA`),
+  bulamazsa `0x50ed28`/`0x50ed40` zinciriyle sistem bilgisi toplar.
+  `[0x562d14]`/`[0x562d18]` yalnızca tip `1` kurucusu ve bir yazıcı
+  temizleme işlevi (`0x4a18xx`) tarafından okunur; doğrudan yazımları
+  (`A3` moffs) yoktur, yazıcıları dolaylı atama olmalıdır.
+  `[0x55e5ae]` baytı 40 kez okunur (özellik bayrağı); doğrudan
+  `mov byte [addr], imm8` yazımı yoktur.
+- `0x55e5c0` blok tabanı 38 kez doğrudan yüklenir (çoğu okuma);
+  blok içi alanlara taban+offset yazımları bulunamadı.
 - Pcap'taki 112B tip `0x02` istemci frame'leri bu mühürleyicinin
   ürünüdür (düz metin 75B); 60B tip `0xc9` sunucu yanıtlarının
   ayrıştırması `0x50051c` açıcısı ve `0x5016a0` alıcısı üzerinden
