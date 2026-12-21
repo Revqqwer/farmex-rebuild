@@ -176,6 +176,13 @@ def login_type1(user_id, password, mode_byte=1, flag_byte=0, fields_tail=None,
         return DamonLoginResult(
             status=base.STATUS_OK, session_key=payload[1:33],
             payload_prefix=payload[:1], frame_type=opened.frame_type)
+    # Canli gozlem (21 Ara): dogru alanlarda yanit frame tipi 101 ve
+    # 21 bayt yuk doner; oturum heartbeat ile dogrulanir (tip 120).
+    # session_key bu yolda istek anahtarinin kendisidir.
+    if opened.frame_type == 101:
+        return DamonLoginResult(
+            status=base.STATUS_OK, session_key=key32,
+            payload_prefix=payload[:4], frame_type=opened.frame_type)
     err = payload[1] if len(payload) >= 2 else None
     status = {0x66: 6, 0x67: 7, 0x68: 8}.get(err, 5)
     return DamonLoginResult(status=status, payload_prefix=payload[:4],
@@ -201,3 +208,67 @@ class DamonSession:
 
     def open(self, frame):
         return open_frame(frame, self.key, self.aad)
+
+
+def _recv_frame(sock):
+    header = _recv_exact(sock, 4)
+    if header[0] != 0xAA or header[1] != 0x55:
+        raise ConnectionError("kotu frame basligi")
+    total = deobfuscate_length(struct.unpack_from("<H", header, 2)[0])
+    if not (4 < total <= 0x2000 + 37):
+        raise ConnectionError("kotu frame uzunlugu")
+    return header + _recv_exact(sock, total - 4)
+
+
+def establish_session(user_id, password, mode_byte=1, flag_byte=1,
+                      host=SERVER_HOST, port=SERVER_PORT, timeout=5.0,
+                      public_key=None, sock_factory=None):
+    """Ayni baglantida tip-1 giris + tip-2 heartbeat ile oturum kurar.
+
+    Donus: (DamonSession|None, durum_kodu, heartbeat_yuku).
+    Basari olcutu: heartbeat yaniti tip 120 (0x78) ile acilabilir.
+    """
+    key32 = secrets.token_bytes(32)
+    aad16 = secrets.token_bytes(16)
+    fields = [user_id, password, "Undefined", "Undefined", local_ip_string(), ""]
+    plain = build_type1_plaintext(key32, aad16, mode_byte, flag_byte, fields)
+    try:
+        ct = rsa_encrypt(plain, public_key)
+    except Exception:
+        return None, 5, b""
+    frame = build_request_frame(ct, TYPE1_LOGIN)
+    own = sock_factory is None
+    sock = None
+    try:
+        sock = socket.create_connection((host, port), timeout=timeout) if own \
+            else sock_factory()
+        sock.settimeout(timeout)
+        sock.sendall(frame)
+        login_frame = _recv_frame(sock)
+    except Exception:
+        return None, 5, b""
+    session = DamonSession(key32, aad16)
+    opened = session.open(login_frame)
+    if opened is None or opened.frame_type != 101:
+        if own and sock:
+            sock.close()
+        return None, 5, b""
+    hb_payload = b"".join(
+        bytes([len(f.encode())]) + f.encode() for f in fields)
+    try:
+        sock.sendall(session.seal(TYPE2_HEARTBEAT, hb_payload))
+        hb_frame = _recv_frame(sock)
+    except Exception:
+        if own and sock:
+            sock.close()
+        return None, 5, b""
+    finally:
+        if own and sock is not None:
+            try:
+                sock.close()
+            except Exception:
+                pass
+    hb = session.open(hb_frame)
+    if hb is None or hb.frame_type != 120:
+        return None, 5, b""
+    return session, base.STATUS_OK, hb.payload

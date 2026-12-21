@@ -179,6 +179,13 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   ayrıştırması `0x50051c` açıcısı ve `0x5016a0` alıcısı üzerinden
   yapılır. Yani pcap, giriş sonrası Damon tarafı dönemsel akışı
   yakalamıştır; giriş frame'i (tip 1, 265B) yakalama dışında kalmıştır.
+- Canlı tip-1 oturumu (21 Aralık gecesi): bayt alanları (mod=1,
+  bayrak=1) ile giriş, frame tipi 101 ve 21 bayt yük ile yanıtlanır;
+  aynı bağlantıda tip-2 heartbeat (alan yüklü) gönderildiğinde sunucu
+  tip 120 ile 4463 bayt yük döndürür. Yük başlığı: `[u16 değişken]
+  [u16 4167 sabit][u16 1 sabit]...`. Oturum kurulumu
+  `damon_session.establish_session` ile doğrulanmıştır; bayrak 0 ve
+  11+ değerlerinde bağlantı kapanır, 2+ değerlerinde tip 106 döner.
 
 ## 8. Canlı enjeksiyon bulguları (21 Aralık akşamı)
 

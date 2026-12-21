@@ -89,6 +89,53 @@ class DamonSessionTests(unittest.TestCase):
         self.assertEqual(result.session_key, bytes(range(32, 64)))
         self.assertEqual(result.frame_type, 1)
 
+    def test_establish_session_end_to_end_fake_server(self):
+        priv = generate_private_key(65537, 2048)
+        server_sock, client_sock = socket.socketpair()
+
+        def serve():
+            with server_sock:
+                data = b""
+                while len(data) < 265:
+                    chunk = server_sock.recv(265 - len(data))
+                    if not chunk:
+                        break
+                    data += chunk
+                self.assertEqual(data[4], d.TYPE1_LOGIN)
+                pt = priv.decrypt(data[7:263], oaep_sha1_padding())
+                key32, aad16 = pt[:32], pt[32:48]
+                login_resp = d.seal_frame(key32, aad16, seq=3, frame_type=101,
+                                          payload=bytes(21), nonce=bytes(12))
+                server_sock.sendall(login_resp)
+                hb_len = struct.unpack_from  # noqa - frame uzunlugu headerdan
+                header = server_sock.recv(4)
+                total = base.deobfuscate_length(struct.unpack_from("<H", header, 2)[0])
+                body = b""
+                while len(body) < total - 4:
+                    body += server_sock.recv(total - 4 - len(body))
+                opened = d.open_frame(header + body, key32, aad16)
+                self.assertIsNotNone(opened)
+                self.assertEqual(opened.frame_type, d.TYPE2_HEARTBEAT)
+                self.assertTrue(opened.payload.startswith(b"\x09kullanici"))
+                hb_resp = d.seal_frame(key32, aad16, seq=4, frame_type=120,
+                                       payload=b"\x78" + bytes(100),
+                                       nonce=bytes(12))
+                server_sock.sendall(hb_resp)
+
+        thread = threading.Thread(target=serve)
+        thread.start()
+        try:
+            session, status, hb_payload = d.establish_session(
+                "kullanici", "sifre", public_key=priv.public_key(),
+                sock_factory=lambda: client_sock)
+        finally:
+            thread.join(timeout=5)
+            client_sock.close()
+        self.assertEqual(status, base.STATUS_OK)
+        self.assertIsNotNone(session)
+        self.assertEqual(len(hb_payload), 101)
+        self.assertEqual(hb_payload[0], 0x78)
+
 
 if __name__ == "__main__":
     unittest.main()

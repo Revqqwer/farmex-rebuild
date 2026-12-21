@@ -26,11 +26,12 @@ davranış modelleri büyük ölçüde hazırdır.
 | Özellik modelleri (çevrimdışı) | Geniş kapsamda hazır | 5066 Python testi; GUI 1037 kontrol/11 form/18 sekme |
 | GUI lisans girişi | Bağlandı | `connection_ui.py` (offline testli) |
 
-Yaklaşık mesafe (kanıt ağırlıklı tahmin, 21 Aralık akşamı güncellemesi):
-- **Bağlantı protokolü bilgisi: ~%85** (tip-1 alan doğrulaması ve
-  heartbeat yük içeriği dışında zincir çözümlendi).
-- **Canlı bağlantı uygulaması: ~%50** (lisans tipleri 7–10, enjektör ve
-  uzak çağrı canlı çalışıyor; Damon oturumu ve oyun içi zincir canlıda
+Yaklaşık mesafe (kanıt ağırlıklı tahmin, 21 Aralık gecesi güncellemesi):
+- **Bağlantı protokolü bilgisi: ~%90** (tip-1 oturumu ve heartbeat
+  canlı doğrulandı; heartbeat yük içeriği ve tip-1 bayt alanlarının
+  tam anlambilimi dışında zincir çözümlendi).
+- **Canlı bağlantı uygulaması: ~%55** (lisans tipleri 1 ve 7–10,
+  enjektör ve uzak çağrı canlı çalışıyor; oyun içi zincir canlıda
   henüz doğrulanmadı).
 - **Genel bot yeniden yapımı: ~%40** (özellikler çevrimdışı modellenmiş,
   canlı sağlayıcıya bağlı değil).
