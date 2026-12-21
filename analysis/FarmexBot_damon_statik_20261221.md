@@ -267,6 +267,11 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   sunucusuna TCP bağlantısı görülmedi; ikinci örnek muhtemelen tekil
   örnek kilidine takılıyor (ana KO çalışırken). Tam akış gözlemi için
   ana oyun kapatılmış tek örnek gerekir.
+- Son canlı test (tek örnek, kapanış sonrası): resume-sonrası
+  enjeksiyonda KO pencereleri oluştu, NullParam diyalogu kapatıldıktan
+  sonra pencereler kayboldu ve lisans bağlantısı oluşmadı; Salvatore
+  diyalogu bu koşuda görülmedi. Lisans süresi dolduğu için tam akış
+  doğrulaması süre yenilemesi sonrasına bırakıldı.
 - Zamanlama bulguları (tek örnek, canlı): askıda eşleme KO pencere
   oluşumunu engelliyor; resume sonrası 2. saniyede eşleme sağlıklı
   (pencereler oluşuyor, Salvatore Loader.exe yolu başlıklı diyalog
