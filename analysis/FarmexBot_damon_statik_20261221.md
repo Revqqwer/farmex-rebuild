@@ -36,6 +36,10 @@ raporu) karşılaştırma kullanım kalıplarına göredir.
   (`RPM(handle, addr, &out, 4, NULL)`); 16 çağrı noktası var
   (bağlanma zincirleri `0x45cd11…` ve `0x46e74b…`).
 - `0x45eaa8`: BYTE `ReadProcessMemory` sarmalayıcısı (1 bayt).
+- `0x461274`: değişken uzunluklu okuma sarmalayıcısı; `len+2` bayt
+  arabellek ayırır, `ReadProcessMemory(handle, addr, buf, len+1, NULL)`
+  çağırır ve C dizesi döndürür (bağlanma kümelerinde `[0x55e974]`
+  adresinden 255 baytlık okuma için kullanılır).
 - Yerel (aynı süreç) okuma yardımcıları da var: önce
   `VirtualProtect(addr, size, 0x40, &old)` sonra doğrudan bellek
   okuması yapan işlevler `0x45eac8` (bayt) ve `0x45eb30` (DWORD).
@@ -109,11 +113,18 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
 - Damon içinde taban+offset store kalıpları (`[reg+0x5e4/0x5ec/0x5f8]`)
   tarandı: bulunan 11 aday, `0x4f1a6d` ve `0x4f93de` örneklerinde
   görüldüğü gibi uzak nesne alanlarına yazmalardır, bu globallerle
-  ilgili değildir.
+  ilgili değildir. Düşük adresli disp örnekleri (`0x40a652`,
+  `0x42dceb`) de VCL sanal çağrı yüklemeleridir.
+- `add [addr], reg/imm` ve `xchg [addr], reg` store kalıpları ile
+  global bölgeye `lea` kalıpları da tarandı: sonuç yok.
+- Damon giriş noktası (`0x402590`) standart C++Builder DLL girişidir;
+  süreç ekleme dalı başlatma yardımcılarını (`0x50c18c`, `0x50b358`,
+  `0x50ef42`, `0x50b444`) çağırır. Bu zincirdeki tekil birim
+  başlatma işlevleri bu turda tek tek izlenmedi; global yazıcıları
+  orada hesaplanmış adresleme kullanıyor olmalıdır.
 
 ## 7. Açık kalanlar
 
 - Bağlam/işlev globallerinin (`0x55e5ec`/`0x55e5f8`) atama zinciri
   (yukarıdaki negatif arama sonuçlarıyla daraltıldı).
-- `0x4612a7` üçüncü RPM çağrı noktasının sarmalayıcı bağlamı.
 - Pcap tip `0x02`/`0xc9` fazının bu akıştaki yeri.
