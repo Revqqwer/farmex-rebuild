@@ -198,6 +198,14 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   sunucusuna TCP bağlantısı görülmedi; ikinci örnek muhtemelen tekil
   örnek kilidine takılıyor (ana KO çalışırken). Tam akış gözlemi için
   ana oyun kapatılmış tek örnek gerekir.
+- Tek örnekte resume-sonrası (2s) enjeksiyonunda KO pencereleri normal
+  oluştu ve Salvatore, başlığı beklenen Loader.exe yolu olan bir
+  diyalog gösterdi; diyalog kapatıldıktan sonra da lisans bağlantısı
+  oluşmadı. KO'nun kendisi launcher bileti olmadan
+  `Please execute Knight Online via the Launcher!-(NullParam)`
+  diyalogunda bekliyor. Enjeksiyon zamanlaması: askıda eşleme,
+  thread başlangıç kilidi nedeniyle KO pencere oluşumunu engelliyor;
+  resume sonrası 2s enjeksiyonu sağlıklı akış veriyor.
 - Salvatore, BOT kimliğini `Settings.ini` dosyasından okur:
   dizge havuzunda `Settings.ini` + `BOT`/`ID` ve `BOT`/`PW` çiftleri
   vardır; okuma `GetPrivateProfileStringA` çağrısı (`0x403f60`)
