@@ -145,3 +145,83 @@ def launch_resume_first(exe_path, cwd, image_bytes, args="", delay=2.0,
         except Exception:
             pass
         raise
+
+
+def enumerate_windows(pid):
+    """Surecin pencerelerini (hwnd, sinif, baslik, [alt metinler]) doner."""
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    user32.EnumWindows.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+    user32.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+    user32.GetClassNameW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+    user32.EnumChildWindows.argtypes = [wintypes.HWND, ctypes.c_void_p, ctypes.c_void_p]
+    callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, ctypes.c_void_p)
+    found = []
+
+    def _text(hwnd):
+        buf = ctypes.create_unicode_buffer(512)
+        user32.GetWindowTextW(hwnd, buf, 512)
+        return buf.value
+
+    def cb(hwnd, _lp):
+        wpid = wintypes.DWORD(0)
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(wpid))
+        if wpid.value == pid:
+            cls_buf = ctypes.create_unicode_buffer(256)
+            user32.GetClassNameW(hwnd, cls_buf, 256)
+            child_texts = []
+
+            def ccb(chwnd, _lp2):
+                t = _text(chwnd)
+                if t:
+                    child_texts.append(t)
+                return True
+
+            user32.EnumChildWindows(hwnd, callback_type(ccb), None)
+            found.append((hwnd, cls_buf.value, _text(hwnd), child_texts))
+        return True
+
+    user32.EnumWindows(callback_type(cb), None)
+    return found
+
+
+def dismiss_dialog(hwnd):
+    """WM_COMMAND/IDOK gonderir (yalniz Salvatore diyalogu icin kullanilir)."""
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT,
+                                    ctypes.c_void_p, ctypes.c_void_p]
+    return bool(user32.PostMessageW(hwnd, 0x0111, 1, 0))
+
+
+def run_salvatore_flow(exe_path, cwd, image_bytes, settings_source=None,
+                       delay=2.0, observe_seconds=60, poll_interval=3.0,
+                       on_snapshot=None):
+    """Resume-first Salvatore akisi: ini kopyasi + enjeksiyon + dialog kapatma.
+
+    on_snapshot(pencereler) her turda cagrilir; surec ayakta birakilir.
+    Donus: (process, uzak_taban). Ayar dosyasi gecici kopyalanir ve
+    is bitince silinir (salvatore_flow.settings_ini_copy).
+    """
+    import time as _time
+
+    import salvatore_flow as sf
+
+    ctx = sf.settings_ini_copy(settings_source, cwd) if settings_source else None
+    if ctx is not None:
+        ctx.__enter__()
+    try:
+        process, remote_base = launch_resume_first(
+            exe_path, cwd, image_bytes, delay=delay)
+        deadline = _time.time() + observe_seconds
+        while _time.time() < deadline:
+            windows = enumerate_windows(process.pid)
+            if on_snapshot is not None:
+                on_snapshot(windows)
+            simplified = [(cls, title, texts) for _h, cls, title, texts in windows]
+            for idx in sf.next_actions(simplified):
+                dismiss_dialog(windows[idx][0])
+            _time.sleep(poll_interval)
+        return process, remote_base
+    finally:
+        if ctx is not None:
+            ctx.__exit__(None, None, None)
