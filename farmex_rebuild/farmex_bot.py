@@ -204,7 +204,39 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER):
         ko_pid = wait_for_ko(1.0, known=known_ko)
         if ko_pid:
             break
-    return proc, ko_pid
+    return proc, ko_pid, pid
+
+
+def inject_agent_via_launcher(launcher_pid, ko_pid, dump_path):
+    """Ajanı launcher üzerinden KO'ya enjekte eder (2 aşamalı).
+
+    1) Ajan shellcode'u launcher'a yazılır.
+    2) Launcher'da çalışan köprü shellcode KO'yu açar, ajanı KO'ya
+       yazar ve çalıştırır (launcher = KO'nun yaratıcısı → koruma izin).
+    """
+    k = mm._kernel()
+    k32 = ko_bridge.user32_base_32()
+    api = ko_bridge.user32_api_addresses(k32)
+    agent = ko_bridge.build_dump_agent(0x400000, 0x1327000, dump_path, api)
+    h = k.OpenProcess(0x1FFFFF, False, launcher_pid)
+    if not h:
+        raise RuntimeError("launcher acilamadi")
+    try:
+        base = k.VirtualAllocEx(h, None, 0x4000, 0x3000, 0x40)
+        agent_addr = base
+        bridge = ko_bridge.build_bridge_shellcode(ko_pid, agent_addr, len(agent),
+                                                 api)
+        blob = bytearray(0x4000)
+        blob[0:len(agent)] = agent
+        blob[0x1000:0x1000 + len(bridge)] = bridge
+        mm._write(k, h, base, bytes(blob))
+        log(f"launcher'a ajan+kopru yazildi (base=0x{base:x}, "
+            f"ajan={len(agent)} B, kopru={len(bridge)} B)")
+        ko_bridge.run_code_in_process(launcher_pid, base + 0x1000)
+        log("kopru calistirildi (launcher icinden)")
+        return True
+    finally:
+        k.CloseHandle(h)
 
 
 def launcher_status_text():
@@ -226,10 +258,11 @@ def launcher_status_text():
 
 
 def wait_for_ko(timeout=120.0, poll=0.05, known=None):
-    """Yeni KnightOnLine.exe olusmasini bekler.
+    """Yeni KnightOnLine.exe olusmasini bekler ve ANINDA erisimi dener.
 
-    known: daha once gorulmus pid'ler (bir kez hesaplanir; aksi halde
-    her cagri "mevcut" KO'lari yeni sayar ve hic bulmaz).
+    known: daha once gorulmus pid'ler (bir kez hesaplanir).
+    XIGNCODE korumasi hedefin atasinin yasadigi surece izin verir;
+    launcher oyunu baslatip kapandigi icin bu pencere cok kisadir.
     """
     if known is None:
         known = {pid for pid, _n, _t, _p in ko_list()}
@@ -237,10 +270,36 @@ def wait_for_ko(timeout=120.0, poll=0.05, known=None):
     while time.time() < deadline:
         for pid, name, _threads, _ppid in ko_list():
             if name.lower() == "knightonline.exe" and pid not in known:
-                log(f"KO olustu pid={pid}")
+                t0 = time.time()
+                info = proc_info_by_pid(pid)
+                log(f"KO olustu pid={pid} (atas={info[0] if info else '?'})")
+                ok, detail = try_marker(pid)
+                log(f"  aninda erisim denemesi ({int((time.time()-t0)*1000)} ms): "
+                    f"{'OK' if ok else 'FAIL'} {detail}")
                 return pid
         time.sleep(poll)
     return None
+
+
+def try_marker(pid):
+    """KO'ya kucuk bir isaret yazip geri okur (erisim testi)."""
+    k = mm._kernel()
+    h = k.OpenProcess(0x1FFFFF, False, pid)
+    if not h:
+        return False, f"OpenProcess err={ctypes.get_last_error()}"
+    try:
+        addr = k.VirtualAllocEx(h, None, 0x1000, 0x3000, 0x40)
+        if not addr:
+            return False, f"VirtualAllocEx err={ctypes.get_last_error()}"
+        try:
+            mm._write(k, h, addr, b"FARMEX-ACCESS-OK\x00")
+            back = mm._read(k, h, addr, 17)
+            return back.startswith(b"FARMEX-ACCESS-OK"), \
+                f"alloc=0x{addr:x} rb={back[:17]!r}"
+        finally:
+            k.VirtualFreeEx(h, ctypes.c_void_p(addr), 0, 0x8000)
+    finally:
+        k.CloseHandle(h)
 
 
 class _PE(ctypes.Structure):
@@ -427,6 +486,54 @@ def scan_memory_for_values(handle, values, limit_mb=1024, chunk=0x10000):
     return hits
 
 
+def proc_info_by_pid(pid):
+    """(ad, ppid) doner (yoksa None)."""
+    for p, name, _t, ppid in ko_list():
+        if p == pid:
+            return name, ppid
+    return None
+
+
+def diagnose_reads(handle):
+    """KO bellek erisim tefhisi: hangi okuma bicimi calisiyor?"""
+    k = mm._kernel()
+    log("--- tefhis ---")
+    for size in (4, 0x1000):
+        buf = (ctypes.c_ubyte * size)()
+        n = ctypes.c_size_t(0)
+        ok = k.ReadProcessMemory(handle, ctypes.c_void_p(0x400000), buf, size,
+                                 ctypes.byref(n))
+        err = ctypes.get_last_error()
+        log(f"  RPM(0x400000, {size}): ok={bool(ok)} n={n.value} err={err}")
+    # 32-bit MBI ile VirtualQueryEx (hedef WOW64)
+    class MBI32(ctypes.Structure):
+        _fields_ = [("BaseAddress", ctypes.c_void_p),
+                    ("AllocationBase", ctypes.c_void_p),
+                    ("AllocationProtect", wintypes.DWORD),
+                    ("PartitionId", wintypes.WORD),
+                    ("RegionSize", ctypes.c_size_t), ("State", wintypes.DWORD),
+                    ("Protect", wintypes.DWORD), ("Type", wintypes.DWORD)]
+
+    k.VirtualQueryEx.argtypes = [wintypes.HANDLE, ctypes.c_void_p,
+                                 ctypes.c_void_p, ctypes.c_size_t]
+    k.VirtualQueryEx.restype = ctypes.c_size_t
+    mbi = MBI32()
+    addr = 0
+    shown = 0
+    while shown < 8 and addr < 0x7FFF0000:
+        if not k.VirtualQueryEx(handle, ctypes.c_void_p(addr), ctypes.byref(mbi),
+                                ctypes.sizeof(mbi)):
+            log(f"  VirtualQueryEx({addr:#x}) BASARISIZ err={ctypes.get_last_error()}")
+            break
+        log(f"  bolge base={mbi.BaseAddress:#x} size={mbi.RegionSize:#x} "
+            f"state={mbi.State:#x} protect={mbi.Protect:#x} type={mbi.Type:#x}")
+        shown += 1
+        nxt = (mbi.BaseAddress or 0) + mbi.RegionSize
+        if nxt <= addr:
+            break
+        addr = nxt
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--settings", default=DEFAULT_SETTINGS)
@@ -439,6 +546,8 @@ def main():
                     help="verilen degerleri KO belleginde ara (HP MP gibi)")
     ap.add_argument("--dump", default=None,
                     help="profil alanlarini JSON dosyasina yaz")
+    ap.add_argument("--diag", action="store_true",
+                    help="bellek erisim tefhisi (karakter girisi gerekmez)")
     args = ap.parse_args()
 
     if elevate():
@@ -464,63 +573,37 @@ def main():
     log(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
 
     # 2) oyunu baslat
-    proc, ko_pid = launch_game(launcher_path=args.launcher)
+    proc, ko_pid, launcher_pid = launch_game(launcher_path=args.launcher)
     if not ko_pid:
         log("KO olusmadi")
         return 2
 
-    # 3) KO'ya erisim (biz buyukbaba oluyoruz)
+    # 3) Dogrudan erisim denemesi (grandparent -> koruma reddedebilir)
     k = mm._kernel()
     h = k.OpenProcess(0x1FFFFF, False, ko_pid)
-    if not h:
-        log(f"KO acilamadi (buyukbaba erisimi yok) err={ctypes.get_last_error()}")
-        return 3
-    log(f"KO acildi pid={ko_pid} (buyukbaba erisimi)")
+    if h:
+        ok, detail = try_marker(ko_pid)
+        log(f"dogrudan erisim: {'OK' if ok else 'FAIL'} {detail}")
+    else:
+        log(f"OpenProcess REDDEDILDI err={ctypes.get_last_error()}")
 
+    # 4) Ajanı launcher üzerinden KO'ya enjekte et (asıl yol)
+    dump_path = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_image_dump.bin"
     try:
-        rows = scan_profile_fields(h, addrs)
-        log(f"profil adresleri okundu ({len(rows)} alan)")
-        if args.dump:
-            import json
-            with open(args.dump, "w", encoding="utf-8") as f:
-                json.dump(rows, f, indent=1)
-            log(f"profil alanlari {args.dump} dosyasina yazildi")
-        if args.scan:
-            log(f"KO belleginde arama: {args.scan} (karakter girisi bekleniyor)")
-            deadline = time.time() + 600
-            attempt = 0
-            while time.time() < deadline:
-                attempt += 1
-                hits = scan_memory_for_values(h, args.scan)
-                if any(hits.values()):
-                    for v, addrs_hit in hits.items():
-                        pretty = [(hex(a), w) for a, w in addrs_hit[:16]]
-                        log(f"  {v} -> {len(addrs_hit)} adres: {pretty}")
-                    if args.dump:
-                        import json
-                        with open(args.dump, "w", encoding="utf-8") as f:
-                            json.dump({"values": args.scan,
-                                       "hits": {str(k): v for k, v in hits.items()},
-                                       "fields": rows}, f, indent=1)
-                        log(f"sonuclar {args.dump} dosyasina yazildi")
-                    return 0
-                log(f"  {attempt}. deneme: henuz eslesme yok, tekrar deneniyor")
-                time.sleep(5)
-            log("zaman asimi: eslesme bulunamadi")
-            return 4
-        log("--- HP/MP adaylari ---")
-        print_candidates(rows)
-        last = None
-        while not args.once:
-            time.sleep(1.0)
-            rows = scan_profile_fields(h, addrs)
-            cands = hp_mp_candidates(rows)
-            sig = tuple((f, v) for f, _a, v, _k in cands)
-            if sig != last:
-                last = sig
-                log("--- guncel HP/MP adaylari ---")
-                print_candidates(rows)
-    finally:
+        inject_agent_via_launcher(launcher_pid, ko_pid, dump_path)
+        log("ajan enjekte edildi; 5 sn bekleniyor...")
+        time.sleep(5)
+        if os.path.exists(dump_path):
+            log(f"ajan cikti: {os.path.getsize(dump_path)} bayt -> {dump_path}")
+        else:
+            log("ajan ciktisi YOK (koruma veya yazma hatasi)")
+    except Exception as e:
+        import traceback
+        log(f"ajan enjeksiyon hatasi: {type(e).__name__}: {e}")
+        log(traceback.format_exc())
+
+
+    if h:
         k.CloseHandle(h)
     return 0
 

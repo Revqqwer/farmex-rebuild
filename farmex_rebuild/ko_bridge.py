@@ -538,6 +538,101 @@ def run_code_in_process(pid, code):
         k.CloseHandle(h)
 
 
+def build_bridge_shellcode(ko_pid, agent_addr, agent_size, api):
+    """Kopru: KO'yu acar, ajani KO'ya yazar ve calistirir.
+
+    Bu kod LAUNCHER'in icinde calisir; launcher KO'yu yaratan surec
+    oldugu icin XIGNCODE korumasi yazma izni verir. Disaridan (bot
+    surecinden) dogrudan yazma denemeleri reddedilir.
+    """
+    a = x86_asm.Asm()
+    # OpenProcess(KO_pid, ALL_ACCESS, 0)
+    a.push_imm(0)
+    a.push_imm(0x1FFFFF)
+    a.push_imm(ko_pid)
+    a.call_abs(api["OpenProcess"])
+    a.test_reg_reg("eax")
+    a.jcc_rel("nz", "have_handle")
+    a.xor_reg_reg("eax", "eax")
+    a.ret()
+    a.label("have_handle")
+    a.mov_reg_reg("ebx", "eax")       # hProcess (ebx: API'lar korur)
+
+    # remote = VirtualAllocEx(h, 0, agent_size, MEM_COMMIT|MEM_RESERVE, RWX)
+    a.push_imm(0x40)
+    a.push_imm(0x3000)
+    a.push_imm(agent_size)
+    a.push_imm(0)
+    a.push_reg("ebx")
+    a.call_abs(api["VirtualAllocEx"])
+    a.test_reg_reg("eax")
+    a.jcc_rel("nz", "have_remote")
+    a.xor_reg_reg("eax", "eax")
+    a.ret()
+    a.label("have_remote")
+    a.mov_reg_reg("esi", "eax")       # remote
+
+    # WriteProcessMemory(h, remote, agent_addr, agent_size, &written)
+    a.push_imm(0)                    # &written (yazma sayaci gerekmiyor)
+    a.push_imm(agent_size)
+    a.push_imm(agent_addr)
+    a.push_reg("esi")
+    a.push_reg("ebx")
+    a.call_abs(api["WriteProcessMemory"])
+
+    # CreateRemoteThread(h, NULL, 0, remote, 0, 0, NULL)
+    a.push_imm(0)
+    a.push_imm(0)
+    a.push_reg("esi")
+    a.push_imm(0)
+    a.push_imm(0)
+    a.push_reg("ebx")
+    a.call_abs(api["CreateRemoteThread"])
+
+    a.xor_reg_reg("eax", "eax")
+    a.ret()
+    return a.link()
+
+
+def build_dump_agent(src_addr, size, file_path, api):
+    """KO icinde calisan ajan: belirtilen bellek araligini dosyaya yazar.
+
+    Dosya yolu process'e gore mutlak yol olmalidir.
+    """
+    a = x86_asm.Asm()
+    # CreateFileA(path, GENERIC_WRITE, FILE_SHARE_READ|WRITE, NULL,
+    #             OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL)
+    a.push_imm(0)
+    a.push_imm(0x80)                 # FILE_ATTRIBUTE_NORMAL
+    a.push_imm(4)                    # OPEN_ALWAYS
+    a.push_imm(0)                    # lpSecurityAttributes
+    a.push_imm(3)                    # FILE_SHARE_READ|FILE_SHARE_WRITE
+    a.push_imm(0x40000000)           # GENERIC_WRITE
+    a.push_imm(file_path)
+    a.call_abs(api["CreateFileA"])
+    a.test_reg_reg("eax")
+    a.jcc_rel("nz", "have_file")
+    a.xor_reg_reg("eax", "eax")
+    a.ret()
+    a.label("have_file")
+    a.mov_reg_reg("edi", "eax")       # dosya taniticisi
+
+    # WriteFile(h, src, size, &written, NULL)
+    a.push_imm(0)                    # lpOverlapped
+    a.push_imm(0)                    # &written
+    a.push_imm(size)
+    a.push_imm(src_addr)
+    a.push_reg("edi")
+    a.call_abs(api["WriteFile"])
+
+    # CloseHandle(h)
+    a.push_reg("edi")
+    a.call_abs(api["CloseHandle"])
+    a.xor_reg_reg("eax", "eax")
+    a.ret()
+    return a.link()
+
+
 def start_worker_in_ancestor(ancestor_pid, worker_addr):
     """Atas surecte worker shellcode'unu bir is parcaciginda calistirir."""
     k = mm._kernel()
