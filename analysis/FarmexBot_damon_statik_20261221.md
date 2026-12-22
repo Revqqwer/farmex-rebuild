@@ -277,7 +277,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   Mod-2 dalı MAC adresi toplar (`Iphlpapi.dll!GetAdaptersInfo`,
   sonuç `[0x55e500]` içinde saklanır); devamında 6 baytlık MAC küçük
   bir yapıya yazılır (`0x475144`); yapı arabelleği `[0x55e508]`
-  yığınından ayrılır ve geri yazımı yoktur.
+  yığınından ayrılır ve geri yazımı yoktur. CRT aralıkları çoğunlukla
+  IAT atlama tablolarıdır; Damon birim başlatması (`0x473e89`)
+  dize globallerini sabitlerden atar.
 - Salvatore Damon eşleyicisinin üç çağrı noktası vardır; tip/seçim
   bir ayar bayrağından gelir (9=Damon, 10=Richard), hedef pid ve
   handle Stephan bağlamından ya da Salvatore globallerinden geçer.
