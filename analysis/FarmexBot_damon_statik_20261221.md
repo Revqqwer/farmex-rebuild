@@ -222,7 +222,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   birim başlatmasında (`0x4a1a00`) 11 kez `CreateForm` ile kurulur;
   form globalleri `0x55e150` çevresindedir ve başvuruları salt
   okumadır (yazma VCL içindedir). Salvatore'un dinamik yüklemeleri
-  BCrypt içindir; MessageBox çözümü bulunamadı.
+  BCrypt içindir; MessageBox çözümü bulunamadı. Blok tabanı
+  (`lea [0x55e5c0]` vb.) üzerinden alan yazımı da yoktur; .data ham
+  alanında KO adres aralığında tablo değeri bulunamadı.
   Salvatore bekleme iş parçacığı `0x408c34` girişinden
   `CreateThread` ile başlatılır (`0x40a26a`). Salvatore LoadLibraryA çağrıları genel
   RTL yardımcılarıdır; dinamik MessageBox çözümlemesi bulunamadı.
