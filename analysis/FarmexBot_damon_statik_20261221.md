@@ -212,7 +212,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   dalı vardır. Alternatif dal (`0x40856c`) bir işlev işaretçisi
   hücresini VirtualProtect ile yamalar. Bekleme iş parçacığı
   `0x408c34` girişinden başlatılır; başlatıcı iş parçacığı
-  `0x40a24c` üzerinden dolaylı kurulur. Damon giriş/init bölgesinde
+  `0x40a24c` üzerinden dolaylı kurulur. İş parçacığı kontrol
+  işlevi (`0x40a27c`) CRT tablosunda kayıtlıdır ve süreç ekleme
+  dalında başlatmayı yapar. Damon giriş/init bölgesinde
   (`0x401000-0x40258a`) da global referansı yoktur; giriş standart
   CRT Boot/AppInit zinciridir. Salvatore'da UTF-16 form/sınıf adı
   yoktur; `[0x55e47c]` başvuruları salt okumadır. Form oluşturma
