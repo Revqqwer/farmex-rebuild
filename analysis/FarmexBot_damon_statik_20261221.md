@@ -251,6 +251,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   yoklayıp kayıt yapar; ileti `MessageBoxA` ile gösterilir. Hazırlık
   denetimi kendi `Knight OnLine Client` penceresini arar. Salvatore
   pencere bekleme işlevine dışarıdan işaretçi başvurusu yoktur.
+  Başlatma iş parçacığı dalları ayar bayraklarını okur
+  (`MAC/ENABLED` anahtarı dahil); yardımcıların bir kısmı modül ve
+  API dinamik yüklemesi yapar.
 - Salvatore diyalog yolu ikilide ASCII/UTF-16 olarak yoktur; Salvatore
   yol türetmeyi `GetModuleFileNameA(NULL)` ve komut satırı üzerinden
   yapar (`0x4099e4`, `0x40d7df` çevresi). Tam kurulum çözümlenmedi.
