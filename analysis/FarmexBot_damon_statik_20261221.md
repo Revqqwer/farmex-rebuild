@@ -217,7 +217,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
 - Salvatore Damon eşleyicisi (`0x407d10`): tip 9/10 girişi ve SLV
   çözümü sonrası manuel eşlemeyi yapar; eşleme sonrası Damon
   globallerine yazma yoktur. Damon RVA formundaki sabitler
-  (`0x15e5e4` vb.) Salvatore'da yoktur.
+  (`0x15e5e4` vb.) Salvatore'da yoktur. Salvatore globalleri:
+  `[0x4167d4]` AAD dizesi, `[0x4167d8]` tip baytı (9/10),
+  `[0x4167dc]` AAD işaretçisi; pid/handle Stephan bağlamından gelir.
 - Salvatore diyalog başlığındaki yol (`...\FarmexBot\Loader.exe`)
   ikilide dizge olarak yoktur ve Salvatore'da MessageBox importu
   bulunmaz; diyalog Delphi formu ya da dinamik çözümlemedir. Beklenen
