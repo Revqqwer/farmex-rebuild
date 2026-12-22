@@ -248,7 +248,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   başarısızsa `Please restart the game!` iletisi gösterir; ayar
   anahtarları arasında `SETTINGS/LOADERPATH` da vardır. Sürüm
   eşleşmezse başlatma iş parçacığı (`0x425064`) karakter zincirini
-  yoklayıp kayıt yapar; ileti `MessageBoxA` ile gösterilir.
+  yoklayıp kayıt yapar; ileti `MessageBoxA` ile gösterilir. Hazırlık
+  denetimi kendi `Knight OnLine Client` penceresini arar. Salvatore
+  pencere bekleme işlevine dışarıdan işaretçi başvurusu yoktur.
 - Salvatore diyalog yolu ikilide ASCII/UTF-16 olarak yoktur; Salvatore
   yol türetmeyi `GetModuleFileNameA(NULL)` ve komut satırı üzerinden
   yapar (`0x4099e4`, `0x40d7df` çevresi). Tam kurulum çözümlenmedi.
