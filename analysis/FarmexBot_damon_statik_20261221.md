@@ -210,7 +210,10 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   `Downloading` (0x77 ön ekli saklama) launcher durumunu doğrular.
   Akış sonunda dört pencere metni çıkarımı ve kendini yineleme
   dalı vardır. Alternatif dal (`0x40856c`) bir işlev işaretçisi
-  hücresini VirtualProtect ile yamalar. Bekleme iş parçacığı
+  hücresini VirtualProtect ile yamalar. Damon paket dağıtıcısı
+  (`0x4e9394`) ilk bayta göre çok sayıda dala ayrılır; bir dal
+  `Test` imzasını denetler. Salvatore'un KO kanca hedefi
+  (`0x6bc410`) güncel istemci dosyasında sıkıştırılmış bölgededir. Bekleme iş parçacığı
   `0x408c34` girişinden başlatılır; başlatıcı iş parçacığı
   `0x40a24c` üzerinden dolaylı kurulur. İş parçacığı kontrol
   işlevi (`0x40a27c`) CRT tablosunda kayıtlıdır ve süreç ekleme
