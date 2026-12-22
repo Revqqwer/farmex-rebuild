@@ -346,12 +346,16 @@ def print_candidates(rows):
 
 
 def read_ko_bytes(handle, addr, size):
-    """KO belleğinden bayt dizisi okur (hata durumunda None)."""
+    """KO belleğinden bayt dizisi okur (kismi okuma kabul edilir)."""
+    if size <= 0:
+        return None
     k = mm._kernel()
     buf = (ctypes.c_ubyte * size)()
     n = ctypes.c_size_t(0)
     if not k.ReadProcessMemory(handle, ctypes.c_void_p(addr), buf, size,
-                               ctypes.byref(n)) or n.value != size:
+                               ctypes.byref(n)):
+        return None
+    if not n.value:
         return None
     return bytes(buf[:n.value])
 
@@ -481,9 +485,9 @@ def main():
                 attempt += 1
                 hits = scan_memory_for_values(h, args.scan)
                 if any(hits.values()):
-                for v, addrs_hit in hits.items():
-                    pretty = [(hex(a), w) for a, w in addrs_hit[:16]]
-                    log(f"  {v} -> {len(addrs_hit)} adres: {pretty}")
+                    for v, addrs_hit in hits.items():
+                        pretty = [(hex(a), w) for a, w in addrs_hit[:16]]
+                        log(f"  {v} -> {len(addrs_hit)} adres: {pretty}")
                     if args.dump:
                         import json
                         with open(args.dump, "w", encoding="utf-8") as f:
