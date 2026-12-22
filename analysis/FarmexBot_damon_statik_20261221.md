@@ -241,6 +241,8 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   bulunan store kalıpları mod sabitleridir (`0x49fffd`/`0x4a0011`).
   Yapı işaretçisi üzerinden yazım adayları da Damon'un VCL nesne
   alanları çıktı; Salvatore'da Damon RVA sabitleri yoktur.
+  Attach çağrıcıları yalnızca sanal yöntem sarmalayıcılarıdır
+  (`0x45cf02`/`0x45cf14`); kök ataması içlerinde yoktur.
 - Sürüm yardımcısı `0x45ed64`: exe dosya sürümünü `a.b.c.d` dizgesi
   olarak döndürür; çağrı noktaları (`0x473a07`/`0x473a2d`) iki dosyanın
   sürümlerini karşılaştırıp dal seçer. Dalların devamı dize işleme
