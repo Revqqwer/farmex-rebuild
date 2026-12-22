@@ -218,7 +218,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   (`0x401000-0x40258a`) da global referansı yoktur; giriş standart
   CRT Boot/AppInit zinciridir. Salvatore'da UTF-16 form/sınıf adı
   yoktur; `[0x55e47c]` başvuruları salt okumadır. Form oluşturma
-  çağrısına adres `lea`/`push` ile geçiliyor değildir.
+  çağrısına adres `lea`/`push` ile geçiliyor değildir. Damon formları
+  birim başlatmasında (`0x4a1a00`) 11 kez `CreateForm` ile kurulur;
+  form globalleri `0x55e150` çevresindedir.
   Salvatore bekleme iş parçacığı `0x408c34` girişinden
   `CreateThread` ile başlatılır (`0x40a26a`). Salvatore LoadLibraryA çağrıları genel
   RTL yardımcılarıdır; dinamik MessageBox çözümlemesi bulunamadı.
