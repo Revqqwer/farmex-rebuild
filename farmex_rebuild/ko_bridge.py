@@ -498,12 +498,13 @@ def user32_api_addresses(user32_base):
 
 
 def kernel32_api_addresses(kernel32_base):
-    """32-bit kernel32'de API adresleri (enjeksiyon + dosya islemleri)."""
+    """32-bit kernel32'de API adresleri (enjeksiyon + dosya + surec islemleri)."""
     return dll_api_addresses(
         "kernel32.dll",
         ("OpenProcess", "VirtualAllocEx", "WriteProcessMemory",
          "CreateRemoteThread", "VirtualAlloc", "CreateFileA", "WriteFile",
-         "CloseHandle", "GetModuleHandleA", "Sleep", "GetTickCount"),
+         "CloseHandle", "GetModuleHandleA", "Sleep", "GetTickCount",
+         "CreateToolhelp32Snapshot", "Process32First", "Process32Next"),
         kernel32_base)
 
 
