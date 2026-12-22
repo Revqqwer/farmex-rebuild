@@ -253,7 +253,11 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   pencere bekleme işlevine dışarıdan işaretçi başvurusu yoktur.
   Mod-2 dalı MAC adresi toplar (`Iphlpapi.dll!GetAdaptersInfo`,
   sonuç `[0x55e500]` içinde saklanır); devamında 6 baytlık MAC küçük
-  bir yapıya yazılır (`0x475144`).
+  bir yapıya yazılır (`0x475144`); yapı arabelleği `[0x55e508]`
+  yığınından ayrılır ve geri yazımı yoktur.
+- Salvatore Damon eşleyicisinin üç çağrı noktası vardır; tip/seçim
+  bir ayar bayrağından gelir (9=Damon, 10=Richard), hedef pid ve
+  handle Stephan bağlamından ya da Salvatore globallerinden geçer.
   Başlatma iş parçacığı dalları ayar bayraklarını okur
   (`MAC/ENABLED` anahtarı dahil); yardımcıların bir kısmı modül ve
   API dinamik yüklemesi yapar.
