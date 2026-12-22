@@ -543,9 +543,70 @@ tutarlıdır (bu turda bayt taramasıyla yeniden doğrulandı: kök VA'sı
 Damon dosyasında yalnızca 232 `push [addr]` + 8 `mov reg,[addr]`
 olarak geçer).
 
-### 14. Global yazıcıları ve profil zinciri — 22 Aralık 2026 (ÇÖZÜLDÜ)
+### 15. TAM MİMARİ DOĞRULANDI (22 Aralık 2026)
 
-### 14.1 Doldurucular ve yapı
+### 15.1 Resmi launcher'ın gizli "start" butonu
+
+Resmi launcher (`Launcher.exe`, PDB `Launcher2_USA`) aslında bir GUI'dir.
+Açılışta sınıf `#32770`, başlık **`" AUTO UPGRADE"`** olan bir pencere
+açılır; içinde düğmeler: `start` (id=1000), `link`, `Option`, `Exit`,
+`HanGameLink`, `MgameLink` ve statik metin
+*"Checking version and preparing to launch game."*.
+
+- **Sürüm kontrolü bu ortamda hiç tamamlanmıyor** → `start` düğmesi
+  **devre dışı** kalıyor → launcher tek başına oyunu başlatmıyor.
+- Bot, bu akışı kendi içinden sürüyor. Bizim ölçümümüz: launcher'a
+  **dışarıdan yazılabilir** (dışarıdan `EnableWindow` çağrısı
+  reddediliyor, ama launcher'ın *içine* enjekte edilen kod
+  `EnableWindow(btn, TRUE)` + `SendMessageW(btn, BM_CLICK)` çağrılarını
+  başarıyla yapıyor) → launcher oyunu başlatıyor.
+
+Ölçülen sonuç: butona tıklama sonrası **KO doğdu** (pid 44424).
+
+### 15.2 Koruma kuralı: ata zinciri
+
+| Çağıran | İlişki | Yazma |
+|---|---|---|
+| Yabancı süreç | — | ❌ ACCESS_DENIED |
+| KO'nun **atası** (KO'yu kendimiz başlattık) | çocuk | ✅ |
+| KO'nun **büyükbabası** (atası bizim başlattığımız launcher) | torun | ✅ |
+| KO (atası bizim başlatmadığımız launcher) | uzak | ❌ |
+
+→ Koruma, **hedefin ata zincirindeki süreçlere** izin veriyor. Orijinal
+bot bu yüzden çalışıyor: Loader → Launcher → xldr → KO zincirinde
+bot, KO'nun büyükbabasıdır.
+
+### 15.3 Yeniden yapımın mimarisi (bire bir davranış)
+
+```
+bizim bot surecimiz (yonetici)
+  ├─ 1) lisans oturumu (type 1 + tip-2 heartbeat) → tip-120 profil haritasi
+  ├─ 2) resmi Launcher.exe'yi BASLATIR (bizim cocugumuz)
+  ├─ 3) launcher'in icine 47 baytlik shellcode enjekte eder:
+  │        EnableWindow(start_btn, TRUE); SendMessageW(start_btn, BM_CLICK)
+  │      → launcher KO'yu dogru biletle baslatir (KO, launcher'in cocugu)
+  ├─ 4) KO dogunca: biz buyukbaba olarak KO'ya tam erisimimiz var
+  │        (OpenProcess/RPM/WPM/CreateRemoteThread → hepsi serbest)
+  │      → kendi bot kodumuzu KO'ya eklersek (ya da disaridan calisirsak)
+  └─ 5) profil offset'leri ile HP/MP/koordinat okuma + oyun ici cagri
+```
+
+Bu, botun "bağlantı davranışını bire bir kendi kodumuzla" amacına
+ulaşır: lisans protokolü, enjeksiyon zinciri ve oyun içi çağrı yolu
+tamamen bizim kodumuzda olur; resmi launcher yalnızca **oyunu
+doğru şekilde başlatmak** için kullanılır (bot da onu kullanıyor).
+
+### 15.4 Uygulanan yardımcılar (repo)
+
+- `ko_bridge.py`: forwarder çözümüyle 32-bit API adresleri, PIC
+  shellcode üretimi, launcher'a tıklama enjeksiyonu, worker üretimi.
+- `x86_asm.py`: ihtiyaç duyulan komut kümesiyle mini x86 assembler.
+- `ko_launch.py`: launcher başlatma / KO bekleme / enjeksiyon yüksek
+  seviye API'si.
+- `damon_profile.py` + `damon_profile_keys.py`: tip-120 profil ayrıştırma
+  ve alan doldurma.
+
+### 16.1 Doldurucular ve yapı
 
 - Yapı tabanı: `0x55e5a4` (BSS). Alanlar (tabana göre):
   `+0x40` kök (`0x55e5e4`), `+0x44` (`0x55e5e8`, 120 okuma),
@@ -564,7 +625,7 @@ olarak geçer).
   Anahtarların tamamı çıkarıldı: `farmex_rebuild/damon_profile_keys.py`
   (211 + 197 kayıt, alan ofseti ↔ anahtar).
 
-### 14.2 Tip-120 profil yükü biçimi (heartbeat 4463B)
+### 16.2 Tip-120 profil yükü biçimi (heartbeat 4463B)
 
 Alıcı `0x5016a0`, tip `0x78` dalında yükü global harita nesnesine
 (`0x57d054`) ekler (`0x4cd9e4`) ve moda göre doldurucuyu çağırır.
@@ -580,7 +641,7 @@ eski rapordaki "u16 değer" okuması düzeltilir (değer u32le'dir).
 Uygulama: `farmex_rebuild/damon_profile.py`
 (`parse_profile_payload` / `apply_profile`).
 
-### 14.3 Mod baytı anlambilimi
+### 16.3 Mod baytı anlambilimi
 
 - Bayt `[0x55e5ae]` (tip-1 düz metninin ilk baytı; yazıcı
   `0x49ffeb`, kaynak `0x4a237c(&0x55e5a4)`).
@@ -590,7 +651,7 @@ Uygulama: `farmex_rebuild/damon_profile.py`
   (mutlak okuması dosyada yok; yapı `+0xC` üzerinden okunuyor olmalı).
 - Canlı doğrulanan değerimiz mod = 1'dir.
 
-### 14.4 Açık kalan alt sorular
+### 16.4 Açık kalan alt sorular
 
 - Tip-1 ikinci baytı `[0x562d1c]` ve ID/PW dizge globalleri
   `[0x562d14]`/`[0x562d18]` Damon ikilisinde **hiçbir yazıcıyla**

@@ -20,6 +20,7 @@ Gereken her sey tek bir shellcode blob'idir; API adresleri 32-bit
 kernel32'den (atas surec ile ayni oturumda ayni taban) alinir.
 """
 import ctypes
+import os
 import struct
 from ctypes import wintypes
 
@@ -464,6 +465,75 @@ def read_worker_state(ancestor_pid, scratch_abs):
         return {"h": vals[0], "remote": vals[1], "wpage": vals[2],
                 "written": vals[3],
                 "kopid": struct.unpack_from("<I", raw, WorkerLayout.SCRATCH_KOPID)[0]}
+    finally:
+        k.CloseHandle(h)
+
+
+def resolve_export_rva(dll_name, func_name):
+    """SysWOW64 DLL'indeki export RVA'sini cozer (forwarder dahil)."""
+    import os
+    dll_path = os.path.join(r"C:\Windows\SysWOW64", dll_name)
+    target_dll, rva = resolve_export(dll_path, func_name)
+    return target_dll, rva
+
+
+def user32_api_addresses(user32_base):
+    """32-bit user32'de API adresleri (EnableWindow/SendMessageW)."""
+    out = {}
+    for name in ("EnableWindow", "SendMessageW"):
+        target, rva = resolve_export_rva("user32.dll", name)
+        base = user32_base if os.path.basename(target).lower() == "user32.dll" \
+            else user32_base
+        out[name] = base + rva
+    return out
+
+
+def build_click_shellcode(button_hwnd, api):
+    """Butonu etkinlestirip BM_CLICK gonderen kucuk shellcode.
+
+    Hedef surec (launcher) icinde calisir: EnableWindow(btn, TRUE) +
+    SendMessageW(btn, BM_CLICK, 0, 0). Buton devre disi kaldiginda
+    launcher'in 'start' tiklamasi islenmez; bu yuzden once etkinlestirilir.
+    """
+    a = x86_asm.Asm()
+    # EnableWindow(hwnd, TRUE)
+    a.push_imm(1)
+    a.push_imm(button_hwnd)
+    a.call_abs(api["EnableWindow"])
+    # SendMessageW(hwnd, BM_CLICK, 0, 0)
+    a.push_imm(0)
+    a.push_imm(0)
+    a.push_imm(0x00F5)
+    a.push_imm(button_hwnd)
+    a.call_abs(api["SendMessageW"])
+    a.xor_reg_reg("eax", "eax")
+    a.ret()
+    return a.link()
+
+
+def run_code_in_process(pid, code):
+    """Verilen kodu hedef surecte ayri bir is parcaciginda calistirir."""
+    k = mm._kernel()
+    h = k.OpenProcess(mm.PROCESS_ALL_ACCESS, False, pid)
+    if not h:
+        raise BridgeError(f"OpenProcess({pid}) basarisiz: {ctypes.get_last_error()}")
+    try:
+        addr = k.VirtualAllocEx(h, None, 0x1000, mm.MEM_COMMIT | mm.MEM_RESERVE,
+                                mm.PAGE_EXECUTE_READWRITE)
+        if not addr:
+            raise BridgeError("VirtualAllocEx basarisiz")
+        try:
+            mm._write(k, h, addr, code)
+            tid = wintypes.DWORD(0)
+            ht = k.CreateRemoteThread(h, None, 0, ctypes.c_void_p(addr),
+                                      None, 0, ctypes.byref(tid))
+            if not ht:
+                raise BridgeError("CreateRemoteThread basarisiz")
+            k.WaitForSingleObject(ht, 10000)
+            k.CloseHandle(ht)
+            return True
+        finally:
+            k.VirtualFreeEx(h, ctypes.c_void_p(addr), 0, 0x8000)
     finally:
         k.CloseHandle(h)
 

@@ -1,6 +1,30 @@
 # Güncel durum — 22 Aralık 2026
 
-Son aşama (22 Ara, enjektör): `manual_map.py`ye süreç-içi yama
+**MİMARİ DOĞRULANDI.** Canlı ölçümlerle tam zincir kuruldu:
+1. **Resmi launcher'ın gizli "start" butonu** bulundu: launcher
+   `#32770` / `" AUTO UPGRADE"` penceresi açıyor; `start` düğmesi
+   sürüm kontrolü tamamlanmadığı için **devre dışı** kalıyor (tek
+   başına oyunu başlatmıyor). Launcher **dışarıdan yazılabilir**;
+   içine 47 baytlık shellcode enjekte edip
+   `EnableWindow(btn,TRUE)+SendMessageW(btn,BM_CLICK)` çağrıları
+   yapılınca **KO doğdu** (ölçüldü).
+2. **Koruma kuralı ölçüldü**: XIGNCODE koruması hedefin **ata
+   zincirindeki** süreçlere bellek yazmaya izin veriyor. Yabancı
+   süreç → ACCESS_DENIED; KO'nun atası → ✅; KO'nun **büyükbabası**
+   → ✅. Orijinal bot da KO'nun büyükbabası (Loader → Launcher →
+   xldr → KO) — bu yüzden çalışıyor.
+3. Sonuç: **biz** launcher'ı başlatıp butonu tıklıyoruz → KO onun
+   çocuğu → **biz büyükbaba olarak KO'ya tam erişimimiz var** (RPM/WPM/
+   CreateRemoteThread serbest) → lisans protokolü, enjeksiyon ve
+   oyun içi çağrı yolu tamamen kendi kodumuzda olur.
+
+Repo'ya eklenenler: `ko_bridge.py` (forwarder çözümlü 32-bit API
+adresleri, PIC shellcode, launcher tıklama enjeksiyonu, worker),
+`x86_asm.py` (mini x86 assembler), `ko_launch.py` (yüksek seviye
+akış), `damon_profile.py`/`damon_profile_keys.py` (tip-120 profil).
+5095→5100 test geçiyor.
+
+Son statik aşama (22 Ara): Damon kök/bağlam/işlev globallerinin
 yardımcıları eklendi — `remote_write`/`remote_alloc`,
 `patch_remote_globals`, `salvatore_context_patches` (pid
 `[0x417844]`, RVA `0x17844`; Stephan'ın dış yamasının karşılığı),
