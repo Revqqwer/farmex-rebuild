@@ -477,15 +477,34 @@ def resolve_export_rva(dll_name, func_name):
     return target_dll, rva
 
 
-def user32_api_addresses(user32_base):
-    """32-bit user32'de API adresleri (EnableWindow/SendMessageW)."""
+def dll_api_addresses(dll_name, names, base):
+    """SysWOW64 DLL'indeki API adreslerini dondurur (forwarder'lar cozulur).
+
+    base: 32-bit surecte o DLL'in taban adresi.
+    """
+    import os
+    syswow = r"C:\Windows\SysWOW64"
     out = {}
-    for name in ("EnableWindow", "SendMessageW"):
-        target, rva = resolve_export_rva("user32.dll", name)
-        base = user32_base if os.path.basename(target).lower() == "user32.dll" \
-            else user32_base
+    for name in names:
+        _target, rva = resolve_export(os.path.join(syswow, dll_name), name)
         out[name] = base + rva
     return out
+
+
+def user32_api_addresses(user32_base):
+    """32-bit user32'de API adresleri (EnableWindow/SendMessageW)."""
+    return dll_api_addresses("user32.dll", ("EnableWindow", "SendMessageW"),
+                             user32_base)
+
+
+def kernel32_api_addresses(kernel32_base):
+    """32-bit kernel32'de API adresleri (enjeksiyon + dosya islemleri)."""
+    return dll_api_addresses(
+        "kernel32.dll",
+        ("OpenProcess", "VirtualAllocEx", "WriteProcessMemory",
+         "CreateRemoteThread", "VirtualAlloc", "CreateFileA", "WriteFile",
+         "CloseHandle", "GetModuleHandleA", "Sleep", "GetTickCount"),
+        kernel32_base)
 
 
 def build_click_shellcode(button_hwnd, api):
@@ -594,43 +613,56 @@ def build_bridge_shellcode(ko_pid, agent_addr, agent_size, api):
     return a.link()
 
 
-def build_dump_agent(src_addr, size, file_path, api):
+def build_dump_agent(src_addr, size, path_str, api):
     """KO icinde calisan ajan: belirtilen bellek araligini dosyaya yazar.
 
-    Dosya yolu process'e gore mutlak yol olmalidir.
+    Dosya yolu ajan blogunun sonunda saklanir; ajan kendi adresine
+    (ebx) gore olan konumdan yolu bulur (konumdan bagimsiz).
+    Doner: (code_bytes, path_offset)
     """
-    a = x86_asm.Asm()
-    # CreateFileA(path, GENERIC_WRITE, FILE_SHARE_READ|WRITE, NULL,
-    #             OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL)
-    a.push_imm(0)
-    a.push_imm(0x80)                 # FILE_ATTRIBUTE_NORMAL
-    a.push_imm(4)                    # OPEN_ALWAYS
-    a.push_imm(0)                    # lpSecurityAttributes
-    a.push_imm(3)                    # FILE_SHARE_READ|FILE_SHARE_WRITE
-    a.push_imm(0x40000000)           # GENERIC_WRITE
-    a.push_imm(file_path)
-    a.call_abs(api["CreateFileA"])
-    a.test_reg_reg("eax")
-    a.jcc_rel("nz", "have_file")
-    a.xor_reg_reg("eax", "eax")
-    a.ret()
-    a.label("have_file")
-    a.mov_reg_reg("edi", "eax")       # dosya taniticisi
+    path_bytes = path_str.encode("ascii") + b"\x00"
 
-    # WriteFile(h, src, size, &written, NULL)
-    a.push_imm(0)                    # lpOverlapped
-    a.push_imm(0)                    # &written
-    a.push_imm(size)
-    a.push_imm(src_addr)
-    a.push_reg("edi")
-    a.call_abs(api["WriteFile"])
+    def build(path_off):
+        a = x86_asm.Asm()
+        a.call_next_pop("ebx")          # ebx = ajan baslangic + 5
+        # CreateFileA(path, GENERIC_WRITE, SHARE_RW, NULL, OPEN_ALWAYS,
+        #             FILE_ATTRIBUTE_NORMAL, NULL)
+        a.push_imm(0)
+        a.push_imm(0x80)
+        a.push_imm(4)
+        a.push_imm(0)
+        a.push_imm(3)
+        a.push_imm(0x40000000)
+        a.lea_reg_base("eax", "ebx", path_off - 5)
+        a.push_reg("eax")
+        a.call_abs(api["CreateFileA"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "have_file")
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        a.label("have_file")
+        a.mov_reg_reg("edi", "eax")
+        a.label("write_loop")
+        # WriteFile(h, src, size, &written, NULL)
+        a.push_imm(0)
+        a.push_imm(0)
+        a.push_imm(size)
+        a.push_imm(src_addr)
+        a.push_reg("edi")
+        a.call_abs(api["WriteFile"])
+        # Sleep(2000) -> tekrar yaz (karakter girisi sonrasi durumu da yakala)
+        a.push_imm(2000)
+        a.call_abs(api["Sleep"])
+        a.jmp_rel("write_loop")
+        a.label("never")
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        return a.link()
 
-    # CloseHandle(h)
-    a.push_reg("edi")
-    a.call_abs(api["CloseHandle"])
-    a.xor_reg_reg("eax", "eax")
-    a.ret()
-    return a.link()
+    code = build(0)
+    path_off = len(code)          # yol, kodun hemen ardinda
+    code = build(path_off)
+    return code + path_bytes, path_off
 
 
 def start_worker_in_ancestor(ancestor_pid, worker_addr):

@@ -215,9 +215,11 @@ def inject_agent_via_launcher(launcher_pid, ko_pid, dump_path):
        yazar ve çalıştırır (launcher = KO'nun yaratıcısı → koruma izin).
     """
     k = mm._kernel()
-    k32 = ko_bridge.user32_base_32()
-    api = ko_bridge.user32_api_addresses(k32)
-    agent = ko_bridge.build_dump_agent(0x400000, 0x1327000, dump_path, api)
+    k32 = user32_base_32()
+    k32_api = ko_bridge.kernel32_api_addresses(0x75910000)
+    u32_api = ko_bridge.user32_api_addresses(k32)
+    agent, _path_off = ko_bridge.build_dump_agent(0x400000, 0x1327000,
+                                                 dump_path, k32_api)
     h = k.OpenProcess(0x1FFFFF, False, launcher_pid)
     if not h:
         raise RuntimeError("launcher acilamadi")
@@ -225,7 +227,7 @@ def inject_agent_via_launcher(launcher_pid, ko_pid, dump_path):
         base = k.VirtualAllocEx(h, None, 0x4000, 0x3000, 0x40)
         agent_addr = base
         bridge = ko_bridge.build_bridge_shellcode(ko_pid, agent_addr, len(agent),
-                                                 api)
+                                                 k32_api)
         blob = bytearray(0x4000)
         blob[0:len(agent)] = agent
         blob[0x1000:0x1000 + len(bridge)] = bridge
