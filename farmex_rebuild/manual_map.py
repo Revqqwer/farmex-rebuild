@@ -26,8 +26,24 @@ PROCESS_ALL_ACCESS = 0x1FFFFF
 MEM_COMMIT = 0x1000
 MEM_RESERVE = 0x2000
 PAGE_EXECUTE_READWRITE = 0x40
+PAGE_READWRITE = 0x04
 TH32CS_SNAPMODULE = 0x8
 TH32CS_SNAPMODULE32 = 0x10
+
+# Salvatore oyu-ici baglam globalleri (Salvatore.bin VA - 0x400000).
+# [0x417844] hedef pid: Damon esleyici (0x408aea cagri noktasi) bunu
+# okur; Salvatore'un kendi ikilisinde yazicisi yoktur, Stephan
+# esleme sonrasi yamalar. [0x417840] is-parcaci tutamaci (basarisizlikta
+# ResumeThread); harici surec tutamaci KO icinde gecersiz oldugundan
+# yamalanmaz (0 birakilir).
+SALVATORE_PID_RVA = 0x17844
+
+# Damon tip-1 kimlik globalleri (Damon.bin VA - 0x400000):
+# [0x562d14] ID AnsiString isaretcisi, [0x562d18] PW AnsiString
+# isaretcisi, [0x562d1c] ikinci bayt alani (canli dogrulanan: 1).
+DAMON_ID_RVA = 0x162D14
+DAMON_PW_RVA = 0x162D18
+DAMON_FLAG2_RVA = 0x162D1C
 
 
 class ManualMapError(OSError):
@@ -361,6 +377,109 @@ def manual_map(pid, image_bytes, timeout_ms=10000, kernel32_base=None):
         return base_remote
     finally:
         k.CloseHandle(h)
+
+
+def _open(k, pid):
+    h = k.OpenProcess(PROCESS_ALL_ACCESS, False, pid)
+    if not h:
+        raise ManualMapError(ctypes.get_last_error(), "OpenProcess basarisiz")
+    return h
+
+
+def remote_write(pid, addr, blob):
+    """Hedef surecin adresine blob yazar (askidaki/yeni surecte gecerli)."""
+    k = _kernel()
+    h = _open(k, pid)
+    try:
+        _write(k, h, addr, blob)
+    finally:
+        k.CloseHandle(h)
+
+
+def remote_alloc(pid, size, protect=PAGE_READWRITE):
+    """Hedef surecte bellek ayirir; donen adres sahiplenilir (free gerekli)."""
+    k = _kernel()
+    h = _open(k, pid)
+    try:
+        addr = k.VirtualAllocEx(h, None, size, MEM_COMMIT | MEM_RESERVE, protect)
+        if not addr:
+            raise ManualMapError(ctypes.get_last_error(), "VirtualAllocEx basarisiz")
+        return addr
+    finally:
+        k.CloseHandle(h)
+
+
+def remote_free(pid, addr):
+    k = _kernel()
+    h = _open(k, pid)
+    try:
+        k.VirtualFreeEx(h, ctypes.c_void_p(addr), 0, 0x8000)
+    finally:
+        k.CloseHandle(h)
+
+
+def patch_remote_globals(pid, base_remote, patches):
+    """Eslenen goruntunun RVA'larina ham yamalar yazar.
+
+    patches: {rva: bytes}. Salvatore pid yamasi ve Damon
+    kimlik yamasi bu yolla uygulanir; surec askidayken ya da
+    resume sonrasi pencere korumasiz donemde calismalidir.
+    """
+    if not patches:
+        return
+    k = _kernel()
+    h = _open(k, pid)
+    try:
+        for rva, blob in patches.items():
+            _write(k, h, base_remote + rva, blob)
+    finally:
+        k.CloseHandle(h)
+
+
+def salvatore_context_patches(ko_pid):
+    """Salvatore'un Damon esleyicisi icin pid globallerini yamalar."""
+    return {SALVATORE_PID_RVA: struct.pack("<I", ko_pid & 0xFFFFFFFF)}
+
+
+def build_ansi_string_blob(raw):
+    """Borland AnsiString blogu kurar: [refcount][uzunluk][baytlar][NUL].
+
+    Dize verisi blogun 8. baytindan baslar (isaretci oraya konur).
+    Refcount buyuk pozitif degerdedir; Damon's dec-ref yolu onu
+    sifira indiremez, blok serbest birakilmaz.
+    """
+    if isinstance(raw, str):
+        raw = raw.encode("ascii")
+    return struct.pack("<iI", 0x7FFFFFFF, len(raw)) + raw + b"\x00"
+
+
+def plan_damon_credential_patches(id_data_ptr, pw_data_ptr, flag2=1):
+    """Damon kimlik globallerine yazilacak yamalarin sozlugunu kurar."""
+    return {
+        DAMON_ID_RVA: struct.pack("<I", id_data_ptr & 0xFFFFFFFF),
+        DAMON_PW_RVA: struct.pack("<I", pw_data_ptr & 0xFFFFFFFF),
+        DAMON_FLAG2_RVA: bytes([flag2 & 0xFF]),
+    }
+
+
+def damon_credential_patch(pid, base_remote, user_id, password, flag2=1):
+    """Damon tip-1 kimlik globallerini uzak AnsiString'lerle doldurur.
+
+    Iki dize blogu hedef surecte ayrilip yazilir; isaretciler ve
+    ikinci bayt Damon globallerine yamalanir. Bloklar surec
+    yasami boyunca tutulur (uygulama sonunda free edilmez).
+    Donen: (idVeriIsaretcisi, pwVeriIsaretcisi)
+    """
+    id_blob = build_ansi_string_blob(user_id)
+    pw_blob = build_ansi_string_blob(password)
+    id_block = remote_alloc(pid, max(len(id_blob), 0x40))
+    pw_block = remote_alloc(pid, max(len(pw_blob), 0x40))
+    remote_write(pid, id_block, id_blob)
+    remote_write(pid, pw_block, pw_blob)
+    patch_remote_globals(
+        pid, base_remote,
+        plan_damon_credential_patches(id_block + 8, pw_block + 8, flag2))
+    return id_block + 8, pw_block + 8
 
 
 def remote_call(pid, fn_addr, payload, ctx_value=0):

@@ -1,5 +1,17 @@
 # Güncel durum — 22 Aralık 2026
 
+Son aşama (22 Ara, enjektör): `manual_map.py`ye süreç-içi yama
+yardımcıları eklendi — `remote_write`/`remote_alloc`,
+`patch_remote_globals`, `salvatore_context_patches` (pid
+`[0x417844]`, RVA `0x17844`; Stephan'ın dış yamasının karşılığı),
+`build_ansi_string_blob` + `damon_credential_patch` (Damon tip-1
+ID/PW AnsiString globalleri `[0x562d14]`/`[0x562d18]` ve ikinci
+bayt `[0x562d1c]` için uzak bellek ayırma + yazma). AnsiString
+düzeni Damon yardımcılarıyla doğrulandı (uzunluk `[taban-4]`,
+getter `0x414138`). Canlı `ko_salv_flow.py` (resume_first)
+eşleme sonrası pid yamasını uygular; canlı doğrulama oyunun
+kapatılmasını bekler. 5100 test geçiyor.
+
 Son statik aşama (22 Ara): Damon kök/bağlam/işlev globallerinin
 yazıcıları bulundu. Globaller `0x55e5a4` tabanlı profil yapısının
 alanlarıdır (`+0x40` kök, `+0x48` bağlam, `+0x54` işlev); yazıcılar
