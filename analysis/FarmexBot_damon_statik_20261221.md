@@ -213,7 +213,8 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   hücresini VirtualProtect ile yamalar. Damon giriş/init bölgesinde
   (`0x401000-0x40258a`) da global referansı yoktur; giriş standart
   CRT Boot/AppInit zinciridir. Salvatore'da UTF-16 form/sınıf adı
-  yoktur; `[0x55e47c]` başvuruları salt okumadır. Salvatore LoadLibraryA çağrıları genel
+  yoktur; `[0x55e47c]` başvuruları salt okumadır. Form oluşturma
+  çağrısına adres `lea`/`push` ile geçiliyor değildir. Salvatore LoadLibraryA çağrıları genel
   RTL yardımcılarıdır; dinamik MessageBox çözümlemesi bulunamadı.
 - Salvatore Damon eşleyicisi (`0x407d10`): tip 9/10 girişi ve SLV
   çözümü sonrası manuel eşlemeyi yapar; eşleme sonrası Damon
