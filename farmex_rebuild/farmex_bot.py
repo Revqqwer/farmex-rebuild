@@ -122,11 +122,13 @@ def user32_base_32():
         ref.terminate()
 
 
-def launch_game(timeout=180.0, launcher_path=LAUNCHER):
+def launch_game(timeout=240.0, launcher_path=LAUNCHER):
     """Launcher'i baslatir, 'start' butonunu tiklatir, KO'yu bekler.
 
-    Buton devre disi kalabilir (surum kontrolu bitmedi); bu durumda
-    EnableWindow(btn, TRUE) + BM_CLICK her 2 sn'de bir tekrarlanir.
+    ONEMLI: 'start' butonu, launcher'in surum kontrolu bitene kadar
+    DEVRE DISI kalir. Erken tiklama launcher'i guncelleme akisina
+    sokup kapatir. Bu yuzden once butonun etkinlesmesi beklenir
+    (IsWindowEnabled), sonra BM_CLICK gonderilir.
     Doner: (launcher_proc, ko_pid)
     """
     import subprocess as sp
@@ -139,8 +141,9 @@ def launch_game(timeout=180.0, launcher_path=LAUNCHER):
         raise RuntimeError("32-bit user32 tabani bulunamadi")
     api = ko_bridge.user32_api_addresses(u32)
 
-    deadline = time.time() + 60
+    # 1) pencerayi ve butonu bul
     target = None
+    deadline = time.time() + 60
     while time.time() < deadline and target is None:
         for pid, hwnd, title, btn in find_launcher_dialog():
             log(f"launcher penceresi bulundu (pid={pid}) baslik={title!r}")
@@ -150,35 +153,75 @@ def launch_game(timeout=180.0, launcher_path=LAUNCHER):
             time.sleep(0.3)
     if target is None:
         raise RuntimeError("launcher 'start' butonu bulunamadi")
-
     pid, btn = target
-    code = ko_bridge.build_click_shellcode(btn, api)
-    log(f"'start' butonu icin shellcode hazir ({len(code)} bayt), "
-        f"her 2 sn'de bir tekrar edilecek")
 
+    # 2) buton etkinlesene kadar bekle (surum kontrolu)
+    log("'start' butonunun etkinlesmesi bekleniyor (surum kontrolu)...")
+    deadline = time.time() + timeout
+    ready = False
+    last_status = None
+    while time.time() < deadline:
+        rows = find_launcher_dialog()
+        for _pid, _hwnd, _title, b in rows:
+            if b:
+                enabled = bool(u.IsWindowEnabled(b))
+                status = launcher_status_text()
+                if status != last_status:
+                    log(f"  durum: {status!r} buton_etkin={enabled}")
+                    last_status = status
+                if enabled:
+                    ready = True
+                    break
+        if ready:
+            break
+        time.sleep(0.5)
+    if not ready:
+        log("uyari: buton etkinlesmedi; yine de tiklamayi deneyecegiz")
+
+    # 3) tikla ve KO'yu bekle
+    code = ko_bridge.build_click_shellcode(btn, api)
+    log(f"'start' butonu icin shellcode calistiriliyor ({len(code)} bayt)")
     ko_pid = None
     last_click = 0.0
     errors = 0
-    deadline = time.time() + timeout
+    deadline = time.time() + 120
     while time.time() < deadline:
-        if ko_pid is None and (time.time() - last_click) > 2.0:
+        if ko_pid is None and (time.time() - last_click) > 3.0:
             try:
                 ko_bridge.run_code_in_process(pid, code)
                 if errors:
                     log("shellcode tekrar calistirildi (erisim duzeldi)")
                     errors = 0
+                else:
+                    log("shellcode calistirildi (EnableWindow+BM_CLICK)")
             except Exception as e:
                 errors += 1
                 if errors == 1:
                     log(f"shellcode hatasi: {type(e).__name__}: {e} "
-                        f"(launcher sureci kapandi mi?)")
-                elif errors % 10 == 0:
-                    log(f"shellcode hatasi devam ediyor ({errors} kez)")
+                        f"(launcher kapandi mi?)")
             last_click = time.time()
         ko_pid = wait_for_ko(1.0)
         if ko_pid:
             break
     return proc, ko_pid
+
+
+def launcher_status_text():
+    """Launcher penceresindeki statik durum metnini okur."""
+    texts = []
+    for _pid, hwnd, _title, _btn in find_launcher_dialog():
+        def ccb(ch, _l):
+            t = ctypes.create_unicode_buffer(512)
+            u.GetWindowTextW(ch, t, 512)
+            c = ctypes.create_unicode_buffer(64)
+            u.GetClassNameW(ch, c, 64)
+            if c.value == "Static" and t.value.strip():
+                texts.append(t.value.strip())
+            return True
+
+        u.EnumChildWindows(hwnd, CB(ccb), None)
+        break
+    return texts[0] if texts else ""
 
 
 def wait_for_ko(timeout=120.0, poll=0.05):
