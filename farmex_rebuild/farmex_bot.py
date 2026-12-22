@@ -387,6 +387,7 @@ def scan_memory_for_values(handle, values, limit_mb=1024, chunk=0x10000):
     addr = 0
     scanned = 0
     regions = 0
+    diag = []
     while scanned < limit_mb * 1024 * 1024 and addr < 0x7FFF0000:
         if not k.VirtualQueryEx(handle, ctypes.c_void_p(addr), ctypes.byref(mbi),
                                 ctypes.sizeof(mbi)):
@@ -402,6 +403,8 @@ def scan_memory_for_values(handle, values, limit_mb=1024, chunk=0x10000):
                 data = read_ko_bytes(handle, base + off, n)
                 if data:
                     scanned += len(data)
+                    if len(diag) < 8:
+                        diag.append((hex(base + off), hex(n), len(data)))
                     for (v, width), pat in pats.items():
                         start = 0
                         while len(hits[v]) < 128:
@@ -415,7 +418,12 @@ def scan_memory_for_values(handle, values, limit_mb=1024, chunk=0x10000):
         if nxt <= addr:
             break
         addr = nxt
-    log(f"  tarama: {regions} bolge, {scanned // (1024*1024)} MB")
+    log(f"  tarama: {regions} bolge, {scanned // (1024*1024)} MB, "
+        f"ilk basarili okumalar: {diag}")
+    # dogrudan dene: KO imaj bolgesi (0x400000)
+    img = read_ko_bytes(handle, 0x400000, 0x1000)
+    log(f"  imaj okuma (0x400000, 4 KB): "
+        f"{'OK ' + str(len(img)) + ' bayt' if img else 'BASARISIZ'}")
     return hits
 
 
