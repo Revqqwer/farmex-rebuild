@@ -381,6 +381,15 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   diyalogunda bekliyor. Enjeksiyon zamanlaması: askıda eşleme,
   thread başlangıç kilidi nedeniyle KO pencere oluşumunu engelliyor;
   resume sonrası 2s enjeksiyonu sağlıklı akış veriyor.
+- Canlı koşu (22 Ara, resume_first + pid yaması): pid yaması
+  (`[0x417844]`) başarıyla yazıldı; KO pencereleri oluştu ve
+  NullParam diyaloğu göründü, ancak ~10 sn'de KO penceresiz ölüme
+  gitti; Salvatore diyaloğu ve TCP oluşmadı. 2 sn gecikme,
+  Salvatore'un bilet/kanca yaması için geç kalıyor olabilir.
+  Sonraki canlı deneme: **birth modu** (doğum anında eşleme).
+  Aynı oturumda orijinal FarmexBot akışı ile açılan KO'da tüm
+  Damon formlarının (`TfrmMain` karakter adıyla) hazır olduğu
+  pencere sayımıyla doğrulandı.
 - Salvatore kimliğini `Settings.ini` dosyasından okur:
   dizge havuzunda `Settings.ini` + `BOT`/`ID` ve `BOT`/`PW` çiftleri
   vardır; okuma `GetPrivateProfileStringA` çağrısı (`0x403f60`)
