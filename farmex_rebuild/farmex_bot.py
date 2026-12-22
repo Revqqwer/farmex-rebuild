@@ -345,6 +345,56 @@ def print_candidates(rows):
         log(f"   alan +{field:#06x} @{addr:#x} {kind} = {val}")
 
 
+def scan_memory_for_values(handle, values, limit_mb=512):
+    """KO belleğinde verilen 32-bit degerleri arar.
+
+    Doner: {deger: [(adres, ...), ...]}
+    """
+    k = mm._kernel()
+    k.VirtualQueryEx.argtypes = [wintypes.HANDLE, ctypes.c_void_p,
+                                 ctypes.c_void_p, ctypes.c_size_t]
+    k.VirtualQueryEx.restype = ctypes.c_size_t
+
+    class MBI(ctypes.Structure):
+        _fields_ = [("BaseAddress", ctypes.c_void_p),
+                    ("AllocationBase", ctypes.c_void_p),
+                    ("AllocationProtect", wintypes.DWORD),
+                    ("PartitionId", wintypes.WORD),
+                    ("RegionSize", ctypes.c_size_t), ("State", wintypes.DWORD),
+                    ("Protect", wintypes.DWORD), ("Type", wintypes.DWORD)]
+
+    pats = {v: struct.pack("<I", v) for v in values}
+    hits = {v: [] for v in values}
+    mbi = MBI()
+    addr = 0
+    scanned = 0
+    while scanned < limit_mb * 1024 * 1024 and addr < 0x7FFF0000:
+        if not k.VirtualQueryEx(handle, ctypes.c_void_p(addr), ctypes.byref(mbi),
+                                ctypes.sizeof(mbi)):
+            break
+        base = mbi.BaseAddress or 0
+        size = mbi.RegionSize
+        readable = mbi.State == 0x1000 and not (mbi.Protect & 0x100) \
+            and not (mbi.Protect & 0x01)
+        if readable and size:
+            chunk = read_ko_bytes(handle, base, min(size, 4 * 1024 * 1024))
+            if chunk:
+                scanned += len(chunk)
+                for v, pat in pats.items():
+                    start = 0
+                    while len(hits[v]) < 64:
+                        i = chunk.find(pat, start)
+                        if i < 0:
+                            break
+                        hits[v].append(base + i)
+                        start = i + 1
+        nxt = base + size
+        if nxt <= addr:
+            break
+        addr = nxt
+    return hits
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--settings", default=DEFAULT_SETTINGS)
@@ -353,6 +403,10 @@ def main():
                          "yedeklenmisse yolunu ver)")
     ap.add_argument("--once", action="store_true",
                     help="tek okuma yap ve cik")
+    ap.add_argument("--scan", type=int, nargs="*", default=None,
+                    help="verilen degerleri KO belleginde ara (HP MP gibi)")
+    ap.add_argument("--dump", default=None,
+                    help="profil alanlarini JSON dosyasina yaz")
     args = ap.parse_args()
 
     if elevate():
@@ -394,6 +448,20 @@ def main():
     try:
         rows = scan_profile_fields(h, addrs)
         log(f"profil adresleri okundu ({len(rows)} alan)")
+        if args.dump:
+            import json
+            with open(args.dump, "w", encoding="utf-8") as f:
+                json.dump(rows, f, indent=1)
+            log(f"profil alanlari {args.dump} dosyasina yazildi")
+        if args.scan:
+            log(f"KO belleginde arama: {args.scan}")
+            hits = scan_memory_for_values(h, args.scan)
+            for v, addrs_hit in hits.items():
+                log(f"  {v} -> {len(addrs_hit)} adres: "
+                    f"{[hex(a) for a in addrs_hit[:12]]}")
+            if not any(hits.values()):
+                log("  eslesme bulunamadi (degerleri tekrar dogrula)")
+            return 0
         log("--- HP/MP adaylari ---")
         print_candidates(rows)
         last = None
