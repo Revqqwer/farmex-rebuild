@@ -474,7 +474,65 @@ tip-101/120) sunucu tarafından aynı şekilde kabul edildiğinden,
 lisans zincirini KO içine taşımak protokol açısından zorunlu
 değildir; yeniden yapımda oturum kendi sürecimizde açılabilir.
 
-## 12. Global yazıcıları ve profil zinciri — 22 Aralık 2026 (ÇÖZÜLDÜ)
+## 13. Koruma kuralı ve "atas" yaklaşımı (22 Ara 2026)
+
+### 13.1 Ölçülen koruma davranışı
+
+KO süreci (XIGNCODE korumalı) dışarıdan **bellek yazmaya kapalıdır**:
+
+| Denenen çağıran | Sonuç |
+|---|---|
+| 64-bit Python, geçici klasör | `VirtualAllocEx` → ERROR_ACCESS_DENIED |
+| 32-bit Go aracı, geçici klasör | ERROR_ACCESS_DENIED |
+| 32-bit Go aracı, **oyun klasörü** (`Launcher2.exe`, `farmexbot.exe`) | ERROR_ACCESS_DENIED |
+| 32-bit Go aracı, **KO'nun atası** (KO'yu kendisi başlattı) | **BAŞARILI** |
+
+→ Koruma yola değil, **çağıranın hedefin ata zincirinde olmasına**
+bağlıdır (XIGNCODE sürücüsü imza/iliski denetimi). `OpenProcess`
+başarılıdır; yalnızca bellek yazma/okuma engellenir (daha önce
+görülen "askıda bile reddediliyor" bulgusu bu kuralın sonucudur).
+
+### 13.2 Orijinal akışın yapısı
+
+Canlı zincir (200 ms pencre izleyiciyle ölçüldü):
+
+```
+FarmexUS_ST_Loader.exe            (bot arayüzü, lisans girişi)
+  └─ Launcher.exe                 (resmi launcher, oyun klasöründe)
+       └─ xldr_KnightOnline_NA_loader_win32.exe   (XIGNCODE)
+            └─ xldr_KnightOnline_NA.exe
+                 └─ KnightOnLine.exe   ← KO (asıl atayı xldr)
+                      └─ xxd-0.xem
+```
+
+KO'nun atası `xldr_KnightOnline_NA.exe`'dir; bot ise **büyükbaba**
+düzeyindedir. Bot'un KO'ya yazabilmesi, korumanın ata zincirinin
+tamamına izin verdiğini gösterir.
+
+### 13.3 Yeniden yapım için sonuç
+
+Kendi enjektörümüz **KO'yu kendisi başlatırsa** (atas = biz) koruma
+sorunu ortadan kalkar; kalan tek engel KO'nun "launcher'dan başlatıldım"
+kontrolüdür ("Please execute Knight Online via the Launcher!-(NullParam)").
+Resmi launcher KO'yu başlatırken bu kontrolü da sağlar. İki yol:
+
+1. **Resmi launcher'ı kendimiz başlatmak** → KO onun çocuğu olur →
+   lisans bileti/resmi başlatma akışı aynen korunur, biz de KO'nun
+   atası zincirinde (büyükbaba) olduğumuz için yazma iznimiz olur.
+2. **Bilet protokolünü kopyalamak** (" AUTO UPGRADE" penceresi ve
+   onun yanıtı) — statik olarak pencerenin başlığı bulundu
+   (`%s AUTO UPGRADE`, sınıf `#32770`, tam başlık `" AUTO UPGRADE"`)
+   ama sahte pencere KO'yu tatmin etmedi; KO'nun pencereden bir
+   yanıt beklediği (protokol) çözülmedi.
+
+### 13.4 Şimdiye kadar çözülen statik bulgular (özet)
+
+- KO başlatma: `CREATE_SUSPENDED` (0x40) kullanılıyor → enjeksiyon
+  koruma başlamadan yapılabilir.
+- Botun `Stephan → Salvatore → Damon` zinciri ve `Damon` profil
+  yapısı (§12) çözüldü.
+- Damon'un global yazıcıları = `0x504744` (mod 1) / `0x4ea91c`
+  (mod 2) doldurucuları; anahtar tabloları çıkarıldı.
 
 Önceki negatif sonuçların nedeni bulundu: kök/bağlam/işlev
 globalleri **ayrı ayrı yazılmıyor**; `0x55e5a4` tabanlı tek bir
@@ -485,7 +543,9 @@ tutarlıdır (bu turda bayt taramasıyla yeniden doğrulandı: kök VA'sı
 Damon dosyasında yalnızca 232 `push [addr]` + 8 `mov reg,[addr]`
 olarak geçer).
 
-### 12.1 Doldurucular ve yapı
+### 14. Global yazıcıları ve profil zinciri — 22 Aralık 2026 (ÇÖZÜLDÜ)
+
+### 14.1 Doldurucular ve yapı
 
 - Yapı tabanı: `0x55e5a4` (BSS). Alanlar (tabana göre):
   `+0x40` kök (`0x55e5e4`), `+0x44` (`0x55e5e8`, 120 okuma),
@@ -504,7 +564,7 @@ olarak geçer).
   Anahtarların tamamı çıkarıldı: `farmex_rebuild/damon_profile_keys.py`
   (211 + 197 kayıt, alan ofseti ↔ anahtar).
 
-### 12.2 Tip-120 profil yükü biçimi (heartbeat 4463B)
+### 14.2 Tip-120 profil yükü biçimi (heartbeat 4463B)
 
 Alıcı `0x5016a0`, tip `0x78` dalında yükü global harita nesnesine
 (`0x57d054`) ekler (`0x4cd9e4`) ve moda göre doldurucuyu çağırır.
@@ -520,7 +580,7 @@ eski rapordaki "u16 değer" okuması düzeltilir (değer u32le'dir).
 Uygulama: `farmex_rebuild/damon_profile.py`
 (`parse_profile_payload` / `apply_profile`).
 
-### 12.3 Mod baytı anlambilimi
+### 14.3 Mod baytı anlambilimi
 
 - Bayt `[0x55e5ae]` (tip-1 düz metninin ilk baytı; yazıcı
   `0x49ffeb`, kaynak `0x4a237c(&0x55e5a4)`).
@@ -530,7 +590,7 @@ Uygulama: `farmex_rebuild/damon_profile.py`
   (mutlak okuması dosyada yok; yapı `+0xC` üzerinden okunuyor olmalı).
 - Canlı doğrulanan değerimiz mod = 1'dir.
 
-### 12.4 Açık kalan alt sorular
+### 14.4 Açık kalan alt sorular
 
 - Tip-1 ikinci baytı `[0x562d1c]` ve ID/PW dizge globalleri
   `[0x562d14]`/`[0x562d18]` Damon ikilisinde **hiçbir yazıcıyla**
