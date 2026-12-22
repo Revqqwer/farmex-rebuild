@@ -222,7 +222,8 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   birim başlatmasında (`0x4a1a00`) 11 kez `CreateForm` ile kurulur;
   form globalleri `0x55e150` çevresindedir ve başvuruları salt
   okumadır (yazma VCL içindedir). Salvatore'un dinamik yüklemeleri
-  BCrypt içindir; MessageBox çözümü bulunamadı.   Blok tabanı
+  BCrypt içindir; MessageBox çözümü bulunamadı. Damon sınıf adı
+  dizgesine işaretçi yoktur.   Blok tabanı
   (`lea [0x55e5c0]` vb.) üzerinden alan yazımı da yoktur; .data ham
   alanında KO adres aralığında tablo değeri bulunamadı. CRT init
   aralığı (`0x401000-0x401ac2`) kod değil veridir; işlev tablolarındaki
