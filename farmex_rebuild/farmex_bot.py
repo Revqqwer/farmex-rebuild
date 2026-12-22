@@ -238,7 +238,7 @@ def inject_agent_via_launcher(launcher_pid, dump_path):
         mm._write(k, h, base, blob)
         log(f"launcher'a kopru+ajan yazildi (base=0x{base:x}, "
             f"toplam={len(blob)} B)")
-        ko_bridge.run_code_in_process(launcher_pid, base)
+        ko_bridge.run_code_at(launcher_pid, base)
         log("kopru calistirildi (launcher icinde; KO'yu arayacak)")
         return True
     finally:
