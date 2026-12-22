@@ -229,7 +229,10 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   (`lea [0x55e5c0]` vb.) üzerinden alan yazımı da yoktur; .data ham
   alanında KO adres aralığında tablo değeri bulunamadı. CRT init
   aralığı (`0x401000-0x401ac2`) kod değil veridir; işlev tablolarındaki
-  gövdelerde de yazıcı yoktur.
+  gövdelerde de yazıcı yoktur. Damon paket dağıtıcısı (`0x4e9394`)
+  ilk bayta göre dallanır; hook trampolini (`0x4e92ec`) mod işlevine
+  yönlendirir. Salvatore KO işlevini (`0x6bc410`) kendi kancasına
+  yamalar (`0x40a155`).
   Salvatore bekleme iş parçacığı `0x408c34` girişinden
   `CreateThread` ile başlatılır (`0x40a26a`). Salvatore LoadLibraryA çağrıları genel
   RTL yardımcılarıdır; dinamik MessageBox çözümlemesi bulunamadı.
