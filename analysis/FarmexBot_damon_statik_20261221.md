@@ -270,6 +270,13 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   sunucusuna TCP bağlantısı görülmedi; ikinci örnek muhtemelen tekil
   örnek kilidine takılıyor (ana KO çalışırken). Tam akış gözlemi için
   ana oyun kapatılmış tek örnek gerekir.
+- Orijinal akış gözlemi (21 Aralık gecesi, salt gözlem): loader
+  açıldı, KO ~12 sn sonra doğdu; Damon formları (`TfrmMain`,
+  `TfrmCoordList`, `TfrmMiningRoutes`, `TfrmReturnRoutes`,
+  `TfrmSupplyRoutes`, `TfrmDCWindow`, `TfrmNoticeNickList`,
+  `TfrmPMList`, `TfrmBlackList`, `TfrmCaptcha`) KO süreci içinde
+  ~63 sn sonra hazırdı. KO, loader'ın doğrudan çocuğu olmayan bir
+  ara sürecin altında doğdu.
 - Son canlı test (tek örnek, kapanış sonrası): resume-sonrası
   enjeksiyonda KO pencereleri oluştu, NullParam diyalogu kapatıldıktan
   sonra pencereler kayboldu ve lisans bağlantısı oluşmadı; Salvatore
