@@ -178,7 +178,8 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER):
     if not ready:
         log("uyari: buton etkinlesmedi; yine de tiklamayi deneyecegiz")
 
-    # 3) tikla ve KO'yu bekle
+    # 3) tikla ve KO'yu bekle (known bir kez hesaplanir)
+    known_ko = {pid for pid, _n, _t, _p in ko_list()}
     code = ko_bridge.build_click_shellcode(btn, api)
     log(f"'start' butonu icin shellcode calistiriliyor ({len(code)} bayt)")
     ko_pid = None
@@ -200,7 +201,7 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER):
                     log(f"shellcode hatasi: {type(e).__name__}: {e} "
                         f"(launcher kapandi mi?)")
             last_click = time.time()
-        ko_pid = wait_for_ko(1.0)
+        ko_pid = wait_for_ko(1.0, known=known_ko)
         if ko_pid:
             break
     return proc, ko_pid
@@ -224,14 +225,18 @@ def launcher_status_text():
     return texts[0] if texts else ""
 
 
-def wait_for_ko(timeout=120.0, poll=0.05):
-    """Yeni KnightOnLine.exe olusmasini bekler."""
-    import subprocess as sp
-    seen = {pid for pid, _name, _t, _p in ko_list()}
+def wait_for_ko(timeout=120.0, poll=0.05, known=None):
+    """Yeni KnightOnLine.exe olusmasini bekler.
+
+    known: daha once gorulmus pid'ler (bir kez hesaplanir; aksi halde
+    her cagri "mevcut" KO'lari yeni sayar ve hic bulmaz).
+    """
+    if known is None:
+        known = {pid for pid, _n, _t, _p in ko_list()}
     deadline = time.time() + timeout
     while time.time() < deadline:
         for pid, name, _threads, _ppid in ko_list():
-            if name.lower() == "knightonline.exe" and pid not in seen:
+            if name.lower() == "knightonline.exe" and pid not in known:
                 log(f"KO olustu pid={pid}")
                 return pid
         time.sleep(poll)
