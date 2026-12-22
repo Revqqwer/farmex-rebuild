@@ -280,7 +280,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   sonuç `[0x55e500]` içinde saklanır); devamında 6 baytlık MAC küçük
   bir yapıya yazılır (`0x475144`); yapı arabelleği `[0x55e508]`
   yığınından ayrılır ve geri yazımı yoktur. Profil RVA sabitleri
-  Damon ikilisinde yoktur; kök çalışma zamanında türetilir.   CRT aralıkları çoğunlukla
+  Damon ikilisinde yoktur; kök çalışma zamanında türetilir.
+  Başlatma iş parçacığı geri çağrıları ve `GetForegroundWindow`
+  çözümlemesi dışında kök yazıcısı içermez.   CRT aralıkları çoğunlukla
   IAT atlama tablolarıdır; Damon birim başlatması (`0x473e89`)
   dize globallerini sabitlerden atar. CRT tablosundaki uygulama
   işlevlerinde de global yazıcısı yoktur.
