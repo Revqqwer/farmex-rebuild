@@ -23,6 +23,15 @@ class SalvatoreFlowTests(unittest.TestCase):
         self.assertFalse(sf.should_dismiss(
             "#32770", "Knight Online", ["Please execute Knight Online via the Launcher!-(NullParam)"]))
 
+    def test_next_actions_only_salvatore(self):
+        windows = [
+            ("#32770", "Knight Online",
+             ["Tamam", "Please execute Knight Online via the Launcher!-(NullParam)"]),
+            ("#32770", r"C:\X\FarmexBot\Loader.exe", ["Tamam"]),
+            ("Knight OnLine Client", "Knight OnLine Client", []),
+        ]
+        self.assertEqual(sf.next_actions(windows), [1])
+
     def test_settings_copy_created_and_removed(self):
         with tempfile.TemporaryDirectory() as td:
             src_dir = pathlib.Path(td) / "src"

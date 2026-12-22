@@ -242,7 +242,11 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
 - Sürüm yardımcısı `0x45ed64`: exe dosya sürümünü `a.b.c.d` dizgesi
   olarak döndürür; çağrı noktaları (`0x473a07`/`0x473a2d`) iki dosyanın
   sürümlerini karşılaştırıp dal seçer. Dalların devamı dize işleme
-  yapar; bu bölgede kök global referansı yoktur.
+  yapar; bu bölgede kök global referansı yoktur. Karşılaştırılan iki
+  yol global dizelerden kurulur; sonek `\FarmexUS_ST_Loader.exe`
+  sabitidir. Damon ana girişi (`0x4a1b90`) sürüm karşılaştırması
+  başarısızsa `Please restart the game!` iletisi gösterir; ayar
+  anahtarları arasında `SETTINGS/LOADERPATH` da vardır.
 - Salvatore diyalog yolu ikilide ASCII/UTF-16 olarak yoktur; Salvatore
   yol türetmeyi `GetModuleFileNameA(NULL)` ve komut satırı üzerinden
   yapar (`0x4099e4`, `0x40d7df` çevresi). Tam kurulum çözümlenmedi.

@@ -29,6 +29,15 @@ def should_dismiss(window_class, title, child_texts):
     return classify_dialog(window_class, title, child_texts) == "salvatore"
 
 
+def next_actions(windows):
+    """Pencere listesinde kapatilacak Salvatore diyaloglarinin indislerini doner.
+
+    windows: (window_class, title, child_texts) uclulerinin listesi.
+    """
+    return [i for i, (cls, title, texts) in enumerate(windows)
+            if should_dismiss(cls, title, texts)]
+
+
 @contextlib.contextmanager
 def settings_ini_copy(source_path, target_dir):
     """Settings.ini'yi hedef dizine gecici kopyalar; bitince siler.
