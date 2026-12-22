@@ -252,7 +252,8 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   denetimi kendi `Knight OnLine Client` penceresini arar. Salvatore
   pencere bekleme işlevine dışarıdan işaretçi başvurusu yoktur.
   Mod-2 dalı MAC adresi toplar (`Iphlpapi.dll!GetAdaptersInfo`,
-  sonuç `[0x55e500]` içinde saklanır).
+  sonuç `[0x55e500]` içinde saklanır); devamında 6 baytlık MAC küçük
+  bir yapıya yazılır (`0x475144`).
   Başlatma iş parçacığı dalları ayar bayraklarını okur
   (`MAC/ENABLED` anahtarı dahil); yardımcıların bir kısmı modül ve
   API dinamik yüklemesi yapar.
