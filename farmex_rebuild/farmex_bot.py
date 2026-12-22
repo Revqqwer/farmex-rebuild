@@ -1,0 +1,308 @@
+# Farmex yeniden yapim botu (uclari ucuza baglanmis akis).
+#
+# Akis:
+#  1. Resmi Launcher.exe'yi BASLATIR (bizim cocugumuz).
+#  2. Launcher'in icine kucuk bir shellcode enjekte eder:
+#       EnableWindow(start_btn, TRUE) + SendMessageW(start_btn, BM_CLICK)
+#     -> launcher oyunu dogru biletle baslatir, KO onun cocugu olur.
+#  3. Biz KO'nun BUYUKBABASI oluruz; XIGNCODE korumasi ata zincirindeki
+#     sureclere yazma izni verir (22 Aralık olcumu) -> KO'ya tam erisim.
+#  4. Lisans oturumu kendi surecimizde acilir (damon_session):
+#       tip-1 giris -> tip-2 heartbeat -> tip-120 profil haritasi.
+#  5. Profil haritasindaki kok/offset degerleriyle KO bellegi okunur.
+#
+# Kullanim:  python3 farmex_bot.py [--settings PATH] [--once]
+import argparse
+import ctypes
+import os
+import struct
+import sys
+import time
+from ctypes import wintypes
+
+import damon_session
+import damon_profile
+import farmex_auth_client
+import ko_bridge
+import manual_map as mm
+
+LAUNCHER = r"C:\NTTGame\KnightOnlineEn\Launcher.exe"
+GAME_DIR = r"C:\NTTGame\KnightOnlineEn"
+DEFAULT_SETTINGS = r"C:\Users\hakan\Downloads\FarmexBot\Settings.ini"
+
+u = ctypes.WinDLL("user32", use_last_error=True)
+CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, ctypes.c_void_p)
+u.IsWindowEnabled.argtypes = [wintypes.HWND]
+u.IsWindowEnabled.restype = wintypes.BOOL
+
+
+def log(msg):
+    print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def elevate():
+    if ctypes.windll.shell32.IsUserAnAdmin():
+        return False
+    params = " ".join(f'"{a}"' for a in [os.path.abspath(__file__)] + sys.argv[1:])
+    rc = ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable,
+                                             params, None, 1)
+    return rc > 32
+
+
+def read_bot_credentials(path=DEFAULT_SETTINGS):
+    """Settings.ini icinden [BOT] ID/PW okur (ekrana yazdirmaz)."""
+    import configparser
+    raw = open(path, "rb").read()
+    text = None
+    for enc in ("utf-8", "cp1254", "latin-1"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    cp = configparser.ConfigParser()
+    cp.optionxform = str
+    cp.read_string(text)
+    for section in ("BOT", "bot", "Settings", "SETTINGS"):
+        if cp.has_section(section):
+            for id_key in ("ID", "Id", "id"):
+                for pw_key in ("PW", "Pw", "pw", "PASS", "PASSWORD"):
+                    if cp.has_option(section, id_key) and \
+                            cp.has_option(section, pw_key):
+                        return cp.get(section, id_key), cp.get(section, pw_key)
+    raise RuntimeError(f"Settings.ini icinde [BOT] ID/PW bulunamadi: {path}")
+
+
+def find_launcher_dialog():
+    """'start' butonu iceren launcher penceresini bulur."""
+    found = []
+
+    def cb(hwnd, _l):
+        pid = wintypes.DWORD(0)
+        u.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+        cls = ctypes.create_unicode_buffer(256)
+        u.GetClassNameW(hwnd, cls, 256)
+        title = ctypes.create_unicode_buffer(512)
+        u.GetWindowTextW(hwnd, title, 512)
+        btn = None
+
+        def ccb(ch, _l2):
+            t = ctypes.create_unicode_buffer(128)
+            u.GetWindowTextW(ch, t, 128)
+            c = ctypes.create_unicode_buffer(64)
+            u.GetClassNameW(ch, c, 64)
+            if c.value == "Button" and t.value.strip().lower() == "start":
+                nonlocal btn
+                btn = ch
+            return True
+
+        u.EnumChildWindows(hwnd, CB(ccb), None)
+        if btn is not None:
+            found.append((pid.value, hwnd, title.value, btn))
+        return True
+
+    u.EnumWindows(CB(cb), None)
+    return found
+
+
+def user32_base_32():
+    """32-bit user32 tabanini referans WOW64 surecten alir."""
+    import subprocess as sp
+    ref = sp.Popen([r"C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe",
+                    "-NoProfile", "-Command", "Start-Sleep -Seconds 20"],
+                   stdout=sp.DEVNULL, stderr=sp.DEVNULL)
+    time.sleep(1.5)
+    try:
+        return mm.remote_module_base(mm._kernel(), ref.pid, "user32.dll")
+    except Exception:
+        return None
+    finally:
+        ref.terminate()
+
+
+def launch_game(timeout=120.0):
+    """Launcher'i baslatir, 'start' butonunu tiklatir, KO'yu bekler.
+
+    Doner: (launcher_proc, ko_pid)
+    """
+    import subprocess as sp
+    log(f"resmi launcher baslatiliyor: {LAUNCHER}")
+    proc = sp.Popen([LAUNCHER], cwd=GAME_DIR)
+    time.sleep(1.5)
+
+    u32 = user32_base_32()
+    if u32 is None:
+        raise RuntimeError("32-bit user32 tabani bulunamadi")
+    api = ko_bridge.user32_api_addresses(u32)
+
+    deadline = time.time() + 30
+    while time.time() < deadline:
+        for pid, hwnd, title, btn in find_launcher_dialog():
+            log(f"launcher penceresi bulundu (pid={pid}) baslik={title!r}")
+            code = ko_bridge.build_click_shellcode(btn, api)
+            log(f"'start' butonu icin shellcode enjekte ediliyor ({len(code)} bayt)")
+            ko_bridge.run_code_in_process(pid, code)
+            log("shellcode calistirildi; KO bekleniyor...")
+            ko_pid = wait_for_ko(timeout)
+            return proc, ko_pid
+        time.sleep(0.3)
+    raise RuntimeError("launcher 'start' butonu bulunamadi")
+
+
+def wait_for_ko(timeout=120.0, poll=0.05):
+    """Yeni KnightOnLine.exe olusmasini bekler."""
+    import subprocess as sp
+    seen = {pid for pid, _name, _t, _p in ko_list()}
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        for pid, name, _threads, _ppid in ko_list():
+            if name.lower() == "knightonline.exe" and pid not in seen:
+                log(f"KO olustu pid={pid}")
+                return pid
+        time.sleep(poll)
+    return None
+
+
+class _PE(ctypes.Structure):
+    _fields_ = [("dwSize", wintypes.DWORD), ("cntUsage", wintypes.DWORD),
+                ("th32ProcessID", wintypes.DWORD),
+                ("th32DefaultHeapID", ctypes.c_size_t),
+                ("th32ModuleID", wintypes.DWORD), ("cntThreads", wintypes.DWORD),
+                ("th32ParentProcessID", wintypes.DWORD),
+                ("pcPriClassBase", wintypes.LONG), ("dwFlags", wintypes.DWORD),
+                ("szExeFile", wintypes.WCHAR * 260)]
+
+
+def ko_list():
+    k = mm._kernel()
+    k.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+    snap = k.CreateToolhelp32Snapshot(2, 0)
+    out = []
+    if not snap or snap == ctypes.c_void_p(-1).value:
+        return out
+    try:
+        e = _PE()
+        e.dwSize = ctypes.sizeof(e)
+        ok = k.Process32FirstW(snap, ctypes.byref(e))
+        while ok:
+            out.append((e.th32ProcessID, e.szExeFile, e.cntThreads,
+                        e.th32ParentProcessID))
+            ok = k.Process32NextW(snap, ctypes.byref(e))
+    finally:
+        k.CloseHandle(snap)
+    return out
+
+
+def read_ko_u32(handle, addr):
+    k = mm._kernel()
+    buf = (ctypes.c_ubyte * 4)()
+    n = ctypes.c_size_t(0)
+    if not k.ReadProcessMemory(handle, ctypes.c_void_p(addr), buf, 4,
+                               ctypes.byref(n)) or n.value != 4:
+        return None
+    return struct.unpack("<I", bytes(buf))[0]
+
+
+CODE_PREFIXES = (b"\x55\x8b\xec", b"\x8b\xff\x55", b"\x83\xec", b"\x56\x57",
+                 b"\x53\x56", b"\x51\x52", b"\x8b\x45", b"\x89\x4c", b"\x6a")
+
+
+def classify_ko_address(handle, addr):
+    """KO'daki bir adresi kod/veri olarak ayirt eder.
+
+    Doner: ('kod'|'veri'|'bilinmiyor', deger)
+    """
+    k = mm._kernel()
+    buf = (ctypes.c_ubyte * 8)()
+    n = ctypes.c_size_t(0)
+    if not k.ReadProcessMemory(handle, ctypes.c_void_p(addr), buf, 8,
+                               ctypes.byref(n)) or n.value < 4:
+        return "bilinmiyor", None
+    raw = bytes(buf[:n.value])
+    val = read_ko_u32(handle, addr)
+    if raw[:2] in CODE_PREFIXES or raw[0] in (0x55, 0x53, 0x56, 0x57, 0x83,
+                                             0x8B, 0x89, 0x6A, 0xE9, 0xEB):
+        return "kod", val
+    return "veri", val
+
+
+def scan_profile_fields(handle, filled):
+    """Profil adreslerini okur; HP/MP adayi olabilecek degerleri listeler.
+
+    Veri adreslerinde bir seviye daha dolasilir (isaretci -> deger).
+    """
+    out = []
+    for off, addr in sorted(filled.items()):
+        if not addr or not (0x00400000 <= addr < 0x02000000):
+            continue
+        kind, val = classify_ko_address(handle, addr)
+        entry = {"field": off, "addr": addr, "kind": kind, "value": val}
+        if kind == "veri" and val and 0x00400000 <= val < 0x02000000:
+            inner = read_ko_u32(handle, val)
+            entry["inner"] = inner
+        out.append(entry)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--settings", default=DEFAULT_SETTINGS)
+    ap.add_argument("--once", action="store_true",
+                    help="tek okuma yap ve cik")
+    args = ap.parse_args()
+
+    if elevate():
+        raise SystemExit(0)
+
+    user_id, password = read_bot_credentials(args.settings)
+    log("kimlik bilgileri okundu (gosterilmiyor)")
+
+    # 1) lisans oturumu + tip-120 profil
+    log("lisans oturumu aciliyor (tip-1)...")
+    session, status, payload = damon_session.establish_session(
+        user_id, password, mode_byte=1, flag_byte=1)
+    if session is None:
+        log(f"lisans oturumu BASARISIZ durum={status}")
+        return 1
+    log(f"lisans oturumu kuruldu (durum={status}), profil yuku "
+        f"{len(payload)} bayt")
+
+    entries = damon_profile.parse_profile_payload(payload)
+    filled = damon_profile.apply_profile(entries, 1)
+    addrs = {o: v for o, v in filled.items()
+             if v and 0x00400000 <= v < 0x02000000}
+    log(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
+
+    # 2) oyunu baslat
+    proc, ko_pid = launch_game()
+    if not ko_pid:
+        log("KO olusmadi")
+        return 2
+
+    # 3) KO'ya erisim (biz buyukbaba oluyoruz)
+    k = mm._kernel()
+    h = k.OpenProcess(0x1FFFFF, False, ko_pid)
+    if not h:
+        log(f"KO acilamadi (buyukbaba erisimi yok) err={ctypes.get_last_error()}")
+        return 3
+    log(f"KO acildi pid={ko_pid} (buyukbaba erisimi)")
+
+    try:
+        rows = scan_profile_fields(h, addrs)
+        log(f"profil adresleri okundu ({len(rows)} alan)")
+        log("--- HP/MP adayi olabilecek degerler (1..100000) ---")
+        for r in rows:
+            for val, tag in ((r.get("value"), "dogrudan"),
+                             (r.get("inner"), "dolali")):
+                if val and 1 <= val <= 100000:
+                    log(f"   alan +{r['field']:#06x} @ {r['addr']:#x} "
+                        f"({r['kind']}) -> {tag}={val}")
+        while not args.once:
+            time.sleep(1.0)
+    finally:
+        k.CloseHandle(h)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

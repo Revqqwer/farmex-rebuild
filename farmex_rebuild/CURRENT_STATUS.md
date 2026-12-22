@@ -1,6 +1,35 @@
 # Güncel durum — 22 Aralık 2026
 
-**MİMARİ DOĞRULANDI.** Canlı ölçümlerle tam zincir kuruldu:
+**ÖNEMLİ: bu oturumun tüm bulguları `analysis/FarmexBot_devir_20261222.md`
+devir belgesinde toplandı (mimari, protokol, statik bulgular, ölçüm
+sonuçları, kalan işler, araç listesi, sık yapılan hatalar). Bilgisayar
+yeniden başlatılacaksa önce o belgeyi oku.**
+
+MİMARİ DOĞRULANDI. Canlı ölçümlerle tam zincir kuruldu:
+1. **Resmi launcher'ın gizli "start" butonu** bulundu: launcher
+   `#32770` / `" AUTO UPGRADE"` penceresi açıyor; `start` düğmesi
+   sürüm kontrolü tamamlanmadığı için **devre dışı** kalıyor (tek
+   başına oyunu başlatmıyor). Launcher **dışarıdan yazılabilir**;
+   içine 47 baytlık shellcode enjekte edip
+   `EnableWindow(btn,TRUE)+SendMessageW(btn,BM_CLICK)` çağrıları
+   yapılınca **KO doğdu** (ölçüldü).
+2. **Koruma kuralı ölçüldü**: XIGNCODE koruması hedefin **ata
+   zincirindeki** süreçlere bellek yazmaya izin veriyor. Yabancı
+   süreç → ACCESS_DENIED; KO'nun atası → ✅; KO'nun **büyükbabası**
+   → ✅. Orijinal bot da KO'nun büyükbabası (Loader → Launcher →
+   xldr → KO) — bu yüzden çalışıyor.
+3. **Profil sunucudan gelen KO adreslerini içerir** (0x00400000 –
+   0x01200000) → offset'leri elle çözmeye gerek yok; mod 1'de 211
+   anahtardan 111'i canlı profille eşleşti.
+4. `farmex_bot.py` uçtan uca bot iskeleti hazır: kimlik (Settings.ini)
+   → lisans oturumu (durum 12, 4463 B profil) → launcher + tıklama →
+   KO bekleme → KO belleği okuma. Son koşuda tıklama yapıldı ama KO
+   doğmadı (buton etkinleşmesi beklenmeli).
+
+Repo'ya eklenenler: `ko_bridge.py`, `x86_asm.py`, `ko_launch.py`,
+`farmex_bot.py`, `damon_profile.py`/`damon_profile_keys.py`,
+`tools/` altında 21 ölçüm/deney betiği (Temp'ten kopyalandı).
+5100+ test geçiyor.
 1. **Resmi launcher'ın gizli "start" butonu** bulundu: launcher
    `#32770` / `" AUTO UPGRADE"` penceresi açıyor; `start` düğmesi
    sürüm kontrolü tamamlanmadığı için **devre dışı** kalıyor (tek
