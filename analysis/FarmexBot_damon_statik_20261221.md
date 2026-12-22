@@ -224,7 +224,8 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   okumadır (yazma VCL içindedir). Salvatore'un dinamik yüklemeleri
   BCrypt içindir; MessageBox çözümü bulunamadı. Damon sınıf adı
   dizgesine işaretçi yoktur. `TfrmMain` yayın tablosundaki
-  `FormShow` girdisi küçük bir saplama işlevine işaret eder.   Blok tabanı
+  `FormShow` girdisi küçük bir saplama işlevine işaret eder;
+  `FormCreate` girdileri özellik erişimcileridir.   Blok tabanı
   (`lea [0x55e5c0]` vb.) üzerinden alan yazımı da yoktur; .data ham
   alanında KO adres aralığında tablo değeri bulunamadı. CRT init
   aralığı (`0x401000-0x401ac2`) kod değil veridir; işlev tablolarındaki
