@@ -399,3 +399,83 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
 - Bağlam/işlev globallerinin (`0x55e5ec`/`0x55e5f8`) atama zinciri
   (yukarıdaki negatif arama sonuçlarıyla daraltıldı).
 - Tip `1` giriş düz metnindeki dize alanlarının tam anlambilimi.
+
+## 10. Global yazıcıları ve profil zinciri — 22 Aralık 2026 (ÇÖZÜLDÜ)
+
+Önceki negatif sonuçların nedeni bulundu: kök/bağlam/işlev
+globalleri **ayrı ayrı yazılmıyor**; `0x55e5a4` tabanlı tek bir
+profil yapısının alanlarıdır ve yazıcılar, yapının adresini argüman
+alan doldurucu işlevlerdir. Tüm doğrudan/hesaplanmış store, `lea`,
+anlık adres ve RVA sabiti aramalarının boş çıkması bu yüzden
+tutarlıdır (bu turda bayt taramasıyla yeniden doğrulandı: kök VA'sı
+Damon dosyasında yalnızca 232 `push [addr]` + 8 `mov reg,[addr]`
+olarak geçer).
+
+### 10.1 Doldurucular ve yapı
+
+- Yapı tabanı: `0x55e5a4` (BSS). Alanlar (tabana göre):
+  `+0x40` kök (`0x55e5e4`), `+0x44` (`0x55e5e8`, 120 okuma),
+  `+0x48` bağlam (`0x55e5ec`), `+0x54` işlev (`0x55e5f8`),
+  `+0x1AC` (`0x55e750`), `+0x1B0` (`0x55e754`) vb.
+  `+0x00..0x3F` aralığı ayar baytları/dizgeleridir (`SAVECPU`,
+  `MULTICLIENT`, `ONLYGAME`, mod baytı, ini yolu dizgeleri).
+- Mod 1 doldurucu `0x504744` (211 alan), mod 2 doldurucu
+  `0x4ea91c` (197 alan). İkisi de `[ebp+8]` yapı işaretçisini alır;
+  her alan `mov [reg+ofset], eax` ile yazılır. Değerler
+  `0x4cf2e8(anahtar)` getter'ından (0x57d054 profil haritasında
+  arama; eksik anahtarda 0) gelir. Mod 1'de `+0x118` alanı açıkça
+  sıfırlanır (`0x504b42`).
+- Anahtar tabloları: mod 1'de `0x55c094`, mod 2'de `0x555374`
+  başlangıçlı 17 baytlık kayıtlar (16 hex karakter + NUL).
+  Anahtarların tamamı çıkarıldı: `farmex_rebuild/damon_profile_keys.py`
+  (211 + 197 kayıt, alan ofseti ↔ anahtar).
+
+### 10.2 Tip-120 profil yükü biçimi (heartbeat 4463B)
+
+Alıcı `0x5016a0`, tip `0x78` dalında yükü global harita nesnesine
+(`0x57d054`) ekler (`0x4cd9e4`) ve moda göre doldurucuyu çağırır.
+Ayrıştırıcı `0x4cd9e4` zinciri kesindir:
+
+```
+[u16le kayıtSayısı]  ( n x [u8 anahtarUzunlugu][anahtar][u32le değer] )
+```
+
+Düğüm değeri `+0x28` ofsetinde u32 olarak saklanır. ~4463 baytlık
+canlı yük ≈ 212 kayıt × (1+16+4) bayt + 2 bayt sayaç ile uyumludur;
+eski rapordaki "u16 değer" okuması düzeltilir (değer u32le'dir).
+Uygulama: `farmex_rebuild/damon_profile.py`
+(`parse_profile_payload` / `apply_profile`).
+
+### 10.3 Mod baytı anlambilimi
+
+- Bayt `[0x55e5ae]` (tip-1 düz metninin ilk baytı; yazıcı
+  `0x49ffeb`, kaynak `0x4a237c(&0x55e5a4)`).
+- `0x4a237c`: exe yolu/dizini dizgesinde `steam_api.dll`
+  varlığını denetler; varsa **2 (Steam)**, yoksa **1**.
+  Seçim sabiti `[0x55e5b0]`: mod 2 → `0x10097f`, mod 1 → `0x1009d4`
+  (mutlak okuması dosyada yok; yapı `+0xC` üzerinden okunuyor olmalı).
+- Canlı doğrulanan değerimiz mod = 1'dir.
+
+### 10.4 Açık kalan alt sorular
+
+- Tip-1 ikinci baytı `[0x562d1c]` ve ID/PW dizge globalleri
+  `[0x562d14]`/`[0x562d18]` Damon ikilisinde **hiçbir yazıcıyla**
+  bulunamadı (mutlak store/`lea`/anlık adres yok; yalnızca
+  okumalar ve temizleme). Salvatore'daki karşılığı desenle aynı:
+  Salvatore pid/handle globalleri `[0x417844]`/`[0x417840]` da
+  Salvatore.bin içinde hiç yazılmıyor (yalnız okuma). Bu, Stephan'ın
+  (Salvatore için) ve Salvatore'un (Damon için) eşleme sonrası
+  **dışarıdan yama** yaptığını gösterir; canlıda çalışan
+  parametreler (byte2 = 1, ID/PW alanları) `damon_session.py`
+  içindedir.
+- Salvatore Loader.exe başlıklı diyaloğu: Salvatore, VCL tabanlı
+  özel bir `TForm` (StaticText + Button içe aktarımları var;
+  `ShowMessage`/`MessageBox` içe aktarımı yok) gösterir. Başlık
+  yolu `Application.GetExeName` tabanlı yardımcıdan (`0x409878`
+  çevresi, `"\FBTemp"` eki) türetilir. Bağlam (pid/handle)
+  yokluğunda hata yolu olduğu çıkarımı güçlüdür; gösterim sitesi
+  statik olarak tam izole edilemedi.
+- Güncel KO profili: değerler sunucudan tip-120 ile geldiği için
+  KO ikilisinden offset türetimi gerekmez; anahtar tabloları
+  çıkarıldı. Canlıda kök/alan değerlerinin güncel KO belleğiyle
+  doğrulanması kaldı.

@@ -20,19 +20,23 @@ davranış modelleri büyük ölçüde hazırdır.
 | Damon lisans akışı (tip 1 giriş, tip 2/6/0x10 mühür, `0xc9` yanıt) | Statik çözümlendi; tip-1 canlıda mühürlü yanıt alındı ancak alan doğrulaması (tip 105/106) henüz geçilemedi | Damon statik raporu §7; `damon_session.py` |
 | Manual-map enjektör + uzak çağrı | Çalışıyor (dummy + askıdaki KO'ya Salvatore ve Damon eşlemesi; süreçler ayakta kaldı) | `manual_map.py`; dummy ExitProcess ve sistem DLL testleri |
 | KO süreç koruması | Harici VM işlemleri reddediliyor (yöneticiyle bile); enjeksiyon askıda başlatılan sürece yapılmalı; resume sonrası harici okuma da kapalı | Canlı prob: VAEx/NtAlloc tümü erişim reddi; askıda eşleme başarılı |
-| Kök/bağlam/işlev globallerinin yazıcıları | Açık (negatif aramalar daralttı) | Damon statik raporu §6 |
-| Güncel KO istemci profili (hash→offset) | Kayıtlı değil | `FarmexBot_canli_baglanti_durumu.md` (kimlik `ecc420d7…`) |
+| Kök/bağlam/işlev globallerinin yazıcıları | Çözüldü (22 Ara): profil yapısı `0x55e5a4`, doldurucular `0x504744`/`0x4ea91c` | Damon statik raporu §10; `damon_profile.py` |
+| Güncel KO istemci profili (hash→offset) | Sunucudan tip-120 ile teslim; anahtar tabloları çıkarıldı, canlı bellek doğrulaması kaldı | Damon statik raporu §10.2–10.3 |
 | Canlı oyun verisi/eylem | Doğrulanmadı | Aynı rapor (salt-okuma/HP-MP/eylem kabul kanıtları yok) |
 | Özellik modelleri (çevrimdışı) | Geniş kapsamda hazır | 5066 Python testi; GUI 1037 kontrol/11 form/18 sekme |
 | GUI lisans girişi | Bağlandı | `connection_ui.py` (offline testli) |
 
-Yaklaşık mesafe (kanıt ağırlıklı tahmin, 21 Aralık gecesi güncellemesi):
-- **Bağlantı protokolü bilgisi: ~%92** (tip-1 oturumu ve heartbeat
-  canlı doğrulandı; heartbeat yük içeriği ve tip-1 bayt alanlarının
-  tam anlambilimi dışında zincir çözümlendi).
-- **Canlı bağlantı uygulaması: ~%60** (lisans tipleri 1 ve 7–10,
-  enjektör ve uzak çağrı canlı çalışıyor; oyun içi zincir canlıda
-  henüz doğrulanmadı).
+Yaklaşık mesafe (kanıt ağırlıklı tahmin, 22 Aralık güncellemesi):
+- **Bağlantı protokolü bilgisi: ~%97** (tip-1/heartbeat canlı
+  doğrulandı; tip-120 profil biçimi, anahtar tabloları, mod
+  anlambilimi ve global yazıcıları çözüldü. Kalan: tip-1 ikinci
+  baytının ve ID/PW globallerinin yazıcısı — dış yama çıkarımı var,
+  canlı parametreler çalışıyor).
+- **Canlı bağlantı uygulaması: ~%65** (lisans tipleri 1 ve 7–10,
+  enjektör ve uzak çağrı canlı çalışıyor; profil ayrıştırma/
+  doldurma kodu eklendi. Oyun içi zincir canlıda henüz
+  doğrulanmadı; güncel KO profil değerlerinin canlı bellekle
+  karşılaştırması ve Salvatore tam akışı kaldı).
 - **Genel bot yeniden yapımı: ~%40** (özellikler çevrimdışı modellenmiş,
   canlı sağlayıcıya bağlı değil).
 

@@ -1,4 +1,20 @@
-# Güncel durum — 20 Aralık 2026
+# Güncel durum — 22 Aralık 2026
+
+Son statik aşama (22 Ara): Damon kök/bağlam/işlev globallerinin
+yazıcıları bulundu. Globaller `0x55e5a4` tabanlı profil yapısının
+alanlarıdır (`+0x40` kök, `+0x48` bağlam, `+0x54` işlev); yazıcılar
+tip-120 profil haritasını dolduran `0x504744` (mod 1, 211 alan) ve
+`0x4ea91c` (mod 2, 197 alan) işlevleridir. Tip-120 yük biçimi
+kesinleşti: `[u16le sayı]` + n×`[u8 uzunluk][anahtar][u32le değer]`
+(ayrıştırıcı `0x4cd9e4`); anahtar tabloları
+`damon_profile_keys.py`ye, ayrıştırıcı/doldurma
+`damon_profile.py`ye işlendi (9 yeni test). Mod baytı: `1` =
+Steam dışı, `2` = Steam (`steam_api.dll` denetimi `0x4a237c`).
+Tip-1 ikinci baytı ve ID/PW globallerinin yazıcıları Damon'da
+yoktur (dış yama çıkarımı; Salvatore pid/handle globallerinde aynı
+desen). Salvatore diyaloğu VCL özel formudur; başlık yolu
+`GetExeName` yardımcı zincirinden türetilir. Ayrıntı
+`analysis/FarmexBot_damon_statik_20261221.md` §10'dadır.
 
 Son canlı aşama: `damon_session.py` (tip-1 + mühür/aç) ve
 `manual_map.py` (enjektör + uzak çağrı) eklendi. Enjektör dummy WOW64
