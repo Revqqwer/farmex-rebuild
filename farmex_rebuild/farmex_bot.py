@@ -136,10 +136,12 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER):
     proc = sp.Popen([launcher_path], cwd=GAME_DIR)
     time.sleep(1.0)
 
-    u32 = user32_base_32()
-    if u32 is None:
-        raise RuntimeError("32-bit user32 tabani bulunamadi")
-    api = ko_bridge.user32_api_addresses(u32)
+    bases = ko_bridge.module_bases_32(
+        ["kernel32.dll", "kernelbase.dll", "user32.dll", "win32u.dll"])
+    if not bases:
+        raise RuntimeError("32-bit modul tabanlari bulunamadi")
+    log(f"32-bit modul tabanlari: {bases}")
+    api = ko_bridge.user32_api_addresses(bases)
 
     # 1) pencerayi ve butonu bul
     target = None
@@ -228,9 +230,11 @@ def inject_agent_via_launcher(launcher_pid, dump_path):
     YARATICISI) koruma launcher'in KO'ya yazmasina izin verir.
     """
     k = mm._kernel()
-    k32 = user32_base_32()
-    k32_api = ko_bridge.kernel32_api_addresses(0x75910000)
-    agent, _path_off = ko_bridge.build_dump_agent(0x400000, 0x1327000,
+    bases = ko_bridge.module_bases_32(
+        ["kernel32.dll", "kernelbase.dll", "user32.dll", "win32u.dll"])
+    log(f"32-bit modul tabanlari: {bases}")
+    k32_api = ko_bridge.kernel32_api_addresses(bases)
+    agent, _path_off = ko_bridge.build_dump_agent(0, 0x20000,
                                                  dump_path, k32_api)
     blob = ko_bridge.build_bridge_blob(k32_api, agent)
     h = k.OpenProcess(0x1FFFFF, False, launcher_pid)

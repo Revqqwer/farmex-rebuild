@@ -158,7 +158,7 @@ class Asm:
         # iki gecislilik: konum bilinmiyor, ileride yamalanir
         pos = len(self.buf)
         self.buf += b"\xE8\x00\x00\x00\x00"
-        self.fixups.append((pos, target_label))
+        self.fixups.append((pos, target_label, 1, 5))
         return self
 
     def call_reg(self, reg):
@@ -178,19 +178,22 @@ class Asm:
     def jmp_rel(self, target_label):
         pos = len(self.buf)
         self.buf += b"\xE9\x00\x00\x00\x00"
-        self.fixups.append((pos, target_label))
+        self.fixups.append((pos, target_label, 1, 5))
         return self
 
     def jcc_rel(self, cond, target_label):
-        # cond: 'z','nz','a','b','ae','be','ne','e'
-        codes = {"o": 0x70, "no": 0x71, "b": 0x72, "ae": 0x73, "e": 0x74,
-                 "ne": 0x75, "be": 0x76, "a": 0x77, "s": 0x78, "ns": 0x79,
-                 "p": 0x7A, "np": 0x7B, "l": 0x7C, "ge": 0x7D, "le": 0x7E,
-                 "g": 0x7F, "z": 0x84, "nz": 0x85}
+        # 32-bit ofsetli kosul atlamasi: 0F 8x rel32
+        # (0x85 tek baytlik rel8 JNZ'dir - 32-bit ofset Icin 0F 85 gerekir)
+        codes = {"o": 0x80, "no": 0x81, "b": 0x82, "ae": 0x83, "e": 0x84,
+                 "ne": 0x85, "be": 0x86, "a": 0x87, "s": 0x88, "ns": 0x89,
+                 "p": 0x8A, "np": 0x8B, "l": 0x8C, "ge": 0x8D, "le": 0x8E,
+                 "g": 0x8F, "z": 0x84, "nz": 0x85}
         pos = len(self.buf)
+        self.buf.append(0x0F)
         self.buf.append(codes[cond])
         self.buf += b"\x00\x00\x00\x00"
-        self.fixups.append((pos, target_label))
+        # rel32 alani: pos+2 (0F 8x + rel32)
+        self.fixups.append((pos, target_label, 2, 6))
         return self
 
     def cmp_mem_imm(self, disp, val):
@@ -278,8 +281,10 @@ class Asm:
         return self
 
     def link(self):
-        for pos, lbl in self.fixups:
+        # fixups: (pos, label, rel_off, next_len)
+        # next_len = atlamadan sonraki komutun ofseti (opcode uzunlugu + rel alani)
+        for pos, lbl, off, next_len in self.fixups:
             target = self.labels[lbl]
-            rel = target - (pos + 5)
-            self.buf[pos + 1:pos + 5] = struct.pack("<i", rel)
+            rel = target - (pos + next_len)
+            self.buf[pos + off:pos + off + 4] = struct.pack("<i", rel)
         return bytes(self.buf)

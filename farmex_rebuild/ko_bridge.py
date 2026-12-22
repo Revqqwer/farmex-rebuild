@@ -22,6 +22,7 @@ kernel32'den (atas surec ile ayni oturumda ayni taban) alinir.
 import ctypes
 import os
 import struct
+import time
 from ctypes import wintypes
 
 import manual_map as mm
@@ -477,27 +478,66 @@ def resolve_export_rva(dll_name, func_name):
     return target_dll, rva
 
 
-def dll_api_addresses(dll_name, names, base):
+def dll_api_addresses(dll_name, names, bases):
     """SysWOW64 DLL'indeki API adreslerini dondurur (forwarder'lar cozulur).
 
-    base: 32-bit surecte o DLL'in taban adresi.
+    bases: {dll_adi: 32-bit surecteki taban}. Forwarder'lar farkli bir
+    DLL'e isaret edebilir (orn. kernel32!GetModuleHandleA ->
+    kernelbase!GetModuleHandleA); bu durumda hedef DLL'in tabani
+    kullanilmalidir, aksi halde adres yanlis olur.
     """
     import os
     syswow = r"C:\Windows\SysWOW64"
     out = {}
     for name in names:
-        _target, rva = resolve_export(os.path.join(syswow, dll_name), name)
+        target, rva = resolve_export(os.path.join(syswow, dll_name), name)
+        tname = os.path.basename(target).lower()
+        base = bases.get(tname)
+        if base is None:
+            base = bases.get(dll_name.lower())
+        if base is None:
+            raise BridgeError(f"modul tabani bilinmiyor: {tname}")
         out[name] = base + rva
     return out
 
 
-def user32_api_addresses(user32_base):
+def module_bases_32(module_names, ref_pid=None):
+    """32-bit sistem DLL'lerinin tabanlarini toplar (referans WOW64 surec).
+
+    Doner: {'kernel32.dll': base, 'kernelbase.dll': base, ...}
+    """
+    import subprocess as sp
+    if ref_pid is None:
+        ref = sp.Popen([r"C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe",
+                        "-NoProfile", "-Command", "Start-Sleep -Seconds 15"],
+                       stdout=sp.DEVNULL, stderr=sp.DEVNULL)
+        time.sleep(1.5)
+        ref_pid = ref.pid
+        try:
+            return _collect_bases(module_names, ref_pid)
+        finally:
+            ref.terminate()
+    return _collect_bases(module_names, ref_pid)
+
+
+def _collect_bases(module_names, pid):
+    k = mm._kernel()
+    out = {}
+    for name in module_names:
+        try:
+            out[name.lower()] = mm.remote_module_base(k, pid, name)
+        except Exception:
+            pass
+    return out
+
+
+def user32_api_addresses(bases):
     """32-bit user32'de API adresleri (EnableWindow/SendMessageW)."""
     return dll_api_addresses("user32.dll", ("EnableWindow", "SendMessageW"),
-                             user32_base)
+                             bases)
 
 
-def kernel32_api_addresses(kernel32_base):
+def kernel32_api_addresses(bases):
     """32-bit kernel32'de API adresleri (enjeksiyon + dosya + surec islemleri)."""
     return dll_api_addresses(
         "kernel32.dll",
@@ -505,7 +545,7 @@ def kernel32_api_addresses(kernel32_base):
          "CreateRemoteThread", "VirtualAlloc", "CreateFileA", "WriteFile",
          "CloseHandle", "GetModuleHandleA", "Sleep", "GetTickCount",
          "CreateToolhelp32Snapshot", "Process32First", "Process32Next"),
-        kernel32_base)
+        bases)
 
 
 def build_click_shellcode(button_hwnd, api):
@@ -558,63 +598,9 @@ def run_code_in_process(pid, code):
         k.CloseHandle(h)
 
 
-def build_bridge_shellcode(ko_pid, agent_addr, agent_size, api):
-    """Kopru: KO'yu acar, ajani KO'ya yazar ve calistirir.
-
-    Bu kod LAUNCHER'in icinde calisir; launcher KO'yu yaratan surec
-    oldugu icin XIGNCODE korumasi yazma izni verir. Disaridan (bot
-    surecinden) dogrudan yazma denemeleri reddedilir.
-    """
-    a = x86_asm.Asm()
-    # OpenProcess(KO_pid, ALL_ACCESS, 0)
-    a.push_imm(0)
-    a.push_imm(0x1FFFFF)
-    a.push_imm(ko_pid)
-    a.call_abs(api["OpenProcess"])
-    a.test_reg_reg("eax")
-    a.jcc_rel("nz", "have_handle")
-    a.xor_reg_reg("eax", "eax")
-    a.ret()
-    a.label("have_handle")
-    a.mov_reg_reg("ebx", "eax")       # hProcess (ebx: API'lar korur)
-
-    # remote = VirtualAllocEx(h, 0, agent_size, MEM_COMMIT|MEM_RESERVE, RWX)
-    a.push_imm(0x40)
-    a.push_imm(0x3000)
-    a.push_imm(agent_size)
-    a.push_imm(0)
-    a.push_reg("ebx")
-    a.call_abs(api["VirtualAllocEx"])
-    a.test_reg_reg("eax")
-    a.jcc_rel("nz", "have_remote")
-    a.xor_reg_reg("eax", "eax")
-    a.ret()
-    a.label("have_remote")
-    a.mov_reg_reg("esi", "eax")       # remote
-
-    # WriteProcessMemory(h, remote, agent_addr, agent_size, &written)
-    a.push_imm(0)                    # &written (yazma sayaci gerekmiyor)
-    a.push_imm(agent_size)
-    a.push_imm(agent_addr)
-    a.push_reg("esi")
-    a.push_reg("ebx")
-    a.call_abs(api["WriteProcessMemory"])
-
-    # CreateRemoteThread(h, NULL, 0, remote, 0, 0, NULL)
-    a.push_imm(0)
-    a.push_imm(0)
-    a.push_reg("esi")
-    a.push_imm(0)
-    a.push_imm(0)
-    a.push_reg("ebx")
-    a.call_abs(api["CreateRemoteThread"])
-
-    a.xor_reg_reg("eax", "eax")
-    a.ret()
-    return a.link()
-
-
-BRIDGE_PID_OFF = 0x300        # KO pid'inin yazildigi yuva (launcher belleginde)
+BRIDGE_PID_OFF = 0x300        # KO pid yuvasi (launcher belleginde)
+BRIDGE_AGENT_OFF = 0x800      # ajan kodu (launcher belleginde)
+BRIDGE_RESULT_OFF = 0xC00     # koprunun yazdigi sonuc yuvası (okunur)
 
 
 def build_bridge_shellcode(api, agent_size):
@@ -636,6 +622,7 @@ def build_bridge_shellcode(api, agent_size):
 
     a.label("wait_pid")
     a.mov_reg_mem_base("eax", "ebx", pid_off)
+    a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5, "eax")   # sonuc yuvasina yaz
     a.test_reg_reg("eax")
     a.jcc_rel("nz", "got_pid")
     a.push_imm(10)
@@ -643,12 +630,15 @@ def build_bridge_shellcode(api, agent_size):
     a.jmp_rel("wait_pid")
 
     a.label("got_pid")
-    # h = OpenProcess(pid, ALL_ACCESS, 0)
-    a.push_imm(0)
-    a.push_imm(0x1FFFFF)
-    a.mov_reg_mem_base("eax", "ebx", pid_off)
-    a.push_reg("eax")
+    # OpenProcess(dwDesiredAccess, bInheritHandle, dwProcessId)
+    # stdcall: parametreler ters sirada push edilir (son push = ilk parametre)
+    a.mov_reg_mem_base("eax", "ebx", pid_off)     # pid'i oku
+    a.mov_reg_reg("edi", "eax")                   # edi = pid
+    a.push_reg("edi")          # dwProcessId
+    a.push_imm(0)              # bInheritHandle
+    a.push_imm(0x1FFFFF)       # dwDesiredAccess
     a.call_abs(api["OpenProcess"])
+    a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5 + 12, "eax")  # hProcess
     a.test_reg_reg("eax")
     a.jcc_rel("nz", "have_handle")
     a.push_imm(20)
@@ -664,6 +654,7 @@ def build_bridge_shellcode(api, agent_size):
     a.push_imm(0)
     a.push_reg("esi")
     a.call_abs(api["VirtualAllocEx"])
+    a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5 + 16, "eax")  # remote
     a.test_reg_reg("eax")
     a.jcc_rel("nz", "have_remote")
     a.xor_reg_reg("eax", "eax")
@@ -679,15 +670,19 @@ def build_bridge_shellcode(api, agent_size):
     a.push_reg("edi")
     a.push_reg("esi")
     a.call_abs(api["WriteProcessMemory"])
+    a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5 + 4, "eax")  # yazilan bayt
 
-    # CreateRemoteThread(h, 0, 0, remote, 0, 0, 0)
-    a.push_imm(0)
-    a.push_imm(0)
-    a.push_reg("edi")
-    a.push_imm(0)
-    a.push_imm(0)
-    a.push_reg("esi")
+    # CreateRemoteThread(hProcess, lpSecurityAttributes, dwStackSize,
+    #                    lpStartAddress, lpParameter, dwCreationFlags, lpThreadId)
+    a.push_imm(0)                # lpThreadId
+    a.push_imm(0)                # dwCreationFlags
+    a.push_imm(0)                # lpParameter
+    a.push_reg("edi")            # lpStartAddress (remote)
+    a.push_imm(0)                # dwStackSize
+    a.push_imm(0)                # lpSecurityAttributes
+    a.push_reg("esi")            # hProcess
     a.call_abs(api["CreateRemoteThread"])
+    a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5 + 8, "eax")  # thread handle
     a.xor_reg_reg("eax", "eax")
     a.ret()
     return a.link()
@@ -702,18 +697,26 @@ def build_bridge_blob(api, agent_code):
     return bytes(blob)
 
 
-def build_dump_agent(src_addr, size, path_str, api):
-    """KO icinde calisan ajan: belirtilen bellek araligini dosyaya yazar.
+def build_dump_agent(offset, size, path_str, api):
+    """KO icinde calisan ajan: modul belleginden bir araligi dosyaya yazar.
 
+    offset/size: modul tabanina gore (GetModuleHandleA(NULL) ile bulunur).
     Dosya yolu ajan blogunun sonunda saklanir; ajan kendi adresine
     (ebx) gore olan konumdan yolu bulur (konumdan bagimsiz).
     Doner: (code_bytes, path_offset)
     """
     path_bytes = path_str.encode("ascii") + b"\x00"
 
-    def build(path_off):
+    def build(path_off, written_off, base_off):
         a = x86_asm.Asm()
         a.call_next_pop("ebx")          # ebx = ajan baslangic + 5
+        # base = GetModuleHandleA(NULL)
+        a.push_imm(0)
+        a.call_abs(api["GetModuleHandleA"])
+        a.mov_reg_reg("esi", "eax")     # esi = modul tabani
+        a.mov_mem_reg_base("ebx", base_off, "eax")   # tabani kaydet
+        # kaynak = base + offset
+        a.add_reg_imm("esi", offset)
         # CreateFileA(path, GENERIC_WRITE, SHARE_RW, NULL, OPEN_ALWAYS,
         #             FILE_ATTRIBUTE_NORMAL, NULL)
         a.push_imm(0)
@@ -732,14 +735,24 @@ def build_dump_agent(src_addr, size, path_str, api):
         a.label("have_file")
         a.mov_reg_reg("edi", "eax")
         a.label("write_loop")
-        # WriteFile(h, src, size, &written, NULL)
-        a.push_imm(0)
-        a.push_imm(0)
-        a.push_imm(size)
-        a.push_imm(src_addr)
+        # 1) baslik yaz (16 bayt: magic + base + written)
+        a.push_imm(0)                    # lpOverlapped
+        a.lea_reg_base("eax", "ebx", written_off - 5)
+        a.push_reg("eax")                # &written (GECERLI olmali!)
+        a.push_imm(16)
+        a.lea_reg_base("eax", "ebx", written_off - 5)
+        a.push_reg("eax")
         a.push_reg("edi")
         a.call_abs(api["WriteFile"])
-        # Sleep(2000) -> tekrar yaz (karakter girisi sonrasi durumu da yakala)
+        # 2) bellek araligini yaz
+        a.push_imm(0)
+        a.lea_reg_base("eax", "ebx", written_off - 5)
+        a.push_reg("eax")
+        a.push_imm(size)
+        a.push_reg("esi")
+        a.push_reg("edi")
+        a.call_abs(api["WriteFile"])
+        # Sleep(2000) -> tekrar yaz
         a.push_imm(2000)
         a.call_abs(api["Sleep"])
         a.jmp_rel("write_loop")
@@ -748,10 +761,14 @@ def build_dump_agent(src_addr, size, path_str, api):
         a.ret()
         return a.link()
 
-    code = build(0)
-    path_off = len(code)          # yol, kodun hemen ardinda
-    code = build(path_off)
-    return code + path_bytes, path_off
+    code = build(0, 0, 0)
+    written_off = len(code)            # yazilan bayt sayaci (4 bayt)
+    base_off = written_off + 4        # modul tabani (4 bayt)
+    path_off = written_off + 16       # sihirli imzadan (8 bayt) sonra
+    magic = b"FARMEXA1"
+    code = build(path_off, written_off, base_off)
+    return (code + b"\x00\x00\x00\x00" + b"\x00\x00\x00\x00" + magic +
+            path_bytes), path_off
 
 
 def run_code_at(pid, addr, timeout_ms=10000):
