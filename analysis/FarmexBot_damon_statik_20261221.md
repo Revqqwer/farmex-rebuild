@@ -282,7 +282,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   yığınından ayrılır ve geri yazımı yoktur. Profil RVA sabitleri
   Damon ikilisinde yoktur; kök çalışma zamanında türetilir.
   Başlatma iş parçacığı geri çağrıları ve `GetForegroundWindow`
-  çözümlemesi dışında kök yazıcısı içermez.   CRT aralıkları çoğunlukla
+  çözümlemesi dışında kök yazıcısı içermez. Mod seçimi işlev
+  işaretçileri de belirler (`0x4e9318`: mod 1/2 için farklı
+  girişler ve `[0x55e5fc]`/`[0x55e600]` değerleri).   CRT aralıkları çoğunlukla
   IAT atlama tablolarıdır; Damon birim başlatması (`0x473e89`)
   dize globallerini sabitlerden atar. CRT tablosundaki uygulama
   işlevlerinde de global yazıcısı yoktur.
