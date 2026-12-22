@@ -284,7 +284,10 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   Başlatma iş parçacığı geri çağrıları ve `GetForegroundWindow`
   çözümlemesi dışında kök yazıcısı içermez. Mod seçimi işlev
   işaretçileri de belirler (`0x4e9318`: mod 1/2 için farklı
-  girişler ve `[0x55e5fc]`/`[0x55e600]` değerleri).   CRT aralıkları çoğunlukla
+  girişler ve `[0x55e5fc]`/`[0x55e600]` değerleri). Mod işlevleri
+  (`0x4e91e0`/`0x4e9264`) sihirli dword karşılaştırmalı paket
+  işleyicileridir; trampolin (`0x4e92ec`) orijinal işleve döner.
+  Ayar okuyucu `0x4d956c` PROXY bölümünü okur.   CRT aralıkları çoğunlukla
   IAT atlama tablolarıdır; Damon birim başlatması (`0x473e89`)
   dize globallerini sabitlerden atar. CRT tablosundaki uygulama
   işlevlerinde de global yazıcısı yoktur.
