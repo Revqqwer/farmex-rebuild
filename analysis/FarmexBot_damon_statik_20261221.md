@@ -243,6 +243,8 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   alanları çıktı; Salvatore'da Damon RVA sabitleri yoktur.
   Attach çağrıcıları yalnızca sanal yöntem sarmalayıcılarıdır
   (`0x45cf02`/`0x45cf14`); kök ataması içlerinde yoktur.
+  Sarmalayıcılar aslında `TfrmDCWindow` form olay işleyicileridir
+  (`FormShow`/`Button1Click` RTTI tablosu `0x52aa06` çevresi).
 - Sürüm yardımcısı `0x45ed64`: exe dosya sürümünü `a.b.c.d` dizgesi
   olarak döndürür; çağrı noktaları (`0x473a07`/`0x473a2d`) iki dosyanın
   sürümlerini karşılaştırıp dal seçer. Dalların devamı dize işleme
