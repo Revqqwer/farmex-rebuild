@@ -87,6 +87,34 @@ class DamonSessionTests(unittest.TestCase):
         self.assertEqual(resp.frame_type, 120)
         self.assertEqual(len(resp.payload), 21)
 
+    def test_heartbeat_loop_fake_server(self):
+        session = d.DamonSession(bytes(range(32)), bytes(range(16)))
+        server_sock, client_sock = socket.socketpair()
+
+        def serve():
+            with server_sock:
+                for _i in range(2):
+                    header = server_sock.recv(4)
+                    total = base.deobfuscate_length(struct.unpack_from("<H", header, 2)[0])
+                    body = b""
+                    while len(body) < total - 4:
+                        body += server_sock.recv(total - 4 - len(body))
+                    resp = d.seal_frame(session.key, session.aad, seq=9,
+                                        frame_type=120, payload=bytes(21),
+                                        nonce=bytes(12))
+                    server_sock.sendall(resp)
+
+        thread = threading.Thread(target=serve)
+        thread.start()
+        try:
+            results = session.heartbeat_loop(client_sock, ["kullanici", "sifre"], 2)
+        finally:
+            thread.join(timeout=5)
+            client_sock.close()
+        self.assertEqual(len(results), 2)
+        self.assertTrue(all(r is not None and r.frame_type == 120 for r in results))
+        self.assertEqual(session.seq, 2)
+
     def test_login_type1_end_to_end_fake_server(self):
         priv = generate_private_key(65537, 2048)
         server_sock, client_sock = socket.socketpair()

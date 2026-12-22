@@ -233,6 +233,13 @@ class DamonSession:
             return None
         return resp
 
+    def heartbeat_loop(self, sock, fields, count):
+        """count kez heartbeat gonderir; yanit listesi doner (biri acilamazsa o None)."""
+        results = []
+        for _i in range(count):
+            results.append(self.heartbeat_once(sock, fields))
+        return results
+
 
 def _recv_frame(sock):
     header = _recv_exact(sock, 4)
