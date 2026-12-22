@@ -414,7 +414,67 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   (yukarıdaki negatif arama sonuçlarıyla daraltıldı).
 - Tip `1` giriş düz metnindeki dize alanlarının tam anlambilimi.
 
-## 10. Global yazıcıları ve profil zinciri — 22 Aralık 2026 (ÇÖZÜLDÜ)
+## 10. KO başlatma / "launcher" bileti mekanizması (22 Ara 2026)
+
+Canlı gözlemler (orijinal akışta çalışan KO):
+
+- Launcher'ın açtığı KO'nun **komut satırı boştur** (bilet argümanla
+  gelmez): `Win32_Process.CommandLine = ""`. Yani KO, "launcher'dan
+  başlatıldım" kontrolünü argümandan değil, başka bir kanaldan
+  alıyor.
+- Oyun klasöründe **resmi launcher** vardır: `C:\NTTGame\
+  KnightOnlineEn\Launcher.exe` (5.323.832 bayt). Bu dosya, bellek
+  imajından carve edilen `pe_0x7b3ebc1_base0x400000_5357568.bin`
+  ile aynı programdır: PDB yolu
+  `D:\Work\Launcher\Launcher_vc2022\Release_USA\Launcher2_USA.pdb`,
+  5 bölüm (`.text/.rdata/.data/.fptable/.rsrc`), giriş RVA
+  `0x20b9d1`.
+- Loader (Farmex) kendi `.rsrc` bölümünde (7 MB) bu resmi
+  launcher'ı gömülü taşır; loader bellek imajındaki carve
+  Launcher2_USA'yı gösterir. Yani **bot, resmi launcher'ı kullanarak
+  oyunu başlatır** (botun işi lisans/enjeksiyon, oyunu başlatma
+  launcher'ın işidir).
+- Launcher'da bulunan ana dizgeler: `launcher.exe`, `launcher2.exe`,
+  `PackingManager.exe`, `knightonline.exe`, `\Server.Ini`,
+  `\TServer.Ini`, **`"%s AUTO UPGRADE"`** (format dizesi).
+- "AUTO UPGRADE" başlığı kurulumu: launcher `sprintf(buf,
+  "%s AUTO UPGRADE", <nesne alanı +0xbbc>)` çağrısıyla pencere
+  başlığı üretir (`0x41c688` civarı, format dizesi VA `0x6beb50`).
+  KO bu pencereyi arar; yoksa "Please execute Knight Online via the
+  Launcher!-(NullParam)" diyaloğunu gösterir. Salvatore de aynı
+  pencereyi bekler (obfuscated " Auto UPGRADE", `0x413215`).
+- **Enjeksiyon penceresi çözüldü:** launcher KO'yu
+  `CreateProcess(..., dwCreationFlags = 0x40 = CREATE_SUSPENDED, ...)`
+  ile başlatır (`0x41a0f3` civarı: `push 0; push 0x40; push
+  <cmdline>`). Yani koruma devreye girmeden önce askıda bekletilen
+  KO'ya enjeksiyon yapılabilir — botun tasarımı budur. Kendi
+  doğrudan açılışımızda (biz `CREATE_SUSPENDED` kullanmadan
+  açtığımızda) koruma erken devreye girdiği için
+  "harici bellek işlemleri reddediliyor" bulgusu beklenen sonuçtur.
+
+Bu, canlı testte gözlenen üç koşunun açıklamasıdır:
+`resume_first` (2 sn) ve `resume_first` (0,5 sn) koşularında KO
+kendi kendine başlatıldığı için "AUTO UPGRADE" penceresi yoktu ve
+KO NullParam ile kapandı; `birth` koşusunda ise doğum anında
+eşleme yapıldığı için KO hiç pencere açamadı.
+
+## 11. Canlı gözlem: lisans oturumu KO süreci içindedir
+
+Orijinal akışta çalışan KO sürecinin (pid 40904) TCP bağlantıları:
+
+```
+192.168.1.2:64134  185.106.209.68:19000   ESTABLISHED   (lisans sunucusu)
+192.168.1.2:63786  185.157.40.39:15001   ESTABLISHED   (oyun sunucusu)
+```
+
+Lisans sunucusu bağlantısı **KO sürecine aittir** → Damon, KO
+içinde çalışırken lisans oturumunu kendisi açıyor. Kendi
+`damon_session.py` ile dışarıdan kurulan oturum da (durum 12,
+tip-101/120) sunucu tarafından aynı şekilde kabul edildiğinden,
+lisans zincirini KO içine taşımak protokol açısından zorunlu
+değildir; yeniden yapımda oturum kendi sürecimizde açılabilir.
+
+## 12. Global yazıcıları ve profil zinciri — 22 Aralık 2026 (ÇÖZÜLDÜ)
 
 Önceki negatif sonuçların nedeni bulundu: kök/bağlam/işlev
 globalleri **ayrı ayrı yazılmıyor**; `0x55e5a4` tabanlı tek bir
@@ -425,7 +485,7 @@ tutarlıdır (bu turda bayt taramasıyla yeniden doğrulandı: kök VA'sı
 Damon dosyasında yalnızca 232 `push [addr]` + 8 `mov reg,[addr]`
 olarak geçer).
 
-### 10.1 Doldurucular ve yapı
+### 12.1 Doldurucular ve yapı
 
 - Yapı tabanı: `0x55e5a4` (BSS). Alanlar (tabana göre):
   `+0x40` kök (`0x55e5e4`), `+0x44` (`0x55e5e8`, 120 okuma),
@@ -444,7 +504,7 @@ olarak geçer).
   Anahtarların tamamı çıkarıldı: `farmex_rebuild/damon_profile_keys.py`
   (211 + 197 kayıt, alan ofseti ↔ anahtar).
 
-### 10.2 Tip-120 profil yükü biçimi (heartbeat 4463B)
+### 12.2 Tip-120 profil yükü biçimi (heartbeat 4463B)
 
 Alıcı `0x5016a0`, tip `0x78` dalında yükü global harita nesnesine
 (`0x57d054`) ekler (`0x4cd9e4`) ve moda göre doldurucuyu çağırır.
@@ -460,7 +520,7 @@ eski rapordaki "u16 değer" okuması düzeltilir (değer u32le'dir).
 Uygulama: `farmex_rebuild/damon_profile.py`
 (`parse_profile_payload` / `apply_profile`).
 
-### 10.3 Mod baytı anlambilimi
+### 12.3 Mod baytı anlambilimi
 
 - Bayt `[0x55e5ae]` (tip-1 düz metninin ilk baytı; yazıcı
   `0x49ffeb`, kaynak `0x4a237c(&0x55e5a4)`).
@@ -470,7 +530,7 @@ Uygulama: `farmex_rebuild/damon_profile.py`
   (mutlak okuması dosyada yok; yapı `+0xC` üzerinden okunuyor olmalı).
 - Canlı doğrulanan değerimiz mod = 1'dir.
 
-### 10.4 Açık kalan alt sorular
+### 12.4 Açık kalan alt sorular
 
 - Tip-1 ikinci baytı `[0x562d1c]` ve ID/PW dizge globalleri
   `[0x562d14]`/`[0x562d18]` Damon ikilisinde **hiçbir yazıcıyla**
