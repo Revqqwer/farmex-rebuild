@@ -557,9 +557,25 @@ def main():
     log("kimlik bilgileri okundu (gosterilmiyor)")
 
     # 1) lisans oturumu + tip-120 profil
+    # Sunucu ayni hesap icin TEK oturuma izin veriyor; origina bot
+    # acikken giris reddediliyor -> yeniden deniyoruz.
     log("lisans oturumu aciliyor (tip-1)...")
-    session, status, payload = damon_session.establish_session(
-        user_id, password, mode_byte=1, flag_byte=1)
+    session = None
+    status = 5
+    payload = b""
+    deadline = time.time() + 600
+    attempt = 0
+    while time.time() < deadline:
+        attempt += 1
+        session, status, payload = damon_session.establish_session(
+            user_id, password, mode_byte=1, flag_byte=1)
+        if session is not None:
+            break
+        if attempt == 1 or attempt % 3 == 0:
+            log(f"  lisans girisi basarisiz (durum={status}), "
+                f"{int(deadline - time.time())} sn bekleniyor "
+                f"(origina bot kapali mi?)")
+        time.sleep(10)
     if session is None:
         log(f"lisans oturumu BASARISIZ durum={status}")
         return 1
