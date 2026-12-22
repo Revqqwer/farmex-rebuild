@@ -208,6 +208,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   zaman aşımılı döngülerle KO penceresi ve alt kontrolleri arar;
   UI dizgeleri `Static`/`Button`/`start`/`Update Completed`/
   `Downloading` (0x77 ön ekli saklama) launcher durumunu doğrular.
+  Akış sonunda dört pencere metni çıkarımı ve kendini yineleme
+  dalı vardır. Alternatif dal (`0x40856c`) bir işlev işaretçisi
+  hücresini VirtualProtect ile yamalar.
 - Salvatore diyalog başlığındaki yol (`...\FarmexBot\Loader.exe`)
   ikilide dizge olarak yoktur ve Salvatore'da MessageBox importu
   bulunmaz; diyalog Delphi formu ya da dinamik çözümlemedir. Beklenen
