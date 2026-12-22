@@ -262,6 +262,7 @@ def scan_profile_fields(handle, filled):
     """Profil adreslerini okur; HP/MP adayi olabilecek degerleri listeler.
 
     Veri adreslerinde bir seviye daha dolasilir (isaretci -> deger).
+    Doner: [{field, addr, kind, value, inner}]
     """
     out = []
     for off, addr in sorted(filled.items()):
@@ -270,10 +271,30 @@ def scan_profile_fields(handle, filled):
         kind, val = classify_ko_address(handle, addr)
         entry = {"field": off, "addr": addr, "kind": kind, "value": val}
         if kind == "veri" and val and 0x00400000 <= val < 0x02000000:
-            inner = read_ko_u32(handle, val)
-            entry["inner"] = inner
+            entry["inner"] = read_ko_u32(handle, val)
         out.append(entry)
     return out
+
+
+def hp_mp_candidates(rows):
+    """HP/MP gibi kucuk degerleri dondurur: (alan, adres, deger, tur)."""
+    cands = []
+    for r in rows:
+        for val, kind in ((r.get("value"), "dogrudan"),
+                          (r.get("inner"), "dolali")):
+            if val and 1 <= val <= 100000:
+                cands.append((r["field"], r["addr"], val, kind))
+    return cands
+
+
+def print_candidates(rows):
+    """Canli HP/MP adayi tablosunu yazdirir."""
+    cands = hp_mp_candidates(rows)
+    if not cands:
+        log("  (HP/MP adayi bulunamadi)")
+        return
+    for field, addr, val, kind in cands:
+        log(f"   alan +{field:#06x} @{addr:#x} {kind} = {val}")
 
 
 def main():
@@ -325,15 +346,18 @@ def main():
     try:
         rows = scan_profile_fields(h, addrs)
         log(f"profil adresleri okundu ({len(rows)} alan)")
-        log("--- HP/MP adayi olabilecek degerler (1..100000) ---")
-        for r in rows:
-            for val, tag in ((r.get("value"), "dogrudan"),
-                             (r.get("inner"), "dolali")):
-                if val and 1 <= val <= 100000:
-                    log(f"   alan +{r['field']:#06x} @ {r['addr']:#x} "
-                        f"({r['kind']}) -> {tag}={val}")
+        log("--- HP/MP adaylari ---")
+        print_candidates(rows)
+        last = None
         while not args.once:
             time.sleep(1.0)
+            rows = scan_profile_fields(h, addrs)
+            cands = hp_mp_candidates(rows)
+            sig = tuple((f, v) for f, _a, v, _k in cands)
+            if sig != last:
+                last = sig
+                log("--- guncel HP/MP adaylari ---")
+                print_candidates(rows)
     finally:
         k.CloseHandle(h)
     return 0
