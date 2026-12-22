@@ -386,7 +386,12 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   NullParam diyaloğu göründü, ancak ~10 sn'de KO penceresiz ölüme
   gitti; Salvatore diyaloğu ve TCP oluşmadı. 2 sn gecikme,
   Salvatore'un bilet/kanca yaması için geç kalıyor olabilir.
-  Sonraki canlı deneme: **birth modu** (doğum anında eşleme).
+- Canlı koşu (22 Ara, **birth modu**): normal açılışta anında
+  eşleme tahsisi geçti ancak KO pencereleri hiç oluşmadı
+  (tüm gözlemlerde 0 pencere / 0 bölge) — doğum anında eşleme
+  KO açılışını kilitliyor (loader-lock ölü kilidiyle uyumlu;
+  belgelenmiş önceki bulguyla aynı). Sonraki deneme: 0,5 sn
+  gecikmeli resume_first ("tatlı nokta") + çıkış kodu kaydı.
   Aynı oturumda orijinal FarmexBot akışı ile açılan KO'da tüm
   Damon formlarının (`TfrmMain` karakter adıyla) hazır olduğu
   pencere sayımıyla doğrulandı.
