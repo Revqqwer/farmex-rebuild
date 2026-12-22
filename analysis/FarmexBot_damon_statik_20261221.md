@@ -238,6 +238,8 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   yamalar (`0x40a155`). Paket `0x20` dalı durum değerine
   (`[0x55e5e4]+[0x55e75c]` zinciri, 0x20/0x21) göre iki dize alanını
   okur. Kanca kurucusu yalnızca pencere bekleme işlevinden çağrılır.
+  Dağıtıcı dalları ilk bayta göre `0x33/0x48/0x4b/0x55/0x5b/0x72/
+  0x68/0x31/0x86/0x97` tiplerini işler; kalanlar geçirilir.
   Salvatore bekleme iş parçacığı `0x408c34` girişinden
   `CreateThread` ile başlatılır (`0x40a26a`). Salvatore LoadLibraryA çağrıları genel
   RTL yardımcılarıdır; dinamik MessageBox çözümlemesi bulunamadı.
