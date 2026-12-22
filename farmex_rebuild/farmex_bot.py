@@ -155,7 +155,15 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER):
         raise RuntimeError("launcher 'start' butonu bulunamadi")
     pid, btn = target
 
-    # 2) buton etkinlesene kadar bekle (surum kontrolu)
+    # 2) kopruyu launcher'a HEMEN enjekte et (launcher KO'yu yaratip
+    #    kapanir; kopru onceden hazir olmali)
+    dump_path = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_image_dump.bin"
+    try:
+        inject_agent_via_launcher(pid, dump_path)
+    except Exception as e:
+        log(f"kopru enjeksiyonu hatasi: {type(e).__name__}: {e}")
+
+    # 3) buton etkinlesene kadar bekle (surum kontrolu)
     log("'start' butonunun etkinlesmesi bekleniyor (surum kontrolu)...")
     deadline = time.time() + timeout
     ready = False
@@ -178,7 +186,7 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER):
     if not ready:
         log("uyari: buton etkinlesmedi; yine de tiklamayi deneyecegiz")
 
-    # 3) tikla ve KO'yu bekle (known bir kez hesaplanir)
+    # 4) tikla ve KO'yu bekle (known bir kez hesaplanir)
     known_ko = {pid for pid, _n, _t, _p in ko_list()}
     code = ko_bridge.build_click_shellcode(btn, api)
     log(f"'start' butonu icin shellcode calistiriliyor ({len(code)} bayt)")
@@ -207,35 +215,31 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER):
     return proc, ko_pid, pid
 
 
-def inject_agent_via_launcher(launcher_pid, ko_pid, dump_path):
-    """Ajanı launcher üzerinden KO'ya enjekte eder (2 aşamalı).
+def inject_agent_via_launcher(launcher_pid, dump_path):
+    """Launcher'in icine kopru+ajan yazar (launcher KO'yu bulur, ajani yazar).
 
-    1) Ajan shellcode'u launcher'a yazılır.
-    2) Launcher'da çalışan köprü shellcode KO'yu açar, ajanı KO'ya
-       yazar ve çalıştırır (launcher = KO'nun yaratıcısı → koruma izin).
+    Launcher, KO'yu yarattiktan sonra kapanir; bu yuzden kopru
+    launcher baslar baslamaz enjekte edilir ve surec listesini
+    tarayarak KO'yu kendisi bulur.
     """
     k = mm._kernel()
     k32 = user32_base_32()
     k32_api = ko_bridge.kernel32_api_addresses(0x75910000)
-    u32_api = ko_bridge.user32_api_addresses(k32)
     agent, _path_off = ko_bridge.build_dump_agent(0x400000, 0x1327000,
                                                  dump_path, k32_api)
+    blob = ko_bridge.build_bridge_blob(k32_api, agent)
     h = k.OpenProcess(0x1FFFFF, False, launcher_pid)
     if not h:
         raise RuntimeError("launcher acilamadi")
     try:
-        base = k.VirtualAllocEx(h, None, 0x4000, 0x3000, 0x40)
-        agent_addr = base
-        bridge = ko_bridge.build_bridge_shellcode(ko_pid, agent_addr, len(agent),
-                                                 k32_api)
-        blob = bytearray(0x4000)
-        blob[0:len(agent)] = agent
-        blob[0x1000:0x1000 + len(bridge)] = bridge
-        mm._write(k, h, base, bytes(blob))
-        log(f"launcher'a ajan+kopru yazildi (base=0x{base:x}, "
-            f"ajan={len(agent)} B, kopru={len(bridge)} B)")
-        ko_bridge.run_code_in_process(launcher_pid, base + 0x1000)
-        log("kopru calistirildi (launcher icinden)")
+        base = k.VirtualAllocEx(h, None, len(blob) + 0x1000, 0x3000, 0x40)
+        if not base:
+            raise RuntimeError("launcher'da bellek ayrilamadi")
+        mm._write(k, h, base, blob)
+        log(f"launcher'a kopru+ajan yazildi (base=0x{base:x}, "
+            f"toplam={len(blob)} B)")
+        ko_bridge.run_code_in_process(launcher_pid, base)
+        log("kopru calistirildi (launcher icinde; KO'yu arayacak)")
         return True
     finally:
         k.CloseHandle(h)
@@ -591,6 +595,8 @@ def main():
     log(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
 
     # 2) oyunu baslat
+    # 2) oyunu baslat: launcher'i baslat + kopruyu hemen enjekte et,
+    #    sonra 'start' butonuna tikla
     proc, ko_pid, launcher_pid = launch_game(launcher_path=args.launcher)
     if not ko_pid:
         log("KO olusmadi")
@@ -602,27 +608,17 @@ def main():
     if h:
         ok, detail = try_marker(ko_pid)
         log(f"dogrudan erisim: {'OK' if ok else 'FAIL'} {detail}")
-    else:
-        log(f"OpenProcess REDDEDILDI err={ctypes.get_last_error()}")
-
-    # 4) Ajanı launcher üzerinden KO'ya enjekte et (asıl yol)
-    dump_path = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_image_dump.bin"
-    try:
-        inject_agent_via_launcher(launcher_pid, ko_pid, dump_path)
-        log("ajan enjekte edildi; 5 sn bekleniyor...")
-        time.sleep(5)
-        if os.path.exists(dump_path):
-            log(f"ajan cikti: {os.path.getsize(dump_path)} bayt -> {dump_path}")
-        else:
-            log("ajan ciktisi YOK (koruma veya yazma hatasi)")
-    except Exception as e:
-        import traceback
-        log(f"ajan enjeksiyon hatasi: {type(e).__name__}: {e}")
-        log(traceback.format_exc())
-
-
-    if h:
         k.CloseHandle(h)
+
+    # 4) Ajan ciktisi
+    dump_path = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_image_dump.bin"
+    for _ in range(30):
+        if os.path.exists(dump_path) and os.path.getsize(dump_path) > 0:
+            log(f"ajan cikti: {os.path.getsize(dump_path)} bayt -> {dump_path}")
+            break
+        time.sleep(2)
+    else:
+        log("ajan ciktisi YOK (koruma veya yazma hatasi)")
     return 0
 
 
