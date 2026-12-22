@@ -208,28 +208,21 @@ gerekiyor (bkz. `tools/full_chain_test.py` → `start_enabled` logu).
 
 ## 7. KALAN İŞLER (öncelik sırasıyla)
 
-0. **Bir kez bot akışını çalıştır** → oyun klasöründeki `Launcher.exe`
-   (botun 2,4 MB'lik launcher'ı) yedekle (örn. `C:\Temp\bot_launcher\`);
-   `farmex_bot.py` bu yolu kullansın (parametreyle seçilebilir olsun).
-0.b. **Alternatif yol**: `C:\NTTGame\KnightOnlineEn\XIGNCODE\
-   xldr_KnightOnline_NA_loader_win32.exe`'yi doğrudan başlatmayı dene
-   (biz ataya oluyoruz → koruma izni korunur; KO doğarsa launcher'a
-   hiç gerek kalmaz).
-1. **Launcher tıklamasını sağlamlaştır** (`farmex_bot.py`): butonu
-   `IsWindowEnabled` olana kadar bekle, sonra 2 sn'de bir
-   `BM_CLICK` tekrarla; restore edilen launcher'da "start" ancak
-   sürüm kontrolü sonrası etkinleşiyor olabilir.
-2. **HP/MP alanlarını belirle**: profil adreslerini KO'da oku; "veri"
-   tipi adreslerde bir seviye daha dolasılıp 1–100000 aralığındaki
-   değerleri ekranda HP/MP ile karşılaştır. `farmex_bot.py`de
-   `scan_profile_fields` bu taramayı yapıyor.
-3. **Oyun içi çağrı yolu**: `manual_map.REMOTE_CALL_TEMPLATE` (26B) ile
-   KO içinde fonksiyon çağır (hareket/saldırı); `0x4655b0`/Damon's
-   `PacketSystem::SendPacketInfo` referansı.
-4. **Özellik bağlama**: `ReadOnlyGameProvider` arayüzüne canlı
-   sağlayıcı; sonra merchant/rota modelleri.
-5. (Opsiyonel) **Bilet protokolünü** çöz (KO → "AUTO UPGRADE" penceresi
-   yanıtı) → resmi launcher'a bağımlılığı bitir.
+0. **Canlı test (beklemede)**: `farmex_bot.py` artık köprü→ajan
+   zincirini kuruyor. Sandbox'ta uçtan uca doğrulandı ✓. Gerçek KO'da
+   ajanın **ne yazacağı** kaldı:
+   - Seçenek A: ajan KO modülünün `.data` bölümünü diske döker
+     (adresler profil bilgisiyle doğrulanmalı).
+   - Seçenek B: ajan profildeki KO fonksiyon adreslerini **çağırıp**
+     dönüş değerlerini dosyaya yazar (HP/MP getter'ları bu yolla
+     bulunur; risk: yanlış fonksiyon KO'yu çökertir → birer birer
+     denenmeli, sonuç her çağrıdan sonra yazılmalı).
+1. **HP/MP alanlarını sabitle** → `damon_profile` ile okuma.
+2. **Oyun içi çağrı yolu**: `manual_map.REMOTE_CALL_TEMPLATE` (26B).
+3. **Bot arayüzü**: orijinal `TfrmMain` benzeri kendi arayüzümüz
+   (KO içinde ya da ayrı süreçte) — şu an yok.
+0.b. **Alternatif yol**: `xldr_KnightOnline_NA_loader_win32.exe`'yi
+   doğrudan başlatmak (resmi launcher'a gerek kalmadan).
 
 ## 8. ORTAM / KURALLAR
 
@@ -249,18 +242,44 @@ gerekiyor (bkz. `tools/full_chain_test.py` → `start_enabled` logu).
   **sohbete yazılmaz**, repoya konmaz. Bot yalnızca okur.
 - **Test**: `python3 -m unittest discover` (5100+ test, hepsi geçiyor).
 
-## 9. SHELLCODE YAZARKEN TİPİK HATALAR (bugün öğrenilenler)
+## 9. SHELLCODE YAZARKEN TİPİK HATALAR (22 Ara'da bulunanlar)
+
+Bunlar **saatlerce** yanlış yönlendirdi; canlı testlerde tek tek
+ayıklandı ve `farmex_rebuild/test_x86_asm.py` ile regresyona bağlandı.
 
 1. `call dword ptr [X]` **IAT stili**dir: `[X]` içindeki *değeri* çağırır.
    Düz adres çağırmak için `mov eax, addr; call eax` (`x86_asm.call_abs`).
 2. `push [base+disp]` *değeri* iter; **adres** için `lea` gerekir
    (`x86_asm.push_addr_base`).
-3. Kernel32 export'larının çoğu **forwarder**'dır (KernelBase'e
+3. **Koşul atlamaları 32-bit ofsetle `0F 8x rel32` kodlanır**, tek
+   baytlık `85` (rel8) değil. `85` kullanılırsa CPU ofsetin sadece
+   1 baytını okur ve çöp adrese atlar → `STATUS_ILLEGAL_INSTRUCTION`
+   (0xC000001D). Aynı şekilde **rel32 alanı `opcode+2`'dedir**
+   (0F 8x = 2 bayt) ve "sonraki komut" ofseti `pos+6`'dır.
+4. **stdcall parametre sırası ters**: son push edilen = ilk parametre.
+   `OpenProcess(dwDesiredAccess, bInheritHandle, dwProcessId)` →
+   push sırası: pid, 0, 0x1FFFFF. Yanlış sırada çağrı sessizce
+   başarısız olur (handle=0) — hata ayıklamada en çok zaman kaybettiren
+   hata buydu.
+5. PIC shellcode'da taban kaydı `eax` **API çağrılarında ezilir** →
+   `ebx` (callee-saved) kullan; `ebx`'i handle olarak da kullanma.
+6. `call $+5 ; pop reg` → `reg = kod+5`; ofsetler buna göre `-5`.
+7. Kernel32 export'larının çoğu **forwarder**'dır (KernelBase'e
    yönlendirilir) → RVA hesabı çökme yaratır; `ko_bridge.resolve_export`
-   forwarder'ı çözer.
-4. PIC shellcode'da taban kaydı `eax` **API çağrılarında ezilir** →
-   `ebx` (callee-saved) kullan.
-5. `call $+5 ; pop reg` → `reg = kod+5`; ofsetler buna göre `-5`.
+   forwarder'ı çözer, `module_bases_32()` hedef DLL'in **gerçek**
+   tabanını ölçer (kernel32 ≠ kernelbase tabanı!).
+8. `WriteFile`'ın `lpNumberOfBytesWritten` parametresi **NULL olamaz**
+   (WriteProcessMemory'da olabilir) → 0 bayt yazılır.
+9. Shellcode'da "sonuç yuvası" (yazılan bayt/thread handle) yazmak,
+   hata ayıklamayı 10 kat hızlandırır — `BRIDGE_RESULT_OFF`.
+
+## 9.1 Doğrulanmış çalışan zincir (sandbox)
+
+```
+atas (launcher) içine köprü yaz → pid yuvasına KO pid'ini yaz
+  → köprü: OpenProcess → VirtualAllocEx → WriteProcessMemory → CreateRemoteThread
+    → ajan (KO içinde) dosyaya yazdı  ✓ (uçtan uca doğrulandı)
+```
 
 ## 10. KANIT DOSYALARI (bilgisayar dışında, korunuyor)
 
