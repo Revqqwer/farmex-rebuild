@@ -345,8 +345,19 @@ def print_candidates(rows):
         log(f"   alan +{field:#06x} @{addr:#x} {kind} = {val}")
 
 
-def scan_memory_for_values(handle, values, limit_mb=512):
-    """KO belleğinde verilen 32-bit degerleri arar.
+def read_ko_bytes(handle, addr, size):
+    """KO belleğinden bayt dizisi okur (hata durumunda None)."""
+    k = mm._kernel()
+    buf = (ctypes.c_ubyte * size)()
+    n = ctypes.c_size_t(0)
+    if not k.ReadProcessMemory(handle, ctypes.c_void_p(addr), buf, size,
+                               ctypes.byref(n)) or n.value != size:
+        return None
+    return bytes(buf[:n.value])
+
+
+def scan_memory_for_values(handle, values, limit_mb=1024, chunk=0x10000):
+    """KO belleğinde verilen degerleri arar (32-bit ve 16-bit).
 
     Doner: {deger: [(adres, ...), ...]}
     """
@@ -363,35 +374,44 @@ def scan_memory_for_values(handle, values, limit_mb=512):
                     ("RegionSize", ctypes.c_size_t), ("State", wintypes.DWORD),
                     ("Protect", wintypes.DWORD), ("Type", wintypes.DWORD)]
 
-    pats = {v: struct.pack("<I", v) for v in values}
+    pats = {}
+    for v in values:
+        pats[(v, 4)] = struct.pack("<I", v)
+        pats[(v, 2)] = struct.pack("<H", v & 0xFFFF)
     hits = {v: [] for v in values}
     mbi = MBI()
     addr = 0
     scanned = 0
+    regions = 0
     while scanned < limit_mb * 1024 * 1024 and addr < 0x7FFF0000:
         if not k.VirtualQueryEx(handle, ctypes.c_void_p(addr), ctypes.byref(mbi),
                                 ctypes.sizeof(mbi)):
             break
         base = mbi.BaseAddress or 0
         size = mbi.RegionSize
-        readable = mbi.State == 0x1000 and not (mbi.Protect & 0x100) \
-            and not (mbi.Protect & 0x01)
-        if readable and size:
-            chunk = read_ko_bytes(handle, base, min(size, 4 * 1024 * 1024))
-            if chunk:
-                scanned += len(chunk)
-                for v, pat in pats.items():
-                    start = 0
-                    while len(hits[v]) < 64:
-                        i = chunk.find(pat, start)
-                        if i < 0:
-                            break
-                        hits[v].append(base + i)
-                        start = i + 1
+        committed = mbi.State == 0x1000
+        if committed and size:
+            regions += 1
+            off = 0
+            while off < size and scanned < limit_mb * 1024 * 1024:
+                n = min(chunk, size - off)
+                data = read_ko_bytes(handle, base + off, n)
+                if data:
+                    scanned += len(data)
+                    for (v, width), pat in pats.items():
+                        start = 0
+                        while len(hits[v]) < 128:
+                            i = data.find(pat, start)
+                            if i < 0:
+                                break
+                            hits[v].append((base + off + i, width))
+                            start = i + 1
+                off += n
         nxt = base + size
         if nxt <= addr:
             break
         addr = nxt
+    log(f"  tarama: {regions} bolge, {scanned // (1024*1024)} MB")
     return hits
 
 
@@ -454,14 +474,28 @@ def main():
                 json.dump(rows, f, indent=1)
             log(f"profil alanlari {args.dump} dosyasina yazildi")
         if args.scan:
-            log(f"KO belleginde arama: {args.scan}")
-            hits = scan_memory_for_values(h, args.scan)
-            for v, addrs_hit in hits.items():
-                log(f"  {v} -> {len(addrs_hit)} adres: "
-                    f"{[hex(a) for a in addrs_hit[:12]]}")
-            if not any(hits.values()):
-                log("  eslesme bulunamadi (degerleri tekrar dogrula)")
-            return 0
+            log(f"KO belleginde arama: {args.scan} (karakter girisi bekleniyor)")
+            deadline = time.time() + 600
+            attempt = 0
+            while time.time() < deadline:
+                attempt += 1
+                hits = scan_memory_for_values(h, args.scan)
+                if any(hits.values()):
+                for v, addrs_hit in hits.items():
+                    pretty = [(hex(a), w) for a, w in addrs_hit[:16]]
+                    log(f"  {v} -> {len(addrs_hit)} adres: {pretty}")
+                    if args.dump:
+                        import json
+                        with open(args.dump, "w", encoding="utf-8") as f:
+                            json.dump({"values": args.scan,
+                                       "hits": {str(k): v for k, v in hits.items()},
+                                       "fields": rows}, f, indent=1)
+                        log(f"sonuclar {args.dump} dosyasina yazildi")
+                    return 0
+                log(f"  {attempt}. deneme: henuz eslesme yok, tekrar deneniyor")
+                time.sleep(5)
+            log("zaman asimi: eslesme bulunamadi")
+            return 4
         log("--- HP/MP adaylari ---")
         print_candidates(rows)
         last = None
