@@ -220,7 +220,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   yoktur; `[0x55e47c]` başvuruları salt okumadır. Form oluşturma
   çağrısına adres `lea`/`push` ile geçiliyor değildir. Damon formları
   birim başlatmasında (`0x4a1a00`) 11 kez `CreateForm` ile kurulur;
-  form globalleri `0x55e150` çevresindedir.
+  form globalleri `0x55e150` çevresindedir ve başvuruları salt
+  okumadır (yazma VCL içindedir). Salvatore'un dinamik yüklemeleri
+  BCrypt içindir; MessageBox çözümü bulunamadı.
   Salvatore bekleme iş parçacığı `0x408c34` girişinden
   `CreateThread` ile başlatılır (`0x40a26a`). Salvatore LoadLibraryA çağrıları genel
   RTL yardımcılarıdır; dinamik MessageBox çözümlemesi bulunamadı.
