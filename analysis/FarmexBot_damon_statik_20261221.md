@@ -235,7 +235,9 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   gövdelerde de yazıcı yoktur. Damon paket dağıtıcısı (`0x4e9394`)
   ilk bayta göre dallanır; hook trampolini (`0x4e92ec`) mod işlevine
   yönlendirir. Salvatore KO işlevini (`0x6bc410`) kendi kancasına
-  yamalar (`0x40a155`).
+  yamalar (`0x40a155`). Paket `0x20` dalı durum değerine
+  (`[0x55e5e4]+[0x55e75c]` zinciri, 0x20/0x21) göre iki dize alanını
+  okur. Kanca kurucusu yalnızca pencere bekleme işlevinden çağrılır.
   Salvatore bekleme iş parçacığı `0x408c34` girişinden
   `CreateThread` ile başlatılır (`0x40a26a`). Salvatore LoadLibraryA çağrıları genel
   RTL yardımcılarıdır; dinamik MessageBox çözümlemesi bulunamadı.
