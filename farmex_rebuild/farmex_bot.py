@@ -27,6 +27,8 @@ import ko_bridge
 import manual_map as mm
 
 LAUNCHER = r"C:\NTTGame\KnightOnlineEn\Launcher.exe"
+# Botun kendi launcher'i (2,4 MB) yedeklenirse buraya yol verilebilir:
+#   python3 farmex_bot.py --launcher C:\Temp\bot_launcher\Launcher.exe
 GAME_DIR = r"C:\NTTGame\KnightOnlineEn"
 DEFAULT_SETTINGS = r"C:\Users\hakan\Downloads\FarmexBot\Settings.ini"
 
@@ -120,33 +122,63 @@ def user32_base_32():
         ref.terminate()
 
 
-def launch_game(timeout=120.0):
+def launch_game(timeout=180.0, launcher_path=LAUNCHER):
     """Launcher'i baslatir, 'start' butonunu tiklatir, KO'yu bekler.
 
+    Buton devre disi kalabilir (surum kontrolu bitmedi); bu durumda
+    EnableWindow(btn, TRUE) + BM_CLICK her 2 sn'de bir tekrarlanir.
     Doner: (launcher_proc, ko_pid)
     """
     import subprocess as sp
-    log(f"resmi launcher baslatiliyor: {LAUNCHER}")
-    proc = sp.Popen([LAUNCHER], cwd=GAME_DIR)
-    time.sleep(1.5)
+    log(f"resmi launcher baslatiliyor: {launcher_path}")
+    proc = sp.Popen([launcher_path], cwd=GAME_DIR)
+    time.sleep(1.0)
 
     u32 = user32_base_32()
     if u32 is None:
         raise RuntimeError("32-bit user32 tabani bulunamadi")
     api = ko_bridge.user32_api_addresses(u32)
 
-    deadline = time.time() + 30
-    while time.time() < deadline:
+    deadline = time.time() + 60
+    target = None
+    while time.time() < deadline and target is None:
         for pid, hwnd, title, btn in find_launcher_dialog():
             log(f"launcher penceresi bulundu (pid={pid}) baslik={title!r}")
-            code = ko_bridge.build_click_shellcode(btn, api)
-            log(f"'start' butonu icin shellcode enjekte ediliyor ({len(code)} bayt)")
-            ko_bridge.run_code_in_process(pid, code)
-            log("shellcode calistirildi; KO bekleniyor...")
-            ko_pid = wait_for_ko(timeout)
-            return proc, ko_pid
-        time.sleep(0.3)
-    raise RuntimeError("launcher 'start' butonu bulunamadi")
+            target = (pid, btn)
+            break
+        if target is None:
+            time.sleep(0.3)
+    if target is None:
+        raise RuntimeError("launcher 'start' butonu bulunamadi")
+
+    pid, btn = target
+    code = ko_bridge.build_click_shellcode(btn, api)
+    log(f"'start' butonu icin shellcode hazir ({len(code)} bayt), "
+        f"her 2 sn'de bir tekrar edilecek")
+
+    ko_pid = None
+    last_click = 0.0
+    errors = 0
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        if ko_pid is None and (time.time() - last_click) > 2.0:
+            try:
+                ko_bridge.run_code_in_process(pid, code)
+                if errors:
+                    log("shellcode tekrar calistirildi (erisim duzeldi)")
+                    errors = 0
+            except Exception as e:
+                errors += 1
+                if errors == 1:
+                    log(f"shellcode hatasi: {type(e).__name__}: {e} "
+                        f"(launcher sureci kapandi mi?)")
+                elif errors % 10 == 0:
+                    log(f"shellcode hatasi devam ediyor ({errors} kez)")
+            last_click = time.time()
+        ko_pid = wait_for_ko(1.0)
+        if ko_pid:
+            break
+    return proc, ko_pid
 
 
 def wait_for_ko(timeout=120.0, poll=0.05):
@@ -247,6 +279,9 @@ def scan_profile_fields(handle, filled):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--settings", default=DEFAULT_SETTINGS)
+    ap.add_argument("--launcher", default=LAUNCHER,
+                    help="kullanilacak launcher (botun kendi launcher'i "
+                         "yedeklenmisse yolunu ver)")
     ap.add_argument("--once", action="store_true",
                     help="tek okuma yap ve cik")
     args = ap.parse_args()
@@ -274,7 +309,7 @@ def main():
     log(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
 
     # 2) oyunu baslat
-    proc, ko_pid = launch_game()
+    proc, ko_pid = launch_game(launcher_path=args.launcher)
     if not ko_pid:
         log("KO olusmadi")
         return 2

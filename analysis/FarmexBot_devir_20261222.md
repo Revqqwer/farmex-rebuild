@@ -71,6 +71,47 @@ Launcher!-(NullParam)"* diyaloğu gösterir. Sahte pencere (tam başlık
 bekliyor. **Çözülmedi**; ancak resmi launcher'ı kullanınca sorun
 kayboluyor (bilet launcher'da çözülüyor).
 
+### 2.4 Yeni bulgu: XIGNCODE yükleyicisi diskte (potansiyel alternatif yol)
+
+Bot akışındaki zincirin ortasındaki XIGNCODE bileşenleri diskte:
+
+- `C:\NTTGame\KnightOnlineEn\XIGNCODE\xldr_KnightOnline_NA_loader_win32.exe`
+  (22.321.608 B, 19.10.2026)
+- `C:\Program Files\Common Files\Wellbia.com\xldr_KnightOnline_NA.exe`
+  (8.771.016 B, 31.10.2026)
+
+Bot akışı: `Loader → Launcher.exe → xldr_..._loader_win32 → xldr_... → KO`.
+**Bu yükleyiciyi biz doğrudan başlatırsak** KO onun çocuğu olur, biz
+büyükbaba kalırız → koruma izni yine geçerli olur ve resmi launcher'a
+(ve "start" butonuna) ihtiyaç kalmayabilir. KO'nun NullParam kontrolü
+launcher'ın "AUTO UPGRADE" penceresine bağlı olduğundan, bu yolun
+çalışması için pencerenin/protokolün karşılanması gerekir — **test
+edilmemiş, ilk denenecek şey bu olmalı**.
+
+### 2.5 Launcher tıklaması denemelerinin sonucu
+
+- **Resmi 5,3 MB launcher** (carve'den geri yüklenen): `start` butonu
+  devre dışı; içine shellcode ile tıklanınca launcher **kendi kendini
+  kapatıyor** (güncelleme akışına geçiyor), KO doğmuyor.
+- **Botun kendi launcher'ı** (2,4 MB; bot "Oyunu Başlat" sırasında oyun
+  klasörüne `Launcher.exe` olarak yazıyor) → tıklama ile **KO doğdu**
+  (ölçüldü, pid 44424). Bu dosya bot çalıştırılınca yeniden elde
+  edilir (bot gömülü payload'ı `FBTemp\update\` altına indirir:
+  `Damon.slv`, `Salvatore.slv`, `Stephan.slv`, `Richard.slv` +
+  `Control.ini` hash/boyut listesi + `Settings.ini`
+  `[SETTINGS] CFG=Otomatik, LOADERPATH=...`).
+
+→ Test planı: bot bir kez çalıştırılıp oyun klasöründeki `Launcher.exe`
+(2,4 MB) yedeklenmeli; sonra `farmex_bot.py` bu launcher'ı kullanmalı.
+
+### 2.6 Temizlik notu
+
+Oyun klasöründeki `Launcher.exe` 22 Aralık'ta test matrisimiz
+yanlışlıkla ezildi (5.323.832 B → 2.402.816 B). **Carve imajından geri
+yüklendi** (`C:\Temp\farmex\carved\pe_0x7b3ebc1_base0x400000_5357568.bin`,
+5.357.568 B; geçerli PE, "AUTO UPGRADE" arayüzü çalışıyor). Bot
+çalıştırıldığında kendi launcher'ını yeniden yazar.
+
 ## 3. Lisans protokolü (kendi kodumuz — canlı doğrulandı)
 
 `farmex_rebuild/farmex_auth_client.py` + `farmex_rebuild/damon_session.py`
@@ -167,14 +208,17 @@ gerekiyor (bkz. `tools/full_chain_test.py` → `start_enabled` logu).
 
 ## 7. KALAN İŞLER (öncelik sırasıyla)
 
-1. **Launcher tıklamasını sağlamlaştır** (`farmex_bot.py`):
-   butonu `IsWindowEnabled` olana kadar bekle, sonra 2 sn'de bir
+0. **Bir kez bot akışını çalıştır** → oyun klasöründeki `Launcher.exe`
+   (botun 2,4 MB'lik launcher'ı) yedekle (örn. `C:\Temp\bot_launcher\`);
+   `farmex_bot.py` bu yolu kullansın (parametreyle seçilebilir olsun).
+0.b. **Alternatif yol**: `C:\NTTGame\KnightOnlineEn\XIGNCODE\
+   xldr_KnightOnline_NA_loader_win32.exe`'yi doğrudan başlatmayı dene
+   (biz ataya oluyoruz → koruma izni korunur; KO doğarsa launcher'a
+   hiç gerek kalmaz).
+1. **Launcher tıklamasını sağlamlaştır** (`farmex_bot.py`): butonu
+   `IsWindowEnabled` olana kadar bekle, sonra 2 sn'de bir
    `BM_CLICK` tekrarla; restore edilen launcher'da "start" ancak
    sürüm kontrolü sonrası etkinleşiyor olabilir.
-   *Alternatif:* `Launcher.exe`'yi `C:\Temp\farmex\carved\`
-   `pe_0x7b3ebc1_base0x400000_5357568.bin` imajından geri yükle
-   (yapıldı; 5.357.568 B) **veya** orijinal 5.323.832 B sürümü
-   kurulumdan geri al.
 2. **HP/MP alanlarını belirle**: profil adreslerini KO'da oku; "veri"
    tipi adreslerde bir seviye daha dolasılıp 1–100000 aralığındaki
    değerleri ekranda HP/MP ile karşılaştır. `farmex_bot.py`de
