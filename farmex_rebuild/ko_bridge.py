@@ -614,85 +614,48 @@ def build_bridge_shellcode(ko_pid, agent_addr, agent_size, api):
     return a.link()
 
 
-BRIDGE_ENTRY_OFF = 0x400      # PROCESSENTRY32 tamponu (launcher belleginde)
-BRIDGE_AGENT_OFF = 0x800      # ajan kodu (launcher belleginde)
+BRIDGE_PID_OFF = 0x300        # KO pid'inin yazildigi yuva (launcher belleginde)
 
 
 def build_bridge_shellcode(api, agent_size):
-    """Kopru: launcher'in icinde KO'yu bulur ve ajani KO'ya yazar.
+    """Kopru: launcher'in icinde bekler, KO pid'i yazilinca ajani enjekte eder.
 
-    Launcher, KO'yu yarattiktan sonra birkac saniye icinde kapanir;
-    bu yuzden kopru launcher *baslar baslamaz* enjekte edilir ve
-    surec listesini tarayarak KO'yu kendisi bulur.
+    Launcher, KO'yu CREATE_SUSPENDED ile kendisi yaratir; yani launcher
+    KO'nun YARATICISIDIR ve XIGNCODE korumasi launcher'in KO'ya yazmasina
+    izin verir. Kopru, KO pid'ini bir yuvadan okur (Python yazar) ve
+    ajani KO'ya yazar/calistirir.
 
     Blok duzeni (launcher belleginde):
-      +0x0000  kopru kodu
-      +0x0400  PROCESSENTRY32 tamponu (0x200 bayt)
+      +0x0300  KO pid yuvasi (4 bayt, Python yazar)
       +0x0800  ajan kodu
     """
     a = x86_asm.Asm()
     a.call_next_pop("ebx")          # ebx = kod baslangici + 5
-    entry_off = BRIDGE_ENTRY_OFF - 5
+    pid_off = BRIDGE_PID_OFF - 5
     agent_off = BRIDGE_AGENT_OFF - 5
 
-    a.label("find_loop")
-    # CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS=2, 0)
-    a.push_imm(0)
-    a.push_imm(2)
-    a.call_abs(api["CreateToolhelp32Snapshot"])
-    a.mov_reg_reg("esi", "eax")       # snapshot taniticisi
-    # entry.dwSize = 0x128
-    a.lea_reg_base("edi", "ebx", entry_off)
-    a.mov_mem_imm_base("ebx", entry_off, 0x128)
-    # Process32First(snap, &entry)
-    a.lea_reg_base("eax", "ebx", entry_off)
-    a.push_reg("eax")
-    a.push_reg("esi")
-    a.call_abs(api["Process32First"])
-
-    a.label("scan_loop")
-    # isim eslesmesi: entry.szExeFile (offset 0x24) "knight" ile karsilastir
-    for off, expect in ((0x24, 0x006E006B), (0x28, 0x00670069),
-                        (0x2C, 0x00740068), (0x30, 0x006E006F)):
-        a.lea_reg_base("eax", "ebx", entry_off + off)
-        a.mov_reg_mem_base("eax", "ebx", entry_off + off)
-        a.or_reg_imm("eax", 0x00200020)      # kucuk harf
-        a.cmp_reg_imm("eax", expect)
-        a.jcc_rel("nz", "scan_next")
-    # eslesti: pid = entry.th32ProcessID (offset 8)
-    a.mov_reg_mem_base("eax", "ebx", entry_off + 8)
-    a.mov_reg_reg("edi", "eax")               # pid
-    a.jmp_rel("got_pid")
-
-    a.label("scan_next")
-    a.lea_reg_base("eax", "ebx", entry_off)
-    a.push_reg("eax")
-    a.push_reg("esi")
-    a.call_abs(api["Process32Next"])
+    a.label("wait_pid")
+    a.mov_reg_mem_base("eax", "ebx", pid_off)
     a.test_reg_reg("eax")
-    a.jcc_rel("nz", "scan_loop")
-
-    # bulunamadi: snapshot'i kapat, kisa uyu, tekrar dene
-    a.push_reg("esi")
-    a.call_abs(api["CloseHandle"])
-    a.push_imm(50)
+    a.jcc_rel("nz", "got_pid")
+    a.push_imm(10)
     a.call_abs(api["Sleep"])
-    a.jmp_rel("find_loop")
+    a.jmp_rel("wait_pid")
 
     a.label("got_pid")
     # h = OpenProcess(pid, ALL_ACCESS, 0)
     a.push_imm(0)
     a.push_imm(0x1FFFFF)
-    a.push_reg("edi")
+    a.mov_reg_mem_base("eax", "ebx", pid_off)
+    a.push_reg("eax")
     a.call_abs(api["OpenProcess"])
     a.test_reg_reg("eax")
     a.jcc_rel("nz", "have_handle")
-    a.push_imm(50)
+    a.push_imm(20)
     a.call_abs(api["Sleep"])
-    a.jmp_rel("find_loop")
+    a.jmp_rel("wait_pid")
     a.label("have_handle")
-    a.mov_reg_reg("esi", "eax")        # hProcess (esi: snapshot artik gerekmiyor)
-                                        # (ebx PIC tabani olarak korunur!)
+    a.mov_reg_reg("esi", "eax")        # hProcess (esi)
 
     # remote = VirtualAllocEx(h, 0, agent_size, MEM_COMMIT|MEM_RESERVE, RWX)
     a.push_imm(0x40)
@@ -706,7 +669,7 @@ def build_bridge_shellcode(api, agent_size):
     a.xor_reg_reg("eax", "eax")
     a.ret()
     a.label("have_remote")
-    a.mov_reg_reg("edi", "eax")        # remote (edi: pid artik gerekmiyor)
+    a.mov_reg_reg("edi", "eax")        # remote
 
     # WriteProcessMemory(h, remote, agent, agent_size, 0)
     a.push_imm(0)

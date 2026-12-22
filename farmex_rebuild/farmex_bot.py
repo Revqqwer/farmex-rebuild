@@ -158,8 +158,9 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER):
     # 2) kopruyu launcher'a HEMEN enjekte et (launcher KO'yu yaratip
     #    kapanir; kopru onceden hazir olmali)
     dump_path = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_image_dump.bin"
+    bridge_base = None
     try:
-        inject_agent_via_launcher(pid, dump_path)
+        bridge_base = inject_agent_via_launcher(pid, dump_path)
     except Exception as e:
         log(f"kopru enjeksiyonu hatasi: {type(e).__name__}: {e}")
 
@@ -212,15 +213,19 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER):
         ko_pid = wait_for_ko(1.0, known=known_ko)
         if ko_pid:
             break
+    # 5) KO pid'ini launcher'a yaz (kopru orayi okuyup ajani enjekte eder)
+    if ko_pid and bridge_base:
+        publish_ko_pid(pid, bridge_base, ko_pid)
     return proc, ko_pid, pid
 
 
 def inject_agent_via_launcher(launcher_pid, dump_path):
-    """Launcher'in icine kopru+ajan yazar (launcher KO'yu bulur, ajani yazar).
+    """Launcher'in icine kopru+ajan yazar.
 
-    Launcher, KO'yu yarattiktan sonra kapanir; bu yuzden kopru
-    launcher baslar baslamaz enjekte edilir ve surec listesini
-    tarayarak KO'yu kendisi bulur.
+    Kopru, KO pid'ini bir yuvadan okur; Python yeni KO'yu gordugunde
+    pid'i launcher'in bellegine yazar (launcher korumasizdir).
+    Launcher, KO'yu CREATE_SUSPENDED ile yarattigi icin (yani KO'nun
+    YARATICISI) koruma launcher'in KO'ya yazmasina izin verir.
     """
     k = mm._kernel()
     k32 = user32_base_32()
@@ -239,10 +244,29 @@ def inject_agent_via_launcher(launcher_pid, dump_path):
         log(f"launcher'a kopru+ajan yazildi (base=0x{base:x}, "
             f"toplam={len(blob)} B)")
         ko_bridge.run_code_at(launcher_pid, base)
-        log("kopru calistirildi (launcher icinde; KO'yu arayacak)")
-        return True
+        log("kopru calistirildi (pid bekliyor)")
+        return base
     finally:
         k.CloseHandle(h)
+
+
+def publish_ko_pid(launcher_pid, base, ko_pid, timeout=30.0):
+    """KO pid'ini launcher'in bellegindeki yuvaya yazar."""
+    k = mm._kernel()
+    slot = base + ko_bridge.BRIDGE_PID_OFF
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        h = k.OpenProcess(0x1FFFFF, False, launcher_pid)
+        if not h:
+            log("launcher kapandi (pid yazilamadi)")
+            return False
+        try:
+            mm._write(k, h, slot, struct.pack("<I", ko_pid & 0xFFFFFFFF))
+        finally:
+            k.CloseHandle(h)
+        log(f"KO pid={ko_pid} launcher'a yazildi ({hex(slot)})")
+        return True
+    return False
 
 
 def launcher_status_text():
