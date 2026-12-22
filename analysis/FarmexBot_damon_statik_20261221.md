@@ -211,6 +211,10 @@ izole edilemedi; görülen erişimler okuma yönlüdür.
   Akış sonunda dört pencere metni çıkarımı ve kendini yineleme
   dalı vardır. Alternatif dal (`0x40856c`) bir işlev işaretçisi
   hücresini VirtualProtect ile yamalar.
+- Salvatore Damon eşleyicisi (`0x407d10`): tip 9/10 girişi ve SLV
+  çözümü sonrası manuel eşlemeyi yapar; eşleme sonrası Damon
+  globallerine yazma yoktur. Damon RVA formundaki sabitler
+  (`0x15e5e4` vb.) Salvatore'da yoktur.
 - Salvatore diyalog başlığındaki yol (`...\FarmexBot\Loader.exe`)
   ikilide dizge olarak yoktur ve Salvatore'da MessageBox importu
   bulunmaz; diyalog Delphi formu ya da dinamik çözümlemedir. Beklenen
