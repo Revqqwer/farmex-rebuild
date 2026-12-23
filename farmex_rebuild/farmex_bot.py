@@ -798,8 +798,8 @@ def fetch_profile(user_id, password, attempts=6, logger=None):
                 user_id, password, mode_byte=1, flag_byte=1)
             if session is not None:
                 break
-            logf(f"  lisans girisi basarisiz (durum={status}), 10 sn sonra...")
-            time.sleep(10)
+            logf(f"  lisans girisi basarisiz (durum={status}), 30 sn sonra...")
+            time.sleep(30)
         if session is None:
             logf(f"  deneme {attempt}/{attempts}: oturum kurulamadi")
             continue
