@@ -32,7 +32,8 @@ def sentinel_api():
     names = ("CreateToolhelp32Snapshot", "Process32FirstW", "Process32NextW",
              "Process32First", "Process32Next", "CloseHandle", "Sleep",
              "OpenProcess", "VirtualAllocEx", "WriteProcessMemory",
-             "CreateRemoteThread")
+             "CreateRemoteThread", "CreateFileA", "WriteFile", "GetLastError",
+             "ReadFile")
     return {n: 0x11110000 + i * 0x100 for i, n in enumerate(names)}
 
 
@@ -156,6 +157,20 @@ class BridgeUnitTests(unittest.TestCase):
         self.assertTrue(any(i.mnemonic == "jmp"
                             for i in MD.disasm(code, 0)),
                         "hang stub sonsuz dongu olmali")
+
+    def test_bridge_code_does_not_overlap_data_areas(self):
+        # 23 Ara hatasi: kod ~0x3F0 bayta cikip 0x300'deki pid yuvasini
+        # eziyordu. Buyuk ajan + izleme ile tum alanlar kodun disinda olmali.
+        api = sentinel_api()
+        code = kb.build_bridge_shellcode(api, 0xE00, trace=True)
+        self.assertLess(len(code), kb.BRIDGE_PID_OFF,
+                        "kopru kodu pid yuvasina girmemeli")
+        self.assertLess(kb.BRIDGE_PID_OFF + 4, kb.BRIDGE_ENTRY_OFF)
+        self.assertLess(kb.BRIDGE_ENTRY_OFF + kb.PROCESSENTRY32_SIZE,
+                        kb.BRIDGE_RESULT_OFF)
+        self.assertLess(kb.BRIDGE_RESULT_OFF + 0x40, kb.BRIDGE_AGENT_OFF)
+        self.assertLess(kb.BRIDGE_AGENT_OFF, kb.BRIDGE_TRACE_PATH_OFF)
+        self.assertLess(kb.BRIDGE_TRACE_BUF_OFF + 8, kb.BRIDGE_TRACE_H_OFF)
 
     def test_dump_agent_base_store_uses_pic_correction(self):
         # base_off -5 olmali; aksi halde magic isareti bozulur.

@@ -138,7 +138,31 @@ Sandbox testleri: `test_call_probe_agent_invokes_functions_inside_target`
 (gerçek pid/modül tabanı), `test_self_manual_map_agent_maps_and_calls_dllmain`
 (DllMain'in imaja yazdığı marker geri okunur), `test_call_mem_base_encoding`.
 
-## 7. Sonraki adımlar
+## 7. Kalıcı RPC köprüsü (23 Aralık)
+
+Oyunu her denemede yeniden açmamak için launcher içinde **kalıcı bir RPC
+köprüsü** (`ko_bridge.build_rpc_bridge`) yazıldı:
+
+- Python bir komut dosyası yazar, köprü 50 ms'de bir okur ve KO üzerinde
+  uygular, sonucu dosyaya yazar.
+- İşlemler: `READ`, `WRITE`, `EXEC` (KO'ya herhangi bir ajanı gönderip
+  CreateRemoteThread ile çalıştırma). `EXEC` sayesinde çağrı sondası,
+  HP/MP zinciri veya self-map ajanları **aynı oyun oturumunda** tekrar
+  tekrar koşturulabilir.
+- Erişim maskesi komutla ayarlanır (`cmd+0x48`); `OpenProcess` reddinin
+  nedenini farklı maskelerle ölçebiliyoruz.
+- `tools/live_rpc.py`: oyunu bir kez açar, maskesi merdivenini ve HP/MP
+  zincirini aynı oturumda ölçer; oyun/launcher açıksa hiçbir süreci kapatmaz.
+
+Bu arada bulunan ve düzeltilen gerçek hatalar: `CreateFileA` parametre
+sırası; `push_imm(0x80000000)` imzalı paketleme; `&written` yuvasının
+sonuç-uzunluğu alanını ezmesi; `trace` kodunun `eax`'i erken ezmesi;
+köprü kodunun pid yuvasıyla çakışması (yerleşim 0x1000+ alanlara taşındı).
+
+Sandbox testleri: RPC oku/yaz/EXEC/hata kodu; `Rpc` istemcisi (taklit
+değil, gerçek sınıf); tarama/HP-MP aday mantığı sahte RPC ile.
+
+## 8. Sonraki adımlar
 
 1. Ajanı KO'da kalıcı çalıştır (şu an 300 ms döngüde) ve değerleri oyun
    ekranına/loga bağla.
