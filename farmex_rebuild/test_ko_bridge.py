@@ -622,6 +622,7 @@ class BridgeSandboxTests(unittest.TestCase):
         target = ancestor = None
         k = mm._kernel()
         h = None
+        t_handle = None
         try:
             target = sp.Popen([fake, "-n", "30", "127.0.0.1"],
                               stdin=sp.DEVNULL, stdout=sp.DEVNULL,
@@ -645,11 +646,12 @@ class BridgeSandboxTests(unittest.TestCase):
             self.assertTrue(ht)
             k.CloseHandle(ht)
 
-            def send(seq, op, pid, addr, size, payload=b""):
-                buf = bytearray(0x100)
+            def send(seq, op, pid, addr=0, size=0, payload=b""):
+                buf = bytearray(0x1000)
                 struct.pack_into("<IIIIII", buf, 0, kb.RPC_MAGIC, seq, op,
                                  pid, addr, size)
-                buf[0x44:0x44 + len(payload)] = payload
+                buf[kb.RPC_PAYLOAD_OFF:kb.RPC_PAYLOAD_OFF + len(payload)] = \
+                    payload
                 tmp = cmd + ".tmp"
                 with open(tmp, "wb") as f:
                     f.write(bytes(buf))
@@ -683,13 +685,36 @@ class BridgeSandboxTests(unittest.TestCase):
                                   b"FARMEX42")
             self.assertEqual(status, 0, f"yazma basarili olmali err={err}")
             self.assertEqual(mm._read(k, t_handle, page, 8), b"FARMEX42")
-            k.CloseHandle(t_handle)
 
             status, err, _ = send(3, 0, 0xFFFFFF, 0x400000, 4)
             self.assertEqual(status, 1, "gecersiz pid'de OpenProcess hatasi")
             self.assertNotEqual(err, 0)
+
+            # EXEC: KO'da kucuk bir kod calistir (marker sayfasina yazar)
+            marker = k.VirtualAllocEx(t_handle, None, 0x1000, 0x3000, 0x40)
+            self.assertTrue(marker)
+            code = (b"\xb9" + struct.pack("<I", marker)      # mov ecx, marker
+                    + b"\xc7\x01\xfe\xca\x00\x00"            # mov [ecx], 0xcafe
+                    + b"\xc3")                               # ret
+            hdr = send(4, 3, target.pid, size=len(code),
+                       payload=code)
+            self.assertIsNotNone(hdr, "EXEC yaniti gelmeli")
+            status, err, _ = hdr
+            self.assertEqual(status, 0, f"EXEC basarili olmali err={err}")
+            val = None
+            deadline = time.time() + 5
+            while time.time() < deadline:
+                val = struct.unpack("<I", mm._read(k, t_handle, marker, 4))[0]
+                if val == 0xCAFE:
+                    break
+                time.sleep(0.05)
+            self.assertEqual(val, 0xCAFE, "EXEC ile gonderilen kod calismali")
             self.assertIsNone(target.poll(), "hedef cokmemeli")
+            k.CloseHandle(t_handle)
+            t_handle = None
         finally:
+            if t_handle:
+                k.CloseHandle(t_handle)
             if h:
                 k.CloseHandle(h)
             for p in (target, ancestor):

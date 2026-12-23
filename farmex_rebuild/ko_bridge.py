@@ -1554,24 +1554,25 @@ def build_vitals_probe_agent(addrs, path_str, api):
 # Launcher icinde kalici calisir: Python komut dosyasini yazar, kopru
 # 50 ms'de bir okur, KO uzerinde uygular ve sonucu dosyaya yazar.
 # Boylece oyun BIR kez acilirken sinirsiz deneme yapilabilir.
-RPC_CMD_OFF = 0x4000        # komut tamponu (0x100)
-RPC_RES_OFF = 0x4100        # sonuc tamponu (0x500)
-RPC_SEQ_OFF = 0x4600        # son islenen seq
-RPC_WRITTEN_OFF = 0x4604    # WriteFile bayt sayaci
-RPC_CMD_PATH_OFF = 0x4700
-RPC_RES_PATH_OFF = 0x4900
+RPC_CMD_OFF = 0x4000        # komut tamponu (0x1000)
+RPC_RES_OFF = 0x5000        # sonuc tamponu (0x500)
+RPC_SEQ_OFF = 0x5600        # son islenen seq
+RPC_WRITTEN_OFF = 0x5604    # WriteFile bayt sayaci
+RPC_CMD_PATH_OFF = 0x5700
+RPC_RES_PATH_OFF = 0x5900
+RPC_PAYLOAD_OFF = 0x100     # komut icinde gonderilecek kod/veri
 RPC_MAGIC = 0x31504352      # 'RPC1'
 
 
 def build_rpc_bridge(api, cmd_path, res_path):
     """Komut dosyasindan is alan kalici kopru shellcode'u (launcher icinde).
 
-    Komut (0x100 B): [+0]magic [+4]seq [+8]op [+0xC]pid [+0x10]addr
+    Komut (0x1000 B): [+0]magic [+4]seq [+8]op [+0xC]pid [+0x10]addr
                      [+0x14]size [+0x18]fn [+0x1C]mode [+0x20]nargs
-                     [+0x24]args[8] [+0x44]veri
+                     [+0x24]args[8] [+0x100]kod/veri
     Sonuc (0x500 B): [+0]magic [+4]seq [+8]status [+0xC]eax [+0x10]edx
                      [+0x14]err [+0x18]size [+0x100]veri
-    op: 0 = bellek oku, 1 = bellek yaz
+    op: 0 = bellek oku, 1 = bellek yaz, 3 = EXEC (kod'u KO'da calistir)
 
     Doner: (blob, bilgi_sozlugu).
     """
@@ -1600,11 +1601,11 @@ def build_rpc_bridge(api, cmd_path, res_path):
         a.test_reg_reg("eax")
         a.jcc_rel("z", "sleep_retry")
         a.mov_reg_reg("esi", "eax")
-        # ReadFile(h, cmd, 0x100, &n, 0)
+        # ReadFile(h, cmd, 0x1000, &n, 0)
         a.push_imm(0)
-        a.lea_reg_base("eax", "ebx", RPC_RES_OFF + 0x18 - 5)
+        a.lea_reg_base("eax", "ebx", RPC_WRITTEN_OFF - 5)
         a.push_reg("eax")
-        a.push_imm(0x100)
+        a.push_imm(0x1000)
         a.lea_reg_base("eax", "ebx", RPC_CMD_OFF - 5)
         a.push_reg("eax")
         a.push_reg("esi")
@@ -1631,6 +1632,8 @@ def build_rpc_bridge(api, cmd_path, res_path):
         a.jcc_rel("z", "op_read")
         a.cmp_reg_imm("eax", 1)
         a.jcc_rel("e", "op_write")
+        a.cmp_reg_imm("eax", 3)
+        a.jcc_rel("e", "op_exec")
         a.mov_mem_imm_base("ebx", RPC_RES_OFF + 8 - 5, 0xFF)
         a.jmp_rel("do_write_res")
 
@@ -1640,7 +1643,7 @@ def build_rpc_bridge(api, cmd_path, res_path):
         a.jcc_rel("z", "open_fail")
         a.mov_reg_reg("esi", "eax")
         # RPM(h, addr, &res[0x100], size, &res[0x18])
-        a.push_addr_base("ebx", RPC_RES_OFF + 0x18 - 5)
+        a.push_addr_base("ebx", RPC_WRITTEN_OFF - 5)
         a.push_reg_base("ebx", RPC_CMD_OFF + 0x14 - 5)
         a.lea_reg_base("edx", "ebx", RPC_RES_OFF + 0x100 - 5)
         a.push_reg("edx")
@@ -1653,6 +1656,9 @@ def build_rpc_bridge(api, cmd_path, res_path):
         a.call_abs(api["GetLastError"])
         a.mov_mem_reg_base("ebx", RPC_RES_OFF + 0x14 - 5, "eax")
         a.label("read_ok")
+        # veri uzunlugu = okunan bayt sayisi
+        a.mov_reg_mem_base("eax", "ebx", RPC_WRITTEN_OFF - 5)
+        a.mov_mem_reg_base("ebx", RPC_RES_OFF + 0x18 - 5, "eax")
         a.push_reg("esi")
         a.call_abs(api["CloseHandle"])
         a.jmp_rel("do_write_res")
@@ -1662,10 +1668,10 @@ def build_rpc_bridge(api, cmd_path, res_path):
         a.test_reg_reg("eax")
         a.jcc_rel("z", "open_fail")
         a.mov_reg_reg("esi", "eax")
-        # WPM(h, addr, &cmd[0x44], size, &res[0x18])
-        a.push_addr_base("ebx", RPC_RES_OFF + 0x18 - 5)
+        # WPM(h, addr, &cmd[0x100], size, &res[0x18])
+        a.push_addr_base("ebx", RPC_WRITTEN_OFF - 5)
         a.push_reg_base("ebx", RPC_CMD_OFF + 0x14 - 5)
-        a.lea_reg_base("edx", "ebx", RPC_CMD_OFF + 0x44 - 5)
+        a.lea_reg_base("edx", "ebx", RPC_CMD_OFF + RPC_PAYLOAD_OFF - 5)
         a.push_reg("edx")
         a.push_reg_base("ebx", RPC_CMD_OFF + 0x10 - 5)
         a.push_reg("esi")
@@ -1676,6 +1682,67 @@ def build_rpc_bridge(api, cmd_path, res_path):
         a.call_abs(api["GetLastError"])
         a.mov_mem_reg_base("ebx", RPC_RES_OFF + 0x14 - 5, "eax")
         a.label("write_ok")
+        a.push_reg("esi")
+        a.call_abs(api["CloseHandle"])
+        a.jmp_rel("do_write_res")
+
+        # --- EXEC: komuttaki kodu KO'da calistir ---
+        a.label("op_exec")
+        a.call_rel("open_ko")
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "open_fail")
+        a.mov_reg_reg("esi", "eax")                 # h
+        # page = VirtualAllocEx(h, 0, size, 0x3000, 0x40)
+        a.push_imm(0x40)
+        a.push_imm(0x3000)
+        a.push_reg_base("ebx", RPC_CMD_OFF + 0x14 - 5)
+        a.push_imm(0)
+        a.push_reg("esi")
+        a.call_abs(api["VirtualAllocEx"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "exec_alloc_ok")
+        a.mov_mem_imm_base("ebx", RPC_RES_OFF + 8 - 5, 4)
+        a.call_abs(api["GetLastError"])
+        a.mov_mem_reg_base("ebx", RPC_RES_OFF + 0x14 - 5, "eax")
+        a.push_reg("esi")
+        a.call_abs(api["CloseHandle"])
+        a.jmp_rel("do_write_res")
+        a.label("exec_alloc_ok")
+        a.mov_mem_reg_base("ebx", RPC_RES_OFF + 0xC - 5, "eax")   # eax = page
+        a.mov_reg_reg("edi", "eax")                 # page
+        # WPM(h, page, &cmd[0x100], size, &res[0x18])
+        a.push_addr_base("ebx", RPC_WRITTEN_OFF - 5)
+        a.push_reg_base("ebx", RPC_CMD_OFF + 0x14 - 5)
+        a.lea_reg_base("eax", "ebx", RPC_CMD_OFF + RPC_PAYLOAD_OFF - 5)
+        a.push_reg("eax")
+        a.push_reg("edi")
+        a.push_reg("esi")
+        a.call_abs(api["WriteProcessMemory"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "exec_wpm_ok")
+        a.mov_mem_imm_base("ebx", RPC_RES_OFF + 8 - 5, 5)
+        a.call_abs(api["GetLastError"])
+        a.mov_mem_reg_base("ebx", RPC_RES_OFF + 0x14 - 5, "eax")
+        a.push_reg("esi")
+        a.call_abs(api["CloseHandle"])
+        a.jmp_rel("do_write_res")
+        a.label("exec_wpm_ok")
+        # CreateRemoteThread(h, 0, 0, page, 0, 0, &res[0x18])
+        a.push_addr_base("ebx", RPC_WRITTEN_OFF - 5)
+        a.push_imm(0)
+        a.push_imm(0)
+        a.push_reg("edi")
+        a.push_imm(0)
+        a.push_imm(0)
+        a.push_reg("esi")
+        a.call_abs(api["CreateRemoteThread"])
+        a.mov_mem_reg_base("ebx", RPC_RES_OFF + 0x10 - 5, "eax")  # thread
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "exec_ok")
+        a.mov_mem_imm_base("ebx", RPC_RES_OFF + 8 - 5, 6)
+        a.call_abs(api["GetLastError"])
+        a.mov_mem_reg_base("ebx", RPC_RES_OFF + 0x14 - 5, "eax")
+        a.label("exec_ok")
         a.push_reg("esi")
         a.call_abs(api["CloseHandle"])
         a.jmp_rel("do_write_res")

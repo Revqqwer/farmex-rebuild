@@ -53,10 +53,10 @@ class Rpc:
 
     def call(self, op, pid, addr=0, size=0, payload=b"", timeout=5.0):
         self.seq += 1
-        buf = bytearray(0x100)
+        buf = bytearray(0x1000)
         struct.pack_into("<IIIIII", buf, 0, kb.RPC_MAGIC, self.seq, op, pid,
                          addr, size)
-        buf[0x44:0x44 + len(payload)] = payload
+        buf[kb.RPC_PAYLOAD_OFF:kb.RPC_PAYLOAD_OFF + len(payload)] = payload
         tmp = self.cmd + ".tmp"
         with open(tmp, "wb") as f:
             f.write(bytes(buf))
@@ -83,6 +83,9 @@ class Rpc:
 
     def write(self, pid, addr, data):
         return self.call(1, pid, addr, len(data), data)
+
+    def exec(self, pid, code, timeout=5.0):
+        return self.call(3, pid, size=len(code), payload=code, timeout=timeout)
 
     def u32(self, pid, addr):
         r = self.read(pid, addr, 4)
