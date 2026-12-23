@@ -45,10 +45,11 @@ def mov_imm_targets(code):
     return out
 
 
-def build_minimal_test_dll(marker_addr):
-    """DllMain(base,1,0) icinde [marker_addr]=0xDEADBEEF yazan 32-bit PE.
+def build_minimal_test_dll():
+    """DllMain(base,1,0) kendi imajina (RVA 0x1800) 0xDEADBEEF yazan 32-bit PE.
 
-    Import/reloc yok; tek .text bolumu RVA 0x1000'de.
+    PIC: call/pop ile kendi konumunu bulur, ImageBase'e bagimli degildir.
+    Import/reloc dizinleri sifir dolu (stub donguleri hemen biter).
     """
     dos = bytearray(0x80)
     dos[:2] = b"MZ"
@@ -74,12 +75,17 @@ def build_minimal_test_dll(marker_addr):
     struct.pack_into("<IIII", sec, 8, 0x200, 0x1000, 0x200, 0x200)
     struct.pack_into("<I", sec, 36, 0x60000020)    # CODE|EXECUTE|READ
     headers = bytes(dos) + b"PE\x00\x00" + coff + bytes(opt) + bytes(sec)
-    # DllMain: mov eax, [marker_addr?] -> dogrudan sabit adrese yaz
-    #   mov ecx, marker_addr ; mov [ecx], 0xDEADBEEF ; mov eax,1 ; ret 0xC
-    dllmain = (b"\xb9" + struct.pack("<I", marker_addr & 0xFFFFFFFF)
-               + b"\xc7\x01\xef\xbe\xad\xde"
-               + b"\xb8\x01\x00\x00\x00"
-               + b"\xc2\x0c\x00")
+    # DllMain (PIC): call $+5; pop ecx; add ecx, delta; mov [ecx], magic;
+    #                mov eax,1; ret 0xC
+    # DllMain imajda RVA 0x1000'de calisir: pop sonrasi ecx = base+0x1005.
+    pop_at = 0x1000 + 5                           # call/pop'tan sonraki ofset
+    delta = 0x1800 - pop_at
+    dllmain = (b"\xe8\x00\x00\x00\x00"            # call $+5
+               + b"\x59"                          # pop ecx
+               + b"\x81\xc1" + struct.pack("<i", delta)  # add ecx, delta
+               + b"\xc7\x01\xef\xbe\xad\xde"       # mov [ecx], 0xDEADBEEF
+               + b"\xb8\x01\x00\x00\x00"           # mov eax,1
+               + b"\xc2\x0c\x00")                  # ret 0xC
     text = dllmain.ljust(0x200, b"\x00")
     return headers.ljust(0x200, b"\x00") + text
 
@@ -433,9 +439,9 @@ class BridgeSandboxTests(unittest.TestCase):
     def test_self_manual_map_agent_maps_and_calls_dllmain(self):
         """Hedef surecin kendi icinde PE esleyip DllMain calistirmasi.
 
-        DllMain, hedefte ayrilan marker adresine 0xDEADBEEF yazar; bu
-        deger disaridan geri okunur. Salmon/Salvatore stub'i (432 B)
-        import/reloc cozumu ve DllMain'i hedef icinde yapar.
+        DllMain (PIC) kendi eslenmis imajina RVA 0x1800'e 0xDEADBEEF yazar;
+        ajan sonuc kaydinda bu degeri geri okur. Salvatore stub'i (432 B)
+        import/reloc cozumu ve DllMain'i hedefin kendi icinde yapar.
         """
         probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
                              "farmex_bridge_test")
@@ -460,15 +466,14 @@ class BridgeSandboxTests(unittest.TestCase):
             time.sleep(1.0)
             h = k.OpenProcess(0x1FFFFF, False, target.pid)
             self.assertTrue(h)
-            marker = k.VirtualAllocEx(h, None, 0x1000, 0x3000, 0x40)
-            self.assertTrue(marker)
-            dll = build_minimal_test_dll(marker)
+            dll = build_minimal_test_dll()
             bases = kb.module_bases_32(["kernel32.dll", "kernelbase.dll"])
             api = kb.dll_api_addresses(
                 "kernel32.dll",
                 ("CreateFileA", "WriteFile", "VirtualAlloc",
                  "LoadLibraryA", "GetProcAddress"), bases)
-            agent, info = kb.build_self_manual_map_agent(dll, dump, api)
+            agent, info = kb.build_self_manual_map_agent(
+                dll, dump, api, verify_rva=0x1800)
             self.assertEqual(info["image_size"], 0x2000)
             remote = k.VirtualAllocEx(h, None, len(agent) + 0x100,
                                       0x3000, 0x40)
@@ -486,18 +491,16 @@ class BridgeSandboxTests(unittest.TestCase):
                 if os.path.exists(dump):
                     with open(dump, "rb") as f:
                         raw = f.read()
-                    if len(raw) >= 8:
+                    if len(raw) >= 12:
                         break
                 time.sleep(0.1)
-            self.assertEqual(len(raw), 8, "8 baytlik sonuc yazilmali")
-            base_got, ret_got = struct.unpack("<II", raw)
+            self.assertEqual(len(raw), 12, "12 baytlik sonuc yazilmali")
+            base_got, ret_got, verify_got = struct.unpack("<III", raw)
             self.assertTrue(base_got, "VirtualAlloc tabani donmeli")
             self.assertEqual(ret_got, 1, "DllMain TRUE donmeli")
-            marker_val = struct.unpack("<I", mm._read(k, h, marker, 4))[0]
-            self.assertEqual(marker_val, 0xDEADBEEF,
-                             "DllMain marker'a yazmali (gercekten calisti)")
+            self.assertEqual(verify_got, 0xDEADBEEF,
+                             "DllMain imaja yazmali (gercekten calisti)")
             self.assertIsNone(target.poll(), "hedef cokmemeli")
-            k.VirtualFreeEx(h, ctypes.c_void_p(marker), 0, 0x8000)
         finally:
             if h:
                 k.CloseHandle(h)

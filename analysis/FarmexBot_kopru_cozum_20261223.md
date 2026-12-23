@@ -114,7 +114,31 @@ bot (yönetici python)
 Canlı test kopyası: `C:\Temp\botrun\` (`ko_bridge.py`, `farmex_bot.py`
 senkron; ASCII yol).
 
-## 6. Sonraki adımlar
+## 6. Sonraki adım: KO içinde uzak çağrı + manual-map (23 Aralık, canlı doğrulandı)
+
+Köprü çalıştığı için artık KO'nun **içinde** kendi kodumuz çalışıyor. Bunun
+üzerine iki ilkel eklendi (`ko_bridge.py`):
+
+- `build_call_probe_agent(calls, path, api)` — KO içinden verilen
+  fonksiyonları çağırır (stdcall ve Delphi `register`: eax/ecx/edx). `esp`
+  her çağrı öncesi saklanıp sonrası geri yüklenir; her çağrının
+  `eax/edx` sonucu dosyaya yazılır.
+- `build_self_manual_map_agent(image, path, api, verify_rva=None)` — düz
+  bellek düzenli bir PE'yi hedefin **kendi içinde** ayırır, kopyalar,
+  `MANUAL_MAP_STUB` (Salvatore 432 B) ile import/relokasyon çözer ve
+  `DllMain` çağırır. Sonuç kaydı 12 B: `[taban][DllMain dönüşü][verify]`.
+- `x86_asm`: `call [ebx+disp32]` (PIC dolaylı çağrı) ve `rep movsb`.
+
+**Canlı sonuç** (`tools/live_inko_test.py`, yönetici, KO içinde):
+- `GetCurrentProcessId() = KO pid` (DOĞRU), `GetModuleHandleA(0) = 0x400000`
+- self-map: taban `0x20f0000`, DllMain dönüşü `1`, verify `0xDEADBEEF` →
+  **BAŞARILI** (test DLL'i KO içinde eşlendi, DllMain gerçekten çalıştı)
+
+Sandbox testleri: `test_call_probe_agent_invokes_functions_inside_target`
+(gerçek pid/modül tabanı), `test_self_manual_map_agent_maps_and_calls_dllmain`
+(DllMain'in imaja yazdığı marker geri okunur), `test_call_mem_base_encoding`.
+
+## 7. Sonraki adımlar
 
 1. Ajanı KO'da kalıcı çalıştır (şu an 300 ms döngüde) ve değerleri oyun
    ekranına/loga bağla.

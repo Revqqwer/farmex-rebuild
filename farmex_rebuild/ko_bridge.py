@@ -1116,16 +1116,19 @@ def build_call_probe_agent(calls, path_str, api):
     return bytes(blob), path_off
 
 
-def build_self_manual_map_agent(image_bytes, path_str, api):
+def build_self_manual_map_agent(image_bytes, path_str, api, verify_rva=None):
     """KO icinde calisan ajan: bir PE goruntusunu kendi surecine esler.
 
     Salvatore 0x40a660 / MANUAL_MAP_STUB (432 B) kullanilir: import ve
     relokasyon cozumu + DllMain(DLL_PROCESS_ATTACH) cagrisi hedefin kendi
     icinde yapilir (disaridan WPM/CreateRemoteThread gerekmez).
 
-    Sonuc kaydi 8 bayt: [eslenen_tabani][stub/DllMain donus degeri].
+    Sonuc kaydi 12 bayt: [eslenen_tabani][stub/DllMain donus degeri]
+    [verify_rva'daki deger (yoksa 0)].
+    verify_rva: DllMain'in gercekten calistigini kanitlamak icin, eslenen
+    imajda okunacak RVA (orn. DllMain'in yazdigi alan).
 
-    Blok duzeni: [kod][buf 8B][written 4B][fh 8B][ctx 24B][stub 432B]
+    Blok duzeni: [kod][buf 16B][written 4B][fh 8B][ctx 24B][stub 432B]
                  [duz PE goruntusu][yol]
     Doner: (blob, {"image_size", "nt_rva", "reloc_rva", "import_rva"}).
     """
@@ -1186,13 +1189,20 @@ def build_self_manual_map_agent(image_bytes, path_str, api):
         a.lea_reg_base("eax", "ebx", stub_off - 5)
         a.call_reg("eax")
         a.mov_mem_reg_base("ebx", buf_off + 4 - 5, "eax")
-        # WriteFile(h, buf, 8, &written, 0)
+        # verify_rva verildiyse eslenen imajdan oku (DllMain calisti mi?)
+        a.mov_mem_imm_base("ebx", buf_off + 8 - 5, 0)
+        if verify_rva:
+            a.mov_reg_mem_base("ecx", "ebx", ctx_off - 5)   # ctx[0] = base
+            a.add_reg_imm("ecx", verify_rva)
+            a.mov_reg_mem_base("eax", "ecx", 0)
+            a.mov_mem_reg_base("ebx", buf_off + 8 - 5, "eax")
+        # WriteFile(h, buf, 12, &written, 0)
         a.mov_reg_mem_base("edi", "ebx", fh_off - 5)
         a.lea_reg_base("ecx", "ebx", buf_off - 5)
         a.push_imm(0)
         a.lea_reg_base("eax", "ebx", written_off - 5)
         a.push_reg("eax")
-        a.push_imm(8)
+        a.push_imm(12)
         a.push_reg("ecx")
         a.push_reg("edi")
         a.call_abs(api["WriteFile"])
@@ -1202,7 +1212,7 @@ def build_self_manual_map_agent(image_bytes, path_str, api):
 
     probe = build(0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000)
     buf_off = len(probe)
-    written_off = buf_off + 8
+    written_off = buf_off + 16
     fh_off = written_off + 4
     ctx_off = fh_off + 8
     stub_off = ctx_off + 24
