@@ -1,0 +1,238 @@
+"""Canli RPC surucusu: oyunu BIR kez acar, sonra KO'yu dosya-RPC ile sorgular.
+
+Akis:
+  1. Lisans oturumu (profil adresleri).
+  2. Resmi Launcher baslatilir; icine RPC koprusu yazilir (keep-alive ile
+     launcher yasatilir) ve 'start' tiklanir.
+  3. KO dogduktan sonra Python komut dosyalari yazar, kopru uygular:
+       - KO imaj basligi okunur
+       - profil adreslerinden 16 bayt okunur
+       - deger makul isaretciyse HP/MP ofsetleri (+0x6d4/6d8/d5c/d60) okunur
+     Hepsi ayni oyun oturumunda, yeniden baslatmadan.
+
+Oyun calisiyorsa arac HICBIR sureci kapatmaz; once senin kapatman gerekir.
+"""
+import ctypes
+import os
+import struct
+import subprocess as sp
+import sys
+import time
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
+
+import farmex_bot as fb
+import ko_bridge as kb
+import manual_map as mm
+
+LAUNCHER = r"C:\NTTGame\KnightOnlineEn\Launcher.exe"
+GAME = r"C:\NTTGame\KnightOnlineEn"
+TMP = os.path.join(os.environ.get("TEMP", r"C:\Temp"), "opencode")
+CMD = os.path.join(TMP, "rpc_cmd.bin")
+RES = os.path.join(TMP, "rpc_res.bin")
+LOG = os.path.join(os.environ.get("TEMP", r"C:\Temp"), "farmex_rpc.log")
+
+
+def log(msg):
+    ts = time.strftime("%H:%M:%S") + ".%03d" % (int(time.time() * 1000) % 1000)
+    line = f"[{ts}] {msg}"
+    print(line, flush=True)
+    try:
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except Exception:
+        pass
+
+
+class Rpc:
+    def __init__(self, cmd=CMD, res=RES, seq=0):
+        self.cmd = cmd
+        self.res = res
+        self.seq = seq
+
+    def call(self, op, pid, addr=0, size=0, payload=b"", timeout=5.0):
+        self.seq += 1
+        buf = bytearray(0x100)
+        struct.pack_into("<IIIIII", buf, 0, kb.RPC_MAGIC, self.seq, op, pid,
+                         addr, size)
+        buf[0x44:0x44 + len(payload)] = payload
+        tmp = self.cmd + ".tmp"
+        with open(tmp, "wb") as f:
+            f.write(bytes(buf))
+        os.replace(tmp, self.cmd)
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            try:
+                with open(self.res, "rb") as f:
+                    raw = f.read()
+            except OSError:
+                raw = b""
+            if len(raw) >= 0x100:
+                magic, rseq, status, eax, edx, err, n = \
+                    struct.unpack_from("<IIIIIII", raw, 0)
+                if magic == kb.RPC_MAGIC and rseq == self.seq \
+                        and len(raw) >= 0x100 + n:
+                    return {"status": status, "eax": eax, "edx": edx,
+                            "err": err, "size": n, "data": raw[0x100:0x100 + n]}
+            time.sleep(0.03)
+        return None
+
+    def read(self, pid, addr, size):
+        return self.call(0, pid, addr, size)
+
+    def write(self, pid, addr, data):
+        return self.call(1, pid, addr, len(data), data)
+
+    def u32(self, pid, addr):
+        r = self.read(pid, addr, 4)
+        if not r or r["status"] != 0 or r["size"] < 4:
+            return None
+        return struct.unpack("<I", r["data"][:4])[0]
+
+
+def main():
+    if fb.elevate():
+        return 0
+    log("=== canli RPC surucusu ===")
+    t0 = time.time()
+
+    def rel():
+        return f"+{time.time() - t0:6.2f}s"
+
+    if any(n.lower() in ("knightonline.exe", "launcher.exe")
+           for _p, n, _t, _pp in fb.ko_list()):
+        log("HATA: oyun/launcher zaten calisiyor. Once kapat (bu arac "
+            "surecleri kapatmaz).")
+        return 1
+
+    user_id, password = fb.read_bot_credentials()
+    log(f"{rel()} kimlik okundu")
+    session, addrs, entries = fb.fetch_profile(user_id, password)
+    if session is None:
+        log("lisans oturumu basarisiz")
+        return 1
+    if not addrs:
+        log("profil KO adresi icermiyor")
+        return 3
+    log(f"{rel()} profil hazir: {len(entries)} kayit, {len(addrs)} KO adresi")
+
+    for p in (CMD, RES):
+        if os.path.exists(p):
+            os.remove(p)
+    proc = sp.Popen([LAUNCHER], cwd=GAME)
+    log(f"{rel()} launcher baslatildi pid={proc.pid}")
+    btn = None
+    launcher_pid = proc.pid
+    deadline = time.time() + 60
+    while time.time() < deadline and btn is None:
+        for pid, _h, _t, b in fb.find_launcher_dialog():
+            btn, launcher_pid = b, pid
+            break
+        if btn is None:
+            time.sleep(0.3)
+    if btn is None:
+        log("HATA: start butonu bulunamadi")
+        return 1
+    log(f"{rel()} launcher penceresi pid={launcher_pid}")
+
+    bases = kb.module_bases_32(["kernel32.dll", "kernelbase.dll",
+                                "user32.dll", "win32u.dll"])
+    k32 = kb.kernel32_api_addresses(bases)
+    u32 = kb.user32_api_addresses(bases)
+    k = mm._kernel()
+    h = k.OpenProcess(0x1FFFFF, False, launcher_pid)
+    if not h:
+        log("HATA: launcher acilamadi")
+        return 1
+    try:
+        blob, info = kb.build_rpc_bridge(k32, CMD, RES)
+        base = k.VirtualAllocEx(h, None, len(blob) + 0x1000, 0x3000, 0x40)
+        mm._write(k, h, base, blob)
+        stub_addr = base + len(blob)
+        stub = kb.build_hang_stub(k32)
+        mm._write(k, h, stub_addr, stub)
+        try:
+            patched = kb.patch_remote_iat(k, launcher_pid, "Launcher.exe",
+                                          ("ExitProcess", "TerminateProcess"),
+                                          stub_addr)
+            log(f"{rel()} keep-alive: {len(patched)} IAT girdisi")
+        except Exception as e:
+            log(f"keep-alive hatasi: {e}")
+        kb.run_code_at(launcher_pid, base, wait=False)
+        log(f"{rel()} RPC koprusu baslatildi base={base:#x}")
+    finally:
+        k.CloseHandle(h)
+
+    # buton etkinlesene kadar bekle ve tikla
+    deadline = time.time() + 90
+    while time.time() < deadline and not fb.u.IsWindowEnabled(btn):
+        time.sleep(0.3)
+    kb.run_code_in_process(launcher_pid, kb.build_click_shellcode(btn, u32))
+    log(f"{rel()} tiklandi")
+
+    ko_pid = None
+    deadline = time.time() + 40
+    while time.time() < deadline:
+        for pid, name, threads, ppid in fb.ko_list():
+            if name.lower() == "knightonline.exe":
+                ko_pid = pid
+                break
+        if ko_pid:
+            break
+        time.sleep(0.05)
+    if not ko_pid:
+        log("HATA: KO dogmadi")
+        return 1
+    log(f"{rel()} KO pid={ko_pid} (RPC hazir)")
+
+    rpc = Rpc()
+    # 1) KO basligi
+    r = rpc.read(ko_pid, 0x400000, 0x40)
+    if r and r["status"] == 0:
+        log(f"KO basligi: {r['data'][:16].hex()} (MZ: {r['data'][:2] == b'MZ'})")
+    else:
+        log(f"KO basligi okunamadi: {r}")
+    # 2) profil adresleri + HP/MP zinciri
+    offs = kb.VITALS_OFFSETS
+    deadline = time.time() + 20
+    best = {}
+    while time.time() < deadline:
+        found = 0
+        for field, addr in sorted(addrs.items()):
+            v = rpc.u32(ko_pid, addr)
+            if not v:
+                continue
+            found += 1
+            for off, name in offs:
+                x = rpc.u32(ko_pid, v + off)
+                if x:
+                    key = (field, name)
+                    if best.get(key) != x:
+                        best[key] = x
+        hp = [(f, n, x) for (f, n), x in best.items()
+              if n in ("hp", "maxhp")]
+        mp = [(f, n, x) for (f, n), x in best.items()
+              if n in ("mp", "maxmp")]
+        cand = 0
+        by_field = {}
+        for f, n, x in hp + mp:
+            by_field.setdefault(f, {})[n] = x
+        for f, d in by_field.items():
+            if ("hp" in d and "maxhp" in d and 0 < d["hp"] <= d["maxhp"]):
+                cand += 1
+                log(f"  HP ADAYI alan +{f:#06x}: {d['hp']}/{d['maxhp']}")
+            if ("mp" in d and "maxmp" in d and 0 < d["mp"] <= d["maxmp"]):
+                cand += 1
+                log(f"  MP ADAYI alan +{f:#06x}: {d['mp']}/{d['maxmp']}")
+        log(f"{rel()} tur: {found}/{len(addrs)} adres okunur, {cand} aday")
+        if cand:
+            break
+        time.sleep(2)
+
+    log("=== bitti; oyun acik birakildi (kapatmak istersen pencereyi kapat) ===")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
