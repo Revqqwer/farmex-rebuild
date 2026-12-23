@@ -133,24 +133,37 @@ def sweep(rpc, ko_pid, addrs, offs, tag):
                 chain[(field, name)] = x
     log(f"{tag}: {len(vals)}/{len(addrs)} okundu, reddedilen={denied}, "
         f"sessiz={silent}, makul isaretci={len(ptrs)}")
+    cands = find_candidates(chain)
+    for f, kind, cur, mx in cands:
+        log(f"  {kind} ADAYI alan +{f:#06x}: {cur}/{mx}")
+    log(f"{tag}: {len(cands)} HP/MP adayi")
+    return vals, chain, True
+
+
+def find_candidates(chain):
+    """Zincir kayitlarindan mantikli HP/MP ciftlerini secer."""
     by = {}
     for (f, n), x in chain.items():
         by.setdefault(f, {})[n] = x
-    cand = 0
+    out = []
     for f, d in sorted(by.items()):
         hp, mhp = d.get("hp", 0), d.get("maxhp", 0)
         mp, mmp = d.get("mp", 0), d.get("maxmp", 0)
         if 0 < hp <= mhp:
-            cand += 1
-            log(f"  HP ADAYI alan +{f:#06x}: {hp}/{mhp}")
+            out.append((f, "HP", hp, mhp))
         if 0 < mp <= mmp:
-            cand += 1
-            log(f"  MP ADAYI alan +{f:#06x}: {mp}/{mmp}")
-    log(f"{tag}: {cand} HP/MP adayi")
-    return vals, chain, True
+            out.append((f, "MP", mp, mmp))
+    return out
 
 
-def main():
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--replace", action="store_true",
+                    help="acik oyun/launcher varsa once kapat")
+    ap.add_argument("--keep", action="store_true",
+                    help="is bitince testin actigi oyunu kapatma")
+    args = ap.parse_args(argv)
     if fb.elevate():
         return 0
     log("=== canli RPC surucusu ===")
@@ -159,11 +172,23 @@ def main():
     def rel():
         return f"+{time.time() - t0:6.2f}s"
 
-    if any(n.lower() in ("knightonline.exe", "launcher.exe")
-           for _p, n, _t, _pp in fb.ko_list()):
-        log("HATA: oyun/launcher zaten calisiyor. Once kapat (bu arac "
-            "surecleri kapatmaz).")
+    def running():
+        return [(p, n) for p, n, _t, _pp in fb.ko_list()
+                if n.lower() in ("knightonline.exe", "launcher.exe")]
+
+    cur = running()
+    if cur and not args.replace:
+        log(f"HATA: oyun/launcher zaten calisiyor {cur}. Once kapat ya da "
+            f"--replace kullan (bu arac normalde surecleri kapatmaz).")
         return 1
+    if cur:
+        import subprocess
+        for p, n in cur:
+            log(f"--replace: kapatiliyor {n} pid={p}")
+            subprocess.run(["taskkill", "/F", "/PID", str(p)],
+                           stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL)
+        time.sleep(2)
 
     user_id, password = fb.read_bot_credentials()
     log(f"{rel()} kimlik okundu")
@@ -266,17 +291,56 @@ def main():
         log(f"KO basligi: {r['data'][:16].hex()} (MZ: {r['data'][:2] == b'MZ'})")
     else:
         log(f"KO basligi okunamadi: {r}")
-    # 2) iki tarama (oyun yuklendikce degerler dolar)
+    # 2) taramalar (oyun yuklendikce degerler dolar; aday cikinca dur)
     offs = kb.VITALS_OFFSETS
-    for i in range(2):
+    for i in range(6):
         if i:
             time.sleep(5)
         _vals, _chain, alive = sweep(rpc, ko_pid, addrs, offs, f"{i + 1}. tarama")
         if not alive:
             log("RPC yanit vermiyor; tarama durduruldu")
             break
+        cands = find_candidates(_chain)
+        if cands:
+            for f, kind, cur, mx in cands:
+                log(f"  SONUC {kind} alan +{f:#06x}: {cur}/{mx}")
+            break
 
-    log("=== bitti; oyun acik birakildi (kapatmak istersen pencereyi kapat) ===")
+    # 3) ayni oturumda KO icindeki fonksiyon cagrisi (EXEC + call probe)
+    call_dump = os.path.join(TMP, "inko_rpc_call.bin")
+    if os.path.exists(call_dump):
+        os.remove(call_dump)
+    call_api = kb.dll_api_addresses("kernel32.dll",
+                                    ("GetCurrentProcessId",), bases)
+    agent_call, _ = kb.build_call_probe_agent(
+        [{"fn": call_api["GetCurrentProcessId"], "mode": "stdcall",
+          "args": []}], call_dump, k32)
+    r = rpc.exec(ko_pid, agent_call)
+    log(f"EXEC (call probe) sonucu: {r}")
+    deadline = time.time() + 5
+    call_raw = b""
+    while time.time() < deadline:
+        if os.path.exists(call_dump):
+            with open(call_dump, "rb") as f:
+                call_raw = f.read()
+            if len(call_raw) >= 12:
+                break
+        time.sleep(0.1)
+    if len(call_raw) >= 12:
+        got = struct.unpack_from("<I", call_raw, 0)[0]
+        log(f"KO icinde GetCurrentProcessId()={got} (KO pid={ko_pid}) -> "
+            f"{'DOGRU' if got == ko_pid else 'YANLIS'}")
+    else:
+        log("call probe ciktisi yok")
+
+    if not args.keep:
+        import subprocess
+        for p, n in running():
+            log(f"test oyunu kapatiliyor: {n} pid={p}")
+            subprocess.run(["taskkill", "/F", "/PID", str(p)],
+                           stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL)
+    log("=== bitti ===")
     return 0
 
 

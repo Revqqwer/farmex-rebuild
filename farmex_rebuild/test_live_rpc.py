@@ -108,6 +108,16 @@ class SweepTests(unittest.TestCase):
             lr.kb.VITALS_OFFSETS, "t")
         self.assertFalse(alive)
 
+    def test_find_candidates(self):
+        chain = {(0x40, "hp"): 500, (0x40, "maxhp"): 600,
+                 (0x58, "mp"): 100, (0x58, "maxmp"): 90,   # gecersiz: 100>90
+                 (0x60, "hp"): 0, (0x60, "maxhp"): 100}    # hp 0 -> elenir
+        out = lr.find_candidates(chain)
+        self.assertIn((0x40, "HP", 500, 600), out)
+        fields = [o[0] for o in out]
+        self.assertNotIn(0x58, fields)
+        self.assertNotIn(0x60, fields)
+
     def test_is_plausible_ptr_bounds(self):
         self.assertFalse(lr.is_plausible_ptr(None))
         self.assertFalse(lr.is_plausible_ptr(0xFFF))
