@@ -27,6 +27,7 @@ import ko_bridge
 import manual_map as mm
 
 LAUNCHER = r"C:\NTTGame\KnightOnlineEn\Launcher.exe"
+KO_EXE = r"C:\NTTGame\KnightOnlineEn\KnightOnLine.exe"
 # Botun kendi launcher'i (2,4 MB) yedeklenirse buraya yol verilebilir:
 #   python3 farmex_bot.py --launcher C:\Temp\bot_launcher\Launcher.exe
 GAME_DIR = r"C:\NTTGame\KnightOnlineEn"
@@ -122,7 +123,7 @@ def user32_base_32():
         ref.terminate()
 
 
-def launch_game(timeout=240.0, launcher_path=LAUNCHER):
+def launch_game(timeout=240.0, launcher_path=LAUNCHER, ko_addrs=None):
     """Launcher'i baslatir, 'start' butonunu tiklatir, KO'yu bekler.
 
     ONEMLI: 'start' butonu, launcher'in surum kontrolu bitene kadar
@@ -159,10 +160,11 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER):
 
     # 2) kopruyu launcher'a HEMEN enjekte et (launcher KO'yu yaratip
     #    kapanir; kopru onceden hazir olmali)
-    dump_path = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_image_dump.bin"
+    dump_path = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_scan.bin"
     bridge_base = None
     try:
-        bridge_base = inject_agent_via_launcher(pid, dump_path)
+        bridge_base = inject_agent_via_launcher(pid, dump_path,
+                                               list(ko_addrs or []))
     except Exception as e:
         log(f"kopru enjeksiyonu hatasi: {type(e).__name__}: {e}")
 
@@ -215,13 +217,17 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER):
         ko_pid = wait_for_ko(1.0, known=known_ko)
         if ko_pid:
             break
-    # 5) KO pid'ini launcher'a yaz (kopru orayi okuyup ajani enjekte eder)
+    # 5) KO pid'ini launcher'a yaz (istege bagli: kopru kendi de bulabilir;
+    #    launcher, KO'yu yaratir yaratmaz kapanir)
     if ko_pid and bridge_base:
-        publish_ko_pid(pid, bridge_base, ko_pid)
+        try:
+            publish_ko_pid(pid, bridge_base, ko_pid)
+        except Exception as e:
+            log(f"pid yazimi atlandi (kopru kendisi arayacak): {e}")
     return proc, ko_pid, pid
 
 
-def inject_agent_via_launcher(launcher_pid, dump_path):
+def inject_agent_via_launcher(launcher_pid, dump_path, ko_addrs):
     """Launcher'in icine kopru+ajan yazar.
 
     Kopru, KO pid'ini bir yuvadan okur; Python yeni KO'yu gordugunde
@@ -234,8 +240,8 @@ def inject_agent_via_launcher(launcher_pid, dump_path):
         ["kernel32.dll", "kernelbase.dll", "user32.dll", "win32u.dll"])
     log(f"32-bit modul tabanlari: {bases}")
     k32_api = ko_bridge.kernel32_api_addresses(bases)
-    agent, _path_off = ko_bridge.build_dump_agent(0, 0x20000,
-                                                 dump_path, k32_api)
+    agent, _path_off = ko_bridge.build_profile_scan_agent(
+        ko_addrs, dump_path, k32_api)
     blob = ko_bridge.build_bridge_blob(k32_api, agent)
     h = k.OpenProcess(0x1FFFFF, False, launcher_pid)
     if not h:
@@ -568,6 +574,85 @@ def diagnose_reads(handle):
         addr = nxt
 
 
+def launch_ko_direct(timeout=60.0):
+    """KO'yu DOGRUDAN baslatir (komut satiri bos).
+
+    Kritik bulgu (22 Ara): KO, komut satirinda kendi yolu gormeyince
+    "Please execute Knight Online via the Launcher!-(NullParam)" diyalogunu
+    gosteriyor. Resmi launcher da KO'yu bos komut satiriyla baslatiyor.
+    Ayrica biz KO'nun ATASI oldugumuz icin XIGNCODE korumasi bize tam
+    bellek erisimi veriyor (atas/atas zinciri izni olcumus).
+
+    Doner: KO pid (None ise baslatilamadi).
+    """
+    k = mm._kernel()
+    k.CreateProcessW.argtypes = [wintypes.LPCWSTR, wintypes.LPVOID,
+                                 ctypes.c_void_p, ctypes.c_void_p, wintypes.BOOL,
+                                 wintypes.DWORD, ctypes.c_void_p, wintypes.LPCWSTR,
+                                 ctypes.c_void_p, ctypes.c_void_p]
+    k.CreateProcessW.restype = wintypes.BOOL
+
+    class STARTUPINFO(ctypes.Structure):
+        _fields_ = [("cb", wintypes.DWORD), ("lpReserved", wintypes.LPVOID),
+                    ("lpDesktop", wintypes.LPVOID), ("lpTitle", wintypes.LPVOID),
+                    ("dwX", wintypes.DWORD), ("dwY", wintypes.DWORD),
+                    ("dwXSize", wintypes.DWORD), ("dwYSize", wintypes.DWORD),
+                    ("dwXCountChars", wintypes.DWORD),
+                    ("dwYCountChars", wintypes.DWORD),
+                    ("dwFillAttribute", wintypes.DWORD), ("dwFlags", wintypes.DWORD),
+                    ("wShowWindow", wintypes.WORD), ("cbReserved2", wintypes.WORD),
+                    ("lpReserved2", ctypes.c_void_p),
+                    ("hStdInput", wintypes.HANDLE),
+                    ("hStdOutput", wintypes.HANDLE),
+                    ("hStdError", wintypes.HANDLE)]
+
+    class PROCESS_INFORMATION(ctypes.Structure):
+        _fields_ = [("hProcess", wintypes.HANDLE), ("hThread", wintypes.HANDLE),
+                    ("dwProcessId", wintypes.DWORD), ("dwThreadId", wintypes.DWORD)]
+
+    si = STARTUPINFO()
+    si.cb = ctypes.sizeof(si)
+    pi = PROCESS_INFORMATION()
+    ok = k.CreateProcessW(KO_EXE, None, None, None, False, 0, None, GAME_DIR,
+                           ctypes.byref(si), ctypes.byref(pi))
+    if not ok:
+        log(f"CreateProcess basarisiz err={ctypes.get_last_error()}")
+        return None
+    log(f"KO dogrudan baslatildi pid={pi.dwProcessId} (atas = biz)")
+    return pi.dwProcessId
+
+
+LAUNCHER_HELPER = r"C:\NTTGame\KnightOnlineEn\farmex_launcher.exe"
+PID_FILE = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_pid.txt"
+
+
+def launch_ko_via_helper(timeout=60.0):
+    """KO'yu yardimci programla baslatir (bilet + koruma izni).
+
+    KO, NullParam kontrolunu BASLATAN SURECIN ADINA bakar; bu yuzden
+    yardimci 'farmex_launcher.exe' adiyla (oyun klasorunde) calisir.
+    Yardimci yasamaya devam eder -> koruma izni (ata zinciri) gecerli kalir.
+    """
+    import subprocess as sp
+    try:
+        os.remove(PID_FILE)
+    except OSError:
+        pass
+    log(f"yardimci baslatiliyor: {LAUNCHER_HELPER}")
+    proc = sp.Popen([LAUNCHER_HELPER, KO_EXE, PID_FILE], cwd=GAME_DIR)
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            with open(PID_FILE, "r") as f:
+                pid = int(f.read().strip())
+            log(f"KO dogrudan baslatildi pid={pid} (atas: {LAUNCHER_HELPER})")
+            return pid
+        except (OSError, ValueError):
+            time.sleep(0.3)
+    log("yardimci KO'yu baslatamadi")
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--settings", default=DEFAULT_SETTINGS)
@@ -622,31 +707,48 @@ def main():
              if v and 0x00400000 <= v < 0x02000000}
     log(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
 
-    # 2) oyunu baslat
-    # 2) oyunu baslat: launcher'i baslat + kopruyu hemen enjekte et,
-    #    sonra 'start' butonuna tikla
-    proc, ko_pid, launcher_pid = launch_game(launcher_path=args.launcher)
+    # 2) oyunu DOGRUDAN baslat (yardimci: dogru ad -> bilet gecer,
+    #    yardimci yasamada kalir -> koruma izni gecerli)
+    ko_pid = launch_ko_via_helper()
     if not ko_pid:
         log("KO olusmadi")
         return 2
 
-    # 3) Dogrudan erisim denemesi (grandparent -> koruma reddedebilir)
+    # 3) KO'ya dogrudan bellek erisimi (atas -> izinli)
     k = mm._kernel()
     h = k.OpenProcess(0x1FFFFF, False, ko_pid)
-    if h:
-        ok, detail = try_marker(ko_pid)
-        log(f"dogrudan erisim: {'OK' if ok else 'FAIL'} {detail}")
-        k.CloseHandle(h)
+    if not h:
+        log(f"KO acilamadi err={ctypes.get_last_error()}")
+        return 3
+    log(f"KO acildi pid={ko_pid} (atas = biz, koruma izinli)")
 
-    # 4) Ajan ciktisi
-    dump_path = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_image_dump.bin"
-    for _ in range(30):
-        if os.path.exists(dump_path) and os.path.getsize(dump_path) > 0:
-            log(f"ajan cikti: {os.path.getsize(dump_path)} bayt -> {dump_path}")
-            break
-        time.sleep(2)
-    else:
-        log("ajan ciktisi YOK (koruma veya yazma hatasi)")
+    try:
+        ok, detail = try_marker(ko_pid)
+        log(f"bellek yazma testi: {'OK' if ok else 'FAIL'} {detail}")
+
+        # 4) Profil adreslerini periyodik oku (bot yasamaya devam ederse
+        #    koruma erisimi acik kalir!)
+        last = None
+        deadline = time.time() + (600 if not args.once else 20)
+        while time.time() < deadline:
+            rows = scan_profile_fields(h, addrs)
+            kod = [r for r in rows if r["kind"] == "kod"]
+            veri = [r for r in rows if r["kind"] == "veri"]
+            sig = tuple((r["field"], r.get("value")) for r in rows)
+            if sig != last:
+                last = sig
+                log(f"profil: {len(rows)} alan -> {len(kod)} kod, {len(veri)} veri")
+                for r in rows:
+                    if r["kind"] == "veri" and r.get("value"):
+                        log(f"   VERI alan +{r['field']:#06x} @ {r['addr']:#x} "
+                            f"-> {r.get('value'):#x} (dolali {r.get('inner')})")
+            if args.dump:
+                import json
+                with open(args.dump, "w", encoding="utf-8") as f:
+                    json.dump(rows, f, indent=1)
+            time.sleep(2)
+    finally:
+        k.CloseHandle(h)
     return 0
 
 

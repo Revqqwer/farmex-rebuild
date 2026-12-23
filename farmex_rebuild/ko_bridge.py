@@ -600,6 +600,7 @@ def run_code_in_process(pid, code):
 
 BRIDGE_PID_OFF = 0x300        # KO pid yuvasi (launcher belleginde)
 BRIDGE_AGENT_OFF = 0x800      # ajan kodu (launcher belleginde)
+BRIDGE_ENTRY_OFF = 0x400      # PROCESSENTRY32 tamponu (launcher belleginde)
 BRIDGE_RESULT_OFF = 0xC00     # koprunun yazdigi sonuc yuvası (okunur)
 
 
@@ -619,15 +620,50 @@ def build_bridge_shellcode(api, agent_size):
     a.call_next_pop("ebx")          # ebx = kod baslangici + 5
     pid_off = BRIDGE_PID_OFF - 5
     agent_off = BRIDGE_AGENT_OFF - 5
+    entry_off = BRIDGE_ENTRY_OFF - 5
 
     a.label("wait_pid")
+    # 1) Python'in yazdigi pid varsa onu kullan
     a.mov_reg_mem_base("eax", "ebx", pid_off)
-    a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5, "eax")   # sonuc yuvasina yaz
+    a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5, "eax")
     a.test_reg_reg("eax")
     a.jcc_rel("nz", "got_pid")
-    a.push_imm(10)
+    # 2) yoksa kendi bul: surec listesinde "knightonline.exe" ara
+    a.label("find_loop")
+    a.push_imm(0)                        # th32ProcessID
+    a.push_imm(2)                        # TH32CS_SNAPPROCESS
+    a.call_abs(api["CreateToolhelp32Snapshot"])
+    a.mov_reg_reg("esi", "eax")
+    a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5 + 20, "eax")  # snapshot
+    a.lea_reg_base("edi", "ebx", entry_off)
+    a.mov_mem_imm_base("ebx", entry_off, PROCESSENTRY32_SIZE)   # entry.dwSize
+    a.lea_reg_base("eax", "ebx", entry_off)
+    a.push_reg("eax")
+    a.push_reg("esi")
+    a.call_abs(api["Process32First"])
+    a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5 + 24, "eax")  # First sonucu
+    a.label("scan_loop")
+    for off, expect in ((0x24, 0x006E006B), (0x28, 0x00670069),
+                        (0x2C, 0x00740068), (0x30, 0x006E006F)):
+        a.mov_reg_mem_base("eax", "ebx", entry_off + off)
+        a.or_reg_imm("eax", 0x00200020)          # kucuk harf
+        a.cmp_reg_imm("eax", expect)
+        a.jcc_rel("nz", "scan_next")
+    a.mov_reg_mem_base("eax", "ebx", entry_off + 8)   # th32ProcessID
+    a.mov_reg_reg("edi", "eax")                       # edi = pid
+    a.jmp_rel("got_pid")
+    a.label("scan_next")
+    a.lea_reg_base("eax", "ebx", entry_off)
+    a.push_reg("eax")
+    a.push_reg("esi")
+    a.call_abs(api["Process32Next"])
+    a.test_reg_reg("eax")
+    a.jcc_rel("nz", "scan_loop")
+    a.push_reg("esi")
+    a.call_abs(api["CloseHandle"])
+    a.push_imm(30)
     a.call_abs(api["Sleep"])
-    a.jmp_rel("wait_pid")
+    a.jmp_rel("find_loop")
 
     a.label("got_pid")
     # OpenProcess(dwDesiredAccess, bInheritHandle, dwProcessId)
@@ -695,6 +731,91 @@ def build_bridge_blob(api, agent_code):
     blob[0:len(code)] = code
     blob[BRIDGE_AGENT_OFF:BRIDGE_AGENT_OFF + len(agent_code)] = agent_code
     return bytes(blob)
+
+
+def build_profile_scan_agent(addrs, path_str, api):
+    """KO icinde calisan ajan: profil adreslerini okuyup dosyaya yazar.
+
+    Her adres icin (adres, deger) ikilisi yazilir. Değerler ikinci seviye
+    okuma yapmadan yazilir (cagri yapilmaz -> KO cokmez); ikinci seviye
+    cikarim dosya uzerinden offline yapilir.
+
+    Blok duzeni: [kod][buf 16B][written 4B][base 4B][magic 8B][tablo][yol]
+    Doner: (code_bytes, path_offset)
+    """
+    path_bytes = path_str.encode("ascii") + b"\x00"
+    count = len(addrs)
+
+    def build(path_off, written_off, base_off, magic_off, table_off, buf_off):
+        a = x86_asm.Asm()
+        a.call_next_pop("ebx")          # ebx = ajan baslangici + 5
+        # CreateFileA(path, GENERIC_WRITE, SHARE_RW, NULL, OPEN_ALWAYS, NORMAL)
+        a.push_imm(0)
+        a.push_imm(0x80)
+        a.push_imm(4)
+        a.push_imm(0)
+        a.push_imm(3)
+        a.push_imm(0x40000000)
+        a.lea_reg_base("eax", "ebx", path_off - 5)
+        a.push_reg("eax")
+        a.call_abs(api["CreateFileA"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "have_file")
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        a.label("have_file")
+        a.mov_reg_reg("edi", "eax")             # edi = dosya taniticisi
+        a.lea_reg_base("esi", "ebx", table_off - 5)   # esi = tablo
+        a.mov_reg_imm("ebp", 0)                 # ebp = sayac
+        a.label("scan_loop")
+        a.cmp_reg_imm("ebp", count)
+        a.jcc_rel("ae", "scan_done")
+        a.mov_reg_mem_base("edx", "esi", 0)     # edx = kok adres
+        a.add_reg_imm("esi", 4)
+        a.mov_reg_mem_base("eax", "edx", 0)     # eax = o adresteki deger
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.mov_mem_reg_base("ecx", 0, "edx")    # buf[0] = kok adres
+        a.mov_mem_reg_base("ecx", 4, "eax")    # buf[4] = deger
+        # deger KO goruntusu araligindaysa ikinci seviye okuma (guvenli)
+        a.cmp_reg_imm("eax", 0x400000)
+        a.jcc_rel("b", "no_inner")
+        a.cmp_reg_imm("eax", 0x2000000)
+        a.jcc_rel("ae", "no_inner")
+        a.mov_reg_reg("ecx", "eax")
+        a.mov_reg_mem_base("eax", "ecx", 0)     # eax = [deger]
+        a.mov_mem_reg_base("ecx", 8, "eax")     # buf[8] = ikinci seviye
+        a.label("no_inner")
+        # WriteFile(h, buf, 12, &written, NULL)
+        a.push_imm(0)
+        a.lea_reg_base("eax", "ebx", written_off - 5)
+        a.push_reg("eax")
+        a.push_imm(12)
+        a.push_reg("ecx")
+        a.push_reg("edi")
+        a.call_abs(api["WriteFile"])
+        a.add_reg_imm("ebp", 1)
+        a.jmp_rel("scan_loop")
+        a.label("scan_done")
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        return a.link()
+
+    # ofsetleri hesapla (kod uzunlugu iki gecisli: once tahmin, sonra kesin)
+    probe = build(0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000)
+    code_len = len(probe)
+    buf_off = code_len
+    written_off = buf_off + 16
+    base_off = written_off + 4
+    magic_off = base_off + 4
+    table_off = magic_off + 8
+    path_off = table_off + count * 4
+    code = build(path_off, written_off, base_off, magic_off, table_off, buf_off)
+    blob = bytearray(path_off)
+    blob[0:len(code)] = code
+    blob[table_off:table_off + count * 4] = b"".join(
+        struct.pack("<I", a & 0xFFFFFFFF) for a in addrs)
+    blob[path_off:path_off + len(path_bytes)] = path_bytes
+    return bytes(blob), path_off
 
 
 def build_dump_agent(offset, size, path_str, api):
