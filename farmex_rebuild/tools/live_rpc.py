@@ -51,11 +51,12 @@ class Rpc:
         self.res = res
         self.seq = seq
 
-    def call(self, op, pid, addr=0, size=0, payload=b"", timeout=5.0):
+    def call(self, op, pid, addr=0, size=0, payload=b"", mask=0, timeout=5.0):
         self.seq += 1
         buf = bytearray(0x1000)
         struct.pack_into("<IIIIII", buf, 0, kb.RPC_MAGIC, self.seq, op, pid,
                          addr, size)
+        struct.pack_into("<I", buf, 0x48, mask)
         buf[kb.RPC_PAYLOAD_OFF:kb.RPC_PAYLOAD_OFF + len(payload)] = payload
         tmp = self.cmd + ".tmp"
         with open(tmp, "wb") as f:
@@ -78,14 +79,15 @@ class Rpc:
             time.sleep(0.03)
         return None
 
-    def read(self, pid, addr, size):
-        return self.call(0, pid, addr, size)
+    def read(self, pid, addr, size, mask=0):
+        return self.call(0, pid, addr, size, mask=mask)
 
-    def write(self, pid, addr, data):
-        return self.call(1, pid, addr, len(data), data)
+    def write(self, pid, addr, data, mask=0):
+        return self.call(1, pid, addr, len(data), data, mask=mask)
 
-    def exec(self, pid, code, timeout=5.0):
-        return self.call(3, pid, size=len(code), payload=code, timeout=timeout)
+    def exec(self, pid, code, mask=0, timeout=5.0):
+        return self.call(3, pid, size=len(code), payload=code, mask=mask,
+                         timeout=timeout)
 
     def u32(self, pid, addr):
         r = self.read(pid, addr, 4)
@@ -190,6 +192,14 @@ def main():
     log(f"{rel()} KO pid={ko_pid} (RPC hazir)")
 
     rpc = Rpc()
+    # 0) erisim maskesi merdiveni: koruma hangi haklari veriyor?
+    for mask in (0x1FFFFF, 0x43A, 0x42A, 0x410, 0x400, 0x028, 0x008):
+        r = rpc.read(ko_pid, 0x400000, 4, mask=mask)
+        if r is None:
+            log(f"  maske {mask:#x}: yanit yok")
+        else:
+            log(f"  maske {mask:#x}: status={r['status']} err={r['err']} "
+                f"veri={r['data'].hex()}")
     # 1) KO basligi
     r = rpc.read(ko_pid, 0x400000, 0x40)
     if r and r["status"] == 0:

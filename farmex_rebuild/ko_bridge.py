@@ -1569,7 +1569,7 @@ def build_rpc_bridge(api, cmd_path, res_path):
 
     Komut (0x1000 B): [+0]magic [+4]seq [+8]op [+0xC]pid [+0x10]addr
                      [+0x14]size [+0x18]fn [+0x1C]mode [+0x20]nargs
-                     [+0x24]args[8] [+0x100]kod/veri
+                     [+0x24]args[8] [+0x48]erisim_maskesi [+0x100]kod/veri
     Sonuc (0x500 B): [+0]magic [+4]seq [+8]status [+0xC]eax [+0x10]edx
                      [+0x14]err [+0x18]size [+0x100]veri
     op: 0 = bellek oku, 1 = bellek yaz, 3 = EXEC (kod'u KO'da calistir)
@@ -1790,11 +1790,17 @@ def build_rpc_bridge(api, cmd_path, res_path):
         a.call_abs(api["Sleep"])
         a.jmp_rel("loop")
 
-        # --- alt yordam: h = OpenProcess(0x1FFFFF, 0, cmd.pid) ---
+        # --- alt yordam: h = OpenProcess(mask, 0, cmd.pid) ---
+        # mask cmd[0x48]'den okunur; 0 ise varsayilan 0x1FFFFF.
         a.label("open_ko")
         a.push_reg_base("ebx", RPC_CMD_OFF + 0xC - 5)
         a.push_imm(0)
-        a.push_imm(0x1FFFFF)
+        a.mov_reg_mem_base("eax", "ebx", RPC_CMD_OFF + 0x48 - 5)
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "mask_ok")
+        a.mov_reg_imm("eax", 0x1FFFFF)
+        a.label("mask_ok")
+        a.push_reg("eax")
         a.call_abs(api["OpenProcess"])
         a.ret()
         return a.link()
