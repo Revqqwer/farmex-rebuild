@@ -5,9 +5,9 @@ Akis:
   2. Resmi Launcher baslatilir; icine RPC koprusu yazilir (keep-alive ile
      launcher yasatilir) ve 'start' tiklanir.
   3. KO dogduktan sonra Python komut dosyalari yazar, kopru uygular:
-       - KO imaj basligi okunur
-       - profil adreslerinden 16 bayt okunur
-       - deger makul isaretciyse HP/MP ofsetleri (+0x6d4/6d8/d5c/d60) okunur
+       - erisim maskesi merdiveni (koruma hangi haklari veriyor?)
+       - KO imaj basligi
+       - profil adresleri + makul isaretciler icin HP/MP ofsetleri
      Hepsi ayni oyun oturumunda, yeniden baslatmadan.
 
 Oyun calisiyorsa arac HICBIR sureci kapatmaz; once senin kapatman gerekir.
@@ -46,6 +46,8 @@ def log(msg):
 
 
 class Rpc:
+    """Dosya protokolu istemcisi (ko_bridge.build_rpc_bridge ile konusur)."""
+
     def __init__(self, cmd=CMD, res=RES, seq=0):
         self.cmd = cmd
         self.res = res
@@ -54,9 +56,9 @@ class Rpc:
     def call(self, op, pid, addr=0, size=0, payload=b"", mask=0, timeout=5.0):
         self.seq += 1
         buf = bytearray(0x1000)
-        struct.pack_into("<IIIIII", buf, 0, kb.RPC_MAGIC, self.seq, op, pid,
-                         addr, size)
-        struct.pack_into("<I", buf, 0x48, mask)
+        struct.pack_into("<IIIIII", buf, 0, kb.RPC_MAGIC, self.seq, op,
+                         pid & 0xFFFFFFFF, addr & 0xFFFFFFFF, size & 0xFFFFFFFF)
+        struct.pack_into("<I", buf, 0x48, mask & 0xFFFFFFFF)
         buf[kb.RPC_PAYLOAD_OFF:kb.RPC_PAYLOAD_OFF + len(payload)] = payload
         tmp = self.cmd + ".tmp"
         with open(tmp, "wb") as f:
@@ -75,7 +77,8 @@ class Rpc:
                 if magic == kb.RPC_MAGIC and rseq == self.seq \
                         and len(raw) >= 0x100 + n:
                     return {"status": status, "eax": eax, "edx": edx,
-                            "err": err, "size": n, "data": raw[0x100:0x100 + n]}
+                            "err": err, "size": n,
+                            "data": raw[0x100:0x100 + n]}
             time.sleep(0.03)
         return None
 
@@ -89,11 +92,62 @@ class Rpc:
         return self.call(3, pid, size=len(code), payload=code, mask=mask,
                          timeout=timeout)
 
-    def u32(self, pid, addr):
-        r = self.read(pid, addr, 4)
+    def u32(self, pid, addr, mask=0):
+        r = self.read(pid, addr, 4, mask=mask)
         if not r or r["status"] != 0 or r["size"] < 4:
             return None
         return struct.unpack("<I", r["data"][:4])[0]
+
+
+PLAUSIBLE_LO = 0x10000
+PLAUSIBLE_HI = 0x7FFF0000
+
+
+def is_plausible_ptr(v):
+    return v is not None and PLAUSIBLE_LO <= v < PLAUSIBLE_HI
+
+
+def sweep(rpc, ko_pid, addrs, offs, tag):
+    """Bir tarama: [A] degerleri, sonra makul isaretciler icin +ofsetler."""
+    vals = {}
+    silent = denied = 0
+    for field, addr in sorted(addrs.items()):
+        r = rpc.read(ko_pid, addr, 4)
+        if r is None:
+            silent += 1
+            if silent >= 3:
+                log(f"{tag}: RPC yanit vermiyor (3 kez), durduruldu")
+                return {}, {}, False
+            continue
+        if r["status"] != 0:
+            denied += 1
+            continue
+        if r["size"] >= 4:
+            vals[field] = struct.unpack("<I", r["data"][:4])[0]
+    ptrs = {f: v for f, v in vals.items() if is_plausible_ptr(v)}
+    chain = {}
+    for field, v in ptrs.items():
+        for off, name in offs:
+            x = rpc.u32(ko_pid, (v + off) & 0xFFFFFFFF)
+            if x is not None:
+                chain[(field, name)] = x
+    log(f"{tag}: {len(vals)}/{len(addrs)} okundu, reddedilen={denied}, "
+        f"sessiz={silent}, makul isaretci={len(ptrs)}")
+    by = {}
+    for (f, n), x in chain.items():
+        by.setdefault(f, {})[n] = x
+    cand = 0
+    for f, d in sorted(by.items()):
+        hp, mhp = d.get("hp", 0), d.get("maxhp", 0)
+        mp, mmp = d.get("mp", 0), d.get("maxmp", 0)
+        if 0 < hp <= mhp:
+            cand += 1
+            log(f"  HP ADAYI alan +{f:#06x}: {hp}/{mhp}")
+        if 0 < mp <= mmp:
+            cand += 1
+            log(f"  MP ADAYI alan +{f:#06x}: {mp}/{mmp}")
+    log(f"{tag}: {cand} HP/MP adayi")
+    return vals, chain, True
 
 
 def main():
@@ -193,11 +247,17 @@ def main():
 
     rpc = Rpc()
     # 0) erisim maskesi merdiveni: koruma hangi haklari veriyor?
+    sessiz = 0
     for mask in (0x1FFFFF, 0x43A, 0x42A, 0x410, 0x400, 0x028, 0x008):
         r = rpc.read(ko_pid, 0x400000, 4, mask=mask)
         if r is None:
-            log(f"  maske {mask:#x}: yanit yok")
+            sessiz += 1
+            log(f"  maske {mask:#x}: yanit yok (RPC sessiz)")
+            if sessiz >= 2:
+                log("RPC yanit vermiyor; olcum durduruldu")
+                return 1
         else:
+            sessiz = 0
             log(f"  maske {mask:#x}: status={r['status']} err={r['err']} "
                 f"veri={r['data'].hex()}")
     # 1) KO basligi
@@ -206,42 +266,15 @@ def main():
         log(f"KO basligi: {r['data'][:16].hex()} (MZ: {r['data'][:2] == b'MZ'})")
     else:
         log(f"KO basligi okunamadi: {r}")
-    # 2) profil adresleri + HP/MP zinciri
+    # 2) iki tarama (oyun yuklendikce degerler dolar)
     offs = kb.VITALS_OFFSETS
-    deadline = time.time() + 20
-    best = {}
-    while time.time() < deadline:
-        found = 0
-        for field, addr in sorted(addrs.items()):
-            v = rpc.u32(ko_pid, addr)
-            if not v:
-                continue
-            found += 1
-            for off, name in offs:
-                x = rpc.u32(ko_pid, v + off)
-                if x:
-                    key = (field, name)
-                    if best.get(key) != x:
-                        best[key] = x
-        hp = [(f, n, x) for (f, n), x in best.items()
-              if n in ("hp", "maxhp")]
-        mp = [(f, n, x) for (f, n), x in best.items()
-              if n in ("mp", "maxmp")]
-        cand = 0
-        by_field = {}
-        for f, n, x in hp + mp:
-            by_field.setdefault(f, {})[n] = x
-        for f, d in by_field.items():
-            if ("hp" in d and "maxhp" in d and 0 < d["hp"] <= d["maxhp"]):
-                cand += 1
-                log(f"  HP ADAYI alan +{f:#06x}: {d['hp']}/{d['maxhp']}")
-            if ("mp" in d and "maxmp" in d and 0 < d["mp"] <= d["maxmp"]):
-                cand += 1
-                log(f"  MP ADAYI alan +{f:#06x}: {d['mp']}/{d['maxmp']}")
-        log(f"{rel()} tur: {found}/{len(addrs)} adres okunur, {cand} aday")
-        if cand:
+    for i in range(2):
+        if i:
+            time.sleep(5)
+        _vals, _chain, alive = sweep(rpc, ko_pid, addrs, offs, f"{i + 1}. tarama")
+        if not alive:
+            log("RPC yanit vermiyor; tarama durduruldu")
             break
-        time.sleep(2)
 
     log("=== bitti; oyun acik birakildi (kapatmak istersen pencereyi kapat) ===")
     return 0

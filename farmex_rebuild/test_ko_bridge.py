@@ -646,49 +646,32 @@ class BridgeSandboxTests(unittest.TestCase):
             self.assertTrue(ht)
             k.CloseHandle(ht)
 
-            def send(seq, op, pid, addr=0, size=0, payload=b""):
-                buf = bytearray(0x1000)
-                struct.pack_into("<IIIIII", buf, 0, kb.RPC_MAGIC, seq, op,
-                                 pid, addr, size)
-                buf[kb.RPC_PAYLOAD_OFF:kb.RPC_PAYLOAD_OFF + len(payload)] = \
-                    payload
-                tmp = cmd + ".tmp"
-                with open(tmp, "wb") as f:
-                    f.write(bytes(buf))
-                os.replace(tmp, cmd)
-                deadline = time.time() + 5
-                while time.time() < deadline:
-                    try:
-                        with open(res, "rb") as f:
-                            raw = f.read()
-                    except OSError:
-                        raw = b""
-                    if len(raw) >= 0x100:
-                        magic, rseq, status, eax, edx, err, n = \
-                            struct.unpack_from("<IIIIIII", raw, 0)
-                        if magic == kb.RPC_MAGIC and rseq == seq \
-                                and len(raw) >= 0x100 + n:
-                            return status, err, raw[0x100:0x100 + n]
-                    time.sleep(0.05)
-                return None, None, b""
+            # Gercek istemciyi (tools/live_rpc.py: Rpc) kullan - taklit degil.
+            import importlib.util
+            _path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 "tools", "live_rpc.py")
+            _spec = importlib.util.spec_from_file_location("live_rpc_mod",
+                                                          _path)
+            _mod = importlib.util.module_from_spec(_spec)
+            _spec.loader.exec_module(_mod)
+            rpc = _mod.Rpc(cmd, res)
 
             base_mod = mm.remote_module_base(k, target.pid, "KnightOnLine.exe")
             t_handle = k.OpenProcess(0x1FFFFF, False, target.pid)
             self.assertTrue(t_handle)
-            status, err, data = send(1, 0, target.pid, base_mod, 16)
-            self.assertEqual(status, 0, f"okuma basarili olmali err={err}")
-            self.assertEqual(data, mm._read(k, t_handle, base_mod, 16))
+            r = rpc.read(target.pid, base_mod, 16)
+            self.assertEqual(r["status"], 0, f"okuma basarili olmali {r}")
+            self.assertEqual(r["data"], mm._read(k, t_handle, base_mod, 16))
 
             page = k.VirtualAllocEx(t_handle, None, 0x1000, 0x3000, 0x40)
             self.assertTrue(page)
-            status, err, _ = send(2, 1, target.pid, page, 8,
-                                  b"FARMEX42")
-            self.assertEqual(status, 0, f"yazma basarili olmali err={err}")
+            r = rpc.write(target.pid, page, b"FARMEX42")
+            self.assertEqual(r["status"], 0, f"yazma basarili olmali {r}")
             self.assertEqual(mm._read(k, t_handle, page, 8), b"FARMEX42")
 
-            status, err, _ = send(3, 0, 0xFFFFFF, 0x400000, 4)
-            self.assertEqual(status, 1, "gecersiz pid'de OpenProcess hatasi")
-            self.assertNotEqual(err, 0)
+            r = rpc.read(0xFFFFFF, 0x400000, 4)
+            self.assertEqual(r["status"], 1, "gecersiz pid'de OpenProcess hatasi")
+            self.assertNotEqual(r["err"], 0)
 
             # EXEC: KO'da kucuk bir kod calistir (marker sayfasina yazar)
             marker = k.VirtualAllocEx(t_handle, None, 0x1000, 0x3000, 0x40)
@@ -696,11 +679,9 @@ class BridgeSandboxTests(unittest.TestCase):
             code = (b"\xb9" + struct.pack("<I", marker)      # mov ecx, marker
                     + b"\xc7\x01\xfe\xca\x00\x00"            # mov [ecx], 0xcafe
                     + b"\xc3")                               # ret
-            hdr = send(4, 3, target.pid, size=len(code),
-                       payload=code)
-            self.assertIsNotNone(hdr, "EXEC yaniti gelmeli")
-            status, err, _ = hdr
-            self.assertEqual(status, 0, f"EXEC basarili olmali err={err}")
+            r = rpc.exec(target.pid, code)
+            self.assertIsNotNone(r, "EXEC yaniti gelmeli")
+            self.assertEqual(r["status"], 0, f"EXEC basarili olmali {r}")
             val = None
             deadline = time.time() + 5
             while time.time() < deadline:
