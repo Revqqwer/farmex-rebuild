@@ -84,6 +84,16 @@ class X86AsmTests(unittest.TestCase):
         target = pos + 6 + rel
         self.assertEqual(target, len(code) - 1, "ileri atlamada hedef 'skip'")
 
+    def test_push_imm_large_value(self):
+        # 0x80000000 imzali paketleme hatasina takilmamali
+        a = x86_asm.Asm()
+        a.push_imm(0x80000000)
+        code = a.link()
+        self.assertEqual(code, b"\x68\x00\x00\x00\x80")
+        insns = disasm(code)
+        self.assertEqual(insns[0].mnemonic, "push")
+        self.assertEqual(insns[0].op_str, "0x80000000")
+
     def test_call_mem_base_encoding(self):
         a = x86_asm.Asm()
         a.call_mem_base("ebx", 0x40)

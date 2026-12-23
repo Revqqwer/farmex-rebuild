@@ -546,7 +546,7 @@ def kernel32_api_addresses(bases):
          "CloseHandle", "GetModuleHandleA", "Sleep", "GetTickCount",
          "CreateToolhelp32Snapshot", "Process32First", "Process32Next",
          "Process32FirstW", "Process32NextW", "ReadProcessMemory",
-         "SetFilePointer", "GetLastError"),
+         "SetFilePointer", "GetLastError", "ReadFile"),
         bases)
 
 
@@ -1548,6 +1548,203 @@ def build_vitals_probe_agent(addrs, path_str, api):
         struct.pack("<I", x & 0xFFFFFFFF) for x in addrs)
     blob[path_off:path_off + len(path_bytes)] = path_bytes
     return bytes(blob), nrec
+
+
+# --- Dosya tabanli RPC koprusu -------------------------------------
+# Launcher icinde kalici calisir: Python komut dosyasini yazar, kopru
+# 50 ms'de bir okur, KO uzerinde uygular ve sonucu dosyaya yazar.
+# Boylece oyun BIR kez acilirken sinirsiz deneme yapilabilir.
+RPC_CMD_OFF = 0x4000        # komut tamponu (0x100)
+RPC_RES_OFF = 0x4100        # sonuc tamponu (0x500)
+RPC_SEQ_OFF = 0x4600        # son islenen seq
+RPC_WRITTEN_OFF = 0x4604    # WriteFile bayt sayaci
+RPC_CMD_PATH_OFF = 0x4700
+RPC_RES_PATH_OFF = 0x4900
+RPC_MAGIC = 0x31504352      # 'RPC1'
+
+
+def build_rpc_bridge(api, cmd_path, res_path):
+    """Komut dosyasindan is alan kalici kopru shellcode'u (launcher icinde).
+
+    Komut (0x100 B): [+0]magic [+4]seq [+8]op [+0xC]pid [+0x10]addr
+                     [+0x14]size [+0x18]fn [+0x1C]mode [+0x20]nargs
+                     [+0x24]args[8] [+0x44]veri
+    Sonuc (0x500 B): [+0]magic [+4]seq [+8]status [+0xC]eax [+0x10]edx
+                     [+0x14]err [+0x18]size [+0x100]veri
+    op: 0 = bellek oku, 1 = bellek yaz
+
+    Doner: (blob, bilgi_sozlugu).
+    """
+    cmd_bytes = cmd_path.encode("ascii") + b"\x00"
+    res_bytes = res_path.encode("ascii") + b"\x00"
+
+    def build(cmd_path_off, res_path_off):
+        a = x86_asm.Asm()
+        a.call_next_pop("ebx")
+        a.mov_mem_imm_base("ebx", RPC_SEQ_OFF - 5, 0)
+        a.label("loop")
+        # h = CreateFileA(komut, GENERIC_READ, SHARE_RW, 0, OPEN_EXISTING, 0x80, 0)
+        # stdcall: son push ilk parametre. Sira: 0, 0x80, 3(OPEN_EXISTING),
+        # 0(guvenlik), 7(paylas), 0x80000000(erişim), yol
+        a.push_imm(0)
+        a.push_imm(0x80)
+        a.push_imm(3)
+        a.push_imm(0)
+        a.push_imm(7)
+        a.push_imm(0x80000000)
+        a.lea_reg_base("eax", "ebx", cmd_path_off - 5)
+        a.push_reg("eax")
+        a.call_abs(api["CreateFileA"])
+        a.cmp_reg_imm("eax", 0xFFFFFFFF)
+        a.jcc_rel("e", "sleep_retry")
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "sleep_retry")
+        a.mov_reg_reg("esi", "eax")
+        # ReadFile(h, cmd, 0x100, &n, 0)
+        a.push_imm(0)
+        a.lea_reg_base("eax", "ebx", RPC_RES_OFF + 0x18 - 5)
+        a.push_reg("eax")
+        a.push_imm(0x100)
+        a.lea_reg_base("eax", "ebx", RPC_CMD_OFF - 5)
+        a.push_reg("eax")
+        a.push_reg("esi")
+        a.call_abs(api["ReadFile"])
+        a.push_reg("esi")
+        a.call_abs(api["CloseHandle"])
+        # seq != 0 ve onceki seq'den farkli olmali
+        a.mov_reg_mem_base("eax", "ebx", RPC_CMD_OFF + 4 - 5)
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "sleep_retry")
+        a.mov_reg_mem_base("ecx", "ebx", RPC_SEQ_OFF - 5)
+        a.xor_reg_reg("eax", "ecx")
+        a.jcc_rel("z", "sleep_retry")
+        a.mov_reg_mem_base("ecx", "ebx", RPC_CMD_OFF + 4 - 5)
+        a.mov_mem_reg_base("ebx", RPC_SEQ_OFF - 5, "ecx")
+        # sonuc basligini hazirla
+        a.mov_mem_imm_base("ebx", RPC_RES_OFF - 5, RPC_MAGIC)
+        a.mov_mem_reg_base("ebx", RPC_RES_OFF + 4 - 5, "ecx")
+        for off in (8, 0xC, 0x10, 0x14, 0x18):
+            a.mov_mem_imm_base("ebx", RPC_RES_OFF + off - 5, 0)
+        # op dagitimi
+        a.mov_reg_mem_base("eax", "ebx", RPC_CMD_OFF + 8 - 5)
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "op_read")
+        a.cmp_reg_imm("eax", 1)
+        a.jcc_rel("e", "op_write")
+        a.mov_mem_imm_base("ebx", RPC_RES_OFF + 8 - 5, 0xFF)
+        a.jmp_rel("do_write_res")
+
+        a.label("op_read")
+        a.call_rel("open_ko")
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "open_fail")
+        a.mov_reg_reg("esi", "eax")
+        # RPM(h, addr, &res[0x100], size, &res[0x18])
+        a.push_addr_base("ebx", RPC_RES_OFF + 0x18 - 5)
+        a.push_reg_base("ebx", RPC_CMD_OFF + 0x14 - 5)
+        a.lea_reg_base("edx", "ebx", RPC_RES_OFF + 0x100 - 5)
+        a.push_reg("edx")
+        a.push_reg_base("ebx", RPC_CMD_OFF + 0x10 - 5)
+        a.push_reg("esi")
+        a.call_abs(api["ReadProcessMemory"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "read_ok")
+        a.mov_mem_imm_base("ebx", RPC_RES_OFF + 8 - 5, 2)
+        a.call_abs(api["GetLastError"])
+        a.mov_mem_reg_base("ebx", RPC_RES_OFF + 0x14 - 5, "eax")
+        a.label("read_ok")
+        a.push_reg("esi")
+        a.call_abs(api["CloseHandle"])
+        a.jmp_rel("do_write_res")
+
+        a.label("op_write")
+        a.call_rel("open_ko")
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "open_fail")
+        a.mov_reg_reg("esi", "eax")
+        # WPM(h, addr, &cmd[0x44], size, &res[0x18])
+        a.push_addr_base("ebx", RPC_RES_OFF + 0x18 - 5)
+        a.push_reg_base("ebx", RPC_CMD_OFF + 0x14 - 5)
+        a.lea_reg_base("edx", "ebx", RPC_CMD_OFF + 0x44 - 5)
+        a.push_reg("edx")
+        a.push_reg_base("ebx", RPC_CMD_OFF + 0x10 - 5)
+        a.push_reg("esi")
+        a.call_abs(api["WriteProcessMemory"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "write_ok")
+        a.mov_mem_imm_base("ebx", RPC_RES_OFF + 8 - 5, 3)
+        a.call_abs(api["GetLastError"])
+        a.mov_mem_reg_base("ebx", RPC_RES_OFF + 0x14 - 5, "eax")
+        a.label("write_ok")
+        a.push_reg("esi")
+        a.call_abs(api["CloseHandle"])
+        a.jmp_rel("do_write_res")
+
+        a.label("open_fail")
+        a.mov_mem_imm_base("ebx", RPC_RES_OFF + 8 - 5, 1)
+        a.call_abs(api["GetLastError"])
+        a.mov_mem_reg_base("ebx", RPC_RES_OFF + 0x14 - 5, "eax")
+
+        a.label("do_write_res")
+        # h = CreateFileA(sonuc, GENERIC_WRITE, SHARE_RW, 0, CREATE_ALWAYS, 0x80, 0)
+        a.push_imm(0)
+        a.push_imm(0x80)
+        a.push_imm(2)
+        a.push_imm(0)
+        a.push_imm(3)
+        a.push_imm(0x40000000)
+        a.lea_reg_base("eax", "ebx", res_path_off - 5)
+        a.push_reg("eax")
+        a.call_abs(api["CreateFileA"])
+        a.cmp_reg_imm("eax", 0xFFFFFFFF)
+        a.jcc_rel("e", "post")
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "post")
+        a.mov_reg_reg("esi", "eax")
+        # WriteFile(h, res, 0x100 + n, &written, 0)
+        a.push_imm(0)
+        a.lea_reg_base("eax", "ebx", RPC_WRITTEN_OFF - 5)
+        a.push_reg("eax")
+        a.mov_reg_mem_base("ecx", "ebx", RPC_RES_OFF + 0x18 - 5)
+        a.add_reg_imm("ecx", 0x100)
+        a.push_reg("ecx")
+        a.lea_reg_base("ecx", "ebx", RPC_RES_OFF - 5)
+        a.push_reg("ecx")
+        a.push_reg("esi")
+        a.call_abs(api["WriteFile"])
+        a.push_reg("esi")
+        a.call_abs(api["CloseHandle"])
+        a.label("post")
+        a.push_imm(30)
+        a.call_abs(api["Sleep"])
+        a.jmp_rel("loop")
+        a.label("sleep_retry")
+        a.push_imm(50)
+        a.call_abs(api["Sleep"])
+        a.jmp_rel("loop")
+
+        # --- alt yordam: h = OpenProcess(0x1FFFFF, 0, cmd.pid) ---
+        a.label("open_ko")
+        a.push_reg_base("ebx", RPC_CMD_OFF + 0xC - 5)
+        a.push_imm(0)
+        a.push_imm(0x1FFFFF)
+        a.call_abs(api["OpenProcess"])
+        a.ret()
+        return a.link()
+
+    probe = build(0x1000, 0x1000)
+    code_len = len(probe)
+    cmd_path_off = max(RPC_CMD_PATH_OFF, (code_len + 0xF) & ~0xF)
+    res_path_off = cmd_path_off + ((len(cmd_bytes) + 0xF) & ~0xF)
+    code = build(cmd_path_off, res_path_off)
+    assert len(code) == code_len
+    size = res_path_off + len(res_bytes)
+    blob = bytearray(size)
+    blob[0:len(code)] = code
+    blob[cmd_path_off:cmd_path_off + len(cmd_bytes)] = cmd_bytes
+    blob[res_path_off:res_path_off + len(res_bytes)] = res_bytes
+    return bytes(blob), {"cmd_off": cmd_path_off, "res_off": res_path_off,
+                         "size": size}
 
 
 def run_code_at(pid, addr, timeout_ms=10000, wait=True):

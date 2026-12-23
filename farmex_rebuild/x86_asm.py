@@ -52,7 +52,7 @@ class Asm:
 
     # --- komutlar ---
     def push_imm(self, val):
-        self.buf += b"\x68" + struct.pack("<i", val)
+        self.buf += b"\x68" + struct.pack("<I", val & 0xFFFFFFFF)
         return self
 
     def push_reg(self, reg):
@@ -110,7 +110,7 @@ class Asm:
         else:
             self.buf.append(0x81)
             self.buf.append(0xC0 | REGS[reg])
-            self.buf += struct.pack("<i", val)
+            self.buf += struct.pack("<I", val & 0xFFFFFFFF)
         return self
 
     def sub_reg_imm(self, reg, val):
@@ -121,7 +121,7 @@ class Asm:
         else:
             self.buf.append(0x81)
             self.buf.append(0xE8 | REGS[reg])
-            self.buf += struct.pack("<i", val)
+            self.buf += struct.pack("<I", val & 0xFFFFFFFF)
         return self
 
     def lea_reg_mem(self, reg, base, disp):

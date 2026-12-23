@@ -602,6 +602,104 @@ class BridgeSandboxTests(unittest.TestCase):
                 except Exception:
                     pass
 
+    def test_rpc_bridge_read_write_and_error_codes(self):
+        """Dosya tabanli RPC koprusu: oku, yaz, hata kodunu bildir."""
+        probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
+                             "farmex_bridge_test")
+        os.makedirs(probe, exist_ok=True)
+        fake = os.path.join(probe, "KnightOnLine.exe")
+        if os.path.exists(fake):
+            try:
+                os.remove(fake)
+            except OSError:
+                self.skipTest("sahte KO kilitli")
+        shutil.copy(r"C:\Windows\SysWOW64\ping.exe", fake)
+        cmd = os.path.join(probe, "rpc_cmd.bin")
+        res = os.path.join(probe, "rpc_res.bin")
+        for f in (cmd, res):
+            if os.path.exists(f):
+                os.remove(f)
+        target = ancestor = None
+        k = mm._kernel()
+        h = None
+        try:
+            target = sp.Popen([fake, "-n", "30", "127.0.0.1"],
+                              stdin=sp.DEVNULL, stdout=sp.DEVNULL,
+                              stderr=sp.DEVNULL)
+            ancestor = sp.Popen([r"C:\Windows\SysWOW64\ping.exe",
+                                 "-n", "30", "127.0.0.1"],
+                                stdin=sp.DEVNULL, stdout=sp.DEVNULL,
+                                stderr=sp.DEVNULL)
+            time.sleep(1.0)
+            api = kb.kernel32_api_addresses(
+                kb.module_bases_32(["kernel32.dll", "kernelbase.dll"]))
+            blob, _info = kb.build_rpc_bridge(api, cmd, res)
+            h = k.OpenProcess(0x1FFFFF, False, ancestor.pid)
+            self.assertTrue(h)
+            base = k.VirtualAllocEx(h, None, len(blob) + 0x100, 0x3000, 0x40)
+            self.assertTrue(base)
+            mm._write(k, h, base, blob)
+            tid = mm.wintypes.DWORD(0)
+            ht = k.CreateRemoteThread(h, None, 0, mm.ctypes.c_void_p(base),
+                                      None, 0, mm.ctypes.byref(tid))
+            self.assertTrue(ht)
+            k.CloseHandle(ht)
+
+            def send(seq, op, pid, addr, size, payload=b""):
+                buf = bytearray(0x100)
+                struct.pack_into("<IIIIII", buf, 0, kb.RPC_MAGIC, seq, op,
+                                 pid, addr, size)
+                buf[0x44:0x44 + len(payload)] = payload
+                tmp = cmd + ".tmp"
+                with open(tmp, "wb") as f:
+                    f.write(bytes(buf))
+                os.replace(tmp, cmd)
+                deadline = time.time() + 5
+                while time.time() < deadline:
+                    try:
+                        with open(res, "rb") as f:
+                            raw = f.read()
+                    except OSError:
+                        raw = b""
+                    if len(raw) >= 0x100:
+                        magic, rseq, status, eax, edx, err, n = \
+                            struct.unpack_from("<IIIIIII", raw, 0)
+                        if magic == kb.RPC_MAGIC and rseq == seq \
+                                and len(raw) >= 0x100 + n:
+                            return status, err, raw[0x100:0x100 + n]
+                    time.sleep(0.05)
+                return None, None, b""
+
+            base_mod = mm.remote_module_base(k, target.pid, "KnightOnLine.exe")
+            t_handle = k.OpenProcess(0x1FFFFF, False, target.pid)
+            self.assertTrue(t_handle)
+            status, err, data = send(1, 0, target.pid, base_mod, 16)
+            self.assertEqual(status, 0, f"okuma basarili olmali err={err}")
+            self.assertEqual(data, mm._read(k, t_handle, base_mod, 16))
+
+            page = k.VirtualAllocEx(t_handle, None, 0x1000, 0x3000, 0x40)
+            self.assertTrue(page)
+            status, err, _ = send(2, 1, target.pid, page, 8,
+                                  b"FARMEX42")
+            self.assertEqual(status, 0, f"yazma basarili olmali err={err}")
+            self.assertEqual(mm._read(k, t_handle, page, 8), b"FARMEX42")
+            k.CloseHandle(t_handle)
+
+            status, err, _ = send(3, 0, 0xFFFFFF, 0x400000, 4)
+            self.assertEqual(status, 1, "gecersiz pid'de OpenProcess hatasi")
+            self.assertNotEqual(err, 0)
+            self.assertIsNone(target.poll(), "hedef cokmemeli")
+        finally:
+            if h:
+                k.CloseHandle(h)
+            for p in (target, ancestor):
+                if p is not None:
+                    try:
+                        p.terminate()
+                        p.wait(timeout=5)
+                    except Exception:
+                        pass
+
     def test_self_manual_map_agent_maps_and_calls_dllmain(self):
         """Hedef surecin kendi icinde PE esleyip DllMain calistirmasi.
 
