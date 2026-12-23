@@ -84,6 +84,16 @@ class X86AsmTests(unittest.TestCase):
         target = pos + 6 + rel
         self.assertEqual(target, len(code) - 1, "ileri atlamada hedef 'skip'")
 
+    def test_call_mem_base_encoding(self):
+        a = x86_asm.Asm()
+        a.call_mem_base("ebx", 0x40)
+        code = a.link()
+        self.assertEqual(code[:2], b"\xff\x93", "call [ebx+disp32]")
+        self.assertEqual(int.from_bytes(code[2:6], "little"), 0x40)
+        insns = disasm(code)
+        self.assertEqual(insns[0].mnemonic, "call")
+        self.assertIn("ebx", insns[0].op_str)
+
     def test_call_abs_encoding(self):
         a = x86_asm.Asm()
         a.call_abs(0x12345678)

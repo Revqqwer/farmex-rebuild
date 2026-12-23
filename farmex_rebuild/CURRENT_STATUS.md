@@ -17,7 +17,14 @@ Ayrıntı: `analysis/FarmexBot_kopru_cozum_20261223.md`. Özet:
   `launch_ko_via_helper` yerine resmi launcher + köprü + dump çözümü.
 - Canlı: lisans durum=12 → Launcher + köprü + keep-alive → KO → ajan
   36 kayıt × 12 B = 432 B, 34/36 değerli (KO imajı, profil değerleri).
-- Test: **5120 geçiyor** (5108 → +12; `test_ko_bridge.py`, `test_farmex_bot.py`).
+- Test: **5123 geçiyor** (5108 → +15; `test_ko_bridge.py`, `test_farmex_bot.py`).
+- **KO içi çağrı ve manual-map (sandbox doğrulandı):**
+  `ko_bridge.build_call_probe_agent` (KO içinden stdcall/register çağrı,
+  eax/edx kaydı) ve `ko_bridge.build_self_manual_map_agent` (KO içinde PE
+  eşleme: `MANUAL_MAP_STUB` ile import/reloc çözümü + DllMain). Sandbox'ta
+  `GetCurrentProcessId`/`GetModuleHandleA` gerçek değerleri döndürdü; test
+  DLL'inin DllMain'i çalışıp marker yazdı. Canlı KO'ya uygulamak yeni bir
+  oyun açılışı gerektirir (mevcut oyuna müdahale edilmedi).
 
 **ÖNEMLİ: bu oturumun tüm bulguları `analysis/FarmexBot_devir_20261222.md`
 devir belgesinde toplandı (mimari, protokol, statik bulgular, ölçüm

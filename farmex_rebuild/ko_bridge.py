@@ -1036,6 +1036,192 @@ def build_dump_agent(offset, size, path_str, api):
             path_bytes), path_off
 
 
+def build_call_probe_agent(calls, path_str, api):
+    """KO icinde calisan ajan: verilen fonksiyonlari kendi icinden cagrir.
+
+    Her cagrinin sonucu 12 baytlik kayit: [eax][edx][0]. Kayit sirasi
+    `calls` listesiyle aynidir.
+
+    calls: [{"fn": addr, "mode": "stdcall"|"register", "args": [...]}]
+      - stdcall : tum argumanlar yigina sagdan sola push edilir.
+      - register: ilk 3 arguman eax/ecx/edx, kalanlar yigina sagdan sola
+                  (Delphi/Borland fastcall).
+    esp her cagrinin oncesinde kaydedilip sonrasinda geri yuklenir;
+    cagrilan fonksiyon yigini temizlemezse (cdecl) ajan bozulmaz.
+
+    Blok duzeni: [kod][buf 16B][written 4B][fn_slot 4B][esp_slot 4B][yol]
+    """
+    path_bytes = path_str.encode("ascii") + b"\x00"
+
+    def build(path_off, written_off, buf_off, fn_slot_off, esp_slot_off):
+        a = x86_asm.Asm()
+        a.call_next_pop("ebx")          # ebx = ajan baslangici + 5
+        # CreateFileA(path, GENERIC_WRITE, SHARE_RW, NULL, OPEN_ALWAYS, NORMAL)
+        a.push_imm(0)
+        a.push_imm(0x80)
+        a.push_imm(4)
+        a.push_imm(0)
+        a.push_imm(3)
+        a.push_imm(0x40000000)
+        a.lea_reg_base("eax", "ebx", path_off - 5)
+        a.push_reg("eax")
+        a.call_abs(api["CreateFileA"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "have_file")
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        a.label("have_file")
+        a.mov_reg_reg("edi", "eax")     # edi = dosya taniticisi
+        for c in calls:
+            mode = c.get("mode", "stdcall")
+            args = c.get("args", [])
+            a.mov_mem_reg_base("ebx", esp_slot_off - 5, "esp")
+            a.mov_mem_imm_base("ebx", fn_slot_off - 5, c["fn"] & 0xFFFFFFFF)
+            if mode == "register":
+                for reg, val in zip(("eax", "ecx", "edx"), args[:3]):
+                    a.mov_reg_imm(reg, val & 0xFFFFFFFF)
+                stack_args = args[3:]
+            else:
+                stack_args = args
+            for val in reversed(stack_args):
+                a.push_imm(val & 0xFFFFFFFF)
+            a.call_mem_base("ebx", fn_slot_off - 5)
+            a.mov_reg_mem_base("esp", "ebx", esp_slot_off - 5)
+            a.lea_reg_base("ecx", "ebx", buf_off - 5)
+            a.mov_mem_reg_base("ecx", 0, "eax")
+            a.mov_mem_reg_base("ecx", 4, "edx")
+            a.mov_mem_imm_base("ecx", 8, 0)
+            a.push_imm(0)
+            a.lea_reg_base("eax", "ebx", written_off - 5)
+            a.push_reg("eax")
+            a.push_imm(12)
+            a.push_reg("ecx")
+            a.push_reg("edi")
+            a.call_abs(api["WriteFile"])
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        return a.link()
+
+    probe = build(0x1000, 0x1000, 0x1000, 0x1000, 0x1000)
+    code_len = len(probe)
+    buf_off = code_len
+    written_off = buf_off + 16
+    fn_slot_off = written_off + 4
+    esp_slot_off = fn_slot_off + 4
+    path_off = esp_slot_off + 4
+    code = build(path_off, written_off, buf_off, fn_slot_off, esp_slot_off)
+    blob = bytearray(path_off)
+    blob[0:len(code)] = code
+    blob[path_off:path_off + len(path_bytes)] = path_bytes
+    return bytes(blob), path_off
+
+
+def build_self_manual_map_agent(image_bytes, path_str, api):
+    """KO icinde calisan ajan: bir PE goruntusunu kendi surecine esler.
+
+    Salvatore 0x40a660 / MANUAL_MAP_STUB (432 B) kullanilir: import ve
+    relokasyon cozumu + DllMain(DLL_PROCESS_ATTACH) cagrisi hedefin kendi
+    icinde yapilir (disaridan WPM/CreateRemoteThread gerekmez).
+
+    Sonuc kaydi 8 bayt: [eslenen_tabani][stub/DllMain donus degeri].
+
+    Blok duzeni: [kod][buf 8B][written 4B][fh 8B][ctx 24B][stub 432B]
+                 [duz PE goruntusu][yol]
+    Doner: (blob, {"image_size", "nt_rva", "reloc_rva", "import_rva"}).
+    """
+    image, nt_rva, reloc_rva, import_rva = flatten_image(image_bytes)
+    image_size = len(image)
+    path_bytes = path_str.encode("ascii") + b"\x00"
+
+    def build(path_off, written_off, buf_off, fh_off, ctx_off, stub_off,
+              image_off):
+        a = x86_asm.Asm()
+        a.call_next_pop("ebx")          # ebx = ajan baslangici + 5
+        # CreateFileA(path, GENERIC_WRITE, SHARE_RW, NULL, OPEN_ALWAYS, NORMAL)
+        a.push_imm(0)
+        a.push_imm(0x80)
+        a.push_imm(4)
+        a.push_imm(0)
+        a.push_imm(3)
+        a.push_imm(0x40000000)
+        a.lea_reg_base("eax", "ebx", path_off - 5)
+        a.push_reg("eax")
+        a.call_abs(api["CreateFileA"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "have_file")
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        a.label("have_file")
+        a.mov_mem_reg_base("ebx", fh_off - 5, "eax")     # dosya taniticisi
+        # base = VirtualAlloc(0, image_size, MEM_COMMIT|MEM_RESERVE, RWX)
+        a.push_imm(0x40)
+        a.push_imm(0x3000)
+        a.push_imm(image_size)
+        a.push_imm(0)
+        a.call_abs(api["VirtualAlloc"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "have_base")
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        a.label("have_base")
+        a.mov_mem_reg_base("ebx", ctx_off - 5, "eax")    # ctx[0] = base
+        a.mov_mem_reg_base("ebx", buf_off - 5, "eax")    # buf[0] = base
+        a.mov_mem_reg_base("ebx", fh_off + 4 - 5, "eax") # gecici base
+        # duz goruntuyu base'e kopyala (rep movsb)
+        a.lea_reg_base("esi", "ebx", image_off - 5)
+        a.mov_reg_mem_base("edi", "ebx", fh_off + 4 - 5)
+        a.mov_reg_imm("ecx", image_size)
+        a.rep_movsb()
+        # ctx[4..12] = base + nt/reloc/import RVA
+        a.mov_reg_mem_base("eax", "ebx", fh_off + 4 - 5)
+        for i, rva in ((4, nt_rva), (8, reloc_rva), (12, import_rva)):
+            a.mov_reg_reg("ecx", "eax")
+            a.add_reg_imm("ecx", rva)
+            a.mov_mem_reg_base("ebx", ctx_off + i - 5, "ecx")
+        a.mov_mem_imm_base("ebx", ctx_off + 16 - 5, api["LoadLibraryA"])
+        a.mov_mem_imm_base("ebx", ctx_off + 20 - 5, api["GetProcAddress"])
+        # stub(ctx): stdcall ret 4; eax = DllMain donusu
+        a.lea_reg_base("eax", "ebx", ctx_off - 5)
+        a.push_reg("eax")
+        a.lea_reg_base("eax", "ebx", stub_off - 5)
+        a.call_reg("eax")
+        a.mov_mem_reg_base("ebx", buf_off + 4 - 5, "eax")
+        # WriteFile(h, buf, 8, &written, 0)
+        a.mov_reg_mem_base("edi", "ebx", fh_off - 5)
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.push_imm(0)
+        a.lea_reg_base("eax", "ebx", written_off - 5)
+        a.push_reg("eax")
+        a.push_imm(8)
+        a.push_reg("ecx")
+        a.push_reg("edi")
+        a.call_abs(api["WriteFile"])
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        return a.link()
+
+    probe = build(0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000)
+    buf_off = len(probe)
+    written_off = buf_off + 8
+    fh_off = written_off + 4
+    ctx_off = fh_off + 8
+    stub_off = ctx_off + 24
+    image_off = stub_off + 432
+    path_off = image_off + image_size
+    code = build(path_off, written_off, buf_off, fh_off, ctx_off, stub_off,
+                 image_off)
+    blob = bytearray(path_off)
+    blob[0:len(code)] = code
+    blob[ctx_off:ctx_off + 24] = mm.build_ctx(
+        0, import_rva, reloc_rva, nt_rva,
+        api["LoadLibraryA"], api["GetProcAddress"])
+    blob[stub_off:stub_off + 432] = mm.MANUAL_MAP_STUB
+    blob[image_off:image_off + image_size] = image
+    blob[path_off:path_off + len(path_bytes)] = path_bytes
+    return bytes(blob), {"image_size": image_size, "nt_rva": nt_rva,
+                         "reloc_rva": reloc_rva, "import_rva": import_rva}
+
+
 def run_code_at(pid, addr, timeout_ms=10000, wait=True):
     """Hedef surecte ZATEN yazili olan bir adresteki kodu calistirir.
 

@@ -45,6 +45,45 @@ def mov_imm_targets(code):
     return out
 
 
+def build_minimal_test_dll(marker_addr):
+    """DllMain(base,1,0) icinde [marker_addr]=0xDEADBEEF yazan 32-bit PE.
+
+    Import/reloc yok; tek .text bolumu RVA 0x1000'de.
+    """
+    dos = bytearray(0x80)
+    dos[:2] = b"MZ"
+    struct.pack_into("<I", dos, 0x3C, 0x80)
+    coff = struct.pack("<HHIIIHH", 0x14C, 1, 0, 0, 0, 0xE0, 0x2102)
+    opt = bytearray(0xE0)
+    struct.pack_into("<H", opt, 0, 0x10B)          # PE32
+    struct.pack_into("<I", opt, 16, 0x1000)        # AddressOfEntryPoint
+    struct.pack_into("<I", opt, 28, 0x10000000)    # ImageBase
+    struct.pack_into("<I", opt, 32, 0x1000)        # SectionAlignment
+    struct.pack_into("<I", opt, 36, 0x200)         # FileAlignment
+    struct.pack_into("<I", opt, 56, 0x2000)        # SizeOfImage
+    struct.pack_into("<I", opt, 60, 0x200)         # SizeOfHeaders
+    struct.pack_into("<H", opt, 68, 2)             # Subsystem = GUI
+    struct.pack_into("<I", opt, 92, 16)            # NumberOfRvaAndSizes
+    # Import (1) ve reloc (5) dizinleri: sifir dolu -> stub donguleri hemen biter
+    struct.pack_into("<I", opt, 96 + 1 * 8, 0x1100)
+    struct.pack_into("<I", opt, 96 + 1 * 8 + 4, 0x28)
+    struct.pack_into("<I", opt, 96 + 5 * 8, 0x1120)
+    struct.pack_into("<I", opt, 96 + 5 * 8 + 4, 0x8)
+    sec = bytearray(40)
+    sec[:6] = b".text\x00"
+    struct.pack_into("<IIII", sec, 8, 0x200, 0x1000, 0x200, 0x200)
+    struct.pack_into("<I", sec, 36, 0x60000020)    # CODE|EXECUTE|READ
+    headers = bytes(dos) + b"PE\x00\x00" + coff + bytes(opt) + bytes(sec)
+    # DllMain: mov eax, [marker_addr?] -> dogrudan sabit adrese yaz
+    #   mov ecx, marker_addr ; mov [ecx], 0xDEADBEEF ; mov eax,1 ; ret 0xC
+    dllmain = (b"\xb9" + struct.pack("<I", marker_addr & 0xFFFFFFFF)
+               + b"\xc7\x01\xef\xbe\xad\xde"
+               + b"\xb8\x01\x00\x00\x00"
+               + b"\xc2\x0c\x00")
+    text = dllmain.ljust(0x200, b"\x00")
+    return headers.ljust(0x200, b"\x00") + text
+
+
 class BridgeUnitTests(unittest.TestCase):
     def test_api_resolution_includes_w_enumeration(self):
         bases = {"kernel32.dll": 0x76000000, "kernelbase.dll": 0x75000000}
@@ -299,6 +338,166 @@ class BridgeSandboxTests(unittest.TestCase):
             self.assertEqual(rows[2], (0x7FFF0000, 0, 0),
                              "gecersiz adres 0 donmeli")
             self.assertIsNone(target.poll(), "KO cokmemeli (RPM guvenli)")
+        finally:
+            if h:
+                k.CloseHandle(h)
+            if target is not None:
+                try:
+                    target.terminate()
+                    target.wait(timeout=5)
+                except Exception:
+                    pass
+
+    def test_call_probe_agent_invokes_functions_inside_target(self):
+        """Hedef surec icinde stdcall/register cagrilari gercekten calisir.
+
+        Sahte KO (ping kopyasi) icinde GetCurrentProcessId / GetModuleHandleA
+        / GetTickCount cagrilir; eax sonuclari hedefin gercek pid/taban
+        degerleriyle karsilastirilir.
+        """
+        probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
+                             "farmex_bridge_test")
+        os.makedirs(probe, exist_ok=True)
+        fake = os.path.join(probe, "KnightOnLine.exe")
+        if os.path.exists(fake):
+            try:
+                os.remove(fake)
+            except OSError:
+                self.skipTest("sahte KO kilitli")
+        shutil.copy(r"C:\Windows\SysWOW64\ping.exe", fake)
+        dump = os.path.join(probe, "call_probe.bin")
+        if os.path.exists(dump):
+            os.remove(dump)
+        target = None
+        k = mm._kernel()
+        h = None
+        try:
+            target = sp.Popen([fake, "-n", "30", "127.0.0.1"],
+                              stdin=sp.DEVNULL, stdout=sp.DEVNULL,
+                              stderr=sp.DEVNULL)
+            time.sleep(1.0)
+            mod_base = mm.remote_module_base(k, target.pid, "KnightOnLine.exe")
+            bases = kb.module_bases_32(["kernel32.dll", "kernelbase.dll"])
+            k32 = kb.dll_api_addresses(
+                "kernel32.dll",
+                ("CreateFileA", "WriteFile", "GetCurrentProcessId",
+                 "GetModuleHandleA", "GetTickCount"), bases)
+            calls = [
+                {"fn": k32["GetCurrentProcessId"], "mode": "stdcall", "args": []},
+                {"fn": k32["GetModuleHandleA"], "mode": "stdcall", "args": [0]},
+                {"fn": k32["GetTickCount"], "mode": "stdcall", "args": []},
+            ]
+            agent, _ = kb.build_call_probe_agent(calls, dump, k32)
+            h = k.OpenProcess(0x1FFFFF, False, target.pid)
+            self.assertTrue(h)
+            remote = k.VirtualAllocEx(h, None, len(agent) + 0x100,
+                                     0x3000, 0x40)
+            self.assertTrue(remote)
+            mm._write(k, h, remote, agent)
+            tid = mm.wintypes.DWORD(0)
+            ht = k.CreateRemoteThread(h, None, 0,
+                                      mm.ctypes.c_void_p(remote),
+                                      None, 0, mm.ctypes.byref(tid))
+            self.assertTrue(ht)
+            k.CloseHandle(ht)
+            raw = b""
+            deadline = time.time() + 8
+            while time.time() < deadline:
+                if os.path.exists(dump):
+                    with open(dump, "rb") as f:
+                        raw = f.read()
+                    if len(raw) >= len(calls) * 12:
+                        break
+                time.sleep(0.1)
+            self.assertEqual(len(raw), len(calls) * 12,
+                             "her cagrinin 12 baytlik sonucu yazilmali")
+            pid_got, mod_got, tick_got = [
+                struct.unpack_from("<III", raw, i)[0]
+                for i in range(0, len(raw), 12)]
+            self.assertEqual(pid_got, target.pid,
+                             "GetCurrentProcessId hedef pid'i donmeli")
+            self.assertEqual(mod_got, mod_base,
+                             "GetModuleHandleA(0) hedef modul tabanini donmeli")
+            self.assertGreater(tick_got, 0, "GetTickCount sifirdan buyuk olmali")
+            self.assertIsNone(target.poll(), "hedef cokmemeli")
+        finally:
+            if h:
+                k.CloseHandle(h)
+            if target is not None:
+                try:
+                    target.terminate()
+                    target.wait(timeout=5)
+                except Exception:
+                    pass
+
+    def test_self_manual_map_agent_maps_and_calls_dllmain(self):
+        """Hedef surecin kendi icinde PE esleyip DllMain calistirmasi.
+
+        DllMain, hedefte ayrilan marker adresine 0xDEADBEEF yazar; bu
+        deger disaridan geri okunur. Salmon/Salvatore stub'i (432 B)
+        import/reloc cozumu ve DllMain'i hedef icinde yapar.
+        """
+        probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
+                             "farmex_bridge_test")
+        os.makedirs(probe, exist_ok=True)
+        fake = os.path.join(probe, "KnightOnLine.exe")
+        if os.path.exists(fake):
+            try:
+                os.remove(fake)
+            except OSError:
+                self.skipTest("sahte KO kilitli")
+        shutil.copy(r"C:\Windows\SysWOW64\ping.exe", fake)
+        dump = os.path.join(probe, "selfmap.bin")
+        if os.path.exists(dump):
+            os.remove(dump)
+        target = None
+        k = mm._kernel()
+        h = None
+        try:
+            target = sp.Popen([fake, "-n", "30", "127.0.0.1"],
+                              stdin=sp.DEVNULL, stdout=sp.DEVNULL,
+                              stderr=sp.DEVNULL)
+            time.sleep(1.0)
+            h = k.OpenProcess(0x1FFFFF, False, target.pid)
+            self.assertTrue(h)
+            marker = k.VirtualAllocEx(h, None, 0x1000, 0x3000, 0x40)
+            self.assertTrue(marker)
+            dll = build_minimal_test_dll(marker)
+            bases = kb.module_bases_32(["kernel32.dll", "kernelbase.dll"])
+            api = kb.dll_api_addresses(
+                "kernel32.dll",
+                ("CreateFileA", "WriteFile", "VirtualAlloc",
+                 "LoadLibraryA", "GetProcAddress"), bases)
+            agent, info = kb.build_self_manual_map_agent(dll, dump, api)
+            self.assertEqual(info["image_size"], 0x2000)
+            remote = k.VirtualAllocEx(h, None, len(agent) + 0x100,
+                                      0x3000, 0x40)
+            self.assertTrue(remote)
+            mm._write(k, h, remote, agent)
+            tid = mm.wintypes.DWORD(0)
+            ht = k.CreateRemoteThread(h, None, 0,
+                                      mm.ctypes.c_void_p(remote),
+                                      None, 0, mm.ctypes.byref(tid))
+            self.assertTrue(ht)
+            k.CloseHandle(ht)
+            raw = b""
+            deadline = time.time() + 8
+            while time.time() < deadline:
+                if os.path.exists(dump):
+                    with open(dump, "rb") as f:
+                        raw = f.read()
+                    if len(raw) >= 8:
+                        break
+                time.sleep(0.1)
+            self.assertEqual(len(raw), 8, "8 baytlik sonuc yazilmali")
+            base_got, ret_got = struct.unpack("<II", raw)
+            self.assertTrue(base_got, "VirtualAlloc tabani donmeli")
+            self.assertEqual(ret_got, 1, "DllMain TRUE donmeli")
+            marker_val = struct.unpack("<I", mm._read(k, h, marker, 4))[0]
+            self.assertEqual(marker_val, 0xDEADBEEF,
+                             "DllMain marker'a yazmali (gercekten calisti)")
+            self.assertIsNone(target.poll(), "hedef cokmemeli")
+            k.VirtualFreeEx(h, ctypes.c_void_p(marker), 0, 0x8000)
         finally:
             if h:
                 k.CloseHandle(h)

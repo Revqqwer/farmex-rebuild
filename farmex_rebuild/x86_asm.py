@@ -144,6 +144,13 @@ class Asm:
         self.buf += struct.pack("<I", addr & 0xFFFFFFFF)
         return self
 
+    def call_mem_base(self, base, disp):
+        """call dword ptr [base+disp32] -> PIC: eax/ecx/edx'i ezmeden cagirir."""
+        self.buf.append(0xFF)
+        self.buf.append(0x93)
+        self.buf += struct.pack("<I", disp & 0xFFFFFFFF)
+        return self
+
     def call_abs(self, addr, tmp="eax"):
         """mov tmp, addr ; call tmp  -> ADRESI DOGRUDAN cagirir.
 
@@ -165,6 +172,11 @@ class Asm:
         # call reg
         self.buf.append(0xFF)
         self.buf.append(0xD0 | REGS[reg])
+        return self
+
+    def rep_movsb(self):
+        # rep movsb: [esi] -> [edi], ecx bayt
+        self.buf += b"\xf3\xa4"
         return self
 
     def ret(self):
