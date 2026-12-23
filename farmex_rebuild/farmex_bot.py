@@ -34,6 +34,8 @@ GAME_DIR = r"C:\NTTGame\KnightOnlineEn"
 DEFAULT_SETTINGS = r"C:\Users\hakan\Downloads\FarmexBot\Settings.ini"
 PROFILE_DUMP = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_scan.bin"
 PROFILE_SAMPLE = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_sample.bin"
+PROFILE_VITALS = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_vitals.bin"
+BRIDGE_TRACE = r"C:\Users\hakan\AppData\Local\Temp\opencode\bridge_trace.bin"
 
 u = ctypes.WinDLL("user32", use_last_error=True)
 CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, ctypes.c_void_p)
@@ -126,7 +128,7 @@ def user32_base_32():
 
 
 def launch_game(timeout=240.0, launcher_path=LAUNCHER, ko_addrs=None,
-                agent_builder=None):
+                agent_builder=None, trace_path=None):
     """Launcher'i baslatir, 'start' butonunu tiklatir, KO'yu bekler.
 
     ONEMLI: 'start' butonu, launcher'in surum kontrolu bitene kadar
@@ -168,7 +170,8 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER, ko_addrs=None,
     try:
         bridge_base = inject_agent_via_launcher(pid, dump_path,
                                                list(ko_addrs or []),
-                                               agent_builder=agent_builder)
+                                               agent_builder=agent_builder,
+                                               trace_path=trace_path)
     except Exception as e:
         log(f"kopru enjeksiyonu hatasi: {type(e).__name__}: {e}")
 
@@ -232,7 +235,7 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER, ko_addrs=None,
 
 
 def inject_agent_via_launcher(launcher_pid, dump_path, ko_addrs,
-                              agent_builder=None):
+                              agent_builder=None, trace_path=None):
     """Launcher'in icine kopru+ajan yazar.
 
     Kopru, KO pid'ini bir yuvadan okur; Python yeni KO'yu gordugunde
@@ -252,7 +255,7 @@ def inject_agent_via_launcher(launcher_pid, dump_path, ko_addrs,
     else:
         agent, _path_off = ko_bridge.build_profile_scan_agent(
             ko_addrs, dump_path, k32_api)
-    blob = ko_bridge.build_bridge_blob(k32_api, agent)
+    blob = ko_bridge.build_bridge_blob(k32_api, agent, trace_path=trace_path)
     h = k.OpenProcess(0x1FFFFF, False, launcher_pid)
     if not h:
         raise RuntimeError("launcher acilamadi")
@@ -735,6 +738,112 @@ def analyze_sample(rows):
                     break
 
 
+def parse_vitals_dump(raw, addrs):
+    """Vitals ajaninin kayitlarini cozer: her A icin 1 + 4 kayit.
+
+    Doner: [{field, addr, root, maxhp, hp, maxmp, mp}]
+    """
+    nrec = 1 + len(ko_bridge.VITALS_OFFSETS)
+    rec = nrec * 12
+    rev = {a & 0xFFFFFFFF: o for o, a in (addrs or {}).items()}
+    out = []
+    for i in range(0, len(raw) - rec + 1, rec):
+        addr = struct.unpack_from("<I", raw, i)[0]
+        root = struct.unpack_from("<I", raw, i + 8)[0]
+        row = {"field": rev.get(addr), "addr": addr, "root": root}
+        for j, (_off, name) in enumerate(ko_bridge.VITALS_OFFSETS, start=1):
+            row[name] = struct.unpack_from("<I", raw, i + j * 12 + 8)[0]
+        out.append(row)
+    return out
+
+
+def _plausible(cur, mx):
+    return 0 < cur <= mx <= 10000000
+
+
+def report_vitals(rows):
+    """HP/MP adaylarini (mantikli cur<=max ciftleri) yazdirir."""
+    found = 0
+    for r in rows:
+        hp_ok = _plausible(r.get("hp", 0), r.get("maxhp", 0))
+        mp_ok = _plausible(r.get("mp", 0), r.get("maxmp", 0))
+        if hp_ok or mp_ok:
+            found += 1
+            log(f"   ADAY alan +{r['field'] if r['field'] is not None else -1:#06x} "
+                f"@ {r['addr']:#x} kok={r['root']:#x} "
+                f"HP={r['hp']}/{r['maxhp']} MP={r['mp']}/{r['maxmp']}"
+                f"{' [HP]' if hp_ok else ''}{' [MP]' if mp_ok else ''}")
+    if not found:
+        log("   (mantikli HP/MP cifti bulunamadi)")
+    # kok degeri gecerli isaretci olan satirlar (bilgi)
+    ptrs = [r for r in rows if 0x10000 <= r["root"] < 0x7FFF0000]
+    log(f"   ozet: {len(ptrs)}/{len(rows)} adres gecerli isaretciye sahip")
+
+
+def fetch_profile(user_id, password, attempts=4):
+    """Lisans oturumu acar; profil KO adresi icerene kadar yeniden dener.
+
+    Sunucu bazen KO adresi icermeyen (kisa) profil donduruyor; o durumda
+    ayni hesaba yeniden giris yapilir. Doner: (session, addrs, entries).
+    """
+    session = None
+    addrs = {}
+    entries = []
+    for attempt in range(1, attempts + 1):
+        deadline = time.time() + 120
+        while time.time() < deadline:
+            session, status, payload = damon_session.establish_session(
+                user_id, password, mode_byte=1, flag_byte=1)
+            if session is not None:
+                break
+            log(f"  lisans girisi basarisiz (durum={status}), 10 sn sonra...")
+            time.sleep(10)
+        if session is None:
+            return None, {}, []
+        log(f"lisans oturumu kuruldu (durum={status}), profil yuku "
+            f"{len(payload)} bayt")
+        entries = damon_profile.parse_profile_payload(payload)
+        filled = damon_profile.apply_profile(entries, 1)
+        addrs = {o: v for o, v in filled.items()
+                 if v and 0x00400000 <= v < 0x02000000}
+        log(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
+        if addrs:
+            break
+        log(f"  profil KO adresi icermiyor; yeniden deneniyor "
+            f"({attempt}/{attempts})")
+        time.sleep(5)
+    return session, addrs, entries
+
+
+TRACE_STAGES = {1: "kopru basladi", 2: "KO bulundu", 3: "OpenProcess OK",
+                4: "VirtualAllocEx OK", 5: "WriteProcessMemory OK",
+                6: "CreateRemoteThread OK"}
+
+
+def report_bridge_trace(path):
+    """Koprunun yazdigi asama kayitlarini (8 bayt) okunur hale getirir."""
+    try:
+        with open(path, "rb") as f:
+            raw = f.read()
+    except OSError:
+        log("kopru izleme dosyasi yok")
+        return
+    items = []
+    for i in range(0, len(raw) - 7, 8):
+        stage, val = struct.unpack_from("<II", raw, i)
+        if stage & 0x100:
+            items.append(f"HATA({stage & 0xFF}) err={val}")
+        else:
+            name = TRACE_STAGES.get(stage, hex(stage))
+            items.append(name + (f"[{val:#x}]" if val else ""))
+    # ardisik ayni kayitlari tekillestir
+    compact = []
+    for it in items:
+        if not compact or compact[-1] != it:
+            compact.append(it)
+    log("kopru izleme: " + " -> ".join(compact))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--settings", default=DEFAULT_SETTINGS)
@@ -751,6 +860,10 @@ def main():
                     help="bellek erisim tefhisi (karakter girisi gerekmez)")
     ap.add_argument("--sample", action="store_true",
                     help="profil adreslerinden kod ornekle (disassembly)")
+    ap.add_argument("--vitals", action="store_true",
+                    help="profil adreslerinden HP/MP isaretci zincirini yokla")
+    ap.add_argument("--trace", action="store_true",
+                    help="kopru asama izlemesini dosyaya yaz")
     args = ap.parse_args()
 
     if elevate():
@@ -759,60 +872,52 @@ def main():
     user_id, password = read_bot_credentials(args.settings)
     log("kimlik bilgileri okundu (gosterilmiyor)")
 
-    # 1) lisans oturumu + tip-120 profil
-    # Sunucu ayni hesap icin TEK oturuma izin veriyor; origina bot
-    # acikken giris reddediliyor -> yeniden deniyoruz.
+    # 1) lisans oturumu + tip-120 profil (KO adresi gelene kadar yeniden dener)
     log("lisans oturumu aciliyor (tip-1)...")
-    session = None
-    status = 5
-    payload = b""
-    deadline = time.time() + 600
-    attempt = 0
-    while time.time() < deadline:
-        attempt += 1
-        session, status, payload = damon_session.establish_session(
-            user_id, password, mode_byte=1, flag_byte=1)
-        if session is not None:
-            break
-        if attempt == 1 or attempt % 3 == 0:
-            log(f"  lisans girisi basarisiz (durum={status}), "
-                f"{int(deadline - time.time())} sn bekleniyor "
-                f"(origina bot kapali mi?)")
-        time.sleep(10)
+    session, addrs, entries = fetch_profile(user_id, password)
     if session is None:
-        log(f"lisans oturumu BASARISIZ durum={status}")
+        log("lisans oturumu BASARISIZ")
         return 1
-    log(f"lisans oturumu kuruldu (durum={status}), profil yuku "
-        f"{len(payload)} bayt")
-
-    entries = damon_profile.parse_profile_payload(payload)
-    filled = damon_profile.apply_profile(entries, 1)
-    addrs = {o: v for o, v in filled.items()
-             if v and 0x00400000 <= v < 0x02000000}
-    log(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
+    if not addrs:
+        log("profil KO adresi icermiyor (denemeler tukendi); cikiliyor")
+        return 3
 
     # 2) Resmi Launcher + kopru: KO'yu resmi Launcher dogrudan kendisi
     #    yaratiyor (KO'nun dogrudan ebeveyni = Launcher) ve KO basladiktan
     #    sonra kapaniyor. Koruma YALNIZCA dogrudan ebeveyne yazma izni
     #    veriyor (23 Aralik olcumu: torun -> err=5). Bu yuzden okumayi
     #    launcher'a enjekte ettigimiz koprunun KO'ya yazdigi ajan yapar.
-    dump_path = PROFILE_SAMPLE if args.sample else PROFILE_DUMP
+    dump_path = PROFILE_SAMPLE if args.sample else (
+        PROFILE_VITALS if args.vitals else PROFILE_DUMP)
     try:
         os.remove(dump_path)
     except OSError:
         pass
     builder = None
+    trace_path = None
+    if args.trace:
+        trace_path = BRIDGE_TRACE
+        try:
+            os.remove(trace_path)
+        except OSError:
+            pass
     if args.sample:
         builder = lambda api: ko_bridge.build_memory_sampler_agent(
             list(addrs.values()), PROFILE_SAMPLE, api, size=32)[0]
+    elif args.vitals:
+        builder = lambda api: ko_bridge.build_vitals_probe_agent(
+            list(addrs.values()), PROFILE_VITALS, api)[0]
     proc, ko_pid, launcher_pid = launch_game(
         timeout=240.0, launcher_path=args.launcher,
-        ko_addrs=list(addrs.values()), agent_builder=builder)
+        ko_addrs=list(addrs.values()), agent_builder=builder,
+        trace_path=trace_path)
     if not ko_pid:
         log("KO olusmadi")
         return 2
     log(f"KO pid={ko_pid} (launcher={launcher_pid}); ajanin dump dosyasi "
         f"bekleniyor...")
+    if args.trace:
+        report_bridge_trace(trace_path)
 
     if args.sample:
         want = len(addrs) * (4 + 32)
@@ -834,6 +939,40 @@ def main():
             import json
             with open(args.dump, "w", encoding="utf-8") as f:
                 json.dump([[a, d.hex()] for a, d in rows], f, indent=1)
+        if args.once:
+            return 0 if rows else 3
+        log("bot yasiyor (Ctrl+C ile cik); KO calismaya devam ediyor")
+        try:
+            while True:
+                time.sleep(5)
+        except KeyboardInterrupt:
+            return 0
+
+    if args.vitals:
+        nrec = 1 + len(ko_bridge.VITALS_OFFSETS)
+        want = len(addrs) * nrec * 12
+        deadline = time.time() + 30
+        raw = b""
+        rows = []
+        while time.time() < deadline:
+            try:
+                with open(PROFILE_VITALS, "rb") as f:
+                    raw = f.read()
+            except OSError:
+                raw = b""
+            if len(raw) >= want:
+                rows = parse_vitals_dump(raw, addrs)
+                if any(_plausible(r.get("hp", 0), r.get("maxhp", 0)) or
+                       _plausible(r.get("mp", 0), r.get("maxmp", 0))
+                       for r in rows):
+                    break
+            time.sleep(0.3)
+        log(f"vitals: {len(raw)} bayt, {len(rows)}/{len(addrs)} kayit")
+        report_vitals(rows)
+        if args.dump:
+            import json
+            with open(args.dump, "w", encoding="utf-8") as f:
+                json.dump(rows, f, indent=1)
         if args.once:
             return 0 if rows else 3
         log("bot yasiyor (Ctrl+C ile cik); KO calismaya devam ediyor")

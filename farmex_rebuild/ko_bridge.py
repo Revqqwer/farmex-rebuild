@@ -546,7 +546,7 @@ def kernel32_api_addresses(bases):
          "CloseHandle", "GetModuleHandleA", "Sleep", "GetTickCount",
          "CreateToolhelp32Snapshot", "Process32First", "Process32Next",
          "Process32FirstW", "Process32NextW", "ReadProcessMemory",
-         "SetFilePointer"),
+         "SetFilePointer", "GetLastError"),
         bases)
 
 
@@ -682,29 +682,95 @@ def run_code_in_process(pid, code):
         k.CloseHandle(h)
 
 
-BRIDGE_PID_OFF = 0x300        # KO pid yuvasi (launcher belleginde)
-BRIDGE_AGENT_OFF = 0x800      # ajan kodu (launcher belleginde)
-BRIDGE_ENTRY_OFF = 0x400      # PROCESSENTRY32 tamponu (launcher belleginde)
-BRIDGE_RESULT_OFF = 0xC00     # koprunun yazdigi sonuc yuvasÄ± (okunur)
+# Blok duzeni sabitleri. ONEMLI: kopru KODU bu alanlara yaklasmamali
+# (kod ~0x3F0 bayt olabiliyor; onceki 0x300'luk pid yuvasi kodla cakisip
+# pid yaziminin kopru komutlarini bozmasina yol acti).
+BRIDGE_PID_OFF = 0x1000       # KO pid yuvasi (launcher belleginde)
+BRIDGE_ENTRY_OFF = 0x1100     # PROCESSENTRY32 tamponu (0x22C)
+BRIDGE_RESULT_OFF = 0x1400    # koprunun yazdigi sonuc yuvasi (okunur)
+BRIDGE_AGENT_OFF = 0x2000     # ajan kodu (launcher belleginde)
+# Istege bagli asama izleme (trace) alanlari:
+BRIDGE_TRACE_PATH_OFF = 0x3000
+BRIDGE_TRACE_BUF_OFF = 0x3100
+BRIDGE_TRACE_WRITTEN_OFF = 0x3108
+BRIDGE_TRACE_H_OFF = 0x310C
+
+# Asama numaralari (trace dosyasina 4 baytlik dword olarak yazilir)
+TRACE_START = 1
+TRACE_FOUND = 2
+TRACE_OPEN_OK = 3
+TRACE_ALLOC_OK = 4
+TRACE_WPM_OK = 5
+TRACE_THREAD_OK = 6
 
 
-def build_bridge_shellcode(api, agent_size):
+def build_bridge_shellcode(api, agent_size, trace=False):
     """Kopru: launcher'in icinde bekler, KO pid'i yazilinca ajani enjekte eder.
 
     Launcher, KO'yu CREATE_SUSPENDED ile kendisi yaratir; yani launcher
-    KO'nun YARATICISIDIR ve XIGNCODE korumasi launcher'in KO'ya yazmasina
-    izin verir. Kopru, KO pid'ini bir yuvadan okur (Python yazar) ve
-    ajani KO'ya yazar/calistirir.
+    KO'nun YARATICISIDIR ve XIGNCODE korumasinin launcher'in KO'ya
+    yazmasina izin vermesi beklenir.
+
+    trace=True: asama numaralari BRIDGE_TRACE_PATH_OFF'taki dosyaya
+    yazilir (kopru nerede durdu gorunur; build_bridge_blob yolu koyar).
 
     Blok duzeni (launcher belleginde):
-      +0x0300  KO pid yuvasi (4 bayt, Python yazar)
-      +0x0800  ajan kodu
+      +0x1000  KO pid yuvasi (4 bayt, Python yazar)
+      +0x1100  PROCESSENTRY32 tamponu
+      +0x1400  sonuc yuvasi
+      +0x2000  ajan kodu
+      +0x3000  (trace) yol dizesi / +0x3100 tampon / +0x3108 written / +0x310C tutamak
     """
     a = x86_asm.Asm()
     a.call_next_pop("ebx")          # ebx = kod baslangici + 5
     pid_off = BRIDGE_PID_OFF - 5
     agent_off = BRIDGE_AGENT_OFF - 5
     entry_off = BRIDGE_ENTRY_OFF - 5
+
+    if trace:
+        # izleme dosyasini ac (hata olursa tutamak 0 kalir, WriteFile zararsiz)
+        a.push_imm(0)
+        a.push_imm(0x80)
+        a.push_imm(4)
+        a.push_imm(0)
+        a.push_imm(3)
+        a.push_imm(0x40000000)
+        a.lea_reg_base("eax", "ebx", BRIDGE_TRACE_PATH_OFF - 5)
+        a.push_reg("eax")
+        a.call_abs(api["CreateFileA"])
+        a.mov_mem_reg_base("ebx", BRIDGE_TRACE_H_OFF - 5, "eax")
+
+    def trace_stage(stage, value_reg=None):
+        """Izlemeye 8 bayt yazar: [asama][deger]. value_reg verilmezse 0."""
+        if not trace:
+            return
+        a.mov_mem_imm_base("ebx", BRIDGE_TRACE_BUF_OFF - 5, stage)
+        if value_reg:
+            a.mov_mem_reg_base("ebx", BRIDGE_TRACE_BUF_OFF + 4 - 5, value_reg)
+        else:
+            a.mov_mem_imm_base("ebx", BRIDGE_TRACE_BUF_OFF + 4 - 5, 0)
+        a.lea_reg_base("ecx", "ebx", BRIDGE_TRACE_BUF_OFF - 5)
+        a.push_imm(0)
+        a.lea_reg_base("eax", "ebx", BRIDGE_TRACE_WRITTEN_OFF - 5)
+        a.push_reg("eax")
+        a.push_imm(8)
+        a.push_reg("ecx")
+        a.mov_reg_mem_base("eax", "ebx", BRIDGE_TRACE_H_OFF - 5)
+        a.push_reg("eax")
+        a.call_abs(api["WriteFile"])
+
+    def trace_err(tag):
+        """Basarisiz bir API cagrisinin hatasini izlemeye yazar.
+
+        Kayit: [0x100 | tag][GetLastError()]
+        """
+        if not trace:
+            return
+        a.call_abs(api["GetLastError"])
+        a.mov_reg_reg("edx", "eax")
+        trace_stage(0x100 | tag, "edx")
+
+    trace_stage(TRACE_START)
 
     a.label("wait_pid")
     # 1) Python'in yazdigi pid varsa onu kullan
@@ -761,6 +827,7 @@ def build_bridge_shellcode(api, agent_size):
     a.mov_reg_mem_base("eax", "ebx", pid_off)     # pid'i oku
     a.mov_reg_reg("edi", "eax")                   # edi = pid
     a.label("have_pid")
+    trace_stage(TRACE_FOUND, "edi")
     # OpenProcess(dwDesiredAccess, bInheritHandle, dwProcessId)
     # stdcall: parametreler ters sirada push edilir (son push = ilk parametre)
     a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5, "edi")  # bulunan pid (teshis)
@@ -771,12 +838,13 @@ def build_bridge_shellcode(api, agent_size):
     a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5 + 12, "eax")  # hProcess
     a.test_reg_reg("eax")
     a.jcc_rel("nz", "have_handle")
+    trace_err(1)                  # OpenProcess hatasi
     a.push_imm(20)
     a.call_abs(api["Sleep"])
     a.jmp_rel("wait_pid")
     a.label("have_handle")
     a.mov_reg_reg("esi", "eax")        # hProcess (esi)
-
+    trace_stage(TRACE_OPEN_OK, "esi")
     # remote = VirtualAllocEx(h, 0, agent_size, MEM_COMMIT|MEM_RESERVE, RWX)
     a.push_imm(0x40)
     a.push_imm(0x3000)
@@ -789,11 +857,13 @@ def build_bridge_shellcode(api, agent_size):
     a.jcc_rel("nz", "have_remote")
     # KO henuz askida/baslamamis olabilir (koruma gecici reddeder):
     # launcher kapanmadan once kisa bekle ve bastan dene.
+    trace_err(2)                  # VirtualAllocEx hatasi
     a.push_imm(30)
     a.call_abs(api["Sleep"])
     a.jmp_rel("wait_pid")
     a.label("have_remote")
     a.mov_reg_reg("edi", "eax")        # remote
+    trace_stage(TRACE_ALLOC_OK, "edi")
 
     # WriteProcessMemory(h, remote, agent, agent_size, 0)
     a.push_imm(0)
@@ -810,6 +880,7 @@ def build_bridge_shellcode(api, agent_size):
     a.call_abs(api["Sleep"])
     a.jmp_rel("wait_pid")
     a.label("wpm_ok")
+    trace_stage(TRACE_WPM_OK)
 
     # CreateRemoteThread(hProcess, lpSecurityAttributes, dwStackSize,
     #                    lpStartAddress, lpParameter, dwCreationFlags, lpThreadId)
@@ -828,17 +899,28 @@ def build_bridge_shellcode(api, agent_size):
     a.call_abs(api["Sleep"])
     a.jmp_rel("wait_pid")
     a.label("crt_ok")
+    trace_stage(TRACE_THREAD_OK)
     a.xor_reg_reg("eax", "eax")
     a.ret()
     return a.link()
 
 
-def build_bridge_blob(api, agent_code):
-    """Kopru + ajan blogu (launcher bellegine yazilacak tek blok)."""
-    code = build_bridge_shellcode(api, len(agent_code))
-    blob = bytearray(BRIDGE_AGENT_OFF + len(agent_code))
+def build_bridge_blob(api, agent_code, trace_path=None):
+    """Kopru + ajan blogu (launcher bellegine yazilacak tek blok).
+
+    trace_path verilirse asama izleme acilir ve yol bloba yazilir.
+    """
+    code = build_bridge_shellcode(api, len(agent_code),
+                                  trace=bool(trace_path))
+    size = max(BRIDGE_AGENT_OFF + len(agent_code),
+               BRIDGE_TRACE_H_OFF + 4 if trace_path else 0)
+    blob = bytearray(size)
     blob[0:len(code)] = code
     blob[BRIDGE_AGENT_OFF:BRIDGE_AGENT_OFF + len(agent_code)] = agent_code
+    if trace_path:
+        path_bytes = trace_path.encode("ascii") + b"\x00"
+        blob[BRIDGE_TRACE_PATH_OFF:BRIDGE_TRACE_PATH_OFF + len(path_bytes)] = \
+            path_bytes
     return bytes(blob)
 
 

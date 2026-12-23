@@ -33,6 +33,22 @@ class ProfileDumpTests(unittest.TestCase):
         rows = farmex_bot.parse_sampler_dump(raw, size=4)
         self.assertEqual(rows, [(0x1234, b"ABCD"), (0x5678, b"EFGH")])
 
+    def test_parse_vitals_dump(self):
+        addrs = {0x40: 0x11289C0}
+        root = 0x30000000
+        vals = {0x6D4: 500, 0x6D8: 400, 0xD5C: 300, 0xD60: 200}
+        raw = struct.pack("<III", 0x11289C0, 0, root)
+        for off, _name in farmex_bot.ko_bridge.VITALS_OFFSETS:
+            raw += struct.pack("<III", 0x11289C0, off, vals[off])
+        rows = farmex_bot.parse_vitals_dump(raw, addrs)
+        self.assertEqual(len(rows), 1)
+        r = rows[0]
+        self.assertEqual(r["field"], 0x40)
+        self.assertEqual(r["root"], root)
+        self.assertEqual((r["maxhp"], r["hp"], r["maxmp"], r["mp"]),
+                         (500, 400, 300, 200))
+        self.assertTrue(farmex_bot._plausible(r["hp"], r["maxhp"]))
+
 
 if __name__ == "__main__":
     unittest.main()

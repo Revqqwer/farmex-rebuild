@@ -188,10 +188,10 @@ class BridgeSandboxTests(unittest.TestCase):
     """
 
     def test_bridge_finds_ko_by_name_and_injects(self):
-        # Gercek KO calisiyorsa kopru once onu bulur; sandbox testi anlamsiz olur.
-        if any(n.lower() == "knightonline.exe"
-               for _p, n, _t, _pp in fb.ko_list()):
-            self.skipTest("gercek KO calisiyor; sandbox testi atlandi")
+        # Gercek KO calisiyorsa isim taramasi once onu bulur; o durumda
+        # kopruyu pid yuvasi yolundan sinariz (yuva once yazilir).
+        real_ko = any(n.lower() == "knightonline.exe"
+                      for _p, n, _t, _pp in fb.ko_list())
         probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
                              "farmex_bridge_test")
         os.makedirs(probe, exist_ok=True)
@@ -220,12 +220,19 @@ class BridgeSandboxTests(unittest.TestCase):
             agent, _ = kb.build_profile_scan_agent([0x00401000],
                                                    os.path.join(probe, "a.bin"),
                                                    api)
-            blob = kb.build_bridge_blob(api, agent)
+            trace = os.path.join(probe, "bridge_trace.bin")
+            if os.path.exists(trace):
+                os.remove(trace)
+            blob = kb.build_bridge_blob(api, agent, trace_path=trace)
             h = k.OpenProcess(0x1FFFFF, False, ancestor.pid)
             self.assertTrue(h, "atas surec acilamadi")
             base = k.VirtualAllocEx(h, None, len(blob) + 0x1000, 0x3000, 0x40)
             self.assertTrue(base)
             mm._write(k, h, base, blob)
+            if real_ko:
+                # isim taramasi gercek KO'ya giderdi; pid yuvasini kullan
+                mm._write(k, h, base + kb.BRIDGE_PID_OFF,
+                          struct.pack("<I", target.pid))
             tid = mm.wintypes.DWORD(0)
             ht = k.CreateRemoteThread(h, None, 0, mm.ctypes.c_void_p(base),
                                       None, 0, mm.ctypes.byref(tid))
@@ -247,6 +254,16 @@ class BridgeSandboxTests(unittest.TestCase):
             self.assertTrue(remote, "VirtualAllocEx basarili olmali")
             self.assertEqual(written, 1, "WriteProcessMemory TRUE donmeli")
             self.assertTrue(thread, "CreateRemoteThread basarili olmali")
+            # izleme: en azindan KO bulundu ve thread olusturuldu asamalari
+            with open(trace, "rb") as f:
+                tdata = f.read()
+            stages = {struct.unpack_from("<I", tdata, i)[0]
+                      for i in range(0, len(tdata) - 7, 8)}
+            self.assertIn(kb.TRACE_FOUND, stages)
+            self.assertIn(kb.TRACE_OPEN_OK, stages)
+            self.assertIn(kb.TRACE_ALLOC_OK, stages)
+            self.assertIn(kb.TRACE_WPM_OK, stages)
+            self.assertIn(kb.TRACE_THREAD_OK, stages)
         finally:
             if h:
                 k.CloseHandle(h)
