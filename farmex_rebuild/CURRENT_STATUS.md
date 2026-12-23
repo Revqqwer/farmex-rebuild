@@ -1,4 +1,23 @@
-# Güncel durum — 22 Aralık 2026
+# Güncel durum — 23 Aralık 2026
+
+**EN SON (23 Ara): KÖPRÜ ENGEBELİ ÇÖZÜLDÜ, UÇTAN UCA CANLI DOĞRULANDI.**
+Ayrıntı: `analysis/FarmexBot_kopru_cozum_20261223.md`. Özet:
+- Köprü 3 hatası düzeltildi: ANSI→`Process32FirstW/NextW`, tarama pid'inin
+  `got_pid`'de ezilmesi (`have_pid`), tarama turunun `wait_pid`'e dönmemesi;
+  ayrıca başarısız enjeksiyonda yeniden deneme eklendi.
+- Ajan düzeltildi: `ecx` tampon ezilmesi, ham okuma yerine
+  `ReadProcessMemory(-1,...)` (KO çökmez), `push_addr_base`/`eax` ezilmesi,
+  `base_off-5`, 300 ms periyodik döngü + `SetFilePointer(0)`.
+- Koruma kuralı **düzeltildi**: gerçek KO'ya yazma yalnızca **doğrudan
+  ebeveyn** (Launcher) için; torun (bot) `err=5`. Eski "grandparent OK"
+  ölçümleri sahte KO (ping kopyası) idi.
+- Launcher'ı yaşatmak için `ExitProcess`/`TerminateProcess` IAT girdileri
+  `Sleep(-1)` hang stub'ına yönlendirildi (`patch_remote_iat`).
+- `farmex_bot.main`: ajana `list(addrs.values())` (ofset değil adres),
+  `launch_ko_via_helper` yerine resmi launcher + köprü + dump çözümü.
+- Canlı: lisans durum=12 → Launcher + köprü + keep-alive → KO → ajan
+  36 kayıt × 12 B = 432 B, 34/36 değerli (KO imajı, profil değerleri).
+- Test: **5120 geçiyor** (5108 → +12; `test_ko_bridge.py`, `test_farmex_bot.py`).
 
 **ÖNEMLİ: bu oturumun tüm bulguları `analysis/FarmexBot_devir_20261222.md`
 devir belgesinde toplandı (mimari, protokol, statik bulgular, ölçüm

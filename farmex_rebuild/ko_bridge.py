@@ -544,7 +544,9 @@ def kernel32_api_addresses(bases):
         ("OpenProcess", "VirtualAllocEx", "WriteProcessMemory",
          "CreateRemoteThread", "VirtualAlloc", "CreateFileA", "WriteFile",
          "CloseHandle", "GetModuleHandleA", "Sleep", "GetTickCount",
-         "CreateToolhelp32Snapshot", "Process32First", "Process32Next"),
+         "CreateToolhelp32Snapshot", "Process32First", "Process32Next",
+         "Process32FirstW", "Process32NextW", "ReadProcessMemory",
+         "SetFilePointer"),
         bases)
 
 
@@ -569,6 +571,88 @@ def build_click_shellcode(button_hwnd, api):
     a.xor_reg_reg("eax", "eax")
     a.ret()
     return a.link()
+
+
+def build_hang_stub(api):
+    """ExitProcess/TerminateProcess IAT kancasi icin sonsuz uyku dongusu.
+
+    Launcher, KO'yu yarattiktan hemen sonra ExitProcess cagirip kapanir;
+    bu da kopru is parcacigini oldurur. IAT girdisini bu stub'a
+    yonlendirince cikis cagrisi hic donmez -> surec (ve kopru) yasar.
+    """
+    a = x86_asm.Asm()
+    a.label("hang_loop")
+    a.push_imm(-1)                          # INFINITE
+    a.call_abs(api["Sleep"])
+    a.jmp_rel("hang_loop")
+    return a.link()
+
+
+def _read_cstr_remote(k, h, addr, max_len=128):
+    raw = mm._read(k, h, addr, max_len)
+    return raw.split(b"\x00", 1)[0].decode("ascii", "replace")
+
+
+def patch_remote_iat(k, pid, module_name, names, stub_addr,
+                     dll_filter="kernel32.dll"):
+    """Hedef surecte bir modulun IAT girdilerini stub_addr'e yonlendirir.
+
+    Doner: [(dll, isim, slot_adresi, eski_deger), ...]
+    Sayfa korumasi VirtualProtectEx ile gecici olarak acilir.
+    """
+    vp = ctypes.WinDLL("kernel32", use_last_error=True)
+    vp.VirtualProtectEx.argtypes = [wintypes.HANDLE, ctypes.c_void_p,
+                                    ctypes.c_size_t, wintypes.DWORD,
+                                    ctypes.POINTER(wintypes.DWORD)]
+    vp.VirtualProtectEx.restype = wintypes.BOOL
+    h = k.OpenProcess(mm.PROCESS_ALL_ACCESS, False, pid)
+    if not h:
+        raise BridgeError(f"OpenProcess({pid}) basarisiz")
+    try:
+        base = mm.remote_module_base(k, pid, module_name)
+        hdr = mm._read(k, h, base, 0x400)
+        e_lfanew = struct.unpack_from("<I", hdr, 0x3C)[0]
+        opt = e_lfanew + 24
+        imp_rva = struct.unpack_from("<I", hdr, opt + 104)[0]
+        if not imp_rva:
+            return []
+        patched = []
+        for i in range(256):
+            desc = mm._read(k, h, base + imp_rva + i * 20, 20)
+            oft, _ts, _fwd, name_rva, ft = struct.unpack("<IIIII", desc)
+            if name_rva == 0 and ft == 0:
+                break
+            dll = _read_cstr_remote(k, h, base + name_rva)
+            if dll.lower() != dll_filter.lower():
+                continue
+            thunk_rva = oft or ft
+            for j in range(1024):
+                val = struct.unpack(
+                    "<I", mm._read(k, h, base + thunk_rva + j * 4, 4))[0]
+                if val == 0:
+                    break
+                if val & 0x80000000:
+                    continue                       # ordinal import
+                fn = _read_cstr_remote(k, h, base + val + 2)
+                if fn not in names:
+                    continue
+                slot = base + ft + j * 4
+                old = struct.unpack("<I", mm._read(k, h, slot, 4))[0]
+                o = wintypes.DWORD(0)
+                if not vp.VirtualProtectEx(h, ctypes.c_void_p(slot), 4, 0x04,
+                                           ctypes.byref(o)):
+                    raise BridgeError(
+                        f"VirtualProtectEx basarisiz: {ctypes.get_last_error()}")
+                try:
+                    mm._write(k, h, slot,
+                              struct.pack("<I", stub_addr & 0xFFFFFFFF))
+                finally:
+                    vp.VirtualProtectEx(h, ctypes.c_void_p(slot), 4, o.value,
+                                        ctypes.byref(o))
+                patched.append((dll, fn, slot, old))
+        return patched
+    finally:
+        k.CloseHandle(h)
 
 
 def run_code_in_process(pid, code):
@@ -640,7 +724,9 @@ def build_bridge_shellcode(api, agent_size):
     a.lea_reg_base("eax", "ebx", entry_off)
     a.push_reg("eax")
     a.push_reg("esi")
-    a.call_abs(api["Process32First"])
+    # W surumu sart: ANSI Process32First szExeFile'i CHAR[260] doldurur;
+    # asagidaki UTF-16LE DWORD karsilastirmasi yalnizca W ile eslesir.
+    a.call_abs(api["Process32FirstW"])
     a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5 + 24, "eax")  # First sonucu
     a.label("scan_loop")
     for off, expect in ((0x24, 0x006E006B), (0x28, 0x00670069),
@@ -651,25 +737,33 @@ def build_bridge_shellcode(api, agent_size):
         a.jcc_rel("nz", "scan_next")
     a.mov_reg_mem_base("eax", "ebx", entry_off + 8)   # th32ProcessID
     a.mov_reg_reg("edi", "eax")                       # edi = pid
-    a.jmp_rel("got_pid")
+    a.jmp_rel("have_pid")
     a.label("scan_next")
     a.lea_reg_base("eax", "ebx", entry_off)
     a.push_reg("eax")
     a.push_reg("esi")
-    a.call_abs(api["Process32Next"])
+    a.call_abs(api["Process32NextW"])
     a.test_reg_reg("eax")
     a.jcc_rel("nz", "scan_loop")
     a.push_reg("esi")
     a.call_abs(api["CloseHandle"])
     a.push_imm(30)
     a.call_abs(api["Sleep"])
-    a.jmp_rel("find_loop")
+    # wait_pid'e don: pid yuvasini YENIDEN kontrol et (Python gec yazmis
+    # olabilir), sonra taramayi surdur. find_loop'a donmek yuvayi bir daha
+    # okumazdi -> gec yazilan pid kaybolurdu.
+    a.jmp_rel("wait_pid")
 
     a.label("got_pid")
-    # OpenProcess(dwDesiredAccess, bInheritHandle, dwProcessId)
-    # stdcall: parametreler ters sirada push edilir (son push = ilk parametre)
+    # Yuva yolu: Python'in yazdigi pid'i oku. (Tarama yolu edi ile
+    # dogrudan have_pid'e atlar; yuvayi yeniden okuyup bulunan pid'i
+    # EZMEMELI - onceki hata buydu.)
     a.mov_reg_mem_base("eax", "ebx", pid_off)     # pid'i oku
     a.mov_reg_reg("edi", "eax")                   # edi = pid
+    a.label("have_pid")
+    # OpenProcess(dwDesiredAccess, bInheritHandle, dwProcessId)
+    # stdcall: parametreler ters sirada push edilir (son push = ilk parametre)
+    a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5, "edi")  # bulunan pid (teshis)
     a.push_reg("edi")          # dwProcessId
     a.push_imm(0)              # bInheritHandle
     a.push_imm(0x1FFFFF)       # dwDesiredAccess
@@ -693,8 +787,11 @@ def build_bridge_shellcode(api, agent_size):
     a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5 + 16, "eax")  # remote
     a.test_reg_reg("eax")
     a.jcc_rel("nz", "have_remote")
-    a.xor_reg_reg("eax", "eax")
-    a.ret()
+    # KO henuz askida/baslamamis olabilir (koruma gecici reddeder):
+    # launcher kapanmadan once kisa bekle ve bastan dene.
+    a.push_imm(30)
+    a.call_abs(api["Sleep"])
+    a.jmp_rel("wait_pid")
     a.label("have_remote")
     a.mov_reg_reg("edi", "eax")        # remote
 
@@ -707,6 +804,12 @@ def build_bridge_shellcode(api, agent_size):
     a.push_reg("esi")
     a.call_abs(api["WriteProcessMemory"])
     a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5 + 4, "eax")  # yazilan bayt
+    a.test_reg_reg("eax")
+    a.jcc_rel("nz", "wpm_ok")
+    a.push_imm(30)
+    a.call_abs(api["Sleep"])
+    a.jmp_rel("wait_pid")
+    a.label("wpm_ok")
 
     # CreateRemoteThread(hProcess, lpSecurityAttributes, dwStackSize,
     #                    lpStartAddress, lpParameter, dwCreationFlags, lpThreadId)
@@ -719,6 +822,12 @@ def build_bridge_shellcode(api, agent_size):
     a.push_reg("esi")            # hProcess
     a.call_abs(api["CreateRemoteThread"])
     a.mov_mem_reg_base("ebx", BRIDGE_RESULT_OFF - 5 + 8, "eax")  # thread handle
+    a.test_reg_reg("eax")
+    a.jcc_rel("nz", "crt_ok")
+    a.push_imm(30)
+    a.call_abs(api["Sleep"])
+    a.jmp_rel("wait_pid")
+    a.label("crt_ok")
     a.xor_reg_reg("eax", "eax")
     a.ret()
     return a.link()
@@ -736,17 +845,23 @@ def build_bridge_blob(api, agent_code):
 def build_profile_scan_agent(addrs, path_str, api):
     """KO icinde calisan ajan: profil adreslerini okuyup dosyaya yazar.
 
-    Her adres icin (adres, deger) ikilisi yazilir. Değerler ikinci seviye
-    okuma yapmadan yazilir (cagri yapilmaz -> KO cokmez); ikinci seviye
-    cikarim dosya uzerinden offline yapilir.
+    Her adres icin 12 baytlik kayit yazilir: [kok adres][deger][ikinci seviye].
+    Okumalar ReadProcessMemory(-1, ...) ile yapilir: gecersiz adres istisna
+    firlatmaz (KO cokmez); okunamayan alan 0 kalir. Deger 0x400000..
+    0x2000000 araligindaysa [deger] okunur (ikinci seviye).
 
-    Blok duzeni: [kod][buf 16B][written 4B][base 4B][magic 8B][tablo][yol]
+    ONEMLI (2026-12-23 duzeltmesi): ecx tampon isaretcisi API cagrilarindan
+    once/sonra yeniden hesaplanir (ecx volatile); deger okunurken ecx ASLA
+    degerle ezilmez. Onceki surum degeri ecx'e koyup [ecx+8]'e yaziyor ve
+    WriteFile'a yanlis tampon veriyordu (KO bellegini bozabiliyordu).
+
+    Blok duzeni: [kod][buf 16B][written 4B][written2 4B][tablo][yol]
     Doner: (code_bytes, path_offset)
     """
     path_bytes = path_str.encode("ascii") + b"\x00"
     count = len(addrs)
 
-    def build(path_off, written_off, base_off, magic_off, table_off, buf_off):
+    def build(path_off, written_off, written2_off, table_off, buf_off):
         a = x86_asm.Asm()
         a.call_next_pop("ebx")          # ebx = ajan baslangici + 5
         # CreateFileA(path, GENERIC_WRITE, SHARE_RW, NULL, OPEN_ALWAYS, NORMAL)
@@ -765,6 +880,9 @@ def build_profile_scan_agent(addrs, path_str, api):
         a.ret()
         a.label("have_file")
         a.mov_reg_reg("edi", "eax")             # edi = dosya taniticisi
+        # Dis dongu: oyun yeni basladi; globaller zamanla dolar. Her turda
+        # dosya basindan itibaren tum kayitlar yeniden yazilir.
+        a.label("pass_loop")
         a.lea_reg_base("esi", "ebx", table_off - 5)   # esi = tablo
         a.mov_reg_imm("ebp", 0)                 # ebp = sayac
         a.label("scan_loop")
@@ -772,20 +890,41 @@ def build_profile_scan_agent(addrs, path_str, api):
         a.jcc_rel("ae", "scan_done")
         a.mov_reg_mem_base("edx", "esi", 0)     # edx = kok adres
         a.add_reg_imm("esi", 4)
-        a.mov_reg_mem_base("eax", "edx", 0)     # eax = o adresteki deger
         a.lea_reg_base("ecx", "ebx", buf_off - 5)
-        a.mov_mem_reg_base("ecx", 0, "edx")    # buf[0] = kok adres
-        a.mov_mem_reg_base("ecx", 4, "eax")    # buf[4] = deger
-        # deger KO goruntusu araligindaysa ikinci seviye okuma (guvenli)
+        a.mov_mem_reg_base("ecx", 0, "edx")     # buf[0] = kok adres
+        a.mov_mem_imm_base("ecx", 4, 0)         # buf[4] = 0 (okunamazsa 0 kalir)
+        a.mov_mem_imm_base("ecx", 8, 0)         # buf[8] = 0
+        # ReadProcessMemory(-1, kok_adres, &buf[4], 4, &written2)
+        a.push_addr_base("ebx", written2_off - 5)
+        a.push_imm(4)
+        a.lea_reg_base("eax", "ebx", buf_off - 5)
+        a.add_reg_imm("eax", 4)
+        a.push_reg("eax")
+        a.push_reg("edx")
+        a.push_imm(-1)                          # GetCurrentProcess() pseudo
+        a.call_abs(api["ReadProcessMemory"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "no_inner")
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.mov_reg_mem_base("eax", "ecx", 4)     # eax = deger
         a.cmp_reg_imm("eax", 0x400000)
         a.jcc_rel("b", "no_inner")
         a.cmp_reg_imm("eax", 0x2000000)
         a.jcc_rel("ae", "no_inner")
-        a.mov_reg_reg("ecx", "eax")
-        a.mov_reg_mem_base("eax", "ecx", 0)     # eax = [deger]
-        a.mov_mem_reg_base("ecx", 8, "eax")     # buf[8] = ikinci seviye
+        # ReadProcessMemory(-1, deger, &buf[8], 4, &written2)
+        # DIKKAT: push_addr_base tmp=eax kullanir; degeri ONCE edx'e al.
+        a.mov_reg_reg("edx", "eax")             # edx = deger
+        a.push_addr_base("ebx", written2_off - 5)
+        a.push_imm(4)
+        a.lea_reg_base("eax", "ebx", buf_off - 5)
+        a.add_reg_imm("eax", 8)
+        a.push_reg("eax")
+        a.push_reg("edx")                       # lpBaseAddress = deger
+        a.push_imm(-1)
+        a.call_abs(api["ReadProcessMemory"])
         a.label("no_inner")
         # WriteFile(h, buf, 12, &written, NULL)
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
         a.push_imm(0)
         a.lea_reg_base("eax", "ebx", written_off - 5)
         a.push_reg("eax")
@@ -796,20 +935,25 @@ def build_profile_scan_agent(addrs, path_str, api):
         a.add_reg_imm("ebp", 1)
         a.jmp_rel("scan_loop")
         a.label("scan_done")
-        a.xor_reg_reg("eax", "eax")
-        a.ret()
+        a.push_imm(300)
+        a.call_abs(api["Sleep"])
+        a.push_imm(0)                           # FILE_BEGIN
+        a.push_imm(0)                           # lpDistanceToMoveHigh
+        a.push_imm(0)                           # lDistanceToMove
+        a.push_reg("edi")                       # hFile
+        a.call_abs(api["SetFilePointer"])
+        a.jmp_rel("pass_loop")
         return a.link()
 
     # ofsetleri hesapla (kod uzunlugu iki gecisli: once tahmin, sonra kesin)
-    probe = build(0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000)
+    probe = build(0x1000, 0x1000, 0x1000, 0x1000, 0x1000)
     code_len = len(probe)
     buf_off = code_len
     written_off = buf_off + 16
-    base_off = written_off + 4
-    magic_off = base_off + 4
-    table_off = magic_off + 8
+    written2_off = written_off + 4
+    table_off = written2_off + 4
     path_off = table_off + count * 4
-    code = build(path_off, written_off, base_off, magic_off, table_off, buf_off)
+    code = build(path_off, written_off, written2_off, table_off, buf_off)
     blob = bytearray(path_off)
     blob[0:len(code)] = code
     blob[table_off:table_off + count * 4] = b"".join(
@@ -835,7 +979,7 @@ def build_dump_agent(offset, size, path_str, api):
         a.push_imm(0)
         a.call_abs(api["GetModuleHandleA"])
         a.mov_reg_reg("esi", "eax")     # esi = modul tabani
-        a.mov_mem_reg_base("ebx", base_off, "eax")   # tabani kaydet
+        a.mov_mem_reg_base("ebx", base_off - 5, "eax")   # tabani kaydet
         # kaynak = base + offset
         a.add_reg_imm("esi", offset)
         # CreateFileA(path, GENERIC_WRITE, SHARE_RW, NULL, OPEN_ALWAYS,
@@ -892,8 +1036,12 @@ def build_dump_agent(offset, size, path_str, api):
             path_bytes), path_off
 
 
-def run_code_at(pid, addr, timeout_ms=10000):
-    """Hedef surecte ZATEN yazili olan bir adresteki kodu calistirir."""
+def run_code_at(pid, addr, timeout_ms=10000, wait=True):
+    """Hedef surecte ZATEN yazili olan bir adresteki kodu calistirir.
+
+    wait=False: is parcaciginin bitmesini beklemeden doner (sonsuz
+    dongulu kopru/ajan kodlari icin).
+    """
     k = mm._kernel()
     h = k.OpenProcess(mm.PROCESS_ALL_ACCESS, False, pid)
     if not h:
@@ -905,6 +1053,9 @@ def run_code_at(pid, addr, timeout_ms=10000):
         if not ht:
             raise BridgeError(f"CreateRemoteThread basarisiz: "
                               f"{ctypes.get_last_error()}")
+        if not wait:
+            k.CloseHandle(ht)
+            return True
         k.WaitForSingleObject(ht, timeout_ms)
         k.CloseHandle(ht)
         return True

@@ -1,5 +1,11 @@
 # Farmex yeniden yapım — KAPSAMLI DEVİR RAPORU (22 Aralık 2026)
 
+> **23 Aralık 2026 güncellemesi:** §3.4 ve §8'deki açık engel (köprü KO'yu
+> bulamıyor) **çözüldü**. §4'teki "ata zinciri/grandparent izinli" yorumu
+> **düzeltildi** (yalnızca doğrudan ebeveyn izinli). Tüm düzeltmeler, yeni
+> koruma ölçümleri ve canlı uçtan uca doğrulama için
+> `analysis/FarmexBot_kopru_cozum_20261223.md` belgesini oku.
+
 Bu belge, projeyi **sıfırdan okuyup devam edebilecek** bir model/kişi için
 tüm bulguları, kanıtları, çalışan/çalışmayan yolları ve net sonraki
 adımı içerir. Repo: `C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme`

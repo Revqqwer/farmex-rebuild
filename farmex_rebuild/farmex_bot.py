@@ -32,6 +32,7 @@ KO_EXE = r"C:\NTTGame\KnightOnlineEn\KnightOnLine.exe"
 #   python3 farmex_bot.py --launcher C:\Temp\bot_launcher\Launcher.exe
 GAME_DIR = r"C:\NTTGame\KnightOnlineEn"
 DEFAULT_SETTINGS = r"C:\Users\hakan\Downloads\FarmexBot\Settings.ini"
+PROFILE_DUMP = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_scan.bin"
 
 u = ctypes.WinDLL("user32", use_last_error=True)
 CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, ctypes.c_void_p)
@@ -160,7 +161,7 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER, ko_addrs=None):
 
     # 2) kopruyu launcher'a HEMEN enjekte et (launcher KO'yu yaratip
     #    kapanir; kopru onceden hazir olmali)
-    dump_path = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_scan.bin"
+    dump_path = PROFILE_DUMP
     bridge_base = None
     try:
         bridge_base = inject_agent_via_launcher(pid, dump_path,
@@ -251,9 +252,24 @@ def inject_agent_via_launcher(launcher_pid, dump_path, ko_addrs):
         if not base:
             raise RuntimeError("launcher'da bellek ayrilamadi")
         mm._write(k, h, base, blob)
+        # keep-alive: launcher KO'yu yarattiktan hemen sonra ExitProcess
+        # cagirip kapaniyor; IAT'i hang stub'ina yonlendirip sureci (ve
+        # icindeki kopruyu) yasatiyoruz -> enjeksiyon yarisi ortadan kalkar.
+        stub = ko_bridge.build_hang_stub(k32_api)
+        stub_addr = base + len(blob)
+        mm._write(k, h, stub_addr, stub)
+        try:
+            patched = ko_bridge.patch_remote_iat(
+                k, launcher_pid, "Launcher.exe",
+                ("ExitProcess", "TerminateProcess"), stub_addr)
+            log(f"launcher canli tutma: {len(patched)} IAT girdisi kancali "
+                f"(stub=0x{stub_addr:x}): "
+                f"{[(p[1], hex(p[2])) for p in patched]}")
+        except Exception as e:
+            log(f"IAT kancasi hatasi: {type(e).__name__}: {e}")
         log(f"launcher'a kopru+ajan yazildi (base=0x{base:x}, "
             f"toplam={len(blob)} B)")
-        ko_bridge.run_code_at(launcher_pid, base)
+        ko_bridge.run_code_at(launcher_pid, base, wait=False)
         log("kopru calistirildi (pid bekliyor)")
         return base
     finally:
@@ -653,6 +669,22 @@ def launch_ko_via_helper(timeout=60.0):
     return None
 
 
+def parse_profile_scan_dump(raw, addrs):
+    """Ajanin 12 baytlik (adres, deger, ikinci seviye) kayitlarini cozer.
+
+    addrs: {alan_ofseti: kok adres}. Doner: [{field, addr, value, inner}].
+    """
+    rev = {}
+    for off, a in (addrs or {}).items():
+        rev.setdefault(a & 0xFFFFFFFF, off)
+    rows = []
+    for i in range(0, len(raw) - 11, 12):
+        addr, val, inner = struct.unpack_from("<III", raw, i)
+        rows.append({"field": rev.get(addr), "addr": addr, "value": val,
+                     "inner": inner if inner else None})
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--settings", default=DEFAULT_SETTINGS)
@@ -707,49 +739,63 @@ def main():
              if v and 0x00400000 <= v < 0x02000000}
     log(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
 
-    # 2) oyunu DOGRUDAN baslat (yardimci: dogru ad -> bilet gecer,
-    #    yardimci yasamada kalir -> koruma izni gecerli)
-    ko_pid = launch_ko_via_helper()
+    # 2) Resmi Launcher + kopru: KO'yu resmi Launcher dogrudan kendisi
+    #    yaratiyor (KO'nun dogrudan ebeveyni = Launcher) ve KO basladiktan
+    #    sonra kapaniyor. Koruma YALNIZCA dogrudan ebeveyne yazma izni
+    #    veriyor (23 Aralik olcumu: torun -> err=5). Bu yuzden okumayi
+    #    launcher'a enjekte ettigimiz koprunun KO'ya yazdigi ajan yapar.
+    dump_path = PROFILE_DUMP
+    try:
+        os.remove(dump_path)
+    except OSError:
+        pass
+    proc, ko_pid, launcher_pid = launch_game(
+        timeout=240.0, launcher_path=args.launcher,
+        ko_addrs=list(addrs.values()))
     if not ko_pid:
         log("KO olusmadi")
         return 2
+    log(f"KO pid={ko_pid} (launcher={launcher_pid}); ajanin dump dosyasi "
+        f"bekleniyor...")
 
-    # 3) KO'ya dogrudan bellek erisimi (atas -> izinli)
-    k = mm._kernel()
-    h = k.OpenProcess(0x1FFFFF, False, ko_pid)
-    if not h:
-        log(f"KO acilamadi err={ctypes.get_last_error()}")
-        return 3
-    log(f"KO acildi pid={ko_pid} (atas = biz, koruma izinli)")
+    # 3) Ajanin yazdigi 12 baytlik kayitlari bekle ve coz. Ajan periyodik
+    #    yeniden yazar; oyun globalleri doldurdukca degerler gelir.
+    want = len(addrs) * 12
+    deadline = time.time() + 30
+    raw = b""
+    rows = []
+    while time.time() < deadline:
+        try:
+            with open(dump_path, "rb") as f:
+                raw = f.read()
+        except OSError:
+            raw = b""
+        if len(raw) >= want:
+            rows = parse_profile_scan_dump(raw, addrs)
+            if any(r["value"] for r in rows):
+                break
+        time.sleep(0.3)
+    degerli = [r for r in rows if r["value"]]
+    log(f"ajan kaydi: {len(raw)} bayt, {len(rows)}/{len(addrs)} kayit, "
+        f"degerli={len(degerli)}")
+    for r in rows:
+        if r["value"]:
+            log(f"   alan +{r['field']:#06x} @ {r['addr']:#x} "
+                f"-> {r['value']:#x} (dolali {r['inner']})")
+    if args.dump:
+        import json
+        with open(args.dump, "w", encoding="utf-8") as f:
+            json.dump(rows, f, indent=1)
 
+    # 4) Bot yasamaya devam eder (ajan KO icinde; bot kapanirsa zincir duser)
+    if args.once:
+        return 0 if rows else 3
+    log("bot yasiyor (Ctrl+C ile cik); KO calismaya devam ediyor")
     try:
-        ok, detail = try_marker(ko_pid)
-        log(f"bellek yazma testi: {'OK' if ok else 'FAIL'} {detail}")
-
-        # 4) Profil adreslerini periyodik oku (bot yasamaya devam ederse
-        #    koruma erisimi acik kalir!)
-        last = None
-        deadline = time.time() + (600 if not args.once else 20)
-        while time.time() < deadline:
-            rows = scan_profile_fields(h, addrs)
-            kod = [r for r in rows if r["kind"] == "kod"]
-            veri = [r for r in rows if r["kind"] == "veri"]
-            sig = tuple((r["field"], r.get("value")) for r in rows)
-            if sig != last:
-                last = sig
-                log(f"profil: {len(rows)} alan -> {len(kod)} kod, {len(veri)} veri")
-                for r in rows:
-                    if r["kind"] == "veri" and r.get("value"):
-                        log(f"   VERI alan +{r['field']:#06x} @ {r['addr']:#x} "
-                            f"-> {r.get('value'):#x} (dolali {r.get('inner')})")
-            if args.dump:
-                import json
-                with open(args.dump, "w", encoding="utf-8") as f:
-                    json.dump(rows, f, indent=1)
-            time.sleep(2)
-    finally:
-        k.CloseHandle(h)
-    return 0
+        while True:
+            time.sleep(5)
+    except KeyboardInterrupt:
+        return 0
 
 
 if __name__ == "__main__":
