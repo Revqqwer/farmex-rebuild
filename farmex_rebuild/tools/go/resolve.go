@@ -20,7 +20,8 @@ func main() {
 		"OpenProcess", "VirtualAllocEx", "WriteProcessMemory",
 		"CreateRemoteThread", "LoadLibraryA", "GetProcAddress",
 		"CreateToolhelp32Snapshot", "Process32First", "Process32Next",
-		"CloseHandle", "Sleep",
+		"CloseHandle", "Sleep", "GetModuleHandleA", "CreateFileA", "WriteFile",
+		"VirtualAlloc",
 	}
 	for _, nm := range names {
 		p := kernel32.NewProc(nm)
