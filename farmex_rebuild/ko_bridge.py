@@ -685,7 +685,7 @@ def run_code_in_process(pid, code):
 BRIDGE_PID_OFF = 0x300        # KO pid yuvasi (launcher belleginde)
 BRIDGE_AGENT_OFF = 0x800      # ajan kodu (launcher belleginde)
 BRIDGE_ENTRY_OFF = 0x400      # PROCESSENTRY32 tamponu (launcher belleginde)
-BRIDGE_RESULT_OFF = 0xC00     # koprunun yazdigi sonuc yuvası (okunur)
+BRIDGE_RESULT_OFF = 0xC00     # koprunun yazdigi sonuc yuvasÄ± (okunur)
 
 
 def build_bridge_shellcode(api, agent_size):
@@ -1230,6 +1230,242 @@ def build_self_manual_map_agent(image_bytes, path_str, api, verify_rva=None):
     blob[path_off:path_off + len(path_bytes)] = path_bytes
     return bytes(blob), {"image_size": image_size, "nt_rva": nt_rva,
                          "reloc_rva": reloc_rva, "import_rva": import_rva}
+
+
+def build_memory_sampler_agent(addrs, path_str, api, size=32):
+    """KO icinde calisan ajan: her adresten `size` bayt ornekleyip yazar.
+
+    ReadProcessMemory(-1, ...) kullanilir: gecersiz adres KO'yu cokertmez,
+    baytlar 0 kalir. 300 ms'de bir dosya basindan itibaren yeniden yazilir.
+
+    Kayit bicimi: [adres(4)][size bayt]. Blok duzeni:
+      [kod][buf 4+size][written 4][written2 4][tablo][yol]
+    Doner: (blob, path_off).
+    """
+    path_bytes = path_str.encode("ascii") + b"\x00"
+    count = len(addrs)
+    rec = 4 + size
+    zero_dwords = (size + 3) // 4
+
+    def build(path_off, written_off, written2_off, table_off, buf_off):
+        a = x86_asm.Asm()
+        a.call_next_pop("ebx")          # ebx = ajan baslangici + 5
+        # CreateFileA(path, GENERIC_WRITE, SHARE_RW, NULL, OPEN_ALWAYS, NORMAL)
+        a.push_imm(0)
+        a.push_imm(0x80)
+        a.push_imm(4)
+        a.push_imm(0)
+        a.push_imm(3)
+        a.push_imm(0x40000000)
+        a.lea_reg_base("eax", "ebx", path_off - 5)
+        a.push_reg("eax")
+        a.call_abs(api["CreateFileA"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "have_file")
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        a.label("have_file")
+        a.mov_reg_reg("edi", "eax")             # edi = dosya taniticisi
+        a.label("pass_loop")
+        a.lea_reg_base("esi", "ebx", table_off - 5)   # esi = tablo
+        a.mov_reg_imm("ebp", 0)                 # ebp = sayac
+        a.label("scan_loop")
+        a.cmp_reg_imm("ebp", count)
+        a.jcc_rel("ae", "scan_done")
+        a.mov_reg_mem_base("edx", "esi", 0)     # edx = adres
+        a.add_reg_imm("esi", 4)
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.mov_mem_reg_base("ecx", 0, "edx")     # buf[0] = adres
+        # buf[4..] sifirla (okunamazsa 0 kalir)
+        a.xor_reg_reg("eax", "eax")
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.add_reg_imm("ecx", 4)
+        a.push_reg("ebp")                      # tarama sayacini koru
+        a.mov_reg_imm("ebp", zero_dwords)
+        a.label("zero_loop")
+        a.mov_mem_reg_base("ecx", 0, "eax")
+        a.add_reg_imm("ecx", 4)
+        a.sub_reg_imm("ebp", 1)
+        a.jcc_rel("nz", "zero_loop")
+        a.pop_reg("ebp")
+        # ReadProcessMemory(-1, adres, &buf[4], size, &written2)
+        a.push_addr_base("ebx", written2_off - 5)
+        a.push_imm(size)
+        a.lea_reg_base("eax", "ebx", buf_off - 5)
+        a.add_reg_imm("eax", 4)
+        a.push_reg("eax")
+        a.push_reg("edx")
+        a.push_imm(-1)
+        a.call_abs(api["ReadProcessMemory"])
+        # WriteFile(h, buf, rec, &written, NULL)
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.push_imm(0)
+        a.lea_reg_base("eax", "ebx", written_off - 5)
+        a.push_reg("eax")
+        a.push_imm(rec)
+        a.push_reg("ecx")
+        a.push_reg("edi")
+        a.call_abs(api["WriteFile"])
+        a.add_reg_imm("ebp", 1)
+        a.jmp_rel("scan_loop")
+        a.label("scan_done")
+        a.push_imm(300)
+        a.call_abs(api["Sleep"])
+        a.push_imm(0)                           # FILE_BEGIN
+        a.push_imm(0)
+        a.push_imm(0)
+        a.push_reg("edi")
+        a.call_abs(api["SetFilePointer"])
+        a.jmp_rel("pass_loop")
+        return a.link()
+
+    probe = build(0x1000, 0x1000, 0x1000, 0x1000, 0x1000)
+    code_len = len(probe)
+    buf_off = code_len
+    written_off = buf_off + rec
+    written2_off = written_off + 4
+    table_off = written2_off + 4
+    path_off = table_off + count * 4
+    code = build(path_off, written_off, written2_off, table_off, buf_off)
+    blob = bytearray(path_off)
+    blob[0:len(code)] = code
+    blob[table_off:table_off + count * 4] = b"".join(
+        struct.pack("<I", x & 0xFFFFFFFF) for x in addrs)
+    blob[path_off:path_off + len(path_bytes)] = path_bytes
+    return bytes(blob), path_off
+
+
+# HP/MP aday tablosu (SOURCE_VERSIONS.md): kok slot -> karakter nesnesi,
+# sonra bu ofsetler. US/Steam kok slotlari surume gore degisir.
+VITALS_OFFSETS = ((0x6D4, "maxhp"), (0x6D8, "hp"),
+                  (0xD5C, "maxmp"), (0xD60, "mp"))
+
+
+def build_vitals_probe_agent(addrs, path_str, api):
+    """KO icinde calisan ajan: her profil adresini HP/MP zinciri icin yoklar.
+
+    Her A icin 1 + 4 kayit (12 bayt: [A][isaret][deger]):
+      [A][0][v]              v = [A]  (kok slot degeri)
+      [A][0x6d4][x] ...      x = [v + ofset]  (v makul isaretciyse)
+    Okumalar ReadProcessMemory(-1,...) ile yapilir: gecersiz isaretci
+    KO'yu cokertmez, deger 0 kalir. 300 ms'de bir yeniden yazilir.
+
+    Blok duzeni: [kod][buf 16B][written 4B][written2 4B][cur 4B][v 4B]
+                 [tablo][yol]
+    """
+    path_bytes = path_str.encode("ascii") + b"\x00"
+    count = len(addrs)
+    nrec = 1 + len(VITALS_OFFSETS)
+
+    def build(path_off, written_off, written2_off, cur_off, v_off, table_off,
+              buf_off):
+        a = x86_asm.Asm()
+
+        def write_rec():
+            # WriteFile(h, buf, 12, &written, NULL)
+            a.lea_reg_base("ecx", "ebx", buf_off - 5)
+            a.push_imm(0)
+            a.lea_reg_base("eax", "ebx", written_off - 5)
+            a.push_reg("eax")
+            a.push_imm(12)
+            a.push_reg("ecx")
+            a.push_reg("edi")
+            a.call_abs(api["WriteFile"])
+
+        a.call_next_pop("ebx")
+        # CreateFileA(path, GENERIC_WRITE, SHARE_RW, NULL, OPEN_ALWAYS, NORMAL)
+        a.push_imm(0)
+        a.push_imm(0x80)
+        a.push_imm(4)
+        a.push_imm(0)
+        a.push_imm(3)
+        a.push_imm(0x40000000)
+        a.lea_reg_base("eax", "ebx", path_off - 5)
+        a.push_reg("eax")
+        a.call_abs(api["CreateFileA"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "have_file")
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        a.label("have_file")
+        a.mov_reg_reg("edi", "eax")
+        a.label("pass_loop")
+        a.lea_reg_base("esi", "ebx", table_off - 5)
+        a.mov_reg_imm("ebp", 0)
+        a.label("scan_loop")
+        a.cmp_reg_imm("ebp", count)
+        a.jcc_rel("ae", "scan_done")
+        a.mov_reg_mem_base("edx", "esi", 0)
+        a.add_reg_imm("esi", 4)
+        a.mov_mem_reg_base("ebx", cur_off - 5, "edx")
+        # kok kayit: [A][0][v]
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.mov_mem_reg_base("ecx", 0, "edx")
+        a.mov_mem_imm_base("ecx", 4, 0)
+        a.mov_mem_imm_base("ecx", 8, 0)
+        a.push_addr_base("ebx", written2_off - 5)
+        a.push_imm(4)
+        a.lea_reg_base("eax", "ebx", buf_off - 5)
+        a.add_reg_imm("eax", 8)
+        a.push_reg("eax")
+        a.push_reg("edx")
+        a.push_imm(-1)
+        a.call_abs(api["ReadProcessMemory"])
+        write_rec()
+        # v = buf[8]
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.mov_reg_mem_base("eax", "ecx", 8)
+        a.mov_mem_reg_base("ebx", v_off - 5, "eax")
+        for off, _name in VITALS_OFFSETS:
+            a.lea_reg_base("ecx", "ebx", buf_off - 5)
+            a.mov_mem_imm_base("ecx", 4, off)
+            a.mov_mem_imm_base("ecx", 8, 0)
+            a.mov_reg_mem_base("edx", "ebx", v_off - 5)
+            a.cmp_reg_imm("edx", 0x10000)
+            a.jcc_rel("b", f"skip_{off:x}")
+            a.cmp_reg_imm("edx", 0x7FFF0000)
+            a.jcc_rel("ae", f"skip_{off:x}")
+            a.push_addr_base("ebx", written2_off - 5)
+            a.push_imm(4)
+            a.lea_reg_base("eax", "ebx", buf_off - 5)
+            a.add_reg_imm("eax", 8)
+            a.push_reg("eax")
+            a.mov_reg_reg("eax", "edx")
+            a.add_reg_imm("eax", off)
+            a.push_reg("eax")
+            a.push_imm(-1)
+            a.call_abs(api["ReadProcessMemory"])
+            a.label(f"skip_{off:x}")
+            write_rec()
+        a.add_reg_imm("ebp", 1)
+        a.jmp_rel("scan_loop")
+        a.label("scan_done")
+        a.push_imm(300)
+        a.call_abs(api["Sleep"])
+        a.push_imm(0)
+        a.push_imm(0)
+        a.push_imm(0)
+        a.push_reg("edi")
+        a.call_abs(api["SetFilePointer"])
+        a.jmp_rel("pass_loop")
+        return a.link()
+
+    probe = build(0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000)
+    buf_off = len(probe)
+    written_off = buf_off + 16
+    written2_off = written_off + 4
+    cur_off = written2_off + 4
+    v_off = cur_off + 4
+    table_off = v_off + 4
+    path_off = table_off + count * 4
+    code = build(path_off, written_off, written2_off, cur_off, v_off,
+                 table_off, buf_off)
+    blob = bytearray(path_off)
+    blob[0:len(code)] = code
+    blob[table_off:table_off + count * 4] = b"".join(
+        struct.pack("<I", x & 0xFFFFFFFF) for x in addrs)
+    blob[path_off:path_off + len(path_bytes)] = path_bytes
+    return bytes(blob), nrec
 
 
 def run_code_at(pid, addr, timeout_ms=10000, wait=True):

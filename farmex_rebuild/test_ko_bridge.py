@@ -436,6 +436,155 @@ class BridgeSandboxTests(unittest.TestCase):
                 except Exception:
                     pass
 
+    def test_memory_sampler_agent_captures_target_bytes(self):
+        """Ornekleyici ajan gecerli adresin baytlarini, gecersizde 0 yazar."""
+        probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
+                             "farmex_bridge_test")
+        os.makedirs(probe, exist_ok=True)
+        fake = os.path.join(probe, "KnightOnLine.exe")
+        if os.path.exists(fake):
+            try:
+                os.remove(fake)
+            except OSError:
+                self.skipTest("sahte KO kilitli")
+        shutil.copy(r"C:\Windows\SysWOW64\ping.exe", fake)
+        dump = os.path.join(probe, "sampler.bin")
+        if os.path.exists(dump):
+            os.remove(dump)
+        target = None
+        k = mm._kernel()
+        h = None
+        size = 16
+        rec = 4 + size
+        try:
+            target = sp.Popen([fake, "-n", "30", "127.0.0.1"],
+                              stdin=sp.DEVNULL, stdout=sp.DEVNULL,
+                              stderr=sp.DEVNULL)
+            time.sleep(1.0)
+            base_mod = mm.remote_module_base(k, target.pid, "KnightOnLine.exe")
+            addrs = [base_mod, 0x7FFF0000]
+            h = k.OpenProcess(0x1FFFFF, False, target.pid)
+            self.assertTrue(h)
+            api = kb.kernel32_api_addresses(
+                kb.module_bases_32(["kernel32.dll", "kernelbase.dll"]))
+            agent, _ = kb.build_memory_sampler_agent(addrs, dump, api, size=size)
+            remote = k.VirtualAllocEx(h, None, len(agent) + 0x100, 0x3000, 0x40)
+            self.assertTrue(remote)
+            mm._write(k, h, remote, agent)
+            tid = mm.wintypes.DWORD(0)
+            ht = k.CreateRemoteThread(h, None, 0, mm.ctypes.c_void_p(remote),
+                                      None, 0, mm.ctypes.byref(tid))
+            self.assertTrue(ht)
+            k.CloseHandle(ht)
+            raw = b""
+            deadline = time.time() + 8
+            while time.time() < deadline:
+                if os.path.exists(dump):
+                    with open(dump, "rb") as f:
+                        raw = f.read()
+                    if len(raw) >= 2 * rec:
+                        break
+                time.sleep(0.1)
+            self.assertGreaterEqual(len(raw), 2 * rec)
+            addr0, addr1 = struct.unpack_from("<I", raw, 0)[0], \
+                struct.unpack_from("<I", raw, rec)[0]
+            self.assertEqual(addr0, base_mod)
+            self.assertEqual(addr1, 0x7FFF0000)
+            got0 = raw[4:4 + size]
+            want0 = mm._read(k, h, base_mod, size)
+            self.assertEqual(got0, want0, "gecerli adres baytlari ayni olmali")
+            got1 = raw[rec + 4:rec + 4 + size]
+            self.assertEqual(got1, b"\x00" * size, "gecersiz adres 0 olmali")
+            self.assertIsNone(target.poll(), "hedef cokmemeli")
+        finally:
+            if h:
+                k.CloseHandle(h)
+            if target is not None:
+                try:
+                    target.terminate()
+                    target.wait(timeout=5)
+                except Exception:
+                    pass
+
+    def test_vitals_probe_agent_reads_pointer_chain(self):
+        """HP/MP zinciri: [kok slot] -> nesne -> +0x6d8 vb. KO cokmeden."""
+        probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
+                             "farmex_bridge_test")
+        os.makedirs(probe, exist_ok=True)
+        fake = os.path.join(probe, "KnightOnLine.exe")
+        if os.path.exists(fake):
+            try:
+                os.remove(fake)
+            except OSError:
+                self.skipTest("sahte KO kilitli")
+        shutil.copy(r"C:\Windows\SysWOW64\ping.exe", fake)
+        dump = os.path.join(probe, "vitals_probe.bin")
+        if os.path.exists(dump):
+            os.remove(dump)
+        target = None
+        k = mm._kernel()
+        h = None
+        try:
+            target = sp.Popen([fake, "-n", "30", "127.0.0.1"],
+                              stdin=sp.DEVNULL, stdout=sp.DEVNULL,
+                              stderr=sp.DEVNULL)
+            time.sleep(1.0)
+            h = k.OpenProcess(0x1FFFFF, False, target.pid)
+            self.assertTrue(h)
+            obj = k.VirtualAllocEx(h, None, 0x1000, 0x3000, 0x40)
+            slot = k.VirtualAllocEx(h, None, 0x1000, 0x3000, 0x40)
+            self.assertTrue(obj and slot)
+            mm._write(k, h, slot, struct.pack("<I", obj))
+            mm._write(k, h, obj + 0x6D4, struct.pack("<I", 0x2222))
+            mm._write(k, h, obj + 0x6D8, struct.pack("<I", 0x1111))
+            mm._write(k, h, obj + 0xD5C, struct.pack("<I", 0x4444))
+            mm._write(k, h, obj + 0xD60, struct.pack("<I", 0x3333))
+            api = kb.kernel32_api_addresses(
+                kb.module_bases_32(["kernel32.dll", "kernelbase.dll"]))
+            agent, nrec = kb.build_vitals_probe_agent(
+                [slot, 0x7FFF0000], dump, api)
+            self.assertEqual(nrec, 5)
+            remote = k.VirtualAllocEx(h, None, len(agent) + 0x100, 0x3000, 0x40)
+            self.assertTrue(remote)
+            mm._write(k, h, remote, agent)
+            tid = mm.wintypes.DWORD(0)
+            ht = k.CreateRemoteThread(h, None, 0, mm.ctypes.c_void_p(remote),
+                                      None, 0, mm.ctypes.byref(tid))
+            self.assertTrue(ht)
+            k.CloseHandle(ht)
+            raw = b""
+            deadline = time.time() + 8
+            while time.time() < deadline:
+                if os.path.exists(dump):
+                    with open(dump, "rb") as f:
+                        raw = f.read()
+                    if len(raw) >= 2 * nrec * 12:
+                        break
+                time.sleep(0.1)
+            self.assertGreaterEqual(len(raw), 2 * nrec * 12)
+            recs = [struct.unpack_from("<III", raw, i)
+                    for i in range(0, nrec * 12, 12)]
+            self.assertEqual(recs[0], (slot, 0x0, obj))
+            self.assertEqual(recs[1], (slot, 0x6D4, 0x2222))
+            self.assertEqual(recs[2], (slot, 0x6D8, 0x1111))
+            self.assertEqual(recs[3], (slot, 0xD5C, 0x4444))
+            self.assertEqual(recs[4], (slot, 0xD60, 0x3333))
+            bad = [struct.unpack_from("<III", raw, nrec * 12 + i)
+                   for i in range(0, nrec * 12, 12)]
+            self.assertTrue(all(b[0] == 0x7FFF0000 and b[2] == 0
+                                for b in bad),
+                            "gecersiz kok slotta zincir degerleri 0 olmali")
+            self.assertIsNone(target.poll(), "hedef cokmemeli")
+        finally:
+            if h:
+                k.CloseHandle(h)
+            if target is not None:
+                try:
+                    target.terminate()
+                    target.wait(timeout=5)
+                except Exception:
+                    pass
+
     def test_self_manual_map_agent_maps_and_calls_dllmain(self):
         """Hedef surecin kendi icinde PE esleyip DllMain calistirmasi.
 

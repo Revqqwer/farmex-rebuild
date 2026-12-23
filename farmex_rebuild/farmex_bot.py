@@ -33,6 +33,7 @@ KO_EXE = r"C:\NTTGame\KnightOnlineEn\KnightOnLine.exe"
 GAME_DIR = r"C:\NTTGame\KnightOnlineEn"
 DEFAULT_SETTINGS = r"C:\Users\hakan\Downloads\FarmexBot\Settings.ini"
 PROFILE_DUMP = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_scan.bin"
+PROFILE_SAMPLE = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_sample.bin"
 
 u = ctypes.WinDLL("user32", use_last_error=True)
 CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, ctypes.c_void_p)
@@ -124,7 +125,8 @@ def user32_base_32():
         ref.terminate()
 
 
-def launch_game(timeout=240.0, launcher_path=LAUNCHER, ko_addrs=None):
+def launch_game(timeout=240.0, launcher_path=LAUNCHER, ko_addrs=None,
+                agent_builder=None):
     """Launcher'i baslatir, 'start' butonunu tiklatir, KO'yu bekler.
 
     ONEMLI: 'start' butonu, launcher'in surum kontrolu bitene kadar
@@ -165,7 +167,8 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER, ko_addrs=None):
     bridge_base = None
     try:
         bridge_base = inject_agent_via_launcher(pid, dump_path,
-                                               list(ko_addrs or []))
+                                               list(ko_addrs or []),
+                                               agent_builder=agent_builder)
     except Exception as e:
         log(f"kopru enjeksiyonu hatasi: {type(e).__name__}: {e}")
 
@@ -228,21 +231,27 @@ def launch_game(timeout=240.0, launcher_path=LAUNCHER, ko_addrs=None):
     return proc, ko_pid, pid
 
 
-def inject_agent_via_launcher(launcher_pid, dump_path, ko_addrs):
+def inject_agent_via_launcher(launcher_pid, dump_path, ko_addrs,
+                              agent_builder=None):
     """Launcher'in icine kopru+ajan yazar.
 
     Kopru, KO pid'ini bir yuvadan okur; Python yeni KO'yu gordugunde
     pid'i launcher'in bellegine yazar (launcher korumasizdir).
     Launcher, KO'yu CREATE_SUSPENDED ile yarattigi icin (yani KO'nun
     YARATICISI) koruma launcher'in KO'ya yazmasina izin verir.
+
+    agent_builder: api -> ajan baytlari (None ise profil tarama ajani).
     """
     k = mm._kernel()
     bases = ko_bridge.module_bases_32(
         ["kernel32.dll", "kernelbase.dll", "user32.dll", "win32u.dll"])
     log(f"32-bit modul tabanlari: {bases}")
     k32_api = ko_bridge.kernel32_api_addresses(bases)
-    agent, _path_off = ko_bridge.build_profile_scan_agent(
-        ko_addrs, dump_path, k32_api)
+    if agent_builder is not None:
+        agent = agent_builder(k32_api)
+    else:
+        agent, _path_off = ko_bridge.build_profile_scan_agent(
+            ko_addrs, dump_path, k32_api)
     blob = ko_bridge.build_bridge_blob(k32_api, agent)
     h = k.OpenProcess(0x1FFFFF, False, launcher_pid)
     if not h:
@@ -685,6 +694,47 @@ def parse_profile_scan_dump(raw, addrs):
     return rows
 
 
+def parse_sampler_dump(raw, size=32):
+    """Ornekleyici ajanin [adres][size bayt] kayitlarini cozer."""
+    rec = 4 + size
+    rows = []
+    for i in range(0, len(raw) - rec + 1, rec):
+        addr = struct.unpack_from("<I", raw, i)[0]
+        rows.append((addr, raw[i + 4:i + rec]))
+    return rows
+
+
+# Ilk bayti tipik fonksiyon girisleri olan degerler
+CODE_HEADS = (0x55, 0x53, 0x56, 0x57, 0x83, 0x8B, 0x89, 0x6A, 0xE9, 0xEB,
+              0x51, 0x52, 0x8D)
+
+
+def analyze_sample(rows):
+    """Orneklenen KO bellegini siniflandirir, kod parcalarini ayristirir."""
+    md = None
+    try:
+        from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+        md = Cs(CS_ARCH_X86, CS_MODE_32)
+    except Exception:
+        pass
+    for addr, data in rows:
+        if not any(data):
+            log(f"@{addr:#x}: okunamadi")
+            continue
+        head = data[0]
+        prolog = data[:2] in (b"\x55\x8b", b"\x53\x8b", b"\x8b\xff") or \
+            head in CODE_HEADS
+        tur = "KOD?" if prolog else "veri"
+        log(f"@{addr:#x} [{tur}] {data[:8].hex()}")
+        if prolog and md:
+            n = 0
+            for ins in md.disasm(data, addr):
+                log(f"    {ins.address:#x}: {ins.mnemonic} {ins.op_str}")
+                n += 1
+                if n >= 6:
+                    break
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--settings", default=DEFAULT_SETTINGS)
@@ -699,6 +749,8 @@ def main():
                     help="profil alanlarini JSON dosyasina yaz")
     ap.add_argument("--diag", action="store_true",
                     help="bellek erisim tefhisi (karakter girisi gerekmez)")
+    ap.add_argument("--sample", action="store_true",
+                    help="profil adreslerinden kod ornekle (disassembly)")
     args = ap.parse_args()
 
     if elevate():
@@ -744,19 +796,52 @@ def main():
     #    sonra kapaniyor. Koruma YALNIZCA dogrudan ebeveyne yazma izni
     #    veriyor (23 Aralik olcumu: torun -> err=5). Bu yuzden okumayi
     #    launcher'a enjekte ettigimiz koprunun KO'ya yazdigi ajan yapar.
-    dump_path = PROFILE_DUMP
+    dump_path = PROFILE_SAMPLE if args.sample else PROFILE_DUMP
     try:
         os.remove(dump_path)
     except OSError:
         pass
+    builder = None
+    if args.sample:
+        builder = lambda api: ko_bridge.build_memory_sampler_agent(
+            list(addrs.values()), PROFILE_SAMPLE, api, size=32)[0]
     proc, ko_pid, launcher_pid = launch_game(
         timeout=240.0, launcher_path=args.launcher,
-        ko_addrs=list(addrs.values()))
+        ko_addrs=list(addrs.values()), agent_builder=builder)
     if not ko_pid:
         log("KO olusmadi")
         return 2
     log(f"KO pid={ko_pid} (launcher={launcher_pid}); ajanin dump dosyasi "
         f"bekleniyor...")
+
+    if args.sample:
+        want = len(addrs) * (4 + 32)
+        deadline = time.time() + 30
+        raw = b""
+        while time.time() < deadline:
+            try:
+                with open(PROFILE_SAMPLE, "rb") as f:
+                    raw = f.read()
+            except OSError:
+                raw = b""
+            if len(raw) >= want:
+                break
+            time.sleep(0.3)
+        rows = parse_sampler_dump(raw)
+        log(f"ornek: {len(raw)} bayt, {len(rows)}/{len(addrs)} kayit")
+        analyze_sample(rows)
+        if args.dump:
+            import json
+            with open(args.dump, "w", encoding="utf-8") as f:
+                json.dump([[a, d.hex()] for a, d in rows], f, indent=1)
+        if args.once:
+            return 0 if rows else 3
+        log("bot yasiyor (Ctrl+C ile cik); KO calismaya devam ediyor")
+        try:
+            while True:
+                time.sleep(5)
+        except KeyboardInterrupt:
+            return 0
 
     # 3) Ajanin yazdigi 12 baytlik kayitlari bekle ve coz. Ajan periyodik
     #    yeniden yazar; oyun globalleri doldurdukca degerler gelir.

@@ -27,6 +27,12 @@ class ProfileDumpTests(unittest.TestCase):
             struct.pack("<III", 0x2222, 5, 0), {0x58: 0x1000})
         self.assertIsNone(rows[0]["field"])
 
+    def test_parse_sampler_dump(self):
+        raw = (struct.pack("<I", 0x1234) + b"ABCD"
+               + struct.pack("<I", 0x5678) + b"EFGH" + b"x")
+        rows = farmex_bot.parse_sampler_dump(raw, size=4)
+        self.assertEqual(rows, [(0x1234, b"ABCD"), (0x5678, b"EFGH")])
+
 
 if __name__ == "__main__":
     unittest.main()
