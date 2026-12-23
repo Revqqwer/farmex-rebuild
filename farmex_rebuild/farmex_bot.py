@@ -780,12 +780,14 @@ def report_vitals(rows):
     log(f"   ozet: {len(ptrs)}/{len(rows)} adres gecerli isaretciye sahip")
 
 
-def fetch_profile(user_id, password, attempts=4):
+def fetch_profile(user_id, password, attempts=6, logger=None):
     """Lisans oturumu acar; profil KO adresi icerene kadar yeniden dener.
 
-    Sunucu bazen KO adresi icermeyen (kisa) profil donduruyor; o durumda
-    ayni hesaba yeniden giris yapilir. Doner: (session, addrs, entries).
+    Sunucu ayni hesap icin TEK oturuma izin veriyor: onceki oturum henuz
+    dusmediyse durum 5 doner. Bu yuzden her deneme 120 sn surer ve
+    toplamda `attempts` kez denenir. Doner: (session, addrs, entries).
     """
+    logf = logger or log
     session = None
     addrs = {}
     entries = []
@@ -796,20 +798,21 @@ def fetch_profile(user_id, password, attempts=4):
                 user_id, password, mode_byte=1, flag_byte=1)
             if session is not None:
                 break
-            log(f"  lisans girisi basarisiz (durum={status}), 10 sn sonra...")
+            logf(f"  lisans girisi basarisiz (durum={status}), 10 sn sonra...")
             time.sleep(10)
         if session is None:
-            return None, {}, []
-        log(f"lisans oturumu kuruldu (durum={status}), profil yuku "
+            logf(f"  deneme {attempt}/{attempts}: oturum kurulamadi")
+            continue
+        logf(f"lisans oturumu kuruldu (durum={status}), profil yuku "
             f"{len(payload)} bayt")
         entries = damon_profile.parse_profile_payload(payload)
         filled = damon_profile.apply_profile(entries, 1)
         addrs = {o: v for o, v in filled.items()
                  if v and 0x00400000 <= v < 0x02000000}
-        log(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
+        logf(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
         if addrs:
             break
-        log(f"  profil KO adresi icermiyor; yeniden deneniyor "
+        logf(f"  profil KO adresi icermiyor; yeniden deneniyor "
             f"({attempt}/{attempts})")
         time.sleep(5)
     return session, addrs, entries
@@ -826,7 +829,7 @@ def report_bridge_trace(path):
         with open(path, "rb") as f:
             raw = f.read()
     except OSError:
-        log("kopru izleme dosyasi yok")
+        logf("kopru izleme dosyasi yok")
         return
     items = []
     for i in range(0, len(raw) - 7, 8):

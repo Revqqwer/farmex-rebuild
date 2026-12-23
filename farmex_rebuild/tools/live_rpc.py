@@ -192,7 +192,7 @@ def main(argv=None):
 
     user_id, password = fb.read_bot_credentials()
     log(f"{rel()} kimlik okundu")
-    session, addrs, entries = fb.fetch_profile(user_id, password)
+    session, addrs, entries = fb.fetch_profile(user_id, password, logger=log)
     if session is None:
         log("lisans oturumu basarisiz")
         return 1
