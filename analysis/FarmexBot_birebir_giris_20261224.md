@@ -594,3 +594,26 @@ bırakıyor: eksik alanlarla/0 varsayılanıyla ikinci heartbeat mi
 gönderilmeli, yoksa sunucunun aynı sokette ek tip-120 güncellemesi mi
 beklenmeli? Sonraki statik/akış incelemesi bu noktaya odaklanmalı;
 ardışık login denemesi yapılmamalı.
+
+Statik devam (`0x504680` çağrıcısı): her turda `GetTickCount64 - [ctx+0x4770]`
+farkı 0x7530 (30 sn) eşiğini aşınca önce `0x4cf2bc(&0x57d054)` harita-hazır
+bayrağına, sonra `0x463474` (getter_d payı) pozitif mi koşuluna bakılır.
+Koşul sağlanırsa `0x500ce0` observed tip-2 kurucusu, sağlanmazsa `0x501384`
+tip-6 zamanlayıcı frame'i gönderilir; her iki yoldan sonra `[ctx+0x4770]`
+şimdiki zamana yazılır. `[ctx+0x4770]` başlangıçta sıfır olduğundan ilk tur
+30 saniye beklemeden bu dala girer. Tip-6 frame'i `[u64 elapsed_ms]` taşır;
+`0x5013e4` ilk çağrıda tabanı kurar ve 0 döndürür, sonraki turlarda ~30000
+artar. Yani orijinal akış profil eksikken tip-2 observed değil, tip-6
+zamanlayıcı frame'i gönderip tip-120 profil güncellemelerini biriktirir.
+
+23:47 canlı denemesinde (`farmex_candidate_log6.txt`) eski akışla önce
+legacy tip-2 heartbeat gönderildi; ilk profil 179 kayıttı, yalnız
+`0x190/0x1A4/0x1B4` eksikti. 30,29 saniye sonra tip-6 zamanlayıcı frame'i
+gönderildiğinde sunucu bağlantıyı kapattı. Bu, legacy tip-2'den sonra tip-6
+gönderilen karışık akışın kabul edilmediğini gösterir; temiz akış tip-1
+girişinden sonra ilk keep-alive frame'i olarak tip-6 (`elapsed_ms=0`) ile
+başlamalıdır. `establish_session(..., first_frame="type6")` ve
+`DamonSession.type6()` eklendi; 30 saniyelik aralık ve seri/profil yanıtı
+sahte sunucu testleriyle doğrulandı. Sıradaki canlı deneme bu tip-6-önce
+akışıyla, yalnız aynı oturumun profili biriktirilerek yapılmalı; 15 dakikalık
+giriş beklemesi dolmadan login denenmemelidir.

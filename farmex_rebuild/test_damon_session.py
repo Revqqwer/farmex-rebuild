@@ -69,6 +69,45 @@ class DamonSessionTests(unittest.TestCase):
         self.assertEqual(len(frame), 109)
         self.assertEqual(struct.unpack_from("<H", frame, 17)[0], 72)
 
+    def test_type6_once_fake_server_with_interval_guard(self):
+        now = [100.0]
+        session = d.DamonSession(
+            bytes(range(32)), bytes(range(16)), heartbeat_interval=30.0,
+            clock=lambda: now[0])
+        server_sock, client_sock = socket.socketpair()
+        server_sock.settimeout(5)
+        session.sock = client_sock
+        session.last_heartbeat_at = 100.0
+        seen = []
+
+        def serve():
+            with server_sock:
+                opened = d.open_frame(
+                    d._recv_frame(server_sock), session.key, session.aad)
+                seen.append(opened)
+                server_sock.sendall(d.seal_frame(
+                    session.key, session.aad, seq=8, frame_type=120,
+                    payload=b"\x78" + bytes(20), nonce=bytes(12)))
+
+        thread = threading.Thread(target=serve)
+        thread.start()
+        try:
+            with self.assertRaises(RuntimeError):
+                session.type6(123456)
+            now[0] = 130.0
+            response = session.type6(123456)
+        finally:
+            session.close()
+            thread.join(timeout=5)
+        self.assertEqual(len(seen), 1)
+        self.assertEqual(seen[0].frame_type, d.TYPE6)
+        self.assertEqual(seen[0].payload, struct.pack("<Q", 123456))
+        self.assertEqual(response.frame_type, 120)
+        self.assertEqual(response.payload, b"\x78" + bytes(20))
+        self.assertEqual(session.last_heartbeat_at, 130.0)
+        with self.assertRaises(RuntimeError):
+            session.type6(123456)
+
     def test_type6_type16_seal_roundtrip(self):
         session = d.DamonSession(bytes(range(32)), bytes(range(16)))
         f6 = session.seal_type6(123456)
@@ -231,6 +270,52 @@ class DamonSessionTests(unittest.TestCase):
         self.assertIsNotNone(session)
         self.assertEqual(len(hb_payload), 101)
         self.assertEqual(hb_payload[0], 0x78)
+
+    def test_establish_session_type6_first_returns_profile_update(self):
+        priv = generate_private_key(65537, 2048)
+        server_sock, client_sock = socket.socketpair()
+        server_sock.settimeout(5)
+        seen = []
+
+        def serve():
+            with server_sock:
+                data = b""
+                while len(data) < 265:
+                    data += server_sock.recv(265 - len(data))
+                pt = priv.decrypt(data[7:263], oaep_sha1_padding())
+                key32, aad16 = pt[:32], pt[32:48]
+                server_sock.sendall(d.seal_frame(
+                    key32, aad16, seq=3, frame_type=101,
+                    payload=bytes(21), nonce=bytes(12)))
+                opened = d.open_frame(
+                    d._recv_frame(server_sock), key32, aad16)
+                seen.append(opened)
+                server_sock.sendall(d.seal_frame(
+                    key32, aad16, seq=4, frame_type=120,
+                    payload=b"\x78" + bytes(100), nonce=bytes(12)))
+
+        thread = threading.Thread(target=serve)
+        thread.start()
+        session = None
+        try:
+            session, status, profile_payload = d.establish_session(
+                "kullanici", "sifre", public_key=priv.public_key(),
+                sock_factory=lambda: client_sock, keep_alive=True,
+                first_frame="type6")
+        finally:
+            if session is not None:
+                session.close()
+            else:
+                client_sock.close()
+            thread.join(timeout=5)
+        self.assertEqual(status, base.STATUS_OK)
+        self.assertEqual(len(seen), 1)
+        self.assertEqual(seen[0].frame_type, d.TYPE6)
+        self.assertEqual(seen[0].payload, struct.pack("<Q", 0))
+        self.assertEqual(len(profile_payload), 101)
+        self.assertEqual(profile_payload[0], 0x78)
+        with self.assertRaises(ValueError):
+            d.establish_session("kullanici", "sifre", first_frame="bad")
 
     def test_establish_session_keep_alive_supports_heartbeat_and_close(self):
         priv = generate_private_key(65537, 2048)

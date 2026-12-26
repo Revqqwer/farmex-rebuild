@@ -60,8 +60,10 @@ Ortam:
   payload 64 B, `ctLen=66`, frame 103 B üretir; 2 bayt farkı açıktır.
   NUL terminator hipotezi IAT/yardımcı kanıtıyla elendi.
 - `DamonSession` isteğe bağlı 30 sn `heartbeat_interval` koruması eklendi;
-  erken heartbeat reddedilir, `wait=True` kalan süreyi uyur. İlk heartbeat
-  zamanı `establish_session` sonunda kaydedilir.
+  erken `heartbeat()`/`type6()` reddedilir, `wait=True` kalan süreyi uyur.
+  İlk frame zamanı `establish_session` sonunda kaydedilir. `type6()` ve
+  `establish_session(..., first_frame="type6")` eklendi (0x504680 ara yolu:
+  profil hazır değilken tip-6 zamanlayıcı, hazırken observed tip-2).
 - Normal Launcher'a RPC köprüsü kurulabiliyor; KO `MZ` başlığı ve
   `GetCurrentProcessId()` gerçek KO PID'siyle doğrulandı.
 - `establish_session(..., keep_alive=True)` soketi `DamonSession`'a devreder;
@@ -81,9 +83,9 @@ Ortam:
 - KO içi dosyasız değer/çift tarayıcı ajanı çalışıyor:
   `build_value_scan_agent`, `build_pair_scan_agent`; bulgular kendi uzak veri
   alanına yazılıp RPC ile okunuyor. Dosya API'si güvenilir değil.
-- Son tam regresyon: **5175 test OK**, `compileall` başarılı, manifest
-  **1703/1703** doğrulandı; 30 sn `heartbeat_interval` koruması ve sahte
-  saatli testler dahil.
+- Son tam regresyon: **5177 test OK**, `compileall` başarılı, manifest
+  **1703/1703** doğrulandı; 30 sn `heartbeat_interval` koruması, tip-6
+  zamanlayıcı/`first_frame` akışı ve sahte saatli testler dahil.
 
 ## Açık kalan kritik sorunlar
 
@@ -122,14 +124,23 @@ Ortam:
 ## Önerilen sıradaki işler (maliyet kontrollü)
 
 1. Tek temiz canlı deney: yalnız aynı oturumun canlı profili (önbellek
-   birleştirme yok), normal ID/PW, root nesnesini doğrula, ilk heartbeat'ten
-   ~30,5 saniye sonra `mode_code=1, submode_byte=0x35, final_flag=0`
-   observed adayını bir kez gönder. Tip-120 dönerse 30,5 saniye sonra aynı
-   frame'i bir kez daha dene; bağlantı kapanırsa dur.
+   birleştirme yok), normal ID/PW, root nesnesini doğrula. Statik
+   `0x504680` akışı: profil haritası hazır değilken veya `getter_d <= 0`
+   iken gönderilen frame **tip-6 zamanlayıcıdır** (`[u64 elapsed_ms]`,
+   ilk çağrıda taban 0); harita hazır ve `getter_d > 0` olunca observed
+   tip-2 gönderilir. Bu yüzden type-1 girişten sonra ilk keep-alive
+   `establish_session(..., first_frame="type6", first_elapsed_ms=0)` ile
+   tip-6 olmalı ve 30 saniyelik aralarla tip-120 güncellemeleri aynı
+   oturumda biriktirilmelidir; zorunlu ofsetler tamamlanınca bir sonraki
+   30 sn sınırında `mode_code=1, submode_byte=0x35, final_flag=0`
+   observed adayı tek kez gönderilir. Tip-120 dönerse 30,5 saniye sonra
+   aynı frame bir kez daha denenir; bağlantı kapanırsa durulur.
    - 14:53 denemesi: taze delta 56 kayıt, zorunlu dokuz ofsetin tamamı
-     eksik; observed gönderilmedi. İlk tip-120 kısmiyken aynı oturumda
-     eksik alanları nasıl dolduracağımız (0 varsayılanıyla ikinci heartbeat
-     mi, ek tip-120 yayını mı?) sonraki statik/akış sorusudur.
+     eksik; observed gönderilmedi.
+   - 23:47 denemesi: eski akışla önce legacy tip-2 gönderildi (179 kayıt,
+     eksik 0x190/0x1A4/0x1B4); 30,29 sn sonra tip-6 gönderilince sunucu
+     bağlantıyı kapattı. Karışık akış geçersiz; tip-6-önce akışı henüz
+     canlı denenmedi. 15 dakikalık giriş beklemesi dolmadan login açma.
 2. Zamanlı aday da reddedilirse kör varyasyon üretme: orijinal Farmex
    oturumunun çalışma zamanı değerlerini ve tip-2 frame düz metnini
    (oturum anahtarı/AAD ve pasif yakalama ile) gözlemle; hangi alanın

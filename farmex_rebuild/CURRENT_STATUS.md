@@ -21,10 +21,16 @@
 - 14:53 temiz denemesinde oturum-önbellek birleştirme kapalıyken ilk
   taze profil yalnız 56 kayıt geldi ve zorunlu dokuz ofsetin tamamı
   eksikti; root HP 2481/MP 3027 doğrulandı, observed gönderilmedi
-  (sunucu reddi değil). Sonraki odak: ilk tip-120 yanıtı kısmiyken aynı
-  oturumda eksik alanları nasıl tamamlayacağımız (0 varsayılanıyla ikinci
-  heartbeat mi, ek tip-120 yayını mı?).
-- **5175 test OK**, `compileall` başarılı; manifest doğrulaması bu
+  (sunucu reddi değil).
+- 23:47 statik/canlı devamında `0x504680` akışı çözüldü: profil hazır
+  değilken (veya getter_d <= 0) orijinal tip-2 observed değil, **tip-6
+  zamanlayıcı** frame'i (`u64 elapsed_ms`, ilk çağrıda 0) gönderiyor.
+  Eski akışla legacy tip-2 sonrası tip-6 denenince sunucu kapattı; temiz
+  akış tip-1 girişinden sonra ilk keep-alive olarak tip-6 ile başlamalı.
+  `establish_session(..., first_frame="type6")` ve `DamonSession.type6()`
+  eklendi; aralık/yanıt testleri geçti. Sıradaki canlı deneme 15 dakikalık
+  giriş beklemesi dolunca tip-6-önce akışıyla yapılacak.
+- **5177 test OK**, `compileall` başarılı; manifest doğrulaması bu
   değişikliklerle birlikte yapıldı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
   `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.

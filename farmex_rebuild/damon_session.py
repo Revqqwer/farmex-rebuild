@@ -340,12 +340,30 @@ class DamonSession:
             results.append(self.heartbeat_once(sock, fields))
         return results
 
+    def type6_once(self, sock, elapsed_ms):
+        """Tip-6 zamanlayici frame'ini gonderir ve yanitini acar.
+
+        Damon 0x501384/0x5046F6 yolu: profil haritasi henuz hazir degilken
+        veya getter_d pozitif degilken 30 saniyelik zamanlayici frame'i
+        gonderilir. Yanit tipi (ornegin 120 profil guncellemesi) degistirilmez.
+        """
+        sock.sendall(self.seal_type6(elapsed_ms))
+        return self.open(_recv_frame(sock))
+
     def seconds_until_heartbeat(self):
         """Istege bagli 30 saniyelik araliga kalan sureyi dondurur (0 = hazir)."""
         if self.heartbeat_interval is None or self.last_heartbeat_at is None:
             return 0.0
         elapsed = self._clock() - self.last_heartbeat_at
         return max(0.0, float(self.heartbeat_interval) - elapsed)
+
+    def _wait_interval(self, wait, sleep):
+        remaining = self.seconds_until_heartbeat()
+        if remaining > 0:
+            if not wait:
+                raise RuntimeError("heartbeat araligi henuz dolmadi")
+            sleep(remaining)
+        self.last_heartbeat_at = self._clock()
 
     def heartbeat(self, *, wait=False, sleep=time.sleep):
         """keep_alive ile tasinan baglantida bir heartbeat yapar.
@@ -357,13 +375,15 @@ class DamonSession:
         """
         if self.sock is None:
             raise RuntimeError("oturum soketi kapali veya bu oturuma tasinmamis")
-        remaining = self.seconds_until_heartbeat()
-        if remaining > 0:
-            if not wait:
-                raise RuntimeError("heartbeat araligi henuz dolmadi")
-            sleep(remaining)
-        self.last_heartbeat_at = self._clock()
+        self._wait_interval(wait, sleep)
         return self.heartbeat_once(self.sock, self.fields)
+
+    def type6(self, elapsed_ms, *, wait=False, sleep=time.sleep):
+        """Ayni aralik korumasiyla tip-6 zamanlayici frame'i gonderir."""
+        if self.sock is None:
+            raise RuntimeError("oturum soketi kapali veya bu oturuma tasinmamis")
+        self._wait_interval(wait, sleep)
+        return self.type6_once(self.sock, elapsed_ms)
 
     def close(self):
         """keep_alive ile bu oturuma devredilen soketi kapatir."""
@@ -389,19 +409,24 @@ def establish_session(user_id, password, mode_byte=1, flag_byte=1,
                       host=SERVER_HOST, port=SERVER_PORT, timeout=5.0,
                       public_key=None, sock_factory=None, keep_alive=False,
                       heartbeat_observation=None, heartbeat_interval=None,
-                      clock=time.monotonic):
-    """Ayni baglantida tip-1 giris + tip-2 heartbeat ile oturum kurar.
+                      clock=time.monotonic, first_frame="type2",
+                      first_elapsed_ms=0):
+    """Ayni baglantida tip-1 giris + ilk keep-alive frame'i ile oturum kurar.
 
-    Donus: (DamonSession|None, durum_kodu, heartbeat_yuku).
-    Basari olcutu: heartbeat yaniti tip 120 (0x78) ile acilabilir.
+    Donus: (DamonSession|None, durum_kodu, ilk yanit yuku).
+    Basari olcutu: ilk keep-alive yaniti tip 120 (0x78) ile acilabilir.
     keep_alive=True ise soket kapatilmaz; sahiplik DamonSession'a gecer ve
-    session.heartbeat()/close() ile ayni baglanti surdurulur. Otomatik
-    heartbeat veya yeniden giris dongusu baslatilmaz. heartbeat_observation
-    verilirse Damon 0x500ce0 binary semasi, yoksa onceki canli-uyumlu
-    alti-dize (legacy) heartbeat modeli kullanilir. heartbeat_interval
-    verilirse ilk heartbeat zamani kaydedilir ve sonraki heartbeat'ler
-    bu aralik dolmadan gonderilmez.
+    session.heartbeat()/type6()/close() ile ayni baglanti surdurulur.
+    Otomatik heartbeat veya yeniden giris dongusu baslatilmaz.
+    first_frame="type2" (varsayilan): eski model; observation verilirse
+    Damon 0x500ce0 binary semasi, yoksa alti-dize (legacy) heartbeat.
+    first_frame="type6": Damon 0x5046F6 ara yolundaki gibi ilk zamanlayici
+    frame'i (u64 elapsed_ms, ilk cagrida 0) gonderilir; yanit tip-120
+    profil guncellemesi beklenir. heartbeat_interval verilirse ilk frame
+    zamani kaydedilir ve sonraki frame'ler bu aralik dolmadan gonderilmez.
     """
+    if first_frame not in ("type2", "type6"):
+        raise ValueError("first_frame type2 veya type6 olmali")
     key32 = secrets.token_bytes(32)
     aad16 = secrets.token_bytes(16)
     fields = [user_id, password, "Undefined", "Undefined", local_ip_string(), ""]
@@ -430,9 +455,13 @@ def establish_session(user_id, password, mode_byte=1, flag_byte=1,
             return None, 5, b""
         if opened.frame_type != 101:
             return None, opened.frame_type, b""
-        hb_payload = session._heartbeat_payload(fields)
+        if first_frame == "type6":
+            first_sealed = session.seal_type6(first_elapsed_ms)
+        else:
+            hb_payload = session._heartbeat_payload(fields)
+            first_sealed = session.seal(TYPE2_HEARTBEAT, hb_payload)
         try:
-            sock.sendall(session.seal(TYPE2_HEARTBEAT, hb_payload))
+            sock.sendall(first_sealed)
             hb_frame = _recv_frame(sock)
         except Exception:
             return None, 5, b""
