@@ -385,6 +385,19 @@ class DamonSession:
         self._wait_interval(wait, sleep)
         return self.type6_once(self.sock, elapsed_ms)
 
+    def send_type6(self, elapsed_ms, *, wait=False, sleep=time.sleep):
+        """Tip-6 frame'ini gonderir; yaniti bloklayarak beklemez.
+
+        Damon 0x504680 dongusu gibi calisir: yanit ayri okunur. Gonderim
+        zaman damgasini gunceller; basarisiz gonderim hemen tekrar edilmez.
+        """
+        if self.sock is None:
+            raise RuntimeError("oturum soketi kapali veya bu oturuma tasinmamis")
+        self._wait_interval(wait, sleep)
+        frame = self.seal_type6(elapsed_ms)
+        self.sock.sendall(frame)
+        return frame
+
     def close(self):
         """keep_alive ile bu oturuma devredilen soketi kapatir."""
         sock, self.sock = self.sock, None

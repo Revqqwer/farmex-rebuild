@@ -83,9 +83,10 @@ Ortam:
 - KO içi dosyasız değer/çift tarayıcı ajanı çalışıyor:
   `build_value_scan_agent`, `build_pair_scan_agent`; bulgular kendi uzak veri
   alanına yazılıp RPC ile okunuyor. Dosya API'si güvenilir değil.
-- Son tam regresyon: **5177 test OK**, `compileall` başarılı, manifest
+- Son tam regresyon: **5178 test OK**, `compileall` başarılı, manifest
   **1703/1703** doğrulandı; 30 sn `heartbeat_interval` koruması, tip-6
-  zamanlayıcı/`first_frame` akışı ve sahte saatli testler dahil.
+  zamanlayıcı/`first_frame`/fire-and-forget `send_type6` akışı ve sahte
+  saatli testler dahil.
 
 ## Açık kalan kritik sorunlar
 
@@ -156,6 +157,13 @@ Ortam:
      heartbeat gönderilmedi. Yerel Settings.ini (mtime 00:27) ENDDATE
      alanı 27 Aralık 2026 00:11 gösteriyor; eklenen süre hesaba/dosyaya
      yansımamış olabilir. Orijinal Farmex'te kalan süre doğrulanmalı.
+   - Kullanıcı orijinal Farmex'te süreyi doğrulayıp kapattı; 02:30'da
+     tip-6-önce giriş **durum 12** ve 134 kayıtla açıldı. Eksik
+     `0x190/0x198/0x1A4/0x1B4/0x1B0` nedeniyle (engelleyenler
+     `0x190/0x1B0`) observed gönderilmedi. Aynı oturumda tip-6'yı
+     bloklamadan gönderip gelen tip-120 frame'lerini 30 sn'lik sınırlarda
+     toplayan `DamonSession.send_type6()` + `send_type6_collect_probe.py`
+     hazır. 02:30 girişinden itibaren 15 dakika dolmadan login açma.
 2. Zamanlı aday da reddedilirse kör varyasyon üretme: orijinal Farmex
    oturumunun çalışma zamanı değerlerini ve tip-2 frame düz metnini
    (oturum anahtarı/AAD ve pasif yakalama ile) gözlemle; hangi alanın

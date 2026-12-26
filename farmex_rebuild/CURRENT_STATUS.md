@@ -44,7 +44,14 @@
   alanı `27 Aralık 2026 00:11` görünüyor; süre hesaba/dosyaya yansımamış
   olabilir. Orijinal Farmex'te kalan süre doğrulanmalı; 104 dönerken
   ardışık login denenmemeli.
-- **5177 test OK**, `compileall` başarılı; manifest doğrulaması bu
+- 02:30'da süre doğrulanıp orijinal Farmex kapatıldıktan sonra
+  tip-6-önce deneme **durum 12** ile açıldı; ilk profil 134 kayıt,
+  kurucuyu engelleyen eksikler `0x190/0x1B0` (ayrıca `0x198/0x1A4/0x1B4`)
+  olduğundan observed gönderilmedi. `DamonSession.send_type6()` eklendi;
+  aynı oturumda 30 sn'de tip-6 yayını ve gelen tip-120 güncellemelerini
+  bloklamadan toplayan `send_type6_collect_probe.py` hazırlandı. 02:30
+  girişine göre 15 dakikalık bekleme dolmadan login açma.
+- **5178 test OK**, `compileall` başarılı; manifest doğrulaması bu
   değişikliklerle birlikte yapıldı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
   `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.

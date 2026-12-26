@@ -646,3 +646,17 @@ dosyasının 00:27'de güncellendiği ve `ENDDATE` alanında
 `27 Aralık 2026 00:11` yazdığı görüldü; eklenen süre bu dosyaya/hesaba
 henüz yansımamış olabilir. Kullanıcının orijinal Farmex'te kalan süreyi
 doğrulaması gerekiyor; 104 dönerken ardışık login denenmemelidir.
+
+02:30'da kullanıcı süreyi doğrulayıp orijinal Farmex'i kapattıktan sonra
+tip-6-önce tek deneme (`farmex_candidate_log10.txt`) **durum 12** ile
+açıldı. İlk tip-120 profili **134 kayıt** geldi; eksikler
+`0x190, 0x198, 0x1A4, 0x1B4, 0x1B0`, observation kurucuyu engelleyenler
+`0x190` (getter_d paydası) ve `0x1B0` (third_text uzunluğu) idi. Bu
+yüzden observed heartbeat gönderilmedi (sunucu reddi değil). İlk yanıtın
+her zaman yeterli olmadığı kesinleşti. Orijinal döngüye uygun sonraki adım:
+aynı oturumu açık tut, tip-6 frame'ini gönder ve yanıtı bloklamadan bekle
+(`DamonSession.send_type6`), 30 saniyelik sınırlarda tip-6 göndermeye
+devam ederken aynı sokete gelen tip-120 güncellemelerini zaman uyumsuz
+topla (`send_type6_collect_probe.py`); zorunlu ofsetler tamamlanınca
+sonraki 30 saniyelik sınırda tek observed tip-2 gönder. 02:30 girişinden
+sonra 15 dakikalık bekleme dolmadan login denenmemelidir.

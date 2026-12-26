@@ -108,6 +108,33 @@ class DamonSessionTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             session.type6(123456)
 
+    def test_send_type6_fire_and_forget_updates_clock(self):
+        now = [100.0]
+        sent = []
+
+        class CaptureSock:
+            def sendall(self, data):
+                sent.append(data)
+
+        session = d.DamonSession(
+            bytes(range(32)), bytes(range(16)), sock=CaptureSock(),
+            heartbeat_interval=30.0, clock=lambda: now[0])
+        session.last_heartbeat_at = 100.0
+        with self.assertRaises(RuntimeError):
+            session.send_type6(30000)
+        self.assertEqual(sent, [])
+        now[0] = 130.0
+        frame = session.send_type6(30000)
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(sent[0], frame)
+        opened = session.open(frame)
+        self.assertEqual(opened.frame_type, d.TYPE6)
+        self.assertEqual(opened.payload, struct.pack("<Q", 30000))
+        self.assertEqual(session.last_heartbeat_at, 130.0)
+        now[0] = 131.0
+        with self.assertRaises(RuntimeError):
+            session.send_type6(31000)
+
     def test_type6_type16_seal_roundtrip(self):
         session = d.DamonSession(bytes(range(32)), bytes(range(16)))
         f6 = session.seal_type6(123456)
