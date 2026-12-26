@@ -56,8 +56,12 @@ Ortam:
   önbellek yalnız canlı profil boşsa aynı oyun kimliğiyle yedektir. Oturumlar
   arası anahtar birleştirmesi yanlış varsayımdı ve geri alındı.
 - Orijinal Farmex karakterdeyken pasif pcap: üç farklı tip-2 heartbeat
-  105 B/ctLen=68; bizim 9/8/10 B alanlarla ürettiğimiz frame 102 B/ctLen=65.
-  Aradaki 3 bayt ve taze oturum profilinin doğru alanları açık.
+  105 B/ctLen=68. Statik kurucu 9/8 B ID/PW ve 10 B `third_text` ile
+  payload 64 B, `ctLen=66`, frame 103 B üretir; 2 bayt farkı açıktır.
+  NUL terminator hipotezi IAT/yardımcı kanıtıyla elendi.
+- `DamonSession` isteğe bağlı 30 sn `heartbeat_interval` koruması eklendi;
+  erken heartbeat reddedilir, `wait=True` kalan süreyi uyur. İlk heartbeat
+  zamanı `establish_session` sonunda kaydedilir.
 - Normal Launcher'a RPC köprüsü kurulabiliyor; KO `MZ` başlığı ve
   `GetCurrentProcessId()` gerçek KO PID'siyle doğrulandı.
 - `establish_session(..., keep_alive=True)` soketi `DamonSession`'a devreder;
@@ -77,44 +81,59 @@ Ortam:
 - KO içi dosyasız değer/çift tarayıcı ajanı çalışıyor:
   `build_value_scan_agent`, `build_pair_scan_agent`; bulgular kendi uzak veri
   alanına yazılıp RPC ile okunuyor. Dosya API'si güvenilir değil.
-- Son tam regresyon: **5174 test OK**, `compileall` başarılı, manifest
-  **1703/1703** doğrulandı.
+- Son tam regresyon: **5175 test OK**, `compileall` başarılı, manifest
+  **1703/1703** doğrulandı; 30 sn `heartbeat_interval` koruması ve sahte
+  saatli testler dahil.
 
 ## Açık kalan kritik sorunlar
 
-1. **Observed heartbeat sunucu kabulü:** Aynı doğrulanmış alanlarla dört
-   temel kombinasyonun tamamı gönderilip reddedildi: `mode/final`
-   `1/0`, `2/0`, `1/1`, `2/1` → sunucu bağlantıyı kapattı. Başka varyasyon
-   denemesi yapma. Hızlı girişler 105/oturum kilidi oluşturabiliyor.
-2. **`mode_code` / `final_flag` kaynağı:** Damon, Salvatore, Stephan,
-   Richard içinde `0x56F44C` için yalnız okuma karşılaştırmaları var; doğrudan
-   yazıcı yok. Davranış runtime/dış yama olabilir. Değerleri tahminle
-   çoğaltma; orijinal client selector durumunu güvenli gözlemle veya ilgili
-   hesaplanmış yazım yolunu statik çöz.
-3. **Profil ofset istikrarı:** Bazı anahtarlar (ör. `0x190/0x1A4/0x1B4`)
-   bazı yanıtlarda yok. Oturumlar arası birleştirme yapma. Tek oturum içinde
-   30 sn aralıklı tip-120 güncellemelerini birleştirip orijinal 105 B frame
-   ile aynı alan uzunluklarını/ değerlerini doğrula.
-4. **30 saniye keep-alive:** İkinci hemen heartbeat bağlantıyı sıfırladı;
-   orijinal 30.000 ms aralığına uyulmalı. Uçtan uca keepalive/logout kanıtı yok.
-5. **Kapanış:** Normal logout ve sunucu oturumunun serbest bırakılması
+1. **Observed heartbeat sunucu kabulü:** Son iki deneme dahil observed
+   adayları sunucu bağlantıyı kapatarak reddetti. Ancak bu denemeler
+   `establish_session` ilk legacy heartbeat'i yaptıktan hemen sonra aynı
+   sokette ikinci heartbeat'i beklemeden gönderdi; ayrıca eski oturum
+   önbelleği canlı profille birleştirildi. 15 dakikalık beklemeler giriş
+   denemeleri arasındaydı, heartbeat aralığına uygulanmadı. Bu yüzden
+   redler içerik ile zamanlama/profil kirliliğini ayıramaz.
+2. **NUL/terminatör adayı elendi:** `0x4038FC` ID/PW uzunluğunu `strlen`
+   ile alır; `0x403878` ara yapının `+0x20` uzunluğuna NUL'u dahil etmez;
+   `0x4FFFEC` yalnız o kadar bayt kopyalar. NUL eklemek string içeriği ve
+   uzunluk baytını değiştirir. Statik kurucu 9/8 B ID/PW ve 10 B
+   `third_text` ile payload 64 B, `ctLen=66`, frame 103 B üretir. Orijinal
+   pasif pcap'teki 105 B/`ctLen=68` farkı açıktır; NUL'la açıklanmaz.
+3. **`mode_code` / `final_flag` ve `submode` kaynağı:** `mode_code`
+   `[0x56F44C]` seçicisinden, `final_flag` `[0x56F463]` olay bayrağından,
+   `submode` `0x4634B4` probe sonucu ve `0x56F5A0/0x56F454/0x56F460`
+   globallerinden gelir. Bu değerlerin orijinal oturumdaki canlı karşılığı
+   hâlâ doğrudan okunmadı; tahminle varyasyon çoğaltma.
+4. **Profil ofset istikrarı:** Bazı anahtarlar bazı yanıtlarda yok. Orijinal
+   Damon haritası aynı süreç/oturum içinde birikir; oturumlar arası
+   birleştirme yapılmamalı. Temiz deney yalnız aynı oturumun canlı profiliyle
+   yapılmalı; eksik zorunlu ofset varsa observed gönderilmemeli.
+5. **30 saniye keep-alive:** Orijinal 30.000 ms aralığı pasif kayıttan
+   kanıtlı. Yeni `DamonSession(heartbeat_interval=30.0)` erken heartbeat'i
+   reddeder, `wait=True` kalan süreyi uyur; ilk heartbeat zamanı
+   `establish_session` sonunda kaydedilir. Canlı uçtan uca keep-alive ve
+   logout kanıtı yok.
+6. **Kapanış:** Normal logout ve sunucu oturumunun serbest bırakılması
    doğrulanmadı.
-6. Koordinat okuma ve oyun eylemi gönderimi başlamadı; bağlantı kabulü
+7. Koordinat okuma ve oyun eylemi gönderimi başlamadı; bağlantı kabulü
    kanıtlanmadan bunlara geçme.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 
-1. Daha fazla observed heartbeat varyasyonu deneme. `0x56F44C` ve
-   `final_flag` kaynağını ve gönderilen diğer alanların semantiğini statik
-   çöz veya orijinal Farmex'in selector durumunu güvenli/tek oturumda
-   gözlemle.
-2. Dört temel kombinasyonun reddi, sorunun yalnız `mode_code/final_flag`
-   olmayabileceğini de gösterir; heartbeat alan değerlerinin orijinal
-   kaynaklarla eşliğini ayrıca doğrula.
-3. Profil yanıtlarını aynı oturumda 30 sn aralıkla birleştirmenin kalan
-   anahtarları tamamlayıp tamamlamadığını ölç; hemen ardışık heartbeat atma.
-4. Başarılı observed heartbeat ve 30 sn keep-alive/logout kanıtından sonra
-   koordinat okumaya geç.
+1. Tek temiz canlı deney: yalnız aynı oturumun canlı profili (önbellek
+   birleştirme yok), normal ID/PW, root nesnesini doğrula, ilk heartbeat'ten
+   ~30,5 saniye sonra `mode_code=1, submode_byte=0x35, final_flag=0`
+   observed adayını bir kez gönder. Tip-120 dönerse 30,5 saniye sonra aynı
+   frame'i bir kez daha dene; bağlantı kapanırsa dur.
+2. Zamanlı aday da reddedilirse kör varyasyon üretme: orijinal Farmex
+   oturumunun çalışma zamanı değerlerini ve tip-2 frame düz metnini
+   (oturum anahtarı/AAD ve pasif yakalama ile) gözlemle; hangi alanın
+   farklı olduğunu doğrudan kanıtla.
+3. Orijinal plaintext ile `build_observed_heartbeat_payload` çıktısını
+   karşılaştır; farkı statik kanıtla düzelt ve bir onay oturumuyla doğrula.
+4. Başarılı observed heartbeat, 30 sn keep-alive ve normal logout
+   kanıtından sonra koordinat okuma ve oyun eylemlerine geç.
 
 ## Doğrulama komutları
 

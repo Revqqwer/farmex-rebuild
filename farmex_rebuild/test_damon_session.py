@@ -267,6 +267,8 @@ class DamonSessionTests(unittest.TestCase):
             self.assertEqual(status, base.STATUS_OK)
             self.assertEqual(len(hb_payload), 101)
             self.assertIs(session.sock, client_sock)
+            self.assertIsNotNone(session.last_heartbeat_at)
+            self.assertIsNone(session.heartbeat_interval)
             followup = session.heartbeat()
         finally:
             if session is not None:
@@ -279,6 +281,46 @@ class DamonSessionTests(unittest.TestCase):
         self.assertIsNone(session.sock)
         with self.assertRaises(RuntimeError):
             session.heartbeat()
+
+    def test_heartbeat_interval_guard_with_fake_clock(self):
+        now = [100.0]
+        sent = []
+        session = d.DamonSession(
+            bytes(32), bytes(16), sock=object(), heartbeat_interval=30.0,
+            clock=lambda: now[0])
+        session.last_heartbeat_at = 100.0
+        session.heartbeat_once = lambda sock, fields: (
+            sent.append(now[0]) or d.SealedFrame(120, 0, b"profile"))
+        self.assertEqual(session.seconds_until_heartbeat(), 30.0)
+        with self.assertRaises(RuntimeError):
+            session.heartbeat()
+        self.assertEqual(sent, [])
+        now[0] = 129.999
+        self.assertAlmostEqual(session.seconds_until_heartbeat(), 0.001)
+        now[0] = 130.0
+        response = session.heartbeat()
+        self.assertEqual(response.frame_type, 120)
+        self.assertEqual(sent, [130.0])
+        self.assertEqual(session.last_heartbeat_at, 130.0)
+        now[0] = 131.0
+        sleeps = []
+
+        def fake_sleep(seconds):
+            sleeps.append(seconds)
+            now[0] += seconds
+
+        response = session.heartbeat(wait=True, sleep=fake_sleep)
+        self.assertEqual(response.frame_type, 120)
+        self.assertEqual(sleeps, [29.0])
+        self.assertEqual(sent, [130.0, 160.0])
+        self.assertEqual(session.seconds_until_heartbeat(), 30.0)
+
+    def test_heartbeat_interval_validation(self):
+        for value in (-1, "30", True):
+            with self.assertRaises(ValueError):
+                d.DamonSession(bytes(32), bytes(16), heartbeat_interval=value)
+        with self.assertRaises(RuntimeError):
+            d.DamonSession(bytes(32), bytes(16)).heartbeat()
 
     def test_establish_session_preserves_reject_frame_type(self):
         priv = generate_private_key(65537, 2048)

@@ -19,6 +19,7 @@
 import secrets
 import socket
 import struct
+import time
 from dataclasses import dataclass
 
 import farmex_auth_client as base
@@ -32,6 +33,7 @@ TYPE2_HEARTBEAT = 0x02
 TYPE6 = 0x06
 TYPE16 = 0x10
 RESP_HEARTBEAT = 0xC9
+HEARTBEAT_INTERVAL_SECONDS = 30.0
 
 
 @dataclass(frozen=True)
@@ -269,7 +271,8 @@ class DamonSession:
     """Kurulmus Damon oturumu: tip 2/6/0x10 muhurleri + 0xc9 yanit acma."""
 
     def __init__(self, key32, aad16=None, sock=None, fields=None,
-                 heartbeat_observation=None):
+                 heartbeat_observation=None, heartbeat_interval=None,
+                 clock=time.monotonic):
         # Tip-1 yanit anahtari yeni oturum anahtaridir; AAD tip-1
         # istegindeki 16B rastgele degerden turetilir (cagirici verir).
         self.key = key32
@@ -278,6 +281,14 @@ class DamonSession:
         self.sock = sock
         self.fields = tuple(fields) if fields is not None else ()
         self.heartbeat_observation = heartbeat_observation
+        if heartbeat_interval is not None and not (
+                isinstance(heartbeat_interval, (int, float))
+                and not isinstance(heartbeat_interval, bool)
+                and heartbeat_interval >= 0):
+            raise ValueError("heartbeat_interval negatif olamaz")
+        self.heartbeat_interval = heartbeat_interval
+        self._clock = clock
+        self.last_heartbeat_at = None
 
     def next_seq(self):
         self.seq = (self.seq + 1) & 0xFFFF
@@ -329,10 +340,29 @@ class DamonSession:
             results.append(self.heartbeat_once(sock, fields))
         return results
 
-    def heartbeat(self):
-        """keep_alive ile tasinan baglantida bir heartbeat yapar."""
+    def seconds_until_heartbeat(self):
+        """Istege bagli 30 saniyelik araliga kalan sureyi dondurur (0 = hazir)."""
+        if self.heartbeat_interval is None or self.last_heartbeat_at is None:
+            return 0.0
+        elapsed = self._clock() - self.last_heartbeat_at
+        return max(0.0, float(self.heartbeat_interval) - elapsed)
+
+    def heartbeat(self, *, wait=False, sleep=time.sleep):
+        """keep_alive ile tasinan baglantida bir heartbeat yapar.
+
+        heartbeat_interval verilmediyse eski davranis korunur. Verildiyse
+        son heartbeat'ten bu yana yeterli sure gecmeden gonderim yapilmaz;
+        wait=True ise kalan sure uyunur. Zaman damgasi gonderimden once
+        yazilir; boylece basarisiz gonderim hemen ardindan tekrar denenmez.
+        """
         if self.sock is None:
             raise RuntimeError("oturum soketi kapali veya bu oturuma tasinmamis")
+        remaining = self.seconds_until_heartbeat()
+        if remaining > 0:
+            if not wait:
+                raise RuntimeError("heartbeat araligi henuz dolmadi")
+            sleep(remaining)
+        self.last_heartbeat_at = self._clock()
         return self.heartbeat_once(self.sock, self.fields)
 
     def close(self):
@@ -358,7 +388,8 @@ def _recv_frame(sock):
 def establish_session(user_id, password, mode_byte=1, flag_byte=1,
                       host=SERVER_HOST, port=SERVER_PORT, timeout=5.0,
                       public_key=None, sock_factory=None, keep_alive=False,
-                      heartbeat_observation=None):
+                      heartbeat_observation=None, heartbeat_interval=None,
+                      clock=time.monotonic):
     """Ayni baglantida tip-1 giris + tip-2 heartbeat ile oturum kurar.
 
     Donus: (DamonSession|None, durum_kodu, heartbeat_yuku).
@@ -367,7 +398,9 @@ def establish_session(user_id, password, mode_byte=1, flag_byte=1,
     session.heartbeat()/close() ile ayni baglanti surdurulur. Otomatik
     heartbeat veya yeniden giris dongusu baslatilmaz. heartbeat_observation
     verilirse Damon 0x500ce0 binary semasi, yoksa onceki canli-uyumlu
-    alti-dize (legacy) heartbeat modeli kullanilir.
+    alti-dize (legacy) heartbeat modeli kullanilir. heartbeat_interval
+    verilirse ilk heartbeat zamani kaydedilir ve sonraki heartbeat'ler
+    bu aralik dolmadan gonderilmez.
     """
     key32 = secrets.token_bytes(32)
     aad16 = secrets.token_bytes(16)
@@ -390,7 +423,8 @@ def establish_session(user_id, password, mode_byte=1, flag_byte=1,
         except Exception:
             return None, 5, b""
         session = DamonSession(
-            key32, aad16, heartbeat_observation=heartbeat_observation)
+            key32, aad16, heartbeat_observation=heartbeat_observation,
+            heartbeat_interval=heartbeat_interval, clock=clock)
         opened = session.open(login_frame)
         if opened is None:
             return None, 5, b""
@@ -407,6 +441,7 @@ def establish_session(user_id, password, mode_byte=1, flag_byte=1,
             return None, 5, b""
         if hb.frame_type != 120:
             return None, hb.frame_type, b""
+        session.last_heartbeat_at = session._clock()
         if keep_alive:
             session.sock = sock
             session.fields = tuple(fields)

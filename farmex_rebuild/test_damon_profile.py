@@ -224,13 +224,21 @@ class DamonProfileTests(unittest.TestCase):
         payload = d.build_observed_heartbeat_payload(
             observation, "123456789", "12345678")
         self.assertEqual(len(payload), 64)
-        terminated = d.build_observed_heartbeat_payload(
-            observation, "123456789\x00", "12345678\x00")
-        self.assertEqual(len(terminated), 66)
+        self.assertEqual(payload[1:11], b"\x09123456789")
+        self.assertEqual(payload[11:13], b"\x01\x35")
+        self.assertEqual(payload[53:], b"\x0aQuicKsRevq")
         frame = d.DamonSession(bytes(32), bytes(16)).seal(
-            d.TYPE2_HEARTBEAT, terminated)
-        self.assertEqual(len(frame), 105)
-        self.assertEqual(struct.unpack_from("<H", frame, 17)[0], 68)
+            d.TYPE2_HEARTBEAT, payload)
+        self.assertEqual(len(frame), 103)
+        self.assertEqual(struct.unpack_from("<H", frame, 17)[0], 66)
+        # Kurucu kendiliginden NUL eklemez; NUL eklemek string iceriginin
+        # parcasi olur ve uzunluk baytini de degistirir (orijinal strlen
+        # davranisiyla uyumlu degil).
+        with_nul = d.build_observed_heartbeat_payload(
+            observation, "123456789\x00", "12345678\x00")
+        self.assertEqual(with_nul[1], 10)
+        self.assertEqual(with_nul[45], 9)
+        self.assertEqual(len(with_nul), 66)
 
     def test_heartbeat_observation_rejects_text_length_mismatch(self):
         def read_dword(address):

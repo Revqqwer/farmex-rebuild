@@ -1,11 +1,32 @@
 # Güncel durum — 26 Aralık 2026
 
-**EN SON (26 Ara): LİSANS + KÖK + CANLI HP/MP + RPC DOĞRULANDI; OBSERVED HEARTBEAT AÇIK.**
+**EN SON (26 Ara): SESSION-ONLY PROFIL, 30 SN HEARTBEAT ARALIĞI VE STATİK KURUCU DÜZELTMESİ.**
 - Lisans girişi çok sayıda kontrollü denemede durum 12; 4463 B profil.
   Profiller kısmi geliyor; canlı oturum profili esas, önbellek yalnız canlı
   profil boşsa yedek. Oturumlar arası önbellek birleştirmesi geri alındı.
-- Orijinal güncel pasif pcap: tip-2 heartbeat 105 B/ctLen=68; bizim son
-  9/8/10 B alanlarla ürettiğimiz frame 102 B/ctLen=65.
+- Orijinal güncel pasif pcap: tip-2 heartbeat 105 B/ctLen=68; normal
+  9/8 B ID/PW ve 10 B `third_text` ile statik kurucu 103 B/ctLen=66 üretir.
+- IAT/yardımcı çözümlemesi ID/PW NUL terminator hipotezini eledi:
+  `0x4038FC` `strlen` kullanır, ara yapının `+0x20` uzunluğu NUL'u saymaz.
+- `DamonSession` isteğe bağlı `heartbeat_interval` (varsayılan 30 sn)
+  zamanlaması eklendi: erken `heartbeat()` reddedilir, `wait=True` kalan
+  süreyi uyur; ilk heartbeat zamanı `establish_session` sonunda kaydedilir.
+- Son iki observed denemesi (log3/log4) ilk heartbeat'ten hemen sonra
+  gönderildiği ve eski önbellekle birleştirilmiş profil kullandığı için
+  içerik ile zamanlamayı ayıramadı. NUL'lu 105 B adayı statik kurucuyla
+  çeliştiği için elendi.
+- Sıradaki tek temiz deney: yalnız aynı oturumun canlı profili, normal
+  ID/PW, ilk heartbeat'ten ~30,5 sn sonra `mode_code=1, submode_byte=0x35,
+  final_flag=0` observed adayı; kabulde +30,5 sn sonra bir doğrulama.
+- **5175 test OK**, `compileall` başarılı; manifest doğrulaması bu
+  değişikliklerle birlikte yapıldı.
+- Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
+  `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.
+
+Aşağıdaki 25 Aralık ve öncesi kayıtlar tarihsel aşamalardır.
+
+**25/26 Aralık önceki aşama: lisans + kök + canlı HP/MP + RPC doğrulandı;
+observed heartbeat açık.**
 - Normal Launcher'a RPC köprüsü bağlanıyor; KO MZ başlığı, PID ve çağrı sondası
   doğrulandı. Çözümsüz bağlantı/stale RPC sıra numarası sorunları düzeltildi.
 - Gerçek kök nesne `0x31A14020`: maxHP/HP `root+0x6D4/0x6D8`, maxMP/MP
@@ -13,12 +34,10 @@
 - `third_text`: `root+0x6A4` inline karakter adı (`QuicKsRevq`, 10 B); kısa
   dize alternatif dalı koda ve teste eklendi.
 - KO içi dosyasız değer/çift tarayıcı ajanı; RPC ile uzak sonuç alanı okunuyor.
-- Observed heartbeat denemeleri: dört temel `mode/final` kombinasyonu
-  (`1/0, 2/0, 1/1, 2/1`) de gönderildi ve sunucu bağlantıyı kapattı.
-  Daha fazla varyasyon denemesi yapılmayacak.
-- **5174 test OK**, `compileall` başarılı, manifest 1703/1703 doğrulandı.
-- Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
-  `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.
+- Önceki observed heartbeat denemeleri (`1/0, 2/0, 1/1, 2/1`) farklı,
+  eksik/ birleştirilmiş profillerle ve çoğunlukla ilk heartbeat'ten hemen
+  sonra yapıldı; bağlantı kapandı. Sonuçlar tek başına alan anlamı kanıtı
+  değildir.
 
 Aşağıdaki 23 Aralık ve öncesi kayıtlar tarihsel aşamalardır.
 

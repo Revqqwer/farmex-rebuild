@@ -528,31 +528,55 @@ Bununla birlikte istemci TCP ACK numarası ardışık heartbeat'ler
 arasında 60 bayt artar (`383502966 -> 383503026 -> 383503086`): sunucu her
 tip-2 heartbeat'e **60 B uygulama yanıtı** göndermiştir. Bu, tarihsel
 60 B'lik tip-0xC9 yanıtıyla uyumludur; istemci bu yanıtları kabul etmiştir.
-Birim regression artık `submode_byte=0x35`, ID/PW terminatörleri ve 10 B
-inline üçüncü dizeyle payload 66 B, `ctLen=68`, toplam frame 105 B üretimini
-doğruluyor.
+Birim regression `submode_byte=0x35`, normal ID/PW ve 10 B inline üçüncü
+dizeyle payload 64 B, `ctLen=66`, toplam frame **103 B** üretimini doğrular.
 
-IAT incelemesi terminatör hipotezini zayıflattı: `0x50EDF8` thunk'ı
-`CC32260MT.DLL!@std@%char_traits$c%@length$qpxc` yani `strlen`'dir.
-`0x4038FC`, ID/PW uzunluğunu `strlen` ile hesaplar; NUL terminator bu yolla
-uzunluğa eklenmez. Kalan 2 bayt daha olasılıkla orijinal oturumda
-`third_text`'in 12 B olmasından (profil/ofset değerlerine bağlı) geliyor;
-bu da henüz canlı kanıtlanmadı. NUL'lu 105 B testi yalnız bir uzunluk adayı
-olarak kalır, kanıt değildir.
+IAT ve yardımcı çözümlemesi terminatör hipotezini çürüttü:
+`0x50EDF8` thunk'ı `CC32260MT.DLL!@std@%char_traits$c%@length$qpxc` yani
+`strlen`'dir. `0x4038FC`, ID/PW uzunluğunu `strlen` ile hesaplar.
+`0x403878` ara string yapısının `+0x20` uzunluk alanına yalnızca verilen
+uzunluğu yazar; buffer sonundaki NUL bu alana dahil değildir. `0x4FFFEC`
+de `+0x20` kadar bayt kopyalar. Böylece ID/PW kopyalarına NUL eklenmesi
+orijinal kurucu davranışı değildir; NUL'lu 105 B adayı elenmiştir.
+Orijinal pasif kayıttaki 105 B/`ctLen=68` ile statik 103 B/`ctLen=66`
+arasındaki 2 bayt farkı hâlâ açıktır; fark, orijinal oturumdaki string
+uzunluklarının (ör. profil/ofsetlere bağlı `third_text`) farklı olmasından
+gelebilir, ancak bu canlı kanıtlanmadı.
 
 İkinci canlı denemede taze oturum profili 206 kayıt/59 KO adresiyle geldi;
 yalnız `0x1A4` ve `0x1B4` eksikti. Aynı oturumda 30 saniye sonra ikinci
 legacy heartbeat gönderildiğinde sunucu bağlantıyı kapattı; observed
 heartbeat'e sıra gelmedi. Sonuç: profil biriktirmek için legacy heartbeat
-kullanmak geçerli değildir; orijinal ikinci ve sonraki frame'leri observed
-binary formatta gönderir. Bir sonraki denemede ek legacy heartbeat
-göndermeden, ilk taze profildeki mevcut ofsetlerle (eksikler ofset 0)
-observed adayı doğrudan gönderilmelidir.
+kullanmak geçerli değildir.
 
-15 dakikalık son otomatik denemede lisans durum 12, canlı delta 200 kayıt,
+15 dakikalık otomatik denemede lisans durum 12, taze delta 200 kayıt,
 kalıcı haritayla birleşim 210 kayıt ve canlı HP 2731/2731, MP 3027/3027
 idi. Observation başarıyla kuruldu; `mode_code=1, submode_byte=0x35,
 final_flag=0`, normal ID/PW ve gerçek third_text ile tek observed heartbeat
-gönderildi. Sunucu bağlantıyı kapattı. Otomatik tekrar yapılmadı. Sıradaki
-aday: düzeltilmiş submode ile final_flag=1 ve/veya ID/PW terminatörlü 105 B
-biçimi; ikisi de ayrı kontrollü deneme gerektirir.
+gönderildi. Sunucu bağlantıyı kapattı. Bu deneme eski oturum önbelleğini
+canlı profille birleştirmişti ve observed heartbeat ilk heartbeat'ten
+hemen sonra gönderilmişti.
+
+14:38 denemesinde (`farmex_candidate_log4.txt`) lisans durum 12, taze
+delta 132 kayıt, kalıcı haritayla birleşim 240 kayıt, canlı HP 2481/2481,
+MP 3027/3027 idi. ID/PW'ye NUL eklenmiş 105 B adayı gönderildi; sunucu
+bağlantıyı kapattı. NUL biçimi statik kurucuyla çeliştiği için geçerli
+aday değildir.
+
+Son iki denemenin (log3/log4) ortak kusuru: `establish_session` tip-1
+girişten sonra ilk legacy heartbeat'i yapıp tip-120 yanıtını alır almaz
+döner; betik aynı sokette observed heartbeat'i **beklemeden** gönderir.
+Orijinal pasif kayıtta heartbeat'ler 0/30/60 saniyelerde gider; daha önce
+"hemen ardışık ikinci heartbeat bağlantıyı kapattı" da görülmüştü. Yapılan
+15 dakikalık beklemeler giriş denemeleri arasındaydı, ilk ve ikinci
+heartbeat arasında değildi. Aynı betikler canlı delta profilini eski
+oturum önbelleğiyle de birleştirdi (210/240 kayıt). Bu nedenle bu
+redler observed içeriğini 30 saniyelik aralıktan ve oturumlar arası
+profil kirliliğinden ayıramaz.
+
+Sıradaki temiz deney: yalnız aynı oturumun canlı profili (önbellekle
+birleştirme yok), normal ID/PW (NUL yok), ilk heartbeat'ten itibaren
+yaklaşık 30,5 saniye bekleme, `mode_code=1, submode_byte=0x35,
+final_flag=0` observed adayı. Sunucu tip-120 dönerse 30,5 saniye sonra
+aynı frame bir kez daha gönderilip kalıcılık doğrulanır; bağlantı
+kapanırsa otomatik tekrar yapılmaz.
