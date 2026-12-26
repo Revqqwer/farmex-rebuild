@@ -137,7 +137,7 @@ class DamonProfileTests(unittest.TestCase):
             return b"T" * length
 
         observation = p.heartbeat_observation_from_profile(
-            filled, flag_byte=1, mode_code=2, final_flag=1,
+            filled, flag_byte=1, mode_code=2, submode_byte=10, final_flag=1,
             read_dword=dwords.__getitem__, read_qword=qwords.__getitem__,
             read_float=floats.__getitem__, read_text=read_text)
         self.assertEqual(
@@ -155,7 +155,7 @@ class DamonProfileTests(unittest.TestCase):
             (0, 0, 0, 0))
         payload = d.build_observed_heartbeat_payload(
             observation, "123456789", "12345678")
-        self.assertEqual(len(payload), 69)
+        self.assertEqual(len(payload), 70)
 
     def test_heartbeat_observation_rejects_zero_root_before_field_reads(self):
         for root_slot, object_base in ((0, 0), (0x1000, 0)):
@@ -169,7 +169,7 @@ class DamonProfileTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     p.heartbeat_observation_from_profile(
                         {p.FIELD_ROOT: root_slot}, flag_byte=1,
-                        mode_code=1, final_flag=0,
+                        mode_code=1, submode_byte=10, final_flag=0,
                         read_dword=read_dword,
                         read_qword=lambda address: 1,
                         read_float=lambda address: 0.0,
@@ -216,14 +216,14 @@ class DamonProfileTests(unittest.TestCase):
             return b"QuicKsRevq\x00garbage"
 
         observation = p.heartbeat_observation_from_profile(
-            filled, flag_byte=1, mode_code=1, final_flag=0,
+            filled, flag_byte=1, mode_code=1, submode_byte=10, final_flag=0,
             read_dword=read_dword, read_qword=lambda address: 1,
             read_float=lambda address: 0.0, read_text=read_text)
         self.assertEqual(observation.third_text, b"QuicKsRevq")
         self.assertEqual(text_calls, [(0x26A4, 0xFF)])
         payload = d.build_observed_heartbeat_payload(
             observation, "123456789", "12345678")
-        self.assertEqual(len(payload), 63)
+        self.assertEqual(len(payload), 64)
 
     def test_heartbeat_observation_rejects_text_length_mismatch(self):
         def read_dword(address):
@@ -232,7 +232,7 @@ class DamonProfileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             p.heartbeat_observation_from_profile(
                 {p.FIELD_ROOT: 0x1000}, flag_byte=1, mode_code=1,
-                final_flag=0, read_dword=read_dword,
+                submode_byte=10, final_flag=0, read_dword=read_dword,
                 read_qword=lambda address: 1,
                 read_float=lambda address: 0.0,
                 read_text=lambda address, length: b"T" * 15)

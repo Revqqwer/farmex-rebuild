@@ -488,3 +488,17 @@ Sonraki doğrulama: tek lisans oturumu içinde 30 saniyelik aralıklarla
 sunucunun gönderdiği profil güncellemelerini biriktirip gözlemli heartbeat'i
 aynı taze oturum profiliyle oluşturmak; oturumlar arası eski anahtarları
 karıştırmamak.
+
+## 19. Eksik submode baytı ve kalan 2 bayt
+
+`0x500CE0-0x501311` kurucusundaki 21 append çağrısı yeniden sayıldı. ID’den
+sonra 6 bayt vardır: `mode_code` (-ca), `submode_byte` (-cb), ardından dört
+getter baytı. Önceki modelde `submode_byte` yoktu. Bu bayt 0x500E58-0x500EE1
+içinde 0x56F5A0, 0x4634B4 dönüşü, 0x56F454 ve 0x56F460 koşullarına göre
+0xFF/0x35/0x33/0x34/0x0A/0x09/0x02/0x01 değerlerinden birini alır.
+`HeartbeatObservation` ve `build_observed_heartbeat_payload` artık bu alanı
+içeriyor; birim testleri güncellendi. Sabit kısım 36 değil **37 bayttır**.
+Böylece 9 B ID + 8 B PW + 10 B üçüncü dize için model 103 B/ctLen=66 üretir;
+orijinal 105 B/ctLen=68 ile fark 2 bayttır. Bu 2 baytın ID/PW dize
+kopyalarındaki birer terminatör baytı olması olasıdır ancak henüz
+kanıtlanmadı; canlı doğrulama yeni oturumda yapılmalıdır.

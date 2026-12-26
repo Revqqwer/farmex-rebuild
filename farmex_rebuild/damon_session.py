@@ -43,6 +43,7 @@ class HeartbeatObservation:
     """
     flag_byte: int                 # [0x562d1c]
     mode_code: int                 # [ebp-0xca], [0x56f44c] eslemesi
+    submode_byte: int              # [ebp-0xcb], 0x56f5a0/4634b4 dallari
     getter_a: int                  # 0x462e18
     getter_b: int                  # 0x4633ec
     getter_c: int                  # 0x4632e8
@@ -75,7 +76,7 @@ def build_observed_heartbeat_payload(observation, user_id, password):
     pw = _heartbeat_text(password)
     third = _heartbeat_text(observation.third_text)
     byte_values = (
-        observation.flag_byte, observation.mode_code,
+        observation.flag_byte, observation.mode_code, observation.submode_byte,
         observation.getter_a, observation.getter_b,
         observation.getter_c, observation.getter_d,
         observation.final_flag,
@@ -91,8 +92,9 @@ def build_observed_heartbeat_payload(observation, user_id, password):
         raise ValueError("heartbeat DWORD alanlari 0..0xFFFFFFFF olmali")
     return b"".join((
         bytes((observation.flag_byte, len(uid))), uid,
-        bytes((observation.mode_code, observation.getter_a,
-               observation.getter_b, observation.getter_c,
+        bytes((observation.mode_code, observation.submode_byte,
+               observation.getter_a, observation.getter_b,
+               observation.getter_c,
                observation.getter_d)),
         struct.pack("<I", observation.dword_a),
         struct.pack("<H", observation.word_a),

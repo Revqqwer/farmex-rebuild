@@ -47,7 +47,7 @@ class DamonSessionTests(unittest.TestCase):
 
     def test_observed_heartbeat_layout_matches_live_108_byte_frame(self):
         observation = d.HeartbeatObservation(
-            flag_byte=1, mode_code=2, getter_a=3, getter_b=4,
+            flag_byte=1, mode_code=2, submode_byte=7, getter_a=3, getter_b=4,
             getter_c=5, getter_d=6, dword_a=0x11223344,
             word_a=0x7788, dword_b=0x11, dword_c=0x22,
             dword_d=0x33, dword_e=0x44, dword_f=0x55,
@@ -55,19 +55,19 @@ class DamonSessionTests(unittest.TestCase):
         session = d.DamonSession(
             bytes(32), bytes(16), heartbeat_observation=observation)
         payload = session._heartbeat_payload(["123456789", "12345678"])
-        self.assertEqual(len(payload), 69)
-        self.assertEqual(payload[:12], b"\x01\x09123456789\x02")
-        self.assertEqual(payload[12:16], b"\x03\x04\x05\x06")
-        self.assertEqual(struct.unpack_from("<I", payload, 16)[0], 0x11223344)
-        self.assertEqual(struct.unpack_from("<H", payload, 20)[0], 0x7788)
-        self.assertEqual(struct.unpack_from("<IIIII", payload, 22),
+        self.assertEqual(len(payload), 70)
+        self.assertEqual(payload[:13], b"\x01\x09123456789\x02\x07")
+        self.assertEqual(payload[13:17], b"\x03\x04\x05\x06")
+        self.assertEqual(struct.unpack_from("<I", payload, 17)[0], 0x11223344)
+        self.assertEqual(struct.unpack_from("<H", payload, 21)[0], 0x7788)
+        self.assertEqual(struct.unpack_from("<IIIII", payload, 23),
                          (0x11, 0x22, 0x33, 0x44, 0x55))
-        self.assertEqual(payload[42:44], b"\x09\x08")
-        self.assertEqual(payload[44:52], b"12345678")
-        self.assertEqual(payload[52:], b"\x10" + b"T" * 16)
+        self.assertEqual(payload[43:45], b"\x09\x08")
+        self.assertEqual(payload[45:53], b"12345678")
+        self.assertEqual(payload[53:], b"\x10" + b"T" * 16)
         frame = session.seal(d.TYPE2_HEARTBEAT, payload)
-        self.assertEqual(len(frame), 108)
-        self.assertEqual(struct.unpack_from("<H", frame, 17)[0], 71)
+        self.assertEqual(len(frame), 109)
+        self.assertEqual(struct.unpack_from("<H", frame, 17)[0], 72)
 
     def test_type6_type16_seal_roundtrip(self):
         session = d.DamonSession(bytes(range(32)), bytes(range(16)))

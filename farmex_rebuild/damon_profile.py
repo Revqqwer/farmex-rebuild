@@ -257,7 +257,7 @@ def heartbeat_parts_from_profile(
 
 
 def heartbeat_observation_from_profile(
-        filled, *, flag_byte, mode_code, final_flag,
+        filled, *, flag_byte, mode_code, submode_byte, final_flag,
         read_dword, read_qword, read_float, read_text,
         root_slot_override=None, root_object_override=None):
     """KO profilindeki ofsetlerden gozlemli heartbeat alanlarini uretir.
@@ -276,7 +276,8 @@ def heartbeat_observation_from_profile(
         root_slot_override=root_slot_override,
         root_object_override=root_object_override)
     return HeartbeatObservation(
-        flag_byte=flag_byte, mode_code=mode_code, final_flag=final_flag,
+        flag_byte=flag_byte, mode_code=mode_code,
+        submode_byte=submode_byte, final_flag=final_flag,
         **parts,
     )
 

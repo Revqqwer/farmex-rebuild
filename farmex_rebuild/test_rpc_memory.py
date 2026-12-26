@@ -93,7 +93,7 @@ class RpcMemoryTests(unittest.TestCase):
         put(memory, 0x4000, b"T" * 16)
         observation = profile.heartbeat_observation_from_rpc(
             filled, FakeRpc(memory), 4321,
-            flag_byte=1, mode_code=2, final_flag=1)
+            flag_byte=1, mode_code=2, submode_byte=10, final_flag=1)
         self.assertEqual(
             (observation.getter_a, observation.getter_b,
              observation.getter_c, observation.getter_d),
@@ -104,7 +104,7 @@ class RpcMemoryTests(unittest.TestCase):
         import damon_session as session
         payload = session.build_observed_heartbeat_payload(
             observation, "123456789", "12345678")
-        self.assertEqual(len(payload), 69)
+        self.assertEqual(len(payload), 70)
 
 
 if __name__ == "__main__":
