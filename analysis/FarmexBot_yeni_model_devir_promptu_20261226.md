@@ -152,6 +152,10 @@ Ortam:
      süreyi kontrol etmeli, erişim yenilenene kadar login denenmemeli.
      Erişim dönünce `send_type6_observed_probe.py` (tip-6-önce ilk profil +
      30,5 sn sonra tek observed tip-2) çalıştırılmalı.
+   - 02:25 süre ekleme sonrası tek deneme de **durum 104** döndürdü;
+     heartbeat gönderilmedi. Yerel Settings.ini (mtime 00:27) ENDDATE
+     alanı 27 Aralık 2026 00:11 gösteriyor; eklenen süre hesaba/dosyaya
+     yansımamış olabilir. Orijinal Farmex'te kalan süre doğrulanmalı.
 2. Zamanlı aday da reddedilirse kör varyasyon üretme: orijinal Farmex
    oturumunun çalışma zamanı değerlerini ve tip-2 frame düz metnini
    (oturum anahtarı/AAD ve pasif yakalama ile) gözlemle; hangi alanın

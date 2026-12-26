@@ -638,3 +638,11 @@ Farmex'te kalan süreyi kontrol edip lisans erişimi yenilenene kadar
 ardışık login denenmemelidir. Erişim döndüğünde ilk deneme
 `send_type6_observed_probe.py` ile tip-6-önce ilk profil + 30,5 sn sonra
 tek observed tip-2 adayı olmalıdır.
+
+02:25'te kullanıcı süre ekledikten sonra yapılan tek deneme de
+(`farmex_candidate_log9.txt`) **durum 104** döndürdü; oturum açılmadı ve
+heartbeat gönderilmedi. Yerel `C:\Users\hakan\Downloads\FarmexBot\Settings.ini`
+dosyasının 00:27'de güncellendiği ve `ENDDATE` alanında
+`27 Aralık 2026 00:11` yazdığı görüldü; eklenen süre bu dosyaya/hesaba
+henüz yansımamış olabilir. Kullanıcının orijinal Farmex'te kalan süreyi
+doğrulaması gerekiyor; 104 dönerken ardışık login denenmemelidir.

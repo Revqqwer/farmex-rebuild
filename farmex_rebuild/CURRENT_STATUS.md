@@ -39,6 +39,11 @@
   yenilenene kadar login denenmemeli. Erişim dönünce ilk deneme
   `send_type6_observed_probe.py`: tip-6-önce ilk profil + 30,5 sn sonra
   tek observed tip-2.
+- 02:25 süre ekleme sonrası tek deneme de **durum 104** döndürdü;
+  heartbeat gönderilmedi. Yerel `Settings.ini` (mtime 00:27) `ENDDATE`
+  alanı `27 Aralık 2026 00:11` görünüyor; süre hesaba/dosyaya yansımamış
+  olabilir. Orijinal Farmex'te kalan süre doğrulanmalı; 104 dönerken
+  ardışık login denenmemeli.
 - **5177 test OK**, `compileall` başarılı; manifest doğrulaması bu
   değişikliklerle birlikte yapıldı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
