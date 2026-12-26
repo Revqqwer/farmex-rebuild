@@ -1,6 +1,26 @@
-# Güncel durum — 23 Aralık 2026
+# Güncel durum — 26 Aralık 2026
 
-**EN SON (23 Ara): KÖPRÜ ENGEBELİ ÇÖZÜLDÜ, UÇTAN UCA CANLI DOĞRULANDI.**
+**EN SON (26 Ara): LİSANS + KÖK + CANLI HP/MP + RPC DOĞRULANDI; OBSERVED HEARTBEAT AÇIK.**
+- Lisans girişi çok sayıda kontrollü denemede durum 12; 4463 B profil.
+  Profiller kısmi geldiği için aynı oyun kimliğindeki önbellekle birleştiriliyor
+  (canlı toplam örnekleri 302, 333 kayıt).
+- Normal Launcher'a RPC köprüsü bağlanıyor; KO MZ başlığı, PID ve çağrı sondası
+  doğrulandı. Çözümsüz bağlantı/stale RPC sıra numarası sorunları düzeltildi.
+- Gerçek kök nesne `0x31A14020`: maxHP/HP `root+0x6D4/0x6D8`, maxMP/MP
+  `root+0xD5C/0xD60`. Kullanıcı ekranıyla eşleşti; MP canlı olarak değişti.
+- `third_text`: `root+0x6A4` inline karakter adı (`QuicKsRevq`, 10 B); kısa
+  dize alternatif dalı koda ve teste eklendi.
+- KO içi dosyasız değer/çift tarayıcı ajanı; RPC ile uzak sonuç alanı okunuyor.
+- Observed heartbeat denemeleri: `mode/final 1/0` ve `2/0` gönderildi, sunucu
+  bağlantıyı kapattı; `2/1` girişte 105 aldı; `1/1` gönderildi ve reddedildi.
+  `2/1` oturum kilidi açıldıktan sonra son aday olarak beklemede.
+- **5174 test OK**, `compileall` başarılı, manifest 1703/1703 doğrulandı.
+- Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
+  `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.
+
+Aşağıdaki 23 Aralık ve öncesi kayıtlar tarihsel aşamalardır.
+
+**23 Aralık aşaması: köprü engeli çözüldü ve uçtan uca canlı doğrulandı.**
 Ayrıntı: `analysis/FarmexBot_kopru_cozum_20261223.md`. Özet:
 - Köprü 3 hatası düzeltildi: ANSI→`Process32FirstW/NextW`, tarama pid'inin
   `got_pid`'de ezilmesi (`have_pid`), tarama turunun `wait_pid`'e dönmemesi;

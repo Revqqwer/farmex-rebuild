@@ -743,8 +743,8 @@
     },
     {
       "path": "farmex_rebuild/CURRENT_STATUS.md",
-      "size": 23632,
-      "sha256": "def56acc4548c8e778804acf1bcd360d105f4d5a73121afddabeae7051708568"
+      "size": 25023,
+      "sha256": "be5c6e088ceda894d9541b00780a32102e45fd675bcff995f2fef75f3b3cfd8d"
     },
     {
       "path": "farmex_rebuild/DC_FULL_CHAIN.md",
@@ -7723,8 +7723,8 @@
     },
     {
       "path": "analysis/FarmexBot_inceleme_durumu.md",
-      "size": 161927,
-      "sha256": "0cd5723c8ea7a5220bfe8a15d81f59a0034b11111d2c1dd99da10a999143628d"
+      "size": 162310,
+      "sha256": "cc445f8765a2d4f5352efcf6878169c08c5107cdcf2bc79bbac7a2e3dc856507"
     },
     {
       "path": "analysis/FarmexBot_fonksiyon_takibi.md",
@@ -8493,8 +8493,8 @@
     },
     {
       "path": "analysis/FarmexBot_yeni_model_devir_promptu_20261226.md",
-      "size": 8329,
-      "sha256": "aed8be5f5ae0d58730cbee2e80f2b6fa482f6f561901ad73044d1a44d122c3c3"
+      "size": 7548,
+      "sha256": "17f983032316b05b95eb9d0365119016160753ec812de509992063ed73d15ed2"
     },
     {
       "path": "farmex_rebuild/rpc_memory.py",

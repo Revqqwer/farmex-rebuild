@@ -5,11 +5,21 @@ bağımsız bir yerel uygulamada yeniden modellenmesi. Geliştirme sürümüdür
 
 ## Güncel durum
 
-20 Aralık yerel profil, rota ve maden kataloğu incelemesinde tekrarlanan
-JSON alanlarının sessizce kabul edilmesi engellendi; rota sayı doğrulaması,
-katalog kimlikleri ve Windows dosya yolu dönüşümleri güçlendirildi.
-5051 Python testi geçti. Dosya yolu aşamasındaki tam arayüz kontrolü
-(1037 kontrol, 11 form, 18 sekme) kendi kapsamıyla korunur. Ayrıntı:
+26 Aralık 2026: Lisans girişi (durum 12), 4463 B profil, kalıcı oturum ve
+RPC köprüsü canlı doğrulandı. Gerçek karakter kökü `0x31A14020` üzerinden
+HP/maxHP ve MP/maxMP alanları canlı okundu; iki değerli çift taramasıyla
+`0x6D4/0x6D8` ve `0xD5C/0xD60` ofsetleri kullanıcı ekran değerleriyle
+eşleştirildi. `third_text` için kısa inline dize dalı (`root+0x6A4`) çözüldü.
+Profil önbelleği aynı oyun boyut+SHA-256 kimliği altında birleştiriliyor.
+Gözlemli heartbeat dört adayın üçünde (`mode/final`: 1/0, 2/0, 1/1)
+sunucu tarafından reddedildi; `2/1` oturum sınırı nedeniyle henüz
+gönderilemedi. 5174 Python testi geçti. Ayrıntı:
+[birebir giriş gözlemi](analysis/FarmexBot_birebir_giris_20261224.md) ve
+[yeni model devir promptu](analysis/FarmexBot_yeni_model_devir_promptu_20261226.md).
+
+20 Aralık yerel profil, rota ve maden kataloğu incelemesi kapsamı tarihseldir:
+tekrarlanan JSON alanları engellendi; 5051 test ve dosya yolu arayüz kaydı
+(1037 kontrol, 11 form, 18 sekme) kendi aşamasına aittir.
 [Yerel uygulama incelemesi](analysis/FarmexBot_yerel_inceleme_20261220.md).
 
 25 Ekim aşamasında Koordinata Git düğmesi gerçek X/Y metinlerine ve açık yardımcı/float gözlemlerine bağlandı. Önceki Pet ve görev bağları korunur.387 giriş yolu ve136 dış düzenlenebilir yol, özellik tamamlanma sayısı değildir. Oyun hareketi yürütülmedi; otomatik gözlem ve canlı uyumluluk açık. Ayrıntı: farmex_rebuild/MANUAL_COORDINATE_PANEL.md.

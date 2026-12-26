@@ -49,77 +49,67 @@ Ortam:
 
 ## Kanıtlanmış ilerleme
 
-- Lisans sunucusu `185.106.209.68:19000` ile birçok kontrollü koşuda **durum
-  12** ve 4463 B tip-120 profil alındı. Süre bitimi/oturum kilidinde 104 de
-  görüldü; kullanıcı süre satın alıp orijinal Farmex ile girişi doğruladı.
-- Profil değişken: 61 kayıt/0 KO adresi ile 200 kayıt/57 KO adresi arasında.
-  İyi profil artık oyun boyut+SHA-256 kimliğiyle önbelleğe alınıyor ve ana
-  akış boş profilde aynı kimlikteki iyi önbelleği kullanıyor.
+- Lisans sunucusu `185.106.209.68:19000` ile çok sayıda kontrollü koşuda
+  **durum 12** ve 4463 B tip-120 profil alındı. Süre bitimi/oturum kilidinde
+  104, hızlı ardışık girişlerde 105 görüldü. Kullanıcı süre satın aldı.
+- Profiller kısmi geliyor (ör. 60–201 canlı kayıt). `fetch_profile` aynı oyun
+  boyut+SHA-256 kimliğindeki önbellekle birleştiriyor; birleşen kayıtlar 302,
+  333'e ulaştı ve eksik anahtarlar orijinal Damon gibi ofset 0 kullanıyor.
 - Normal Launcher'a RPC köprüsü kurulabiliyor; KO `MZ` başlığı ve
   `GetCurrentProcessId()` gerçek KO PID'siyle doğrulandı.
 - `establish_session(..., keep_alive=True)` soketi `DamonSession`'a devreder;
-  `session.heartbeat()` ve `session.close()` var. Otomatik heartbeat/login
-  döngüsü yok. `fetch_profile` artık tek giriş denemesi yapar.
-- Statik olarak orijinal tip-2 heartbeat'in binary alan düzeni çıkarıldı:
+  `session.heartbeat()`/`session.close()` var. `fetch_profile` tek giriş
+  denemesi yapar; otomatik login döngüsü yok.
+- RPC stale cevap sorunu çözüldü: sıra numaraları benzersiz/monoton.
+  `Rpc.read` ve `RpcMemoryReader` sonuç tamponunu `0x400` ile sınırlar.
+- Orijinal tip-2 heartbeat binary alan düzeni çıkarıldı:
   flag, ID, mode, 4 bayt, DWORD/WORD/5-DWORD, final bayt, PW ve third_text.
-  108 B / `ctLen=71` güncel pcap bu şemayla açıklanabiliyor.
-- `HeartbeatObservation`, RPC adapter'ları ve `heartbeat_observation_from_rpc`
-  eklendi. `getter_d` iki QWORD alanından `signed A/(signed B*100)` ile
-  hesaplanıyor. `final_flag` hâlâ runtime olay gözlemidir.
-- `Rpc.read` ve `RpcMemoryReader` sonuç tamponu `0x400` ile sınırlı; aşan
-  istekler ValueError olur. RPC sıra numaraları artık benzersiz ve monoton;
-  eski `res` dosyasındaki stale cevapların kabulü engellendi.
-- `build_value_scan_agent` sahte KO'da ekilen `2481/3027` değerlerini gerçek
-  KO-içi taramayla buldu. `start_address/end_address` desteklenir.
-- Son tam regresyon: **5171 test OK**. `compileall` ve **1697/1697** önceki
-  manifest doğrulaması geçti; bu devirde yeni dosyalar manifeste eklenir.
+- Gerçek kök nesne `0x31A14020` doğrulandı:
+  `maxHP/HP = root+0x6D4/0x6D8 = 2731/2731`, sonra `2481/2310`;
+  `maxMP/MP = root+0xD5C/0xD60 = 3027/3027`, sonra `1674`, `823`.
+  Kullanıcı ekran değerleriyle eşleşti ve MP canlı değişti.
+- `third_text` kısa dize dalı çözüldü: `root+0x6A4` inline karakter adı
+  `QuicKsRevq` (10 B), uzunluk `root+0x6B4=10`. <16 dalı ve doğrudan
+  `root_object_override` koda/teste eklendi.
+- KO içi dosyasız değer/çift tarayıcı ajanı çalışıyor:
+  `build_value_scan_agent`, `build_pair_scan_agent`; bulgular kendi uzak veri
+  alanına yazılıp RPC ile okunuyor. Dosya API'si güvenilir değil.
+- Son tam regresyon: **5174 test OK**, `compileall` başarılı, manifest
+  **1703/1703** doğrulandı.
 
 ## Açık kalan kritik sorunlar
 
-1. **Observed heartbeat root problemi:** Güncel profillerde `filled[0x40]=0`.
-   Root anahtarı yok. HP/MP'ye uyan nesnede `third_pointer=0x8E`,
-   `third_length=162`; geçersiz. Diğer root adaylarında geçerli üçüncü dize
-   çifti bulunamadı. Mod 1 doğru, mod 2 boş. Salvatore'un root globalini nasıl
-   yamadığı veya orijinal `FF FF FF` yedek dize dalı kanıtlanmalı.
-2. **HP/MP gerçek değer eşleşmesi yok:** Önceki `165/165` ve `380/380`
-   adayları kullanıcı tarafından yanlışlandı; gerçek değerler **2481 HP /
-   3027 MP**. Bu adaylar artık geçerli root kanıtı değildir.
-3. **Canlı değer tarayıcı çıktısı yok:** Sahte KO'da çalışan ajan gerçek KO'da
-   `EXEC status=0` üretiyor fakat `record_count=0` ve çıktı dosyası oluşmuyor.
-   Bu, değerlerin yokluğunu kanıtlamaz. CreateFileA sonucu, thread durumu,
-   dosya yolu/izinleri ve ajanın erken çökmesi ayrıca ayıklanmalı. Canlı ajanı
-   tekrar çalıştırmadan önce debug/stage kaydı ekle.
-4. `third_text < 16` alternatif dalı modellenmedi. `0x45EB94` hata yolunda
-   `0x52B7AD` içindeki `FF FF FF` bulundu; canlı doğrulama yok.
-5. `mode_code` ve `final_flag` için canlı değer kaynağı bağlı değil.
-6. Orijinal kapanış/logout akışı ve 30 sn keep-alive'in uçtan uca canlı kanıtı
-   yok. Observed heartbeat gönderilmedi; sunucu kabulü bilinmiyor.
-7. Koordinat okuma ve oyun eylemi gönderme başlamadı; bunlara geçmek için önce
-   bağlantı ve bağımsız HP/MP kanıtı gerekli.
+1. **Observed heartbeat sunucu kabulü:** Aynı doğrulanmış alanlarla tek
+   denemeler: `mode_code=1, final_flag=0` → bağlantı kapandı;
+   `2/0` → bağlantı kapandı; `1/1` → bağlantı kapandı.
+   `2/1` giriş aşamasında 105 ile reddedildi, henüz gönderilemedi.
+   Hızlı girişler oturum/rate kilidi oluşturuyor; ardışık deneme yapma.
+2. **`mode_code` / `final_flag` kaynağı:** Damon, Salvatore, Stephan,
+   Richard içinde `0x56F44C` için yalnız okuma karşılaştırmaları var; doğrudan
+   yazıcı yok. Davranış runtime/dış yama olabilir. Değerleri tahminle
+   çoğaltma; orijinal client selector durumunu güvenli gözlemle veya ilgili
+   hesaplanmış yazım yolunu statik çöz.
+3. **Profil ofset istikrarı:** Bazı anahtarlar (ör. `0x190/0x1A4/0x1B4`)
+   bazı yanıtlarda yok. Birleştirme ilerliyor; tam/kararlı ofset seti ve
+   orijinal `heartbeat` alan değerlerinin bu profille eşliği doğrulanmalı.
+4. **30 saniye keep-alive:** İkinci hemen heartbeat bağlantıyı sıfırladı;
+   orijinal 30.000 ms aralığına uyulmalı. Uçtan uca keepalive/logout kanıtı yok.
+5. **Kapanış:** Normal logout ve sunucu oturumunun serbest bırakılması
+   doğrulanmadı.
+6. Koordinat okuma ve oyun eylemi gönderimi başlamadı; bağlantı kabulü
+   kanıtlanmadan bunlara geçme.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 
-1. **Canlı ajanın dosya üretememesini ayıkla:**
-   - Ajana CreateFileA dönüşünü ve aşama kodlarını ayrı dosyaya/loga ekle.
-   - Sandbox'taki başarılı yolu kullan; çıktıyı `C:\Temp\farmex_bridge_test`
-     altında üret. Gerçek KO'da yalnız kullanıcı onaylı tek EXEC yap.
-   - `EXEC status=0`in yalnız thread oluşturma anlamı olduğunu unutma; ajan
-     sonucu değildir. Thread'in çöküp çökmediğini ayır.
-2. **HP/MP'yi bağımsız doğrula:**
-   - Kullanıcının güncel HP/MP değerlerini aynı anda al.
-   - KO içi tarayıcıyla gerçek değerleri bul; root/ofsetleri kullanıcının
-     ekran değeriyle karşılaştır. 165/380'i kullanma; 2481/3027 son bilinen
-     değerdir fakat değişmiş olabilir.
-3. **Root/third_text kanıtı:**
-   - Salvatore'un `0x55E5E4` yamasını statik olarak izle.
-   - `FF FF FF` yedek dalın ne zaman kullanıldığını çöz; tahmini değer yazma.
-4. **Heartbeat tamamlama:**
-   - Geçerli observation olmadan observed heartbeat gönderme.
-   - `mode_code` ve `final_flag` kaynaklarını bağla, third_text kısa dalı çöz.
-   - Sonra tek canlı observed heartbeat ve 30 sn keep-alive doğrulaması.
-5. **Kapanış:** soketin normal kapanışını ve sunucu oturumunun bırakılmasını
-   doğrula; hesabı kilitleyen tekrarlı girişlerden kaçın.
-6. Ancak bunlardan sonra koordinat ve eylem gönderimine geç.
+1. Oturum kilidi açılmasını bekle; tek deneme olarak `mode_code=2,
+   final_flag=1` adayını dene. 105 gelirse gönderme ve uzun bekle.
+2. Bu da reddedilirse yeni varyasyon denemesi yapma. `0x56F44C` ve
+   `final_flag` kaynağını statik çöz veya orijinal Farmex'in selector
+   durumunu güvenli/tek oturumda gözlemle.
+3. Profil yanıtlarını aynı oturumda 30 sn aralıkla birleştirmenin kalan
+   anahtarları tamamlayıp tamamlamadığını ölç; hemen ardışık heartbeat atma.
+4. Başarılı observed heartbeat ve 30 sn keep-alive/logout kanıtından sonra
+   koordinat okumaya geç.
 
 ## Doğrulama komutları
 

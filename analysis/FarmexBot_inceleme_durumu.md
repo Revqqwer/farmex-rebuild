@@ -1,5 +1,12 @@
 # FarmexBot inceleme durumu
 
+> **Arşiv notu:** Bu belge tarihsel aşama kayıtlarını toplar. İçindeki bazı
+> göreli bağlantılar bu snapshot'a dahil edilmeyen eski aşama belgelerine
+> işaret eder; güncel durum ve doğrulama için
+> `analysis/FarmexBot_birebir_giris_20261224.md`,
+> `farmex_rebuild/CURRENT_STATUS.md` ve
+> `farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json` kullanılmalıdır.
+
 25 Ekim yeni Quest record API aşaması: Aday filtreleri üç signed-layout
 string okuması ve mantıksal28byte kayda bağlandı. Raw scriptstorage0xc/fresh
 minimum ve explicit NPC exclusion/cleanup korunur.4776 Python testi;3070
