@@ -132,7 +132,7 @@ def load_profile_cache(cache_path, game_path):
     if not isinstance(entries, dict) or not entries:
         raise ValueError("profil onbellegi bos")
     for key, value in entries.items():
-        if (type(key) is not str or not 1 <= len(key) <= 255
+        if (type(key) is not str or not 0 <= len(key) <= 255
                 or type(value) is not int or not 0 <= value <= 0xFFFFFFFF):
             raise ValueError("profil onbellegi gecersiz kayit iceriyor")
     return entries
@@ -189,7 +189,7 @@ def _heartbeat_int32(value):
 
 def heartbeat_parts_from_profile(
         filled, *, read_dword, read_qword, read_float, read_text,
-        root_slot_override=None):
+        root_slot_override=None, root_object_override=None):
     """Kesif amacli ham heartbeat alanlarini okur; runtime flag gerekmez.
 
     Donen sozluk third_text ham verisini de icerir; raporlarken yalniz
@@ -197,11 +197,16 @@ def heartbeat_parts_from_profile(
     """
     root_slot = (filled[FIELD_ROOT] if root_slot_override is None
                  else root_slot_override)
-    if root_slot == 0:
-        raise ValueError("kok slot 0; profilde root anahtari yok")
-    object_base = read_dword(root_slot)
-    if object_base == 0:
-        raise ValueError(f"kok nesne tabani 0 (root_slot={root_slot:#x})")
+    if root_object_override is not None:
+        object_base = root_object_override
+        if not 0x10000 <= object_base < 0xFFFF0000:
+            raise ValueError("kok nesne tabani gecersiz")
+    else:
+        if root_slot == 0:
+            raise ValueError("kok slot 0; profilde root anahtari yok")
+        object_base = read_dword(root_slot)
+        if object_base == 0:
+            raise ValueError(f"kok nesne tabani 0 (root_slot={root_slot:#x})")
 
     def dword_at(field):
         return read_dword(object_base + filled.get(field, 0))
@@ -221,14 +226,20 @@ def heartbeat_parts_from_profile(
     third_pointer = dword_at(FIELD_OFF_750)
     third_length = dword_at(FIELD_OFF_754)
     if third_length < 16:
-        raise ValueError("third_text 16 bayttan kisa; alternatif dal dogrulanmadi")
-    if third_length > 255:
-        raise ValueError("third_text u8 uzunluk alanina sigmiyor")
-    third_text = read_text(third_pointer, third_length)
-    third_raw = (third_text.encode("ascii") if isinstance(third_text, str)
-                 else bytes(third_text))
-    if len(third_raw) != third_length:
-        raise ValueError("third_text okunan ve bildirilen uzunluklar farkli")
+        # Orijinal 0x464150 dali: pointer degeri degil, kok+ofset adresinden
+        # en fazla 0xFF bayt okunur; AnsiString'e donusumde ilk NUL'da biter.
+        third_text = read_text(object_base + filled[FIELD_OFF_750], 0xFF)
+        third_raw = (third_text.encode("latin-1")
+                     if isinstance(third_text, str) else bytes(third_text))
+        third_raw = third_raw.split(b"\x00", 1)[0]
+    else:
+        if third_length > 255:
+            raise ValueError("third_text u8 uzunluk alanina sigmiyor")
+        third_text = read_text(third_pointer, third_length)
+        third_raw = (third_text.encode("latin-1")
+                     if isinstance(third_text, str) else bytes(third_text))
+        if len(third_raw) != third_length:
+            raise ValueError("third_text okunan ve bildirilen uzunluklar farkli")
     return {
         "getter_a": low_byte_at(FIELD_HEARTBEAT_GETTER_A),
         "getter_b": low_byte_at(FIELD_HEARTBEAT_GETTER_B),
@@ -248,7 +259,7 @@ def heartbeat_parts_from_profile(
 def heartbeat_observation_from_profile(
         filled, *, flag_byte, mode_code, final_flag,
         read_dword, read_qword, read_float, read_text,
-        root_slot_override=None):
+        root_slot_override=None, root_object_override=None):
     """KO profilindeki ofsetlerden gozlemli heartbeat alanlarini uretir.
 
     filled: apply_profile ciktisi; degerler dogrudan heartbeat degeri degil,
@@ -256,13 +267,14 @@ def heartbeat_observation_from_profile(
     read_qword(adres) 0x45eaf8, read_float(adres) 0x45eca4,
     read_text(adres, uzunluk) uzak dize okuma saglayicisidir.
     Okuma hatasinda deger uydurulmaz; saglayici hatasi
-    cagirana iletilir. third_text icin 16 bayt altindaki ayri dal henuz
-    modellenmediginden ValueError firlatilir.
+    cagirana iletilir. third_text <16 bayt oldugunda kok+ofsetten
+    NUL sonlandirmali inline dize okunur.
     """
     parts = heartbeat_parts_from_profile(
         filled, read_dword=read_dword, read_qword=read_qword,
         read_float=read_float, read_text=read_text,
-        root_slot_override=root_slot_override)
+        root_slot_override=root_slot_override,
+        root_object_override=root_object_override)
     return HeartbeatObservation(
         flag_byte=flag_byte, mode_code=mode_code, final_flag=final_flag,
         **parts,
@@ -287,7 +299,8 @@ def heartbeat_observation_from_rpc(filled, rpc, pid, **runtime_observations):
     )
 
 
-def heartbeat_parts_from_rpc(filled, rpc, pid, root_slot_override=None):
+def heartbeat_parts_from_rpc(filled, rpc, pid, root_slot_override=None,
+                             root_object_override=None):
     """Kesif icin runtime flag olmadan RPC ile ham profil alanlarini okur."""
     from rpc_memory import RpcMemoryReader
     reader = RpcMemoryReader(rpc, pid)
@@ -298,4 +311,5 @@ def heartbeat_parts_from_rpc(filled, rpc, pid, root_slot_override=None):
         read_float=reader.read_float,
         read_text=reader.read_text,
         root_slot_override=root_slot_override,
+        root_object_override=root_object_override,
     )

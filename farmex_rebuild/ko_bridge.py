@@ -1523,6 +1523,114 @@ def build_value_scan_agent(values, api, start_address=0x10000,
                          "result_capacity": 128}
 
 
+def build_pair_scan_agent(pairs, api, start_address=0x10000,
+                          end_address=0x7FFF0000):
+    """Ardisik iki DWORD'ten olusan ciftleri KO belleginde arar.
+
+    pairs: [(ilk, ikinci), ...], en fazla 16. Her bulgu 8 bayt:
+    [cift_indeksi][adres]. Bulgular ajanin kendi uzak veri alanina yazilir;
+    dosya API'si kullanilmaz. Tani/veri duzeni build_value_scan_agent ile
+    aynidir. Doner: (blob, {"diag_off", "result_off", "result_capacity"}).
+    """
+    pairs = tuple((int(first) & 0xFFFFFFFF, int(second) & 0xFFFFFFFF)
+                  for first, second in pairs)
+    if not pairs or len(pairs) > 16:
+        raise ValueError("1..16 ardisik DWORD cifti gerekli")
+    if not 0 <= start_address < end_address <= 0x7FFF0000:
+        raise ValueError("gecersiz tarama araligi")
+
+    def build(diag_off, tmp_off, result_off, buf_off):
+        a = x86_asm.Asm()
+        a.call_next_pop("ebx")
+        a.xor_reg_reg("eax", "eax")
+        a.mov_mem_reg_base("ebx", diag_off + 0 - 5, "eax")
+        a.mov_mem_reg_base("ebx", diag_off + 4 - 5, "eax")
+        a.mov_mem_reg_base("ebx", diag_off + 8 - 5, "eax")
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 1)
+        a.mov_mem_imm_base("ebx", diag_off + 12 - 5, result_off)
+        a.mov_reg_imm("esi", start_address)
+        a.label("region_loop")
+        a.cmp_reg_imm("esi", end_address)
+        a.jcc_rel("ae", "done")
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 2)
+        a.mov_reg_mem_base("eax", "ebx", diag_off + 4 - 5)
+        a.add_reg_imm("eax", 1)
+        a.mov_mem_reg_base("ebx", diag_off + 4 - 5, "eax")
+        a.push_addr_base("ebx", tmp_off - 5)
+        a.push_imm(0x1000)
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.push_reg("ecx")
+        a.push_reg("esi")
+        a.push_imm(-1)
+        a.call_abs(api["ReadProcessMemory"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "read_success")
+        a.mov_reg_mem_base("eax", "ebx", diag_off + 8 - 5)
+        a.add_reg_imm("eax", 1)
+        a.mov_mem_reg_base("ebx", diag_off + 8 - 5, "eax")
+        a.jmp_rel("next_region")
+        a.label("read_success")
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 3)
+        a.mov_reg_mem_base("edx", "ebx", tmp_off - 5)
+        a.cmp_reg_imm("edx", 8)
+        a.jcc_rel("b", "next_region")
+        a.mov_reg_imm("ebp", 0)
+        a.label("scan_loop")
+        a.mov_reg_mem_base("edx", "ebx", tmp_off - 5)
+        a.sub_reg_imm("edx", 4)
+        a.cmp_reg_reg("ebp", "edx")
+        a.jcc_rel("ae", "next_region")
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.add_reg_reg("ecx", "ebp")
+        a.mov_reg_mem_base("eax", "ecx", 0)
+        for index, (first, second) in enumerate(pairs):
+            a.cmp_reg_imm("eax", first)
+            a.jcc_rel("ne", f"check_next_{index}")
+            a.mov_reg_mem_base("edx", "ecx", 4)
+            a.cmp_reg_imm("edx", second)
+            a.jcc_rel("e", f"hit_{index}")
+            a.label(f"check_next_{index}")
+        a.jmp_rel("next_dword")
+        for index in range(len(pairs)):
+            a.label(f"hit_{index}")
+            a.mov_reg_mem_base("edx", "ebx", diag_off + 12 - 5)
+            a.cmp_reg_imm("edx", result_off + 0x400)
+            a.jcc_rel("ae", "done")
+            a.mov_reg_reg("ecx", "ebx")
+            a.add_reg_reg("ecx", "edx")
+            a.sub_reg_imm("ecx", 5)
+            a.mov_mem_imm_base("ecx", 0, index)
+            a.mov_reg_reg("edx", "esi")
+            a.add_reg_reg("edx", "ebp")
+            a.mov_mem_reg_base("ecx", 4, "edx")
+            a.mov_reg_mem_base("eax", "ebx", diag_off + 12 - 5)
+            a.add_reg_imm("eax", 8)
+            a.mov_mem_reg_base("ebx", diag_off + 12 - 5, "eax")
+            a.jmp_rel("next_dword")
+        a.label("next_dword")
+        a.add_reg_imm("ebp", 4)
+        a.jmp_rel("scan_loop")
+        a.label("next_region")
+        a.add_reg_imm("esi", 0x1000)
+        a.jmp_rel("region_loop")
+        a.label("done")
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 0xAA)
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        return a.link()
+
+    probe = build(0x1000, 0x1010, 0x1020, 0x1500)
+    diag_off = len(probe)
+    tmp_off = diag_off + 16
+    result_off = tmp_off + 4
+    buf_off = result_off + 0x400
+    code = build(diag_off, tmp_off, result_off, buf_off)
+    blob = bytearray(buf_off + 0x1000)
+    blob[0:len(code)] = code
+    return bytes(blob), {"diag_off": diag_off, "result_off": result_off,
+                         "result_capacity": 128}
+
+
 # HP/MP aday tablosu (SOURCE_VERSIONS.md): kok slot -> karakter nesnesi,
 # sonra bu ofsetler. US/Steam kok slotlari surume gore degisir.
 VITALS_OFFSETS = ((0x6D4, "maxhp"), (0x6D8, "hp"),

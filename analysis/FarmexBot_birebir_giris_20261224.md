@@ -373,3 +373,48 @@ kullanıcıdan aynı anda max HP/MP değerleri alınmalı; adaylar
 maxHP/HP ve maxMP/MP komşulukları (bilinen adaylarda HP/MP arası 0x688)
 veya kullanıcı hasar aldıkça değişen değerlerle ayıklanmalı.
 Rastgele 128 değer eşleşmesi HP/MP alan kanıtı değildir.
+
+## 14. Gerçek kök, HP/MP ve inline third_text çözümü; tek sunucu reddi
+
+Kullanıcı karakterdeyken HP/maxHP=2731/2731, MP/maxMP=3027/3027 bildirdi.
+Yeni `build_pair_scan_agent` ardışık DWORD çiftlerini dosya açmadan taradı.
+13 aday içinde yalnız bir çift `mp_adresi - hp_adresi = 0x688` ilişkisini
+sağladı:
+
+```
+root nesne tabani = 0x31A14020
+maxHP/HP           = root+0x6D4 / root+0x6D8 = 2731 / 2731
+maxMP/MP           = root+0xD5C / root+0xD60 = 3027 / 3027
+```
+
+Ardışık okumalarda MP alanı 2494 ve 2553 olarak değişti; HP 2731 kaldı.
+Bu, alanların gerçek canlı HP/MP olduğunu gösterir. Root slot profilde gelmiyor;
+canlı çift taramasından doğrudan `root_object_override` ile kullanılabilir.
+
+`third_text` gizemi çözüldü:
+
+- `off_750=0x6A4`, `off_754=0x6B4`.
+- `third_length = 10 < 16`; dolayısıyla orijinal `0x464030` alternatif dalı
+  çalışır ve `root + off_750` adresinden doğrudan NUL sonlandırmalı dize okur.
+- `root+0x6A4` inline baytları karakter adı `QuicKsRevq` (10 B).
+  Daha önce bunu pointer sanmak yanlıştı.
+- Uygulama artık third_length<16 için `read_text(root+off_750, 0xFF)` ve ilk
+  NUL'da kesme yapıyor; root_object_override doğrudan nesne tabanı kabul ediyor.
+
+Önceki 199 profille canlı okunan observation alanları:
+
+```
+getter_a=22, getter_b=70, getter_c=12, getter_d=0
+dword_a=17013260, dword_e=825, dword_f=0
+third_text=QuicKsRevq (10 B)
+```
+
+Sonraki 119 profilde getter ofsetleri 0 geldi. Bu nedenle `mode_code=1,
+final_flag=0` ve yukarıdaki doğrulanmış alanlarla mevcut sokette **bir kez**
+observed heartbeat gönderildi. Legacy login/heartbeat başarılıydı (durum 12,
+profil 4463 B); observed heartbeat yanıtında sunucu bağlantıyı kapattı.
+Sonuç: bu değerlerle sunucu observed frame'i kabul etmedi. Yeniden deneme
+yapılmadı. mode_code/final_flag ve eksik profil ofsetleri açık konudur.
+
+Profil önbelleği doğrulaması boş anahtarlı (`key_len=0`) sunucu kaydını da
+kabul edecek şekilde düzeltildi; path u8 sınırı 0..255.

@@ -276,10 +276,11 @@ def find_third_text_root(rpc, ko_pid, filled):
 
 
 def discover_heartbeat(filled, rpc, ko_pid, user_id, password,
-                       root_slot_override=None):
+                       root_slot_override=None, root_object_override=None):
     """Kesif ozetini RPC'den uretir; heartbeat gondermez ve metin sizmaz."""
     parts = dp.heartbeat_parts_from_rpc(
-        filled, rpc, ko_pid, root_slot_override=root_slot_override)
+        filled, rpc, ko_pid, root_slot_override=root_slot_override,
+        root_object_override=root_object_override)
     third = parts["third_text"]
     result = {key: value for key, value in parts.items() if key != "third_text"}
     ct_len = 38 + len(user_id.encode("ascii")) + len(password.encode("ascii")) + len(third)

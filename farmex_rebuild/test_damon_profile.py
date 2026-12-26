@@ -87,7 +87,7 @@ class DamonProfileTests(unittest.TestCase):
             with open(game, "wb") as stream:
                 stream.write(b"game-image")
             entries = {"a" * 16: 0x00400000, "raw-ascii-key": 7,
-                       "raw-\u00ff-key": 8}
+                       "raw-\u00ff-key": 8, "": 9}
             p.save_profile_cache(entries, cache, game)
             self.assertEqual(p.load_profile_cache(cache, game), entries)
             with open(game, "ab") as stream:
@@ -189,15 +189,41 @@ class DamonProfileTests(unittest.TestCase):
             root_slot_override=0x1000)
         self.assertEqual(parts["third_text"], b"T" * 16)
 
-    def test_heartbeat_observation_rejects_short_third_text(self):
-        filled = {p.FIELD_ROOT: 0x1000}
-        with self.assertRaises(ValueError):
-            p.heartbeat_observation_from_profile(
-                filled, flag_byte=1, mode_code=1, final_flag=0,
-                read_dword=lambda address: 0x2000 if address == 0x1000 else 15,
-                read_qword=lambda address: 1,
-                read_float=lambda address: 0.0,
-                read_text=lambda address, length: b"")
+    def test_heartbeat_parts_accept_direct_root_object_override(self):
+        def read_dword(address):
+            values = {0x20000: 0x40000, 0x20004: 16}
+            return values.get(address, 0)
+
+        parts = p.heartbeat_parts_from_profile(
+            {p.FIELD_ROOT: 0, p.FIELD_OFF_750: 0, p.FIELD_OFF_754: 4},
+            read_dword=read_dword,
+            read_qword=lambda address: 1, read_float=lambda address: 0.0,
+            read_text=lambda address, length: b"T" * length,
+            root_object_override=0x20000)
+        self.assertEqual(parts["third_text"], b"T" * 16)
+
+    def test_heartbeat_observation_reads_short_inline_third_text(self):
+        filled = {p.FIELD_ROOT: 0x1000, p.FIELD_OFF_750: 0x6A4,
+                  p.FIELD_OFF_754: 0x6B4}
+        text_calls = []
+
+        def read_dword(address):
+            values = {0x1000: 0x2000, 0x26A4: 0x63697551, 0x26B4: 10}
+            return values.get(address, 0)
+
+        def read_text(address, length):
+            text_calls.append((address, length))
+            return b"QuicKsRevq\x00garbage"
+
+        observation = p.heartbeat_observation_from_profile(
+            filled, flag_byte=1, mode_code=1, final_flag=0,
+            read_dword=read_dword, read_qword=lambda address: 1,
+            read_float=lambda address: 0.0, read_text=read_text)
+        self.assertEqual(observation.third_text, b"QuicKsRevq")
+        self.assertEqual(text_calls, [(0x26A4, 0xFF)])
+        payload = d.build_observed_heartbeat_payload(
+            observation, "123456789", "12345678")
+        self.assertEqual(len(payload), 63)
 
     def test_heartbeat_observation_rejects_text_length_mismatch(self):
         def read_dword(address):

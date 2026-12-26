@@ -616,6 +616,75 @@ class BridgeSandboxTests(unittest.TestCase):
                 except Exception:
                     pass
 
+    def test_pair_scan_agent_finds_adjacent_hp_mp_pairs(self):
+        probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
+                             "farmex_bridge_test")
+        os.makedirs(probe, exist_ok=True)
+        fake = os.path.join(probe, "KnightOnLine.exe")
+        if os.path.exists(fake):
+            try:
+                os.remove(fake)
+            except OSError:
+                self.skipTest("sahte KO kilitli")
+        shutil.copy(r"C:\Windows\SysWOW64\ping.exe", fake)
+        target = None
+        k = mm._kernel()
+        h = None
+        try:
+            target = sp.Popen([fake, "-n", "30", "127.0.0.1"],
+                              stdin=sp.DEVNULL, stdout=sp.DEVNULL,
+                              stderr=sp.DEVNULL)
+            time.sleep(1.0)
+            h = k.OpenProcess(0x1FFFFF, False, target.pid)
+            self.assertTrue(h)
+            page = k.VirtualAllocEx(h, None, 0x1000, 0x3000, 0x40)
+            self.assertTrue(page)
+            mm._write(k, h, page + 0x120, struct.pack("<II", 2731, 2731))
+            mm._write(k, h, page + 0x7A8, struct.pack("<II", 3027, 3027))
+            bases = kb.module_bases_32(["kernel32.dll", "kernelbase.dll"])
+            api = kb.kernel32_api_addresses(bases)
+            agent, info = kb.build_pair_scan_agent(
+                [(2731, 2731), (3027, 3027)], api,
+                start_address=page, end_address=page + 0x1000)
+            remote = k.VirtualAllocEx(h, None, len(agent) + 0x100,
+                                      0x3000, 0x40)
+            self.assertTrue(remote)
+            mm._write(k, h, remote, agent)
+            tid = wintypes.DWORD(0)
+            ht = k.CreateRemoteThread(h, None, 0, ctypes.c_void_p(remote),
+                                      None, 0, ctypes.byref(tid))
+            self.assertTrue(ht)
+            k.CloseHandle(ht)
+            diag = (0, 0, 0, 0)
+            deadline = time.time() + 10
+            while time.time() < deadline:
+                diag = struct.unpack(
+                    "<IIII", mm._read(k, h, remote + info["diag_off"], 16))
+                if diag[0] == 0xAA:
+                    break
+                time.sleep(0.05)
+            self.assertEqual(diag[0], 0xAA)
+            result_off = info["result_off"]
+            self.assertEqual(diag[3], result_off + 16)
+            raw = mm._read(k, h, remote + result_off, diag[3] - result_off)
+            records = {struct.unpack_from("<II", raw, i)
+                       for i in range(0, len(raw), 8)}
+            self.assertIn((0, page + 0x120), records)
+            self.assertIn((1, page + 0x7A8), records)
+            hp_addresses = [a for i, a in records if i == 0]
+            mp_addresses = [a for i, a in records if i == 1]
+            self.assertTrue(any(mp - hp == 0x688
+                                for hp in hp_addresses for mp in mp_addresses))
+        finally:
+            if h:
+                k.CloseHandle(h)
+            if target is not None:
+                try:
+                    target.terminate()
+                    target.wait(timeout=5)
+                except Exception:
+                    pass
+
     def test_vitals_probe_agent_reads_pointer_chain(self):
         """HP/MP zinciri: [kok slot] -> nesne -> +0x6d8 vb. KO cokmeden."""
         probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
