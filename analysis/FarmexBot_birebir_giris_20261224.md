@@ -548,3 +548,11 @@ kullanmak geçerli değildir; orijinal ikinci ve sonraki frame'leri observed
 binary formatta gönderir. Bir sonraki denemede ek legacy heartbeat
 göndermeden, ilk taze profildeki mevcut ofsetlerle (eksikler ofset 0)
 observed adayı doğrudan gönderilmelidir.
+
+15 dakikalık son otomatik denemede lisans durum 12, canlı delta 200 kayıt,
+kalıcı haritayla birleşim 210 kayıt ve canlı HP 2731/2731, MP 3027/3027
+idi. Observation başarıyla kuruldu; `mode_code=1, submode_byte=0x35,
+final_flag=0`, normal ID/PW ve gerçek third_text ile tek observed heartbeat
+gönderildi. Sunucu bağlantıyı kapattı. Otomatik tekrar yapılmadı. Sıradaki
+aday: düzeltilmiş submode ile final_flag=1 ve/veya ID/PW terminatörlü 105 B
+biçimi; ikisi de ayrı kontrollü deneme gerektirir.
