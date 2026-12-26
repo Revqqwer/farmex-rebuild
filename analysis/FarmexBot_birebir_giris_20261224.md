@@ -629,3 +629,12 @@ ayrı işler. İkinci tip-6 yerine ilk yanıttaki haritayla (eksik
 `0x1A4/0x1B4` Damon semantiğiyle 0 kalır) 30,5 saniye sonra doğrudan
 observed tip-2 adayı gönderilmesi denenmelidir; gözlem kurucuyu engelleyen
 zorunlu ofsetler bu profilde mevcuttu.
+
+00:18 denemesinde (`farmex_candidate_log8.txt`) aynı deney için yapılan
+tek lisans girişi **durum 104** ile reddedildi; oturum açılmadı ve hiçbir
+heartbeat gönderilmedi. Bu bir observed adayı sonucu değildir. Durum 104
+lisans süresi/oturum sınırıyla ilişkili olabilir; kullanıcı orijinal
+Farmex'te kalan süreyi kontrol edip lisans erişimi yenilenene kadar
+ardışık login denenmemelidir. Erişim döndüğünde ilk deneme
+`send_type6_observed_probe.py` ile tip-6-önce ilk profil + 30,5 sn sonra
+tek observed tip-2 adayı olmalıdır.

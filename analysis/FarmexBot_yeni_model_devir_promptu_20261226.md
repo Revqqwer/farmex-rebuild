@@ -146,6 +146,12 @@ Ortam:
      Sıradaki deneme: ilk tip-120 haritasıyla (0x1A4/0x1B4 = 0) 30,5 sn
      sonra doğrudan tek observed tip-2 gönderimi. 15 dakikalık giriş
      beklemesi (00:17:54'e kadar) dolmadan login açma.
+   - 00:18 denemesi: tek lisans girişi **durum 104** ile reddedildi;
+     oturum açılmadı, heartbeat gönderilmedi. Bu aday sonucu değildir.
+     Lisans süresi/oturum sınırı olabilir; kullanıcı orijinal Farmex'te
+     süreyi kontrol etmeli, erişim yenilenene kadar login denenmemeli.
+     Erişim dönünce `send_type6_observed_probe.py` (tip-6-önce ilk profil +
+     30,5 sn sonra tek observed tip-2) çalıştırılmalı.
 2. Zamanlı aday da reddedilirse kör varyasyon üretme: orijinal Farmex
    oturumunun çalışma zamanı değerlerini ve tip-2 frame düz metnini
    (oturum anahtarı/AAD ve pasif yakalama ile) gözlemle; hangi alanın
