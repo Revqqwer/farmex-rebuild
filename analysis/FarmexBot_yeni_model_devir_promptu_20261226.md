@@ -52,9 +52,12 @@ Ortam:
 - Lisans sunucusu `185.106.209.68:19000` ile çok sayıda kontrollü koşuda
   **durum 12** ve 4463 B tip-120 profil alındı. Süre bitimi/oturum kilidinde
   104, hızlı ardışık girişlerde 105 görüldü. Kullanıcı süre satın aldı.
-- Profiller kısmi geliyor (ör. 60–201 canlı kayıt). `fetch_profile` aynı oyun
-  boyut+SHA-256 kimliğindeki önbellekle birleştiriyor; birleşen kayıtlar 302,
-  333'e ulaştı ve eksik anahtarlar orijinal Damon gibi ofset 0 kullanıyor.
+- Profiller kısmi geliyor (ör. 60–201 canlı kayıt). Canlı oturum profili esastır;
+  önbellek yalnız canlı profil boşsa aynı oyun kimliğiyle yedektir. Oturumlar
+  arası anahtar birleştirmesi yanlış varsayımdı ve geri alındı.
+- Orijinal Farmex karakterdeyken pasif pcap: üç farklı tip-2 heartbeat
+  105 B/ctLen=68; bizim 9/8/10 B alanlarla ürettiğimiz frame 102 B/ctLen=65.
+  Aradaki 3 bayt ve taze oturum profilinin doğru alanları açık.
 - Normal Launcher'a RPC köprüsü kurulabiliyor; KO `MZ` başlığı ve
   `GetCurrentProcessId()` gerçek KO PID'siyle doğrulandı.
 - `establish_session(..., keep_alive=True)` soketi `DamonSession`'a devreder;
@@ -89,8 +92,9 @@ Ortam:
    çoğaltma; orijinal client selector durumunu güvenli gözlemle veya ilgili
    hesaplanmış yazım yolunu statik çöz.
 3. **Profil ofset istikrarı:** Bazı anahtarlar (ör. `0x190/0x1A4/0x1B4`)
-   bazı yanıtlarda yok. Birleştirme ilerliyor; tam/kararlı ofset seti ve
-   orijinal `heartbeat` alan değerlerinin bu profille eşliği doğrulanmalı.
+   bazı yanıtlarda yok. Oturumlar arası birleştirme yapma. Tek oturum içinde
+   30 sn aralıklı tip-120 güncellemelerini birleştirip orijinal 105 B frame
+   ile aynı alan uzunluklarını/ değerlerini doğrula.
 4. **30 saniye keep-alive:** İkinci hemen heartbeat bağlantıyı sıfırladı;
    orijinal 30.000 ms aralığına uyulmalı. Uçtan uca keepalive/logout kanıtı yok.
 5. **Kapanış:** Normal logout ve sunucu oturumunun serbest bırakılması

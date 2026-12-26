@@ -468,3 +468,23 @@ yeniden okunmalıdır.
 `tools/live_rpc.py` lisans soketini süreç çıkışında kapatacak `atexit`
 kaydıyla güncellendi; eski canlı Python sürecinin `CloseWait` soketi tutması
 temizlendi.
+
+## 18. Orijinal canlı heartbeat pcap ve oturumluk profil düzeltmesi
+
+Orijinal Farmex ile karakterdeyken 90 saniyelik pasif pktmon kaydı alındı.
+İstemci→sunucu üç farklı tip-2 frame (her biri 105 B, ctLen=68) gönderdi;
+sunucu→istemci yükü bu yakalamada görünmedi. Bizim son 9 B ID + 8 B PW +
+10 B üçüncü dize ile hesapladığımız frame 102 B / ctLen=65'tir; 3 bayt
+fark vardır.
+
+Bunun önemli olası nedeni, farklı lisans oturumlarından gelen profil
+anahtarlarını önbellekte birleştirmemizdir. Orijinal Damon haritası yalnız
+aynı süreç/oturum içinde birikir; yeni oturumda sunucunun gönderdiği taze
+ofsetler kullanılmalıdır. Bu nedenle `fetch_profile` canlı profili esas alacak,
+önbelleği yalnız canlı profil tamamen boşsa kullanacak şekilde geri alındı.
+Önceki "oturumlar arası birleştirme doğru" varsayımı düzeltildi.
+
+Sonraki doğrulama: tek lisans oturumu içinde 30 saniyelik aralıklarla
+sunucunun gönderdiği profil güncellemelerini biriktirip gözlemli heartbeat'i
+aynı taze oturum profiliyle oluşturmak; oturumlar arası eski anahtarları
+karıştırmamak.

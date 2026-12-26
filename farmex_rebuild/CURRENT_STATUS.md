@@ -2,8 +2,10 @@
 
 **EN SON (26 Ara): LİSANS + KÖK + CANLI HP/MP + RPC DOĞRULANDI; OBSERVED HEARTBEAT AÇIK.**
 - Lisans girişi çok sayıda kontrollü denemede durum 12; 4463 B profil.
-  Profiller kısmi geldiği için aynı oyun kimliğindeki önbellekle birleştiriliyor
-  (canlı toplam örnekleri 302, 333 kayıt).
+  Profiller kısmi geliyor; canlı oturum profili esas, önbellek yalnız canlı
+  profil boşsa yedek. Oturumlar arası önbellek birleştirmesi geri alındı.
+- Orijinal güncel pasif pcap: tip-2 heartbeat 105 B/ctLen=68; bizim son
+  9/8/10 B alanlarla ürettiğimiz frame 102 B/ctLen=65.
 - Normal Launcher'a RPC köprüsü bağlanıyor; KO MZ başlığı, PID ve çağrı sondası
   doğrulandı. Çözümsüz bağlantı/stale RPC sıra numarası sorunları düzeltildi.
 - Gerçek kök nesne `0x31A14020`: maxHP/HP `root+0x6D4/0x6D8`, maxMP/MP

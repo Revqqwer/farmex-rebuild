@@ -10,10 +10,11 @@ RPC köprüsü canlı doğrulandı. Gerçek karakter kökü `0x31A14020` üzerin
 HP/maxHP ve MP/maxMP alanları canlı okundu; iki değerli çift taramasıyla
 `0x6D4/0x6D8` ve `0xD5C/0xD60` ofsetleri kullanıcı ekran değerleriyle
 eşleştirildi. `third_text` için kısa inline dize dalı (`root+0x6A4`) çözüldü.
-Profil önbelleği aynı oyun boyut+SHA-256 kimliği altında birleştiriliyor.
-Gözlemli heartbeat dört temel adayın tamamında (`mode/final`: 1/0, 2/0,
-1/1, 2/1) sunucu tarafından reddedildi; daha fazla varyasyon denmeyecek.
-5174 Python testi geçti. Ayrıntı:
+Profil önbelleği yalnız canlı profil boşsa aynı oyun boyut+SHA-256 kimliğiyle
+yedek olarak kullanılıyor; oturumlar arası profil anahtarları birleştirilmiyor.
+Orijinal güncel heartbeat pasif kayıtta 105 B/ctLen=68 ölçüldü; bizim 9/8/10 B
+alanlarla ürettiğimiz frame 102 B/ctLen=65. Dört temel `mode/final` adayı
+reddedildi; daha fazla varyasyon denenmeyecek. 5174 Python testi geçti. Ayrıntı:
 [birebir giriş gözlemi](analysis/FarmexBot_birebir_giris_20261224.md) ve
 [yeni model devir promptu](analysis/FarmexBot_yeni_model_devir_promptu_20261226.md).
 
