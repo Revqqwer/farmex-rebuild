@@ -11,9 +11,9 @@
 - `third_text`: `root+0x6A4` inline karakter adı (`QuicKsRevq`, 10 B); kısa
   dize alternatif dalı koda ve teste eklendi.
 - KO içi dosyasız değer/çift tarayıcı ajanı; RPC ile uzak sonuç alanı okunuyor.
-- Observed heartbeat denemeleri: `mode/final 1/0` ve `2/0` gönderildi, sunucu
-  bağlantıyı kapattı; `2/1` girişte 105 aldı; `1/1` gönderildi ve reddedildi.
-  `2/1` oturum kilidi açıldıktan sonra son aday olarak beklemede.
+- Observed heartbeat denemeleri: dört temel `mode/final` kombinasyonu
+  (`1/0, 2/0, 1/1, 2/1`) de gönderildi ve sunucu bağlantıyı kapattı.
+  Daha fazla varyasyon denemesi yapılmayacak.
 - **5174 test OK**, `compileall` başarılı, manifest 1703/1703 doğrulandı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
   `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.

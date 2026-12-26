@@ -79,11 +79,10 @@ Ortam:
 
 ## Açık kalan kritik sorunlar
 
-1. **Observed heartbeat sunucu kabulü:** Aynı doğrulanmış alanlarla tek
-   denemeler: `mode_code=1, final_flag=0` → bağlantı kapandı;
-   `2/0` → bağlantı kapandı; `1/1` → bağlantı kapandı.
-   `2/1` giriş aşamasında 105 ile reddedildi, henüz gönderilemedi.
-   Hızlı girişler oturum/rate kilidi oluşturuyor; ardışık deneme yapma.
+1. **Observed heartbeat sunucu kabulü:** Aynı doğrulanmış alanlarla dört
+   temel kombinasyonun tamamı gönderilip reddedildi: `mode/final`
+   `1/0`, `2/0`, `1/1`, `2/1` → sunucu bağlantıyı kapattı. Başka varyasyon
+   denemesi yapma. Hızlı girişler 105/oturum kilidi oluşturabiliyor.
 2. **`mode_code` / `final_flag` kaynağı:** Damon, Salvatore, Stephan,
    Richard içinde `0x56F44C` için yalnız okuma karşılaştırmaları var; doğrudan
    yazıcı yok. Davranış runtime/dış yama olabilir. Değerleri tahminle
@@ -101,11 +100,13 @@ Ortam:
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 
-1. Oturum kilidi açılmasını bekle; tek deneme olarak `mode_code=2,
-   final_flag=1` adayını dene. 105 gelirse gönderme ve uzun bekle.
-2. Bu da reddedilirse yeni varyasyon denemesi yapma. `0x56F44C` ve
-   `final_flag` kaynağını statik çöz veya orijinal Farmex'in selector
-   durumunu güvenli/tek oturumda gözlemle.
+1. Daha fazla observed heartbeat varyasyonu deneme. `0x56F44C` ve
+   `final_flag` kaynağını ve gönderilen diğer alanların semantiğini statik
+   çöz veya orijinal Farmex'in selector durumunu güvenli/tek oturumda
+   gözlemle.
+2. Dört temel kombinasyonun reddi, sorunun yalnız `mode_code/final_flag`
+   olmayabileceğini de gösterir; heartbeat alan değerlerinin orijinal
+   kaynaklarla eşliğini ayrıca doğrula.
 3. Profil yanıtlarını aynı oturumda 30 sn aralıkla birleştirmenin kalan
    anahtarları tamamlayıp tamamlamadığını ölç; hemen ardışık heartbeat atma.
 4. Başarılı observed heartbeat ve 30 sn keep-alive/logout kanıtından sonra

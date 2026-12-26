@@ -11,9 +11,9 @@ HP/maxHP ve MP/maxMP alanları canlı okundu; iki değerli çift taramasıyla
 `0x6D4/0x6D8` ve `0xD5C/0xD60` ofsetleri kullanıcı ekran değerleriyle
 eşleştirildi. `third_text` için kısa inline dize dalı (`root+0x6A4`) çözüldü.
 Profil önbelleği aynı oyun boyut+SHA-256 kimliği altında birleştiriliyor.
-Gözlemli heartbeat dört adayın üçünde (`mode/final`: 1/0, 2/0, 1/1)
-sunucu tarafından reddedildi; `2/1` oturum sınırı nedeniyle henüz
-gönderilemedi. 5174 Python testi geçti. Ayrıntı:
+Gözlemli heartbeat dört temel adayın tamamında (`mode/final`: 1/0, 2/0,
+1/1, 2/1) sunucu tarafından reddedildi; daha fazla varyasyon denmeyecek.
+5174 Python testi geçti. Ayrıntı:
 [birebir giriş gözlemi](analysis/FarmexBot_birebir_giris_20261224.md) ve
 [yeni model devir promptu](analysis/FarmexBot_yeni_model_devir_promptu_20261226.md).
 

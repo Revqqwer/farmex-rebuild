@@ -444,3 +444,13 @@ Hızlı art arda girişlerin 105/oturum sınırlamasına yol açabildiği görü
 Bu nedenle canlı varyasyon denemeleri durduruldu. Sıradaki iş, `mode_code` ve
 `final_flag` kaynaklarını statik kanıtla çözmek veya orijinal Farmex'in aynı
 hesap/oturumdaki selector durumunu güvenli biçimde gözlemlemektir.
+
+## 16. Son temel kombinasyon da reddedildi
+
+15 dakikalık beklemeden sonra `mode_code=2, final_flag=1` tek sefer
+gönderildi. Lisans durum 12, birleşen profil 350 kayıt (canlı 157), KO
+adresi 58; canlı HP 4481/4481, MP 3027/3027 idi. Observed heartbeat yanıtında
+sunucu bağlantıyı kapattı. Böylece dört temel kombinasyonun tamamı
+(`1/0, 2/0, 1/1, 2/1`) gönderilip reddedildi. Daha fazla varyasyon denemesi
+yapılmayacak; alan değerleri/semantiği statik veya orijinal selector
+gözlemiyle açıklanmalı.
