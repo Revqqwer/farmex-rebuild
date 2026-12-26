@@ -660,3 +660,19 @@ devam ederken aynı sokete gelen tip-120 güncellemelerini zaman uyumsuz
 topla (`send_type6_collect_probe.py`); zorunlu ofsetler tamamlanınca
 sonraki 30 saniyelik sınırda tek observed tip-2 gönder. 02:30 girişinden
 sonra 15 dakikalık bekleme dolmadan login denenmemelidir.
+
+02:47 toplama denemesinde (`farmex_candidate_log11.txt`) tip-6-önce
+durum 12 ve **184 kayıt** geldi; eksikler `0x190, 0x1A4, 0x1B4` idi.
+30 saniyelik sınırlarda dört tip-6 gönderildi; sunucu her birine
+**tip-201, 21 B payload (toplam 60 B frame)** ile yanıt verdi, ek tip-120
+profil güncellemesi göndermedi. Yani tip-6 yalnız keep-alive/ACK işlevi
+görüyor; eksik profil alanlarını sonraki tip-6'larla doldurmuyor.
+Önemli düzeltme: eksik anahtarın değeri sıfır değil, **ofset alanı 0**
+olarak uygulanır ve okuma `root+0` adresine gider. Canlı `root+0` QWORD
+değeri `0x0000000101039A0C` olduğundan `getter_d` paydası sıfır değildir;
+kurucu `0x190/0x1A4/0x1B4` eksikken de hata vermeden çalışabilir. Önceki
+betikteki "eksik zorunlu ofset varsa gönderme" öncesi denetimi fazla
+muhafazakârdı ve orijinal davranıştan sapıyordu. Sıradaki deneyde
+observation doğrudan `heartbeat_parts_from_rpc` ile kurulmalı; gerçekten
+kurulum istisna verirse gönderilmemeli, eksik anahtar listesi tek başına
+engel sayılmamalıdır.

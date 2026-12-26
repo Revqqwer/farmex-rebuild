@@ -157,13 +157,20 @@ Ortam:
      heartbeat gönderilmedi. Yerel Settings.ini (mtime 00:27) ENDDATE
      alanı 27 Aralık 2026 00:11 gösteriyor; eklenen süre hesaba/dosyaya
      yansımamış olabilir. Orijinal Farmex'te kalan süre doğrulanmalı.
-   - Kullanıcı orijinal Farmex'te süreyi doğrulayıp kapattı; 02:30'da
-     tip-6-önce giriş **durum 12** ve 134 kayıtla açıldı. Eksik
+   - 02:30'da tip-6-önce giriş **durum 12** ve 134 kayıtla açıldı. Eksik
      `0x190/0x198/0x1A4/0x1B4/0x1B0` nedeniyle (engelleyenler
      `0x190/0x1B0`) observed gönderilmedi. Aynı oturumda tip-6'yı
      bloklamadan gönderip gelen tip-120 frame'lerini 30 sn'lik sınırlarda
      toplayan `DamonSession.send_type6()` + `send_type6_collect_probe.py`
-     hazır. 02:30 girişinden itibaren 15 dakika dolmadan login açma.
+     hazır.
+   - 02:47 toplama denemesi: durum 12 / 184 kayıt, eksik
+     `0x190/0x1A4/0x1B4`. Dört tip-6'ya sunucu tip-201 (21 B payload)
+     ACK verdi; ek tip-120 yok. Tip-6 profil doldurmuyor. Eksik anahtar
+     değer 0 değil **ofset 0** demek; `root+0` QWORD'u
+     `0x0000000101039A0C` (sıfır değil), bu yüzden kurucu eksik
+     `0x190/0x1A4/0x1B4` ile de çalışabilir. Önceki ofset bloğu fazla
+     muhafazakârdı; kurucuyu doğrudan dene, yalnız gerçek istisnada
+     gönderme. 03:02:27'ye kadar login açma.
 2. Zamanlı aday da reddedilirse kör varyasyon üretme: orijinal Farmex
    oturumunun çalışma zamanı değerlerini ve tip-2 frame düz metnini
    (oturum anahtarı/AAD ve pasif yakalama ile) gözlemle; hangi alanın

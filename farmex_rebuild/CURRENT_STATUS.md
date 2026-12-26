@@ -51,6 +51,14 @@
   aynı oturumda 30 sn'de tip-6 yayını ve gelen tip-120 güncellemelerini
   bloklamadan toplayan `send_type6_collect_probe.py` hazırlandı. 02:30
   girişine göre 15 dakikalık bekleme dolmadan login açma.
+- 02:47 toplama denemesinde tip-6-önce giriş **durum 12 / 184 kayıt**
+  getirdi (eksik `0x190/0x1A4/0x1B4`). Dört tip-6'ya sunucu **tip-201,
+  21 B payload** ile ACK verdi; ek tip-120 gelmedi. Tip-6 profil
+  doldurmuyor. Eksik anahtar "değer 0" değil "**ofset 0**" demek:
+  `root+0` okunur (`QWORD 0x0000000101039A0C`, sıfır değil). Bu yüzden
+  eksik `0x190/0x1A4/0x1B4` kurucuyu engellemeyebilir; önceki ofset
+  bloğu fazla muhafazakârdı. Sıradaki deneme kurucuyu doğrudan denemeli,
+  yalnız gerçek istisnada göndermemeli. 03:02:27'ye kadar login açma.
 - **5178 test OK**, `compileall` başarılı; manifest doğrulaması bu
   değişikliklerle birlikte yapıldı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
