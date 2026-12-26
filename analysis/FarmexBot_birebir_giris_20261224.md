@@ -343,3 +343,33 @@ Ayrıca `fetch_profile`, canlı profil boş olduğunda aynı oyun boyut+SHA-256
 kimliğindeki iyi önbelleği ana akışta kullanır; boş profil iyi önbelleği ezmez.
 Böylece 61 kayıt/0 KO adresi dönüşlerinde yeni login açmak yerine aynı kimlikteki
 geçerli profil kullanılabilir. Bu geri dönüşün testi de eklendi.
+
+## 13. Dosyasız değer tarayıcı ve ilk canlı bulgular (26 Aralık 2026)
+
+Canlı KO'da ajan `EXEC status=0` döndürmesine rağmen çıktı dosyası yoktu.
+Ajana 16 baytlık tanı alanı eklendi: CreateFileA sonucu, aşama, RPM çağrı
+sayısı/hata sayısı. İki hata bulundu:
+
+1. Ajan yalnız `eax != 0` kontrol ediyordu; `CreateFileA = 0xFFFFFFFF`
+   geçerli handle sanıldı ve 204.189 RPM çağrısı yapıldı.
+2. Gerçek KO içinde CreateFileA `INVALID_HANDLE_VALUE`, GetLastError=3
+   (`ERROR_PATH_NOT_FOUND`) veriyordu. Dosya API'si bu ortamda güvenilir
+   değil.
+
+Çözüm: `build_value_scan_agent` artık dosya açmıyor. Bulguları kendi uzak
+kod bloğunun içindeki 128×8 B sonuç alanına yazıyor (`[deger][adres]`).
+Tani alanı `[asama][RPM cagrisi][RPM hatasi][yazma ofseti]` tutuyor.
+Python sonuçları `EXEC` yanıtındaki sayfa (`eax`) + `result_off` üzerinden RPC
+ile okuyor. Sahte KO testi 2481/3027'yi buldu; aşama `0xAA`, iki bulgu ve
+hata 0 doğrulandı.
+
+Canlı KO'da aynı ajan başarıyla tamamlandı: 194.239 RPM çağrısı, 134.821
+hata, `0xAA` ve **128 bulgu sınırı**. Hem 2481 hem 3027 bulundu. Fakat ilk
+128 arasında pek çok rastlantısal eşleşme var. Örneğin
+`0x15F029B8` çevresi incelendiğinde bunun HP değil, artan sayaç dizisi
+(`0xBCC, 0xBCD, ..., 0xBD3=3027`) olduğu görüldü. Bu nedenle **hiçbir
+adres gerçek HP/MP alanı olarak kabul edilmedi.** Sonraki canlı tarama için
+kullanıcıdan aynı anda max HP/MP değerleri alınmalı; adaylar
+maxHP/HP ve maxMP/MP komşulukları (bilinen adaylarda HP/MP arası 0x688)
+veya kullanıcı hasar aldıkça değişen değerlerle ayıklanmalı.
+Rastgele 128 değer eşleşmesi HP/MP alan kanıtı değildir.

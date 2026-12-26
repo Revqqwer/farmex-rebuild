@@ -1418,47 +1418,41 @@ def build_memory_sampler_agent(addrs, path_str, api, size=32):
     return bytes(blob), path_off
 
 
-def build_value_scan_agent(values, path_str, api, start_address=0x10000,
+def build_value_scan_agent(values, api, start_address=0x10000,
                            end_address=0x7FFF0000):
-    """KO icinde tum okunabilir bellekte DWORD degerleri arayan tek gecisli ajan.
+    """KO icinde sayfalari tarayip bulgulari kendi uzak veri alanina yazar.
 
-    Sayfalari ReadProcessMemory(-1) ile okur; gecersiz okuma KO'yu
-    cokertmez. Her bulgu 8 bayt: [deger][adres]. En fazla 128 bulgu.
-    Doner: (blob, path_off).
+    Dosya API'si kullanmaz. Her bulgu 8 bayttir: [deger][adres].
+    Doner: (blob, {"diag_off": ..., "result_off": ..., "result_capacity": 128}).
+    Tani alani 16 bayt: [+0 asama][+4 RPM cagrisi][+8 RPM hatasi]
+    [+12 sonuc yazma ofseti]. Asamalar: 1 basladi, 2 okuma, 3 basarili okuma,
+    0xAA bitti.
     """
-    path_bytes = path_str.encode("ascii") + b"\x00"
     values = tuple(sorted({int(v) & 0xFFFFFFFF for v in values}))
     if not values or len(values) > 16:
         raise ValueError("1..16 arama degeri gerekli")
     if not 0 <= start_address < end_address <= 0x7FFF0000:
         raise ValueError("gecersiz tarama araligi")
 
-    def build(path_off, written_off, written2_off, hits_off, mbi_off,
-              buf_off, rec_off):
+    def build(diag_off, tmp_off, result_off, buf_off):
         a = x86_asm.Asm()
         a.call_next_pop("ebx")
-        a.push_imm(0)
-        a.push_imm(0x80)
-        a.push_imm(4)
-        a.push_imm(0)
-        a.push_imm(3)
-        a.push_imm(0x40000000)
-        a.lea_reg_base("eax", "ebx", path_off - 5)
-        a.push_reg("eax")
-        a.call_abs(api["CreateFileA"])
-        a.test_reg_reg("eax")
-        a.jcc_rel("nz", "have_file")
         a.xor_reg_reg("eax", "eax")
-        a.ret()
-        a.label("have_file")
-        a.mov_reg_reg("edi", "eax")
+        a.mov_mem_reg_base("ebx", diag_off + 0 - 5, "eax")
+        a.mov_mem_reg_base("ebx", diag_off + 4 - 5, "eax")
+        a.mov_mem_reg_base("ebx", diag_off + 8 - 5, "eax")
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 1)
+        a.mov_mem_imm_base("ebx", diag_off + 12 - 5, result_off)
         a.mov_reg_imm("esi", start_address)
-        a.mov_mem_imm_base("ebx", hits_off - 5, 0)
 
         a.label("region_loop")
         a.cmp_reg_imm("esi", end_address)
         a.jcc_rel("ae", "done")
-        a.push_addr_base("ebx", written2_off - 5)
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 2)
+        a.mov_reg_mem_base("eax", "ebx", diag_off + 4 - 5)
+        a.add_reg_imm("eax", 1)
+        a.mov_mem_reg_base("ebx", diag_off + 4 - 5, "eax")
+        a.push_addr_base("ebx", tmp_off - 5)
         a.push_imm(0x1000)
         a.lea_reg_base("ecx", "ebx", buf_off - 5)
         a.push_reg("ecx")
@@ -1466,14 +1460,20 @@ def build_value_scan_agent(values, path_str, api, start_address=0x10000,
         a.push_imm(-1)
         a.call_abs(api["ReadProcessMemory"])
         a.test_reg_reg("eax")
-        a.jcc_rel("z", "next_region")
-        a.mov_reg_mem_base("edx", "ebx", written2_off - 5)
+        a.jcc_rel("nz", "read_success")
+        a.mov_reg_mem_base("eax", "ebx", diag_off + 8 - 5)
+        a.add_reg_imm("eax", 1)
+        a.mov_mem_reg_base("ebx", diag_off + 8 - 5, "eax")
+        a.jmp_rel("next_region")
+        a.label("read_success")
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 3)
+        a.mov_reg_mem_base("edx", "ebx", tmp_off - 5)
         a.cmp_reg_imm("edx", 4)
         a.jcc_rel("b", "next_region")
 
         a.mov_reg_imm("ebp", 0)
         a.label("scan_loop")
-        a.mov_reg_mem_base("edx", "ebx", written2_off - 5)
+        a.mov_reg_mem_base("edx", "ebx", tmp_off - 5)
         a.cmp_reg_reg("ebp", "edx")
         a.jcc_rel("ae", "next_region")
         a.lea_reg_base("ecx", "ebx", buf_off - 5)
@@ -1485,52 +1485,42 @@ def build_value_scan_agent(values, path_str, api, start_address=0x10000,
         a.jmp_rel("next_dword")
         for value in values:
             a.label(f"hit_{value:x}")
-            a.mov_mem_imm_base("ebx", rec_off - 5, value)
+            a.mov_reg_mem_base("edx", "ebx", diag_off + 12 - 5)
+            a.cmp_reg_imm("edx", result_off + 0x400)
+            a.jcc_rel("ae", "done")
+            a.mov_reg_reg("ecx", "ebx")
+            a.add_reg_reg("ecx", "edx")
+            a.sub_reg_imm("ecx", 5)
+            a.mov_mem_imm_base("ecx", 0, value)
             a.mov_reg_reg("edx", "esi")
             a.add_reg_reg("edx", "ebp")
-            a.mov_mem_reg_base("ebx", rec_off + 4 - 5, "edx")
-            a.push_imm(0)
-            a.lea_reg_base("ecx", "ebx", written_off - 5)
-            a.push_reg("ecx")
-            a.push_imm(8)
-            a.lea_reg_base("ecx", "ebx", rec_off - 5)
-            a.push_reg("ecx")
-            a.push_reg("edi")
-            a.call_abs(api["WriteFile"])
-            a.mov_reg_mem_base("eax", "ebx", hits_off - 5)
-            a.add_reg_imm("eax", 1)
-            a.mov_mem_reg_base("ebx", hits_off - 5, "eax")
-            a.cmp_reg_imm("eax", 128)
-            a.jcc_rel("ae", "done")
+            a.mov_mem_reg_base("ecx", 4, "edx")
+            a.mov_reg_mem_base("eax", "ebx", diag_off + 12 - 5)
+            a.add_reg_imm("eax", 8)
+            a.mov_mem_reg_base("ebx", diag_off + 12 - 5, "eax")
             a.jmp_rel("next_dword")
         a.label("next_dword")
         a.add_reg_imm("ebp", 4)
         a.jmp_rel("scan_loop")
-
         a.label("next_region")
         a.add_reg_imm("esi", 0x1000)
         a.jmp_rel("region_loop")
         a.label("done")
-        a.push_reg("edi")
-        a.call_abs(api["CloseHandle"])
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 0xAA)
         a.xor_reg_reg("eax", "eax")
         a.ret()
         return a.link()
 
-    probe = build(0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000)
-    written_off = len(probe)
-    written2_off = written_off + 4
-    hits_off = written2_off + 4
-    mbi_off = hits_off + 4
-    buf_off = mbi_off + 28
-    rec_off = buf_off + 0x1000
-    path_off = rec_off + 8
-    code = build(path_off, written_off, written2_off, hits_off, mbi_off,
-                 buf_off, rec_off)
-    blob = bytearray(path_off)
+    probe = build(0x1000, 0x1010, 0x1020, 0x1500)
+    diag_off = len(probe)
+    tmp_off = diag_off + 16
+    result_off = tmp_off + 4
+    buf_off = result_off + 0x400
+    code = build(diag_off, tmp_off, result_off, buf_off)
+    blob = bytearray(buf_off + 0x1000)
     blob[0:len(code)] = code
-    blob[path_off:path_off + len(path_bytes)] = path_bytes
-    return bytes(blob), path_off
+    return bytes(blob), {"diag_off": diag_off, "result_off": result_off,
+                         "result_capacity": 128}
 
 
 # HP/MP aday tablosu (SOURCE_VERSIONS.md): kok slot -> karakter nesnesi,

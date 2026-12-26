@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-26T07:17:46.491116+00:00",
+  "verified_at_utc": "2026-12-26T07:37:27.993509+00:00",
   "scope": "Farmex lisans, profil, kalici oturum, launcher/RPC, heartbeat semasi, profil onbellegi, RPC tampon ve stale-seq duzeltmeleri ile KO ici deger tarayici. Canli HP/MP eslesmesi ve observed heartbeat henuz kanitlanmadi; ayrintilar analysis/FarmexBot_birebir_giris_20261224.md ve devir promptundadir.",
   "tests": 5171,
   "new_tests": 120,
@@ -28,7 +28,7 @@
     "license_login": "Multiple controlled runs returned status 12 and 4463 B profile; status 104 also observed during lock/expiry. User purchased time and confirmed original Farmex login.",
     "profile_variability": "Observed 61 records/0 KO addresses through 200 records/57 addresses. Good profile is cached with game size+SHA-256 and used by fetch_profile on empty live profile.",
     "bridge_rpc_exec_call_probe": "Passed in multiple real KO sessions; MZ header and GetCurrentProcessId matched the actual KO PID.",
-    "hp_mp_live_reading": "Not verified. 165/165 HP and 380/380 MP candidates were rejected by the user; actual reported values were 2481 HP / 3027 MP. In-KO value scanner passed sandbox with those exact values, but real-KO output file was not produced.",
+    "hp_mp_live_reading": "Not verified as fields. 165/165 HP and 380/380 MP candidates were rejected; actual reported values were 2481 HP / 3027 MP. Fileless in-KO scanner completed live (194239 RPM calls, 134821 errors, stage 0xAA), filled 128 hits and found both raw values. Reviewed hit addresses (for example 0x15F029B8) were incrementing counter arrays, not proven HP/MP fields. No address accepted as live vitals; max HP/MP and differential/adjacency filtering remain required."
     "observed_heartbeat": "Not sent. Current profile has root=0; third_text pointer/length invalid and no valid alternative root found. mode_code/final_flag and short third_text branch remain open.",
     "rpc_sequence": "Fixed: new Rpc instances now use unique monotonic sequence values; stale result-file responses are not accepted.",
     "rpc_result_buffer": "Fixed: Rpc.read and RpcMemoryReader reject requests larger than 0x400 bytes before buffer overflow; scans use 0x400 chunks.",

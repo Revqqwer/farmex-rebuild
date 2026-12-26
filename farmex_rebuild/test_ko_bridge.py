@@ -561,9 +561,6 @@ class BridgeSandboxTests(unittest.TestCase):
             except OSError:
                 self.skipTest("sahte KO kilitli")
         shutil.copy(r"C:\Windows\SysWOW64\ping.exe", fake)
-        dump = os.path.join(probe, "actual_vitals.bin")
-        if os.path.exists(dump):
-            os.remove(dump)
         target = None
         k = mm._kernel()
         h = None
@@ -579,10 +576,8 @@ class BridgeSandboxTests(unittest.TestCase):
             mm._write(k, h, page + 0x120, struct.pack("<II", 2481, 3027))
             bases = kb.module_bases_32(["kernel32.dll", "kernelbase.dll"])
             api = kb.kernel32_api_addresses(bases)
-            api.update(kb.dll_api_addresses(
-                "kernel32.dll", ("VirtualQueryEx",), bases))
-            agent, _ = kb.build_value_scan_agent(
-                {2481, 3027}, dump, api,
+            agent, info = kb.build_value_scan_agent(
+                {2481, 3027}, api,
                 start_address=page, end_address=page + 0x1000)
             remote = k.VirtualAllocEx(h, None, len(agent) + 0x100,
                                       0x3000, 0x40)
@@ -593,18 +588,22 @@ class BridgeSandboxTests(unittest.TestCase):
                                       None, 0, ctypes.byref(tid))
             self.assertTrue(ht)
             k.CloseHandle(ht)
-            raw = b""
+            diag = (0, 0, 0, 0)
             deadline = time.time() + 10
             while time.time() < deadline:
-                if os.path.exists(dump):
-                    with open(dump, "rb") as f:
-                        raw = f.read()
-                    if len(raw) >= 16:
-                        break
-                time.sleep(0.1)
-            self.assertGreaterEqual(len(raw), 16)
+                diag = struct.unpack(
+                    "<IIII", mm._read(k, h, remote + info["diag_off"], 16))
+                if diag[0] == 0xAA:
+                    break
+                time.sleep(0.05)
+            self.assertEqual(diag[0], 0xAA)
+            self.assertGreater(diag[1], 0)
+            self.assertEqual(diag[2], 0)
+            result_off = info["result_off"]
+            self.assertEqual(diag[3], result_off + 16)
+            raw = mm._read(k, h, remote + result_off, diag[3] - result_off)
             records = {struct.unpack_from("<II", raw, i)
-                       for i in range(0, len(raw) - 7, 8)}
+                       for i in range(0, len(raw), 8)}
             self.assertIn((2481, page + 0x120), records)
             self.assertIn((3027, page + 0x124), records)
         finally:
