@@ -531,3 +531,11 @@ tip-2 heartbeat'e **60 B uygulama yanıtı** göndermiştir. Bu, tarihsel
 Birim regression artık `submode_byte=0x35`, ID/PW terminatörleri ve 10 B
 inline üçüncü dizeyle payload 66 B, `ctLen=68`, toplam frame 105 B üretimini
 doğruluyor.
+
+IAT incelemesi terminatör hipotezini zayıflattı: `0x50EDF8` thunk'ı
+`CC32260MT.DLL!@std@%char_traits$c%@length$qpxc` yani `strlen`'dir.
+`0x4038FC`, ID/PW uzunluğunu `strlen` ile hesaplar; NUL terminator bu yolla
+uzunluğa eklenmez. Kalan 2 bayt daha olasılıkla orijinal oturumda
+`third_text`'in 12 B olmasından (profil/ofset değerlerine bağlı) geliyor;
+bu da henüz canlı kanıtlanmadı. NUL'lu 105 B testi yalnız bir uzunluk adayı
+olarak kalır, kanıt değildir.
