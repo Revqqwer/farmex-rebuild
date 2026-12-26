@@ -152,6 +152,21 @@ def heartbeat_mode_code(selector):
     return {0: 1, 1: 2, 2: 3, 3: 4}.get(selector, 0xFF)
 
 
+def heartbeat_submode_code(probe_is_one, global_56f5a0,
+                           global_56f454, global_56f460):
+    """0x500E58-0x500EE1: heartbeat ikinci baytini statik dallarla hesaplar."""
+    values = (probe_is_one, global_56f5a0, global_56f454, global_56f460)
+    if any(type(value) is not bool for value in values):
+        raise ValueError("submode kosullari bool olmali")
+    if not probe_is_one:
+        return 0x33 if global_56f5a0 else 0x0A
+    if global_56f454:
+        if global_56f460:
+            return 0x01
+        return 0x34 if global_56f5a0 else 0x02
+    return 0x35 if global_56f5a0 else 0x09
+
+
 def _signed_qword(value):
     if type(value) is not int or not 0 <= value <= 0xFFFFFFFFFFFFFFFF:
         raise ValueError("QWORD 0..0xFFFFFFFFFFFFFFFF olmali")

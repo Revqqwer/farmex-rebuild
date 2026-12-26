@@ -502,3 +502,10 @@ Böylece 9 B ID + 8 B PW + 10 B üçüncü dize için model 103 B/ctLen=66 üret
 orijinal 105 B/ctLen=68 ile fark 2 bayttır. Bu 2 baytın ID/PW dize
 kopyalarındaki birer terminatör baytı olması olasıdır ancak henüz
 kanıtlanmadı; canlı doğrulama yeni oturumda yapılmalıdır.
+
+Statik `submode_byte` dalları `heartbeat_submode_code(probe_is_one,
+global_56f5a0, global_56f454, global_56f460)` olarak koda ve teste eklendi.
+ID/PW yerel string kopyalarına birer NUL/terminatör baytı eklendiğinde
+payload 66 B, ctLen 68 ve frame 105 B olur; bu yol da birim testte temsil
+edildi. Canlı değerlerin hangi dal ve terminatör davranışını kullandığı
+henüz doğrulanmadı.

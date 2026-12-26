@@ -224,6 +224,9 @@ class DamonProfileTests(unittest.TestCase):
         payload = d.build_observed_heartbeat_payload(
             observation, "123456789", "12345678")
         self.assertEqual(len(payload), 64)
+        terminated = d.build_observed_heartbeat_payload(
+            observation, "123456789\x00", "12345678\x00")
+        self.assertEqual(len(terminated), 66)
 
     def test_heartbeat_observation_rejects_text_length_mismatch(self):
         def read_dword(address):
@@ -241,6 +244,24 @@ class DamonProfileTests(unittest.TestCase):
         self.assertEqual([p.heartbeat_mode_code(i) for i in range(4)],
                          [1, 2, 3, 4])
         self.assertEqual(p.heartbeat_mode_code(99), 0xFF)
+        self.assertEqual(p.heartbeat_submode_code(False, False, False, False),
+                         0x0A)
+        self.assertEqual(p.heartbeat_submode_code(False, True, False, False),
+                         0x33)
+        self.assertEqual(p.heartbeat_submode_code(True, False, False, False),
+                         0x09)
+        self.assertEqual(p.heartbeat_submode_code(True, True, False, False),
+                         0x35)
+        self.assertEqual(p.heartbeat_submode_code(True, False, True, False),
+                         0x02)
+        self.assertEqual(p.heartbeat_submode_code(True, True, True, False),
+                         0x34)
+        self.assertEqual(p.heartbeat_submode_code(True, False, True, True),
+                         0x01)
+        self.assertEqual(p.heartbeat_submode_code(True, True, True, True),
+                         0x01)
+        with self.assertRaises(ValueError):
+            p.heartbeat_submode_code(1, False, False, False)
         self.assertEqual(p._heartbeat_int32(12.75), 12)
         self.assertEqual(p._heartbeat_int32(-3.9), 0xFFFFFFFD)
         with self.assertRaises(ValueError):
