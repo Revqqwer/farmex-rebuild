@@ -49,6 +49,50 @@ class ManualMapTests(unittest.TestCase):
         self.assertEqual(len(mm.REMOTE_CALL_TEMPLATE), 26)
         self.assertEqual(mm.REMOTE_CALL_TEMPLATE[:3], b"\x60\x8b\x0d")
 
+    def test_reference_wow64_module_base_closes_non_wow64_handles(self):
+        class Api:
+            def __init__(self, func):
+                self.func = func
+                self.argtypes = None
+                self.restype = None
+
+            def __call__(self, *args):
+                return self.func(*args)
+
+        class FakeKernel:
+            def __init__(self):
+                self.closed = []
+                self.Process32FirstW = Api(self.first)
+                self.Process32NextW = Api(self.next)
+
+            def CreateToolhelp32Snapshot(self, flags, pid):
+                return 123
+
+            def first(self, snap, ptr):
+                entry = ptr._obj
+                entry.th32ProcessID = 42
+                entry.cntThreads = 1
+                return 1
+
+            def next(self, snap, ptr):
+                return 0
+
+            def OpenProcess(self, access, inherit, pid):
+                return 555
+
+            def IsWow64Process(self, handle, flag):
+                flag._obj.value = 0
+                return 1
+
+            def CloseHandle(self, handle):
+                self.closed.append(handle)
+
+        kernel = FakeKernel()
+        with self.assertRaises(mm.ManualMapError):
+            mm._reference_wow64_module_base(kernel, "kernel32.dll")
+        self.assertEqual(kernel.closed.count(555), 1)
+        self.assertIn(123, kernel.closed)
+
 
 if __name__ == "__main__":
     unittest.main()

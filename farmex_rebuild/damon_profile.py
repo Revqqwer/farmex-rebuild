@@ -15,9 +15,16 @@
 #   +0x40 kok (0x55e5e4), +0x44 (0x55e5e8), +0x48 baglam (0x55e5ec),
 #   +0x54 islev (0x55e5f8), +0x1AC (0x55e750), +0x1B0 (0x55e754).
 
+import hashlib
+import json
+import math
+import os
 import struct
+import time
 
 from damon_profile_keys import PROFILE_KEYS_BY_MODE
+from damon_session import HeartbeatObservation
+from json_documents import load_unique_json
 
 # Profil yapisi taban VA'si (Damon tercih edilen tabani).
 PROFILE_STRUCT_BASE = 0x55E5A4
@@ -28,6 +35,16 @@ FIELD_CTX = 0x48
 FIELD_FN = 0x54
 FIELD_OFF_750 = 0x1AC
 FIELD_OFF_754 = 0x1B0
+
+# 0x500ce0 heartbeat kurucusunun kullandigi KO-nesne ofsetleri.
+FIELD_HEARTBEAT_GETTER_D_NUMERATOR = 0x18C
+FIELD_HEARTBEAT_GETTER_D_DENOMINATOR = 0x190
+FIELD_HEARTBEAT_GETTER_B = 0x198
+FIELD_HEARTBEAT_GETTER_C = 0x1A4
+FIELD_HEARTBEAT_DWORD_A = 0x1B4
+FIELD_HEARTBEAT_GETTER_A = 0x1B8
+FIELD_HEARTBEAT_DWORD_E = 0x1CC
+FIELD_HEARTBEAT_DWORD_F = 0x1D4
 
 
 class ProfileParseError(ValueError):
@@ -72,6 +89,55 @@ def apply_profile(entries, mode):
     return {offset: entries.get(key, 0) for offset, key in table}
 
 
+def _game_identity(game_path):
+    with open(game_path, "rb") as stream:
+        data = stream.read()
+    return {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def save_profile_cache(entries, cache_path, game_path):
+    """Iyi profili oyun kimligiyle atomik saklar; kimlik alani icermez."""
+    identity = _game_identity(game_path)
+    document = {
+        "version": 1,
+        "mode": 1,
+        "game_path": os.path.abspath(game_path),
+        "game_size": identity["size"],
+        "game_sha256": identity["sha256"],
+        "saved_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "entries": entries,
+    }
+    os.makedirs(os.path.dirname(os.path.abspath(cache_path)), exist_ok=True)
+    temporary = cache_path + ".tmp"
+    with open(temporary, "w", encoding="utf-8") as stream:
+        json.dump(document, stream, sort_keys=True)
+        stream.write("\n")
+    os.replace(temporary, cache_path)
+
+
+def load_profile_cache(cache_path, game_path):
+    """Ayni oyun kimligindeki profili okur; eski/bozuk kaydi reddeder."""
+    identity = _game_identity(game_path)
+    with open(cache_path, encoding="utf-8") as stream:
+        document = load_unique_json(stream.read(), "Damon profil onbellegi")
+    if not isinstance(document, dict):
+        raise ValueError("profil onbellegi nesne degil")
+    if (document.get("version") != 1 or document.get("mode") != 1
+            or document.get("game_size") != identity["size"]
+            or document.get("game_sha256") != identity["sha256"]
+            or os.path.normcase(os.path.abspath(document.get("game_path", "")))
+            != os.path.normcase(os.path.abspath(game_path))):
+        raise ValueError("profil onbellegi oyun kimligiyle uymuyor")
+    entries = document.get("entries")
+    if not isinstance(entries, dict) or not entries:
+        raise ValueError("profil onbellegi bos")
+    for key, value in entries.items():
+        if (type(key) is not str or not 1 <= len(key) <= 255
+                or type(value) is not int or not 0 <= value <= 0xFFFFFFFF):
+            raise ValueError("profil onbellegi gecersiz kayit iceriyor")
+    return entries
+
+
 def profile_global_values(entries, mode):
     """{Damon_global_VA: deger} ozeti uretir (kok/baglam/islev/offsetler)."""
     filled = apply_profile(entries, mode)
@@ -79,3 +145,157 @@ def profile_global_values(entries, mode):
         PROFILE_STRUCT_BASE + off: val
         for off, val in filled.items()
     }
+
+
+def heartbeat_mode_code(selector):
+    """0x500e0b-0x500e58: [0x56f44c] secicisini heartbeat baytina cevirir."""
+    return {0: 1, 1: 2, 2: 3, 3: 4}.get(selector, 0xFF)
+
+
+def _signed_qword(value):
+    if type(value) is not int or not 0 <= value <= 0xFFFFFFFFFFFFFFFF:
+        raise ValueError("QWORD 0..0xFFFFFFFFFFFFFFFF olmali")
+    return value - 0x10000000000000000 if value & 0x8000000000000000 else value
+
+
+def heartbeat_getter_d_from_qwords(numerator, denominator):
+    """0x500d14-0x500d34: signed A / (signed B * 100), AL.
+
+    _llmul dusuk 64 biti korur; _lldiv sifira dogru keser. Bolen sifirsa
+    deger uydurulmaz.
+    """
+    a = _signed_qword(numerator)
+    b = _signed_qword(denominator)
+    divisor = _signed_qword((b * 100) & 0xFFFFFFFFFFFFFFFF)
+    if divisor == 0:
+        raise ValueError("getter_d boleni sifir")
+    quotient = abs(a) // abs(divisor)
+    if (a < 0) != (divisor < 0):
+        quotient = -quotient
+    if not -0x8000000000000000 <= quotient <= 0x7FFFFFFFFFFFFFFF:
+        raise ValueError("getter_d isaretli 64-bit bolum tasmasti")
+    return quotient & 0xFF
+
+
+def _heartbeat_int32(value):
+    """0x45eca4 float okuma + 0x50efae donusumu icin sinirli model."""
+    if not math.isfinite(value):
+        raise ValueError("heartbeat float alani sonlu olmali")
+    result = int(value)  # Delphi ftol: sifira dogru kesme
+    if not -0x80000000 <= result <= 0x7FFFFFFF:
+        raise ValueError("heartbeat float donusumu isaretli 32-bit aralikta degil")
+    return result & 0xFFFFFFFF
+
+
+def heartbeat_parts_from_profile(
+        filled, *, read_dword, read_qword, read_float, read_text,
+        root_slot_override=None):
+    """Kesif amacli ham heartbeat alanlarini okur; runtime flag gerekmez.
+
+    Donen sozluk third_text ham verisini de icerir; raporlarken yalniz
+    uzunluk/hash kullanilmalidir. Okuma hatasinda deger uydurulmaz.
+    """
+    root_slot = (filled[FIELD_ROOT] if root_slot_override is None
+                 else root_slot_override)
+    if root_slot == 0:
+        raise ValueError("kok slot 0; profilde root anahtari yok")
+    object_base = read_dword(root_slot)
+    if object_base == 0:
+        raise ValueError(f"kok nesne tabani 0 (root_slot={root_slot:#x})")
+
+    def dword_at(field):
+        return read_dword(object_base + filled.get(field, 0))
+
+    def low_byte_at(field):
+        return dword_at(field) & 0xFF
+
+    def float_dword_at(field):
+        return _heartbeat_int32(read_float(object_base + filled.get(field, 0)))
+
+    getter_d_value = heartbeat_getter_d_from_qwords(
+        read_qword(object_base + filled.get(
+            FIELD_HEARTBEAT_GETTER_D_NUMERATOR, 0)),
+        read_qword(object_base + filled.get(
+            FIELD_HEARTBEAT_GETTER_D_DENOMINATOR, 0)))
+
+    third_pointer = dword_at(FIELD_OFF_750)
+    third_length = dword_at(FIELD_OFF_754)
+    if third_length < 16:
+        raise ValueError("third_text 16 bayttan kisa; alternatif dal dogrulanmadi")
+    if third_length > 255:
+        raise ValueError("third_text u8 uzunluk alanina sigmiyor")
+    third_text = read_text(third_pointer, third_length)
+    third_raw = (third_text.encode("ascii") if isinstance(third_text, str)
+                 else bytes(third_text))
+    if len(third_raw) != third_length:
+        raise ValueError("third_text okunan ve bildirilen uzunluklar farkli")
+    return {
+        "getter_a": low_byte_at(FIELD_HEARTBEAT_GETTER_A),
+        "getter_b": low_byte_at(FIELD_HEARTBEAT_GETTER_B),
+        "getter_c": low_byte_at(FIELD_HEARTBEAT_GETTER_C),
+        "getter_d": getter_d_value,
+        "dword_a": dword_at(FIELD_HEARTBEAT_DWORD_A),
+        "word_a": 0,
+        "dword_b": 0,
+        "dword_c": 0,
+        "dword_d": 0,
+        "dword_e": float_dword_at(FIELD_HEARTBEAT_DWORD_E),
+        "dword_f": float_dword_at(FIELD_HEARTBEAT_DWORD_F),
+        "third_text": third_raw,
+    }
+
+
+def heartbeat_observation_from_profile(
+        filled, *, flag_byte, mode_code, final_flag,
+        read_dword, read_qword, read_float, read_text,
+        root_slot_override=None):
+    """KO profilindeki ofsetlerden gozlemli heartbeat alanlarini uretir.
+
+    filled: apply_profile ciktisi; degerler dogrudan heartbeat degeri degil,
+    kok nesnedeki alan ofsetleridir. read_dword(adres) orijinal 0x45eb30,
+    read_qword(adres) 0x45eaf8, read_float(adres) 0x45eca4,
+    read_text(adres, uzunluk) uzak dize okuma saglayicisidir.
+    Okuma hatasinda deger uydurulmaz; saglayici hatasi
+    cagirana iletilir. third_text icin 16 bayt altindaki ayri dal henuz
+    modellenmediginden ValueError firlatilir.
+    """
+    parts = heartbeat_parts_from_profile(
+        filled, read_dword=read_dword, read_qword=read_qword,
+        read_float=read_float, read_text=read_text,
+        root_slot_override=root_slot_override)
+    return HeartbeatObservation(
+        flag_byte=flag_byte, mode_code=mode_code, final_flag=final_flag,
+        **parts,
+    )
+
+
+def heartbeat_observation_from_rpc(filled, rpc, pid, **runtime_observations):
+    """RpcMemoryReader uzerinden profil-gozlem baglantisini tek cagrida kurar.
+
+    runtime_observations: flag_byte, mode_code ve final_flag.
+    getter_d, profildeki iki QWORD alanindan hesaplanir.
+    """
+    from rpc_memory import RpcMemoryReader
+    reader = RpcMemoryReader(rpc, pid)
+    return heartbeat_observation_from_profile(
+        filled,
+        read_dword=reader.read_dword,
+        read_qword=reader.read_qword,
+        read_float=reader.read_float,
+        read_text=reader.read_text,
+        **runtime_observations,
+    )
+
+
+def heartbeat_parts_from_rpc(filled, rpc, pid, root_slot_override=None):
+    """Kesif icin runtime flag olmadan RPC ile ham profil alanlarini okur."""
+    from rpc_memory import RpcMemoryReader
+    reader = RpcMemoryReader(rpc, pid)
+    return heartbeat_parts_from_profile(
+        filled,
+        read_dword=reader.read_dword,
+        read_qword=reader.read_qword,
+        read_float=reader.read_float,
+        read_text=reader.read_text,
+        root_slot_override=root_slot_override,
+    )

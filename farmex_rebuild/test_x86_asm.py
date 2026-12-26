@@ -148,6 +148,17 @@ class X86AsmTests(unittest.TestCase):
         self.assertTrue(any(m in ("jnz", "jne") for m in mnemonics),
                         f"jnz/jne bekleniyordu: {mnemonics}")
         self.assertNotIn("test", mnemonics)
+    def test_add_and_cmp_register_encodings(self):
+        a = x86_asm.Asm()
+        a.add_reg_reg("eax", "ecx")
+        a.cmp_reg_reg("eax", "ecx")
+        code = a.link()
+        self.assertEqual(code, b"\x03\xc1\x3b\xc1")
+        insns = disasm(code)
+        self.assertEqual(insns[0].mnemonic, "add")
+        self.assertEqual(insns[0].op_str, "eax, ecx")
+        self.assertEqual(insns[1].mnemonic, "cmp")
+        self.assertEqual(insns[1].op_str, "eax, ecx")
 
 
 if __name__ == "__main__":

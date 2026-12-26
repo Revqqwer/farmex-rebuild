@@ -2,6 +2,7 @@ import socket
 import struct
 import threading
 import unittest
+from unittest import mock
 
 from cryptography.hazmat.primitives.asymmetric.rsa import generate_private_key
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
@@ -43,6 +44,30 @@ class DamonSessionTests(unittest.TestCase):
         self.assertEqual(pt[48], 1)
         self.assertEqual(pt[49], 0)
         self.assertEqual(pt[50:], b"\x02ab\x02cd\x00")
+
+    def test_observed_heartbeat_layout_matches_live_108_byte_frame(self):
+        observation = d.HeartbeatObservation(
+            flag_byte=1, mode_code=2, getter_a=3, getter_b=4,
+            getter_c=5, getter_d=6, dword_a=0x11223344,
+            word_a=0x7788, dword_b=0x11, dword_c=0x22,
+            dword_d=0x33, dword_e=0x44, dword_f=0x55,
+            final_flag=9, third_text=b"T" * 16)
+        session = d.DamonSession(
+            bytes(32), bytes(16), heartbeat_observation=observation)
+        payload = session._heartbeat_payload(["123456789", "12345678"])
+        self.assertEqual(len(payload), 69)
+        self.assertEqual(payload[:12], b"\x01\x09123456789\x02")
+        self.assertEqual(payload[12:16], b"\x03\x04\x05\x06")
+        self.assertEqual(struct.unpack_from("<I", payload, 16)[0], 0x11223344)
+        self.assertEqual(struct.unpack_from("<H", payload, 20)[0], 0x7788)
+        self.assertEqual(struct.unpack_from("<IIIII", payload, 22),
+                         (0x11, 0x22, 0x33, 0x44, 0x55))
+        self.assertEqual(payload[42:44], b"\x09\x08")
+        self.assertEqual(payload[44:52], b"12345678")
+        self.assertEqual(payload[52:], b"\x10" + b"T" * 16)
+        frame = session.seal(d.TYPE2_HEARTBEAT, payload)
+        self.assertEqual(len(frame), 108)
+        self.assertEqual(struct.unpack_from("<H", frame, 17)[0], 71)
 
     def test_type6_type16_seal_roundtrip(self):
         session = d.DamonSession(bytes(range(32)), bytes(range(16)))
@@ -206,6 +231,108 @@ class DamonSessionTests(unittest.TestCase):
         self.assertIsNotNone(session)
         self.assertEqual(len(hb_payload), 101)
         self.assertEqual(hb_payload[0], 0x78)
+
+    def test_establish_session_keep_alive_supports_heartbeat_and_close(self):
+        priv = generate_private_key(65537, 2048)
+        server_sock, client_sock = socket.socketpair()
+        server_sock.settimeout(5)
+
+        def serve():
+            with server_sock:
+                data = b""
+                while len(data) < 265:
+                    data += server_sock.recv(265 - len(data))
+                pt = priv.decrypt(data[7:263], oaep_sha1_padding())
+                key32, aad16 = pt[:32], pt[32:48]
+                server_sock.sendall(d.seal_frame(
+                    key32, aad16, seq=3, frame_type=101,
+                    payload=bytes(21), nonce=bytes(12)))
+                for seq, response_type in ((4, 120), (5, 201)):
+                    opened = d.open_frame(d._recv_frame(server_sock), key32, aad16)
+                    self.assertIsNotNone(opened)
+                    self.assertEqual(opened.frame_type, d.TYPE2_HEARTBEAT)
+                    payload = b"\x78" + bytes(100) if response_type == 120 \
+                        else bytes(21)
+                    server_sock.sendall(d.seal_frame(
+                        key32, aad16, seq=seq, frame_type=response_type,
+                        payload=payload, nonce=bytes(12)))
+
+        thread = threading.Thread(target=serve)
+        thread.start()
+        session = None
+        try:
+            session, status, hb_payload = d.establish_session(
+                "kullanici", "sifre", public_key=priv.public_key(),
+                sock_factory=lambda: client_sock, keep_alive=True)
+            self.assertEqual(status, base.STATUS_OK)
+            self.assertEqual(len(hb_payload), 101)
+            self.assertIs(session.sock, client_sock)
+            followup = session.heartbeat()
+        finally:
+            if session is not None:
+                session.close()
+            else:
+                client_sock.close()
+            thread.join(timeout=5)
+        self.assertFalse(thread.is_alive())
+        self.assertEqual(followup.frame_type, 201)
+        self.assertIsNone(session.sock)
+        with self.assertRaises(RuntimeError):
+            session.heartbeat()
+
+    def test_establish_session_preserves_reject_frame_type(self):
+        priv = generate_private_key(65537, 2048)
+        server_sock, client_sock = socket.socketpair()
+        server_sock.settimeout(5)
+
+        def serve():
+            with server_sock:
+                data = b""
+                while len(data) < 265:
+                    data += server_sock.recv(265 - len(data))
+                pt = priv.decrypt(data[7:263], oaep_sha1_padding())
+                key32, aad16 = pt[:32], pt[32:48]
+                server_sock.sendall(d.seal_frame(
+                    key32, aad16, seq=3, frame_type=104,
+                    payload=bytes(21), nonce=bytes(12)))
+
+        thread = threading.Thread(target=serve)
+        thread.start()
+        try:
+            session, status, payload = d.establish_session(
+                "kullanici", "sifre", public_key=priv.public_key(),
+                sock_factory=lambda: client_sock)
+        finally:
+            thread.join(timeout=5)
+            client_sock.close()
+        self.assertIsNone(session)
+        self.assertEqual(status, 104)
+        self.assertEqual(payload, b"")
+
+    def test_establish_session_closes_owned_socket_on_login_failure(self):
+        class FailingSocket:
+            def __init__(self):
+                self.closed = False
+
+            def settimeout(self, timeout):
+                pass
+
+            def sendall(self, data):
+                pass
+
+            def recv(self, size):
+                raise ConnectionError("baglanti koptu")
+
+            def close(self):
+                self.closed = True
+
+        sock = FailingSocket()
+        with mock.patch.object(d.socket, "create_connection", return_value=sock):
+            session, status, payload = d.establish_session("kullanici", "sifre")
+        self.assertIsNone(session)
+        self.assertEqual(status, 5)
+        self.assertEqual(payload, b"")
+        self.assertTrue(sock.closed)
 
 
 if __name__ == "__main__":

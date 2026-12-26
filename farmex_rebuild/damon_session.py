@@ -35,6 +35,76 @@ RESP_HEARTBEAT = 0xC9
 
 
 @dataclass(frozen=True)
+class HeartbeatObservation:
+    """Damon 0x500ce0 kurucusundaki tip-2 binary alanlari.
+
+    KO profili/kok nesnesinden okunan degerlerdir; anlami bilinmeyen alanlara
+    tahmini varsayilan verilmez. Adlar disassembly'deki yerel slotlari izler.
+    """
+    flag_byte: int                 # [0x562d1c]
+    mode_code: int                 # [ebp-0xca], [0x56f44c] eslemesi
+    getter_a: int                  # 0x462e18
+    getter_b: int                  # 0x4633ec
+    getter_c: int                  # 0x4632e8
+    getter_d: int                  # 0x50b55d sonrasi AL
+    dword_a: int                   # 0x463308
+    word_a: int                    # kurucuda sifirlanan WORD
+    dword_b: int                   # kurucuda sifirlanan DWORD
+    dword_c: int                   # kurucuda sifirlanan DWORD
+    dword_d: int                   # kurucuda sifirlanan DWORD
+    dword_e: int                   # 0x463328
+    dword_f: int                   # 0x463354
+    final_flag: int                # [0x56f463] != 0
+    third_text: str | bytes        # 0x464030 uzerinden uretilen dize
+
+
+def _heartbeat_text(value):
+    raw = value.encode("ascii") if isinstance(value, str) else bytes(value)
+    if len(raw) > 255:
+        raise ValueError("heartbeat dize alani 255 bayttan uzun olamaz")
+    return raw
+
+
+def build_observed_heartbeat_payload(observation, user_id, password):
+    """Damon 0x500ce0-0x501311 alan sirasiyla tip-2 yuku kurar.
+
+    Duzen: flag, ID, mode, 4 bayt, DWORD, WORD, 5 DWORD, final bayt,
+    PW ve third_text. Her dize [u8 uzunluk][ham bayt] olarak yazilir.
+    """
+    uid = _heartbeat_text(user_id)
+    pw = _heartbeat_text(password)
+    third = _heartbeat_text(observation.third_text)
+    byte_values = (
+        observation.flag_byte, observation.mode_code,
+        observation.getter_a, observation.getter_b,
+        observation.getter_c, observation.getter_d,
+        observation.final_flag,
+    )
+    if any(type(v) is not int or not 0 <= v <= 0xFF for v in byte_values):
+        raise ValueError("heartbeat bayt alanlari 0..255 olmali")
+    if type(observation.word_a) is not int or not 0 <= observation.word_a <= 0xFFFF:
+        raise ValueError("heartbeat WORD alani 0..65535 olmali")
+    dwords = (observation.dword_a, observation.dword_b,
+              observation.dword_c, observation.dword_d,
+              observation.dword_e, observation.dword_f)
+    if any(type(v) is not int or not 0 <= v <= 0xFFFFFFFF for v in dwords):
+        raise ValueError("heartbeat DWORD alanlari 0..0xFFFFFFFF olmali")
+    return b"".join((
+        bytes((observation.flag_byte, len(uid))), uid,
+        bytes((observation.mode_code, observation.getter_a,
+               observation.getter_b, observation.getter_c,
+               observation.getter_d)),
+        struct.pack("<I", observation.dword_a),
+        struct.pack("<H", observation.word_a),
+        struct.pack("<IIIII", observation.dword_b, observation.dword_c,
+                    observation.dword_d, observation.dword_e,
+                    observation.dword_f),
+        bytes((observation.final_flag, len(pw))), pw,
+        bytes((len(third),)), third,
+    ))
+
+
+@dataclass(frozen=True)
 class SealedFrame:
     frame_type: int
     seq: int
@@ -183,6 +253,10 @@ def login_type1(user_id, password, mode_byte=1, flag_byte=0, fields_tail=None,
         return DamonLoginResult(
             status=base.STATUS_OK, session_key=key32,
             payload_prefix=payload[:4], frame_type=opened.frame_type)
+    if opened.frame_type != TYPE1_LOGIN:
+        return DamonLoginResult(
+            status=opened.frame_type, payload_prefix=payload[:4],
+            frame_type=opened.frame_type)
     err = payload[1] if len(payload) >= 2 else None
     status = {0x66: 6, 0x67: 7, 0x68: 8}.get(err, 5)
     return DamonLoginResult(status=status, payload_prefix=payload[:4],
@@ -192,12 +266,16 @@ def login_type1(user_id, password, mode_byte=1, flag_byte=0, fields_tail=None,
 class DamonSession:
     """Kurulmus Damon oturumu: tip 2/6/0x10 muhurleri + 0xc9 yanit acma."""
 
-    def __init__(self, key32, aad16=None):
+    def __init__(self, key32, aad16=None, sock=None, fields=None,
+                 heartbeat_observation=None):
         # Tip-1 yanit anahtari yeni oturum anahtaridir; AAD tip-1
         # istegindeki 16B rastgele degerden turetilir (cagirici verir).
         self.key = key32
         self.aad = aad16 if aad16 is not None else bytes(16)
         self.seq = 0
+        self.sock = sock
+        self.fields = tuple(fields) if fields is not None else ()
+        self.heartbeat_observation = heartbeat_observation
 
     def next_seq(self):
         self.seq = (self.seq + 1) & 0xFFFF
@@ -222,11 +300,20 @@ class DamonSession:
         return self.seal(TYPE16, payload)
 
     def heartbeat_payload(self, fields):
+        """Onceki canli-uyumlu alti-dize modeli (legacy)."""
         return b"".join(bytes([len(f.encode())]) + f.encode() for f in fields)
+
+    def _heartbeat_payload(self, fields):
+        if self.heartbeat_observation is not None:
+            if len(fields) < 2:
+                raise ValueError("gozlemli heartbeat icin ID/PW alanlari gerekli")
+            return build_observed_heartbeat_payload(
+                self.heartbeat_observation, fields[0], fields[1])
+        return self.heartbeat_payload(fields)
 
     def heartbeat_once(self, sock, fields):
         """Tip-2 heartbeat gonderir, yaniti acar. Basari: tip 120."""
-        frame = self.seal(TYPE2_HEARTBEAT, self.heartbeat_payload(fields))
+        frame = self.seal(TYPE2_HEARTBEAT, self._heartbeat_payload(fields))
         sock.sendall(frame)
         resp = self.open(_recv_frame(sock))
         if resp is None:
@@ -239,6 +326,21 @@ class DamonSession:
         for _i in range(count):
             results.append(self.heartbeat_once(sock, fields))
         return results
+
+    def heartbeat(self):
+        """keep_alive ile tasinan baglantida bir heartbeat yapar."""
+        if self.sock is None:
+            raise RuntimeError("oturum soketi kapali veya bu oturuma tasinmamis")
+        return self.heartbeat_once(self.sock, self.fields)
+
+    def close(self):
+        """keep_alive ile bu oturuma devredilen soketi kapatir."""
+        sock, self.sock = self.sock, None
+        if sock is not None:
+            try:
+                sock.close()
+            except Exception:
+                pass
 
 
 def _recv_frame(sock):
@@ -253,11 +355,17 @@ def _recv_frame(sock):
 
 def establish_session(user_id, password, mode_byte=1, flag_byte=1,
                       host=SERVER_HOST, port=SERVER_PORT, timeout=5.0,
-                      public_key=None, sock_factory=None):
+                      public_key=None, sock_factory=None, keep_alive=False,
+                      heartbeat_observation=None):
     """Ayni baglantida tip-1 giris + tip-2 heartbeat ile oturum kurar.
 
     Donus: (DamonSession|None, durum_kodu, heartbeat_yuku).
     Basari olcutu: heartbeat yaniti tip 120 (0x78) ile acilabilir.
+    keep_alive=True ise soket kapatilmaz; sahiplik DamonSession'a gecer ve
+    session.heartbeat()/close() ile ayni baglanti surdurulur. Otomatik
+    heartbeat veya yeniden giris dongusu baslatilmaz. heartbeat_observation
+    verilirse Damon 0x500ce0 binary semasi, yoksa onceki canli-uyumlu
+    alti-dize (legacy) heartbeat modeli kullanilir.
     """
     key32 = secrets.token_bytes(32)
     aad16 = secrets.token_bytes(16)
@@ -271,35 +379,40 @@ def establish_session(user_id, password, mode_byte=1, flag_byte=1,
     own = sock_factory is None
     sock = None
     try:
-        sock = socket.create_connection((host, port), timeout=timeout) if own \
-            else sock_factory()
-        sock.settimeout(timeout)
-        sock.sendall(frame)
-        login_frame = _recv_frame(sock)
-    except Exception:
-        return None, 5, b""
-    session = DamonSession(key32, aad16)
-    opened = session.open(login_frame)
-    if opened is None or opened.frame_type != 101:
-        if own and sock:
-            sock.close()
-        return None, 5, b""
-    hb_payload = b"".join(
-        bytes([len(f.encode())]) + f.encode() for f in fields)
-    try:
-        sock.sendall(session.seal(TYPE2_HEARTBEAT, hb_payload))
-        hb_frame = _recv_frame(sock)
-    except Exception:
-        if own and sock:
-            sock.close()
-        return None, 5, b""
+        try:
+            sock = socket.create_connection((host, port), timeout=timeout) if own \
+                else sock_factory()
+            sock.settimeout(timeout)
+            sock.sendall(frame)
+            login_frame = _recv_frame(sock)
+        except Exception:
+            return None, 5, b""
+        session = DamonSession(
+            key32, aad16, heartbeat_observation=heartbeat_observation)
+        opened = session.open(login_frame)
+        if opened is None:
+            return None, 5, b""
+        if opened.frame_type != 101:
+            return None, opened.frame_type, b""
+        hb_payload = session._heartbeat_payload(fields)
+        try:
+            sock.sendall(session.seal(TYPE2_HEARTBEAT, hb_payload))
+            hb_frame = _recv_frame(sock)
+        except Exception:
+            return None, 5, b""
+        hb = session.open(hb_frame)
+        if hb is None:
+            return None, 5, b""
+        if hb.frame_type != 120:
+            return None, hb.frame_type, b""
+        if keep_alive:
+            session.sock = sock
+            session.fields = tuple(fields)
+            sock = None  # sahiplik oturuma gecti; finally kapatmamali
+        return session, base.STATUS_OK, hb.payload
     finally:
         if own and sock is not None:
             try:
                 sock.close()
             except Exception:
                 pass
-    hb = session.open(hb_frame)
-    if hb is None or hb.frame_type != 120:
-        return None, 5, b""
-    return session, base.STATUS_OK, hb.payload

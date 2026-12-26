@@ -1,6 +1,11 @@
 """farmex_bot yardimcilari icin birim testleri."""
+import contextlib
+import io
+import os
 import struct
+import tempfile
 import unittest
+from unittest import mock
 
 import farmex_bot
 
@@ -48,6 +53,53 @@ class ProfileDumpTests(unittest.TestCase):
         self.assertEqual((r["maxhp"], r["hp"], r["maxmp"], r["mp"]),
                          (500, 400, 300, 200))
         self.assertTrue(farmex_bot._plausible(r["hp"], r["maxhp"]))
+
+    def test_fetch_profile_single_attempt_and_keep_alive(self):
+        with mock.patch.object(
+                farmex_bot.damon_session, "establish_session",
+                return_value=(None, 104, b"")) as establish:
+            session, addrs, entries = farmex_bot.fetch_profile(
+                "kullanici", "sifre", logger=lambda _msg: None)
+        self.assertIsNone(session)
+        self.assertEqual(addrs, {})
+        self.assertEqual(entries, [])
+        establish.assert_called_once_with(
+            "kullanici", "sifre", mode_byte=1, flag_byte=1, keep_alive=True)
+
+    def test_fetch_profile_uses_matching_cache_when_live_profile_empty(self):
+        cached = {"a" * 16: 0x00400000}
+        with mock.patch.object(
+                farmex_bot.damon_session, "establish_session",
+                return_value=(object(), 12, b"")), \
+                mock.patch.object(
+                farmex_bot.damon_profile, "parse_profile_payload",
+                return_value={}), \
+                mock.patch.object(
+                farmex_bot.damon_profile, "apply_profile",
+                side_effect=[{}, {0x40: 0x00400000}]), \
+                mock.patch.object(
+                farmex_bot.damon_profile, "load_profile_cache",
+                return_value=cached) as load_cache, \
+                mock.patch.object(
+                farmex_bot.damon_profile, "save_profile_cache") as save_cache:
+            session, addrs, entries = farmex_bot.fetch_profile(
+                "kullanici", "sifre", logger=lambda _msg: None)
+        self.assertIsNotNone(session)
+        self.assertEqual(addrs, {0x40: 0x00400000})
+        self.assertEqual(entries, cached)
+        load_cache.assert_called_once_with(farmex_bot.PROFILE_CACHE,
+                                           farmex_bot.KO_EXE)
+        save_cache.assert_not_called()
+
+    def test_report_bridge_trace_missing_file_logs_without_error(self):
+        missing = os.path.join(tempfile.gettempdir(),
+                               "farmex_missing_trace_test.bin")
+        if os.path.exists(missing):
+            os.remove(missing)
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            farmex_bot.report_bridge_trace(missing)
+        self.assertIn("kopru izleme dosyasi yok", output.getvalue())
 
 
 if __name__ == "__main__":

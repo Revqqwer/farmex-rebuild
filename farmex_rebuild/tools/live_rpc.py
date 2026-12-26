@@ -13,15 +13,18 @@ Akis:
 Oyun calisiyorsa arac HICBIR sureci kapatmaz; once senin kapatman gerekir.
 """
 import ctypes
+import hashlib
 import os
 import struct
 import subprocess as sp
 import sys
+import threading
 import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
+import damon_profile as dp
 import farmex_bot as fb
 import ko_bridge as kb
 import manual_map as mm
@@ -32,6 +35,7 @@ TMP = os.path.join(os.environ.get("TEMP", r"C:\Temp"), "opencode")
 CMD = os.path.join(TMP, "rpc_cmd.bin")
 RES = os.path.join(TMP, "rpc_res.bin")
 LOG = os.path.join(os.environ.get("TEMP", r"C:\Temp"), "farmex_rpc.log")
+USER_READY = os.path.join(TMP, "farmex_character_ready.flag")
 
 
 def log(msg):
@@ -48,10 +52,19 @@ def log(msg):
 class Rpc:
     """Dosya protokolu istemcisi (ko_bridge.build_rpc_bridge ile konusur)."""
 
-    def __init__(self, cmd=CMD, res=RES, seq=0):
+    _sequence_lock = threading.Lock()
+    _sequence_base = 0
+
+    def __init__(self, cmd=CMD, res=RES, seq=None):
         self.cmd = cmd
         self.res = res
-        self.seq = seq
+        if seq is None:
+            with Rpc._sequence_lock:
+                Rpc._sequence_base = max(Rpc._sequence_base + 1,
+                                         int(time.time()))
+                self.seq = Rpc._sequence_base
+        else:
+            self.seq = seq
 
     def call(self, op, pid, addr=0, size=0, payload=b"", mask=0, timeout=5.0):
         self.seq += 1
@@ -83,6 +96,8 @@ class Rpc:
         return None
 
     def read(self, pid, addr, size, mask=0):
+        if type(size) is not int or not 0 <= size <= 0x400:
+            raise ValueError("RPC read sonuc tamponu en fazla 0x400 bayt")
         return self.call(0, pid, addr, size, mask=mask)
 
     def write(self, pid, addr, data, mask=0):
@@ -140,6 +155,9 @@ def sweep(rpc, ko_pid, addrs, offs, tag):
     return vals, chain, True
 
 
+MAX_VITAL = 10_000_000
+
+
 def find_candidates(chain):
     """Zincir kayitlarindan mantikli HP/MP ciftlerini secer."""
     by = {}
@@ -149,11 +167,143 @@ def find_candidates(chain):
     for f, d in sorted(by.items()):
         hp, mhp = d.get("hp", 0), d.get("maxhp", 0)
         mp, mmp = d.get("mp", 0), d.get("maxmp", 0)
-        if 0 < hp <= mhp:
+        if 0 < hp <= mhp <= MAX_VITAL:
             out.append((f, "HP", hp, mhp))
-        if 0 < mp <= mmp:
+        if 0 < mp <= mmp <= MAX_VITAL:
             out.append((f, "MP", mp, mmp))
     return out
+
+
+def find_vitals_root(rpc, ko_pid, filled):
+    """HP ve MP ciftleri gecerli bir kok adayini canli RPC ile bulur.
+
+    Yapilandirilmis adaydir; ekrandaki gercek degerlerle bagimsiz eslesme
+    kaniti degildir. Tek cift veya bozuk degerler root kabul edilmez.
+    """
+    addrs = {off: value for off, value in filled.items()
+             if value and 0x00400000 <= value < 0x02000000}
+    vals, chain, alive = sweep(rpc, ko_pid, addrs, kb.VITALS_OFFSETS,
+                               "root adayi")
+    if not alive:
+        return None
+    for field, object_base in sorted(vals.items()):
+        hp = chain.get((field, "hp"))
+        maxhp = chain.get((field, "maxhp"))
+        mp = chain.get((field, "mp"))
+        maxmp = chain.get((field, "maxmp"))
+        pairs = ((hp, maxhp), (mp, maxmp))
+        if all(cur is not None and mx is not None and 0 < cur <= mx <= MAX_VITAL
+               for cur, mx in pairs) and is_plausible_ptr(object_base):
+            return {
+                "field": field,
+                "root_slot": filled[field],
+                "object_base": object_base,
+                "hp": hp, "maxhp": maxhp, "mp": mp, "maxmp": maxmp,
+                "root_source": "vitals_candidate",
+            }
+    return None
+
+
+def scan_roots_for_values(rpc, ko_pid, filled, values, span=0x1000, stats=None):
+    """Profil root nesnelerinde gercek degerleri sinirli alanda arar.
+
+    Doner: [{field, root_slot, object_base, address, value, width}].
+    """
+    patterns = {}
+    for value in values:
+        patterns[(value, 4)] = struct.pack("<I", value)
+        patterns[(value, 2)] = struct.pack("<H", value & 0xFFFF)
+    addrs = {off: value for off, value in filled.items()
+             if value and 0x00400000 <= value < 0x02000000}
+    if stats is not None:
+        stats.update({"root_candidates": len(addrs), "objects_read": 0,
+                      "read_calls": 0, "read_errors": 0, "bytes_scanned": 0})
+    hits = []
+    for field, root_slot in sorted(addrs.items()):
+        object_base = rpc.u32(ko_pid, root_slot)
+        if not is_plausible_ptr(object_base):
+            continue
+        if stats is not None:
+            stats["objects_read"] += 1
+        for offset in range(0, span, 0x400):
+            address = object_base + offset
+            if stats is not None:
+                stats["read_calls"] += 1
+            response = rpc.read(ko_pid, address, min(0x400, span - offset))
+            if not response or response["status"] != 0:
+                if stats is not None:
+                    stats["read_errors"] += 1
+                continue
+            data = response["data"]
+            if stats is not None:
+                stats["bytes_scanned"] += len(data)
+            for (value, width), pattern in patterns.items():
+                start = 0
+                while True:
+                    found = data.find(pattern, start)
+                    if found < 0:
+                        break
+                    hits.append({
+                        "field": field, "root_slot": root_slot,
+                        "object_base": object_base,
+                        "address": address + found,
+                        "value": value, "width": width,
+                    })
+                    start = found + 1
+    return hits
+
+
+def find_third_text_root(rpc, ko_pid, filled):
+    """third_text pointer/uzunlugu gecerli bir kok adayini RPC'de bulur."""
+    addrs = {off: value for off, value in filled.items()
+             if value and 0x00400000 <= value < 0x02000000}
+    for field, root_slot in sorted(addrs.items()):
+        object_base = rpc.u32(ko_pid, root_slot)
+        if not is_plausible_ptr(object_base):
+            continue
+        pointer = rpc.u32(ko_pid, object_base + filled[dp.FIELD_OFF_750])
+        length = rpc.u32(ko_pid, object_base + filled[dp.FIELD_OFF_754])
+        if is_plausible_ptr(pointer) and length is not None and 16 <= length <= 255:
+            return {
+                "field": field,
+                "root_slot": root_slot,
+                "object_base": object_base,
+                "third_pointer": pointer,
+                "third_length": length,
+                "root_source": "third_text_candidate",
+            }
+    return None
+
+
+def discover_heartbeat(filled, rpc, ko_pid, user_id, password,
+                       root_slot_override=None):
+    """Kesif ozetini RPC'den uretir; heartbeat gondermez ve metin sizmaz."""
+    parts = dp.heartbeat_parts_from_rpc(
+        filled, rpc, ko_pid, root_slot_override=root_slot_override)
+    third = parts["third_text"]
+    result = {key: value for key, value in parts.items() if key != "third_text"}
+    ct_len = 38 + len(user_id.encode("ascii")) + len(password.encode("ascii")) + len(third)
+    result.update({
+        "third_text_len": len(third),
+        "third_text_sha256": hashlib.sha256(third).hexdigest(),
+        "expected_ct_len": ct_len,
+        "expected_frame_total": 37 + ct_len,
+    })
+    return result
+
+
+def wait_for_character_ready(path, launcher_proc=None, poll=0.5):
+    """Sure siniri olmadan kullanici bayragini bekler; erken kapanisi bildirir."""
+    while not os.path.exists(path):
+        if launcher_proc is not None and launcher_proc.poll() is not None:
+            raise RuntimeError("kullanici hazir olmadan launcher kapandi")
+        time.sleep(poll)
+
+
+def discovery_error_text(error):
+    address = getattr(error, "address", None)
+    suffix = f" adres={address:#x}" if type(address) is int else ""
+    return f"{type(error).__name__}: {error}{suffix}"
 
 
 def main(argv=None):
@@ -163,7 +313,18 @@ def main(argv=None):
                     help="acik oyun/launcher varsa once kapat")
     ap.add_argument("--keep", action="store_true",
                     help="is bitince testin actigi oyunu kapatma")
+    ap.add_argument("--discover-heartbeat", action="store_true",
+                    help="profil alanlarini kesfet; heartbeat GONDERME")
+    ap.add_argument("--wait-for-user", action="store_true",
+                    help="kesiften once kullanici bayragini suresiz bekle")
+    ap.add_argument("--attach-launcher", action="store_true",
+                    help="acik launcher'a baglan; Start'a kullanici basar")
     args = ap.parse_args(argv)
+    if args.wait_for_user:
+        try:
+            os.remove(USER_READY)
+        except OSError:
+            pass
     if fb.elevate():
         return 0
     log("=== canli RPC surucusu ===")
@@ -177,11 +338,14 @@ def main(argv=None):
                 if n.lower() in ("knightonline.exe", "launcher.exe")]
 
     cur = running()
-    if cur and not args.replace:
+    if args.attach_launcher and any(n.lower() == "knightonline.exe" for _p, n in cur):
+        log("HATA: KO zaten acik; attach icin yalniz Launcher acik olmali")
+        return 1
+    if cur and not args.replace and not args.attach_launcher:
         log(f"HATA: oyun/launcher zaten calisiyor {cur}. Once kapat ya da "
             f"--replace kullan (bu arac normalde surecleri kapatmaz).")
         return 1
-    if cur:
+    if cur and not args.attach_launcher:
         import subprocess
         for p, n in cur:
             log(f"--replace: kapatiliyor {n} pid={p}")
@@ -204,10 +368,15 @@ def main(argv=None):
     for p in (CMD, RES):
         if os.path.exists(p):
             os.remove(p)
-    proc = sp.Popen([LAUNCHER], cwd=GAME)
-    log(f"{rel()} launcher baslatildi pid={proc.pid}")
+    proc = None
     btn = None
-    launcher_pid = proc.pid
+    launcher_pid = None
+    if args.attach_launcher:
+        log(f"{rel()} acik launcher araniyor (Start'a henuz basma)")
+    else:
+        proc = sp.Popen([LAUNCHER], cwd=GAME)
+        launcher_pid = proc.pid
+        log(f"{rel()} launcher baslatildi pid={proc.pid}")
     deadline = time.time() + 60
     while time.time() < deadline and btn is None:
         for pid, _h, _t, b in fb.find_launcher_dialog():
@@ -248,16 +417,19 @@ def main(argv=None):
     finally:
         k.CloseHandle(h)
 
-    # buton etkinlesene kadar bekle ve tikla
-    deadline = time.time() + 90
-    while time.time() < deadline and not fb.u.IsWindowEnabled(btn):
-        time.sleep(0.3)
-    kb.run_code_in_process(launcher_pid, kb.build_click_shellcode(btn, u32))
-    log(f"{rel()} tiklandi")
+    if args.attach_launcher:
+        log(f"{rel()} RPC hazir; Start'a sen bas, KO bekleniyor")
+    else:
+        # buton etkinlesene kadar bekle ve tikla
+        deadline = time.time() + 90
+        while time.time() < deadline and not fb.u.IsWindowEnabled(btn):
+            time.sleep(0.3)
+        kb.run_code_in_process(launcher_pid, kb.build_click_shellcode(btn, u32))
+        log(f"{rel()} tiklandi")
 
     ko_pid = None
-    deadline = time.time() + 40
-    while time.time() < deadline:
+    deadline = None if args.attach_launcher and args.wait_for_user else time.time() + 40
+    while deadline is None or time.time() < deadline:
         for pid, name, threads, ppid in fb.ko_list():
             if name.lower() == "knightonline.exe":
                 ko_pid = pid
@@ -291,6 +463,40 @@ def main(argv=None):
         log(f"KO basligi: {r['data'][:16].hex()} (MZ: {r['data'][:2] == b'MZ'})")
     else:
         log(f"KO basligi okunamadi: {r}")
+
+    discovery_ok = True
+    if args.discover_heartbeat:
+        if args.wait_for_user:
+            log(f"KULLANICI BEKLENIYOR: karaktere girince hazir bayragi "
+                f"olusturulacak: {USER_READY}")
+            wait_for_character_ready(USER_READY, launcher_proc=proc)
+            log("kullanici hazir; heartbeat kesfi tek sefer yapiliyor")
+        discovery_deadline = time.time() + 120
+        waiting = True
+        while True:
+            try:
+                filled = dp.apply_profile(entries, 1)
+                summary = discover_heartbeat(filled, rpc, ko_pid,
+                                             user_id, password)
+                for key, value in summary.items():
+                    log(f"  heartbeat kesif {key}={value}")
+                log("heartbeat kesfi tamam; mode/final icin yeni heartbeat GONDERILMEDI")
+                break
+            except Exception as error:
+                if args.wait_for_user:
+                    discovery_ok = False
+                    log(f"heartbeat kesfi basarisiz: {discovery_error_text(error)}")
+                    break
+                if waiting:
+                    log(f"kesif verisi bekleniyor (en fazla 120 sn): "
+                        f"{discovery_error_text(error)}")
+                    waiting = False
+                if time.time() >= discovery_deadline:
+                    discovery_ok = False
+                    log(f"heartbeat kesfi basarisiz: {discovery_error_text(error)}")
+                    break
+                time.sleep(5)
+
     # 2) taramalar (oyun yuklendikce degerler dolar; aday cikinca dur)
     offs = kb.VITALS_OFFSETS
     for i in range(6):
@@ -341,7 +547,7 @@ def main(argv=None):
                            stdout=subprocess.DEVNULL,
                            stderr=subprocess.DEVNULL)
     log("=== bitti ===")
-    return 0
+    return 0 if discovery_ok else 4
 
 
 if __name__ == "__main__":

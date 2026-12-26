@@ -1,4 +1,4 @@
-"""Canli zincir olcumu: resmi launcher -> tik -> KO dogumu + erisim zaman cizelgesi.
+r"""Canli zincir olcumu: resmi launcher -> tik -> KO dogumu + erisim zaman cizelgesi.
 
 Amac:
   1. Tam surec agacini kaydet (kim kimi doguruyor, ppid'ler, thread sayilari).

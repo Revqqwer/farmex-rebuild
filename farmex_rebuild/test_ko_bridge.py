@@ -17,6 +17,7 @@ import subprocess as sp
 import time
 import unittest
 from ctypes import wintypes
+from unittest import mock
 
 import ko_bridge as kb
 import manual_map as mm
@@ -92,6 +93,16 @@ def build_minimal_test_dll():
 
 
 class BridgeUnitTests(unittest.TestCase):
+    def test_module_bases_32_reaps_temporary_reference_process(self):
+        ref = mock.Mock(pid=1234)
+        expected = {"kernel32.dll": 0x76000000}
+        with mock.patch.object(sp, "Popen", return_value=ref), \
+                mock.patch.object(kb, "_collect_bases", return_value=expected), \
+                mock.patch.object(kb.time, "sleep"):
+            self.assertEqual(kb.module_bases_32(["kernel32.dll"]), expected)
+        ref.terminate.assert_called_once_with()
+        ref.wait.assert_called_once_with(timeout=5)
+
     def test_api_resolution_includes_w_enumeration(self):
         bases = {"kernel32.dll": 0x76000000, "kernelbase.dll": 0x75000000}
         api = kb.kernel32_api_addresses(bases)
@@ -528,6 +539,74 @@ class BridgeSandboxTests(unittest.TestCase):
             got1 = raw[rec + 4:rec + 4 + size]
             self.assertEqual(got1, b"\x00" * size, "gecersiz adres 0 olmali")
             self.assertIsNone(target.poll(), "hedef cokmemeli")
+        finally:
+            if h:
+                k.CloseHandle(h)
+            if target is not None:
+                try:
+                    target.terminate()
+                    target.wait(timeout=5)
+                except Exception:
+                    pass
+
+    def test_value_scan_agent_finds_actual_values(self):
+        """KO ici tarayici, hedef bellekteki gercek DWORD degerlerini bulur."""
+        probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
+                             "farmex_bridge_test")
+        os.makedirs(probe, exist_ok=True)
+        fake = os.path.join(probe, "KnightOnLine.exe")
+        if os.path.exists(fake):
+            try:
+                os.remove(fake)
+            except OSError:
+                self.skipTest("sahte KO kilitli")
+        shutil.copy(r"C:\Windows\SysWOW64\ping.exe", fake)
+        dump = os.path.join(probe, "actual_vitals.bin")
+        if os.path.exists(dump):
+            os.remove(dump)
+        target = None
+        k = mm._kernel()
+        h = None
+        try:
+            target = sp.Popen([fake, "-n", "30", "127.0.0.1"],
+                              stdin=sp.DEVNULL, stdout=sp.DEVNULL,
+                              stderr=sp.DEVNULL)
+            time.sleep(1.0)
+            h = k.OpenProcess(0x1FFFFF, False, target.pid)
+            self.assertTrue(h)
+            page = k.VirtualAllocEx(h, None, 0x1000, 0x3000, 0x40)
+            self.assertTrue(page)
+            mm._write(k, h, page + 0x120, struct.pack("<II", 2481, 3027))
+            bases = kb.module_bases_32(["kernel32.dll", "kernelbase.dll"])
+            api = kb.kernel32_api_addresses(bases)
+            api.update(kb.dll_api_addresses(
+                "kernel32.dll", ("VirtualQueryEx",), bases))
+            agent, _ = kb.build_value_scan_agent(
+                {2481, 3027}, dump, api,
+                start_address=page, end_address=page + 0x1000)
+            remote = k.VirtualAllocEx(h, None, len(agent) + 0x100,
+                                      0x3000, 0x40)
+            self.assertTrue(remote)
+            mm._write(k, h, remote, agent)
+            tid = wintypes.DWORD(0)
+            ht = k.CreateRemoteThread(h, None, 0, ctypes.c_void_p(remote),
+                                      None, 0, ctypes.byref(tid))
+            self.assertTrue(ht)
+            k.CloseHandle(ht)
+            raw = b""
+            deadline = time.time() + 10
+            while time.time() < deadline:
+                if os.path.exists(dump):
+                    with open(dump, "rb") as f:
+                        raw = f.read()
+                    if len(raw) >= 16:
+                        break
+                time.sleep(0.1)
+            self.assertGreaterEqual(len(raw), 16)
+            records = {struct.unpack_from("<II", raw, i)
+                       for i in range(0, len(raw) - 7, 8)}
+            self.assertIn((2481, page + 0x120), records)
+            self.assertIn((3027, page + 0x124), records)
         finally:
             if h:
                 k.CloseHandle(h)

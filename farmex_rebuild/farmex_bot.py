@@ -36,6 +36,7 @@ PROFILE_DUMP = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_scan.bin"
 PROFILE_SAMPLE = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_sample.bin"
 PROFILE_VITALS = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_vitals.bin"
 BRIDGE_TRACE = r"C:\Users\hakan\AppData\Local\Temp\opencode\bridge_trace.bin"
+PROFILE_CACHE = r"C:\Users\hakan\AppData\Local\Temp\opencode\farmex_profile_cache.json"
 
 u = ctypes.WinDLL("user32", use_last_error=True)
 CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, ctypes.c_void_p)
@@ -780,41 +781,45 @@ def report_vitals(rows):
     log(f"   ozet: {len(ptrs)}/{len(rows)} adres gecerli isaretciye sahip")
 
 
-def fetch_profile(user_id, password, attempts=6, logger=None):
-    """Lisans oturumu acar; profil KO adresi icerene kadar yeniden dener.
+def fetch_profile(user_id, password, logger=None):
+    """Tek lisans girisi yapar ve kalici oturumla profil yukunu dondurur.
 
-    Sunucu ayni hesap icin TEK oturuma izin veriyor: onceki oturum henuz
-    dusmediyse durum 5 doner. Bu yuzden her deneme 120 sn surer ve
-    toplamda `attempts` kez denenir. Doner: (session, addrs, entries).
+    Otomatik yeniden deneme yapilmaz: sunucu ayni hesap icin tek oturuma
+    izin verir ve art arda girisler oturum durumunu degistirmeyebilir.
+    Basarida soket session'a devredilir; cagiran heartbeat/close yonetimini
+    ustlenir. Doner: (session, addrs, entries).
     """
     logf = logger or log
-    session = None
-    addrs = {}
-    entries = []
-    for attempt in range(1, attempts + 1):
-        deadline = time.time() + 120
-        while time.time() < deadline:
-            session, status, payload = damon_session.establish_session(
-                user_id, password, mode_byte=1, flag_byte=1)
-            if session is not None:
-                break
-            logf(f"  lisans girisi basarisiz (durum={status}), 30 sn sonra...")
-            time.sleep(30)
-        if session is None:
-            logf(f"  deneme {attempt}/{attempts}: oturum kurulamadi")
-            continue
-        logf(f"lisans oturumu kuruldu (durum={status}), profil yuku "
-            f"{len(payload)} bayt")
-        entries = damon_profile.parse_profile_payload(payload)
-        filled = damon_profile.apply_profile(entries, 1)
-        addrs = {o: v for o, v in filled.items()
-                 if v and 0x00400000 <= v < 0x02000000}
-        logf(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
-        if addrs:
-            break
-        logf(f"  profil KO adresi icermiyor; yeniden deneniyor "
-            f"({attempt}/{attempts})")
-        time.sleep(5)
+    session, status, payload = damon_session.establish_session(
+        user_id, password, mode_byte=1, flag_byte=1, keep_alive=True)
+    if session is None:
+        logf(f"lisans girisi basarisiz (durum={status}); yeniden denenmedi")
+        return None, {}, []
+    logf(f"lisans oturumu kuruldu (durum={status}), profil yuku "
+        f"{len(payload)} bayt")
+    entries = damon_profile.parse_profile_payload(payload)
+    filled = damon_profile.apply_profile(entries, 1)
+    addrs = {o: v for o, v in filled.items()
+             if v and 0x00400000 <= v < 0x02000000}
+    used_cache = False
+    if not addrs:
+        try:
+            cached_entries = damon_profile.load_profile_cache(PROFILE_CACHE, KO_EXE)
+            cached_filled = damon_profile.apply_profile(cached_entries, 1)
+            cached_addrs = {o: v for o, v in cached_filled.items()
+                            if v and 0x00400000 <= v < 0x02000000}
+            if cached_addrs:
+                logf("canli profil bos; ayni oyun kimlikli onbellek kullaniliyor")
+                entries, addrs, used_cache = cached_entries, cached_addrs, True
+        except (OSError, ValueError) as error:
+            logf(f"profil onbellegi kullanilamiyor: {error}")
+    logf(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
+    if addrs and not used_cache:
+        try:
+            damon_profile.save_profile_cache(entries, PROFILE_CACHE, KO_EXE)
+            logf(f"profil onbellege alindi: {PROFILE_CACHE}")
+        except OSError as error:
+            logf(f"profil onbellegi yazilamadi: {error}")
     return session, addrs, entries
 
 
@@ -829,7 +834,7 @@ def report_bridge_trace(path):
         with open(path, "rb") as f:
             raw = f.read()
     except OSError:
-        logf("kopru izleme dosyasi yok")
+        log("kopru izleme dosyasi yok")
         return
     items = []
     for i in range(0, len(raw) - 7, 8):
@@ -875,14 +880,16 @@ def main():
     user_id, password = read_bot_credentials(args.settings)
     log("kimlik bilgileri okundu (gosterilmiyor)")
 
-    # 1) lisans oturumu + tip-120 profil (KO adresi gelene kadar yeniden dener)
-    log("lisans oturumu aciliyor (tip-1)...")
+    # 1) Tek lisans girisi + tip-120 profil; soket oturumda acik kalir.
+    log("lisans oturumu aciliyor (tip-1, tek deneme)...")
     session, addrs, entries = fetch_profile(user_id, password)
     if session is None:
         log("lisans oturumu BASARISIZ")
         return 1
+    import atexit
+    atexit.register(session.close)
     if not addrs:
-        log("profil KO adresi icermiyor (denemeler tukendi); cikiliyor")
+        log("profil KO adresi icermiyor; yeniden denenmeden cikiliyor")
         return 3
 
     # 2) Resmi Launcher + kopru: KO'yu resmi Launcher dogrudan kendisi

@@ -207,17 +207,12 @@ def _reference_wow64_module_base(k, module_name):
         try:
             if not _is_wow64(k, hh):
                 continue
+            base = remote_module_base(k, pid, module_name)
         except ManualMapError:
             continue
         finally:
-            pass
-        try:
-            base = remote_module_base(k, pid, module_name)
             k.CloseHandle(hh)
-            return base
-        except ManualMapError:
-            k.CloseHandle(hh)
-            continue
+        return base
     raise ManualMapError(f"referans WOW64 surec bulunamadi: {module_name}")
 
 

@@ -132,6 +132,18 @@ class Asm:
         self.buf += struct.pack("<I", disp & 0xFFFFFFFF)
         return self
 
+    def add_reg_reg(self, dst, src):
+        # add dst, src: ModRM.reg = dst, ModRM.r/m = src
+        self.buf.append(0x03)
+        self.buf.append(0xC0 | (REGS[dst] << 3) | REGS[src])
+        return self
+
+    def cmp_reg_reg(self, dst, src):
+        # cmp dst, src: ModRM.reg = dst, ModRM.r/m = src
+        self.buf.append(0x3B)
+        self.buf.append(0xC0 | (REGS[dst] << 3) | REGS[src])
+        return self
+
     def xor_reg_reg(self, dst, src):
         self.buf.append(0x31)
         self.buf.append(0xC0 | (REGS[src] << 3) | REGS[dst])

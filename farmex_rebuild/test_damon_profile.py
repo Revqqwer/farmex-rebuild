@@ -1,7 +1,11 @@
+import json
+import os
 import struct
+import tempfile
 import unittest
 
 import damon_profile as p
+import damon_session as d
 from damon_profile_keys import MODE1_PROFILE_KEYS, MODE2_PROFILE_KEYS
 
 
@@ -75,6 +79,152 @@ class DamonProfileTests(unittest.TestCase):
             {entries[0x40]: 0x400000}, 1)
         self.assertEqual(globals_map[0x55E5E4], 0x400000)
         self.assertEqual(globals_map[0x55E5EC], 0)
+
+    def test_profile_cache_roundtrip_stale_identity_and_invalid_entry(self):
+        with tempfile.TemporaryDirectory() as folder:
+            game = os.path.join(folder, "KnightOnLine.exe")
+            cache = os.path.join(folder, "profile.json")
+            with open(game, "wb") as stream:
+                stream.write(b"game-image")
+            entries = {"a" * 16: 0x00400000, "raw-ascii-key": 7,
+                       "raw-\u00ff-key": 8}
+            p.save_profile_cache(entries, cache, game)
+            self.assertEqual(p.load_profile_cache(cache, game), entries)
+            with open(game, "ab") as stream:
+                stream.write(b"changed")
+            with self.assertRaises(ValueError):
+                p.load_profile_cache(cache, game)
+
+            with open(game, "wb") as stream:
+                stream.write(b"game-image")
+            with open(cache, encoding="utf-8") as stream:
+                document = json.loads(stream.read())
+            document["entries"]["a" * 16] = -1
+            with open(cache, "w", encoding="utf-8") as stream:
+                json.dump(document, stream)
+            with self.assertRaises(ValueError):
+                p.load_profile_cache(cache, game)
+
+    def test_heartbeat_observation_uses_profile_offsets_and_reader_types(self):
+        filled = {
+            p.FIELD_ROOT: 0x1000,
+            p.FIELD_HEARTBEAT_GETTER_A: 0x20,
+            p.FIELD_HEARTBEAT_GETTER_B: 0x24,
+            p.FIELD_HEARTBEAT_GETTER_C: 0x28,
+            p.FIELD_HEARTBEAT_DWORD_A: 0x2C,
+            p.FIELD_HEARTBEAT_DWORD_E: 0x30,
+            p.FIELD_HEARTBEAT_DWORD_F: 0x34,
+            p.FIELD_OFF_750: 0x38,
+            p.FIELD_OFF_754: 0x3C,
+            p.FIELD_HEARTBEAT_GETTER_D_NUMERATOR: 0x40,
+            p.FIELD_HEARTBEAT_GETTER_D_DENOMINATOR: 0x48,
+        }
+        dwords = {
+            0x1000: 0x2000,
+            0x2020: 0xA1,
+            0x2024: 0xB2,
+            0x2028: 0xC3,
+            0x202C: 0x11223344,
+            0x2038: 0x4000,
+            0x203C: 16,
+        }
+        floats = {0x2030: 12.75, 0x2034: 15.9}
+        qwords = {0x2040: 700, 0x2048: 1}
+        text_calls = []
+
+        def read_text(address, length):
+            text_calls.append((address, length))
+            return b"T" * length
+
+        observation = p.heartbeat_observation_from_profile(
+            filled, flag_byte=1, mode_code=2, final_flag=1,
+            read_dword=dwords.__getitem__, read_qword=qwords.__getitem__,
+            read_float=floats.__getitem__, read_text=read_text)
+        self.assertEqual(
+            (observation.getter_a, observation.getter_b,
+             observation.getter_c, observation.getter_d),
+            (0xA1, 0xB2, 0xC3, 7))
+        self.assertEqual(observation.dword_a, 0x11223344)
+        self.assertEqual(observation.dword_e, 12)
+        self.assertEqual(observation.dword_f, 15)
+        self.assertEqual(observation.third_text, b"T" * 16)
+        self.assertEqual(text_calls, [(0x4000, 16)])
+        self.assertEqual(
+            (observation.word_a, observation.dword_b, observation.dword_c,
+             observation.dword_d),
+            (0, 0, 0, 0))
+        payload = d.build_observed_heartbeat_payload(
+            observation, "123456789", "12345678")
+        self.assertEqual(len(payload), 69)
+
+    def test_heartbeat_observation_rejects_zero_root_before_field_reads(self):
+        for root_slot, object_base in ((0, 0), (0x1000, 0)):
+            with self.subTest(root_slot=root_slot, object_base=object_base):
+                calls = []
+
+                def read_dword(address):
+                    calls.append(address)
+                    return object_base
+
+                with self.assertRaises(ValueError):
+                    p.heartbeat_observation_from_profile(
+                        {p.FIELD_ROOT: root_slot}, flag_byte=1,
+                        mode_code=1, final_flag=0,
+                        read_dword=read_dword,
+                        read_qword=lambda address: 1,
+                        read_float=lambda address: 0.0,
+                        read_text=lambda address, length: b"")
+                self.assertLessEqual(len(calls), 1)
+
+    def test_heartbeat_parts_accept_runtime_root_override(self):
+        def read_dword(address):
+            values = {0x1000: 0x2000, 0x2000: 0x4000, 0x2004: 16}
+            return values.get(address, 0)
+
+        parts = p.heartbeat_parts_from_profile(
+            {p.FIELD_ROOT: 0, p.FIELD_OFF_750: 0, p.FIELD_OFF_754: 4},
+            read_dword=read_dword,
+            read_qword=lambda address: 1, read_float=lambda address: 0.0,
+            read_text=lambda address, length: b"T" * length,
+            root_slot_override=0x1000)
+        self.assertEqual(parts["third_text"], b"T" * 16)
+
+    def test_heartbeat_observation_rejects_short_third_text(self):
+        filled = {p.FIELD_ROOT: 0x1000}
+        with self.assertRaises(ValueError):
+            p.heartbeat_observation_from_profile(
+                filled, flag_byte=1, mode_code=1, final_flag=0,
+                read_dword=lambda address: 0x2000 if address == 0x1000 else 15,
+                read_qword=lambda address: 1,
+                read_float=lambda address: 0.0,
+                read_text=lambda address, length: b"")
+
+    def test_heartbeat_observation_rejects_text_length_mismatch(self):
+        def read_dword(address):
+            return 0x2000 if address == 0x1000 else 16
+
+        with self.assertRaises(ValueError):
+            p.heartbeat_observation_from_profile(
+                {p.FIELD_ROOT: 0x1000}, flag_byte=1, mode_code=1,
+                final_flag=0, read_dword=read_dword,
+                read_qword=lambda address: 1,
+                read_float=lambda address: 0.0,
+                read_text=lambda address, length: b"T" * 15)
+
+    def test_heartbeat_mode_code_and_float_guards(self):
+        self.assertEqual([p.heartbeat_mode_code(i) for i in range(4)],
+                         [1, 2, 3, 4])
+        self.assertEqual(p.heartbeat_mode_code(99), 0xFF)
+        self.assertEqual(p._heartbeat_int32(12.75), 12)
+        self.assertEqual(p._heartbeat_int32(-3.9), 0xFFFFFFFD)
+        with self.assertRaises(ValueError):
+            p._heartbeat_int32(float("nan"))
+        self.assertEqual(p.heartbeat_getter_d_from_qwords(700, 1), 7)
+        self.assertEqual(p.heartbeat_getter_d_from_qwords(750, 1), 7)
+        self.assertEqual(
+            p.heartbeat_getter_d_from_qwords((1 << 64) - 700, 1), 249)
+        with self.assertRaises(ValueError):
+            p.heartbeat_getter_d_from_qwords(1, 0)
 
 
 if __name__ == "__main__":

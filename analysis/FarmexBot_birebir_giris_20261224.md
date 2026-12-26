@@ -1,0 +1,345 @@
+# Farmex birebir giriş gözlemi — 24 Aralık 2026
+
+Kapsam: kullanıcının kendi Farmex hesabıyla orijinal botun lisans bağlantı
+şemasını gözlemlemek ve yeniden yapımdaki kanıtlanmış farkları düzeltmek.
+Kimlik bilgileri, oturum anahtarları ve ham bellek içeriği rapora yazılmadı.
+Oyun eylemi gönderilmedi; yeniden yapım istemcisiyle canlı giriş yapılmadı.
+
+## 1. Salt-okunur bellek gözlemi (K1)
+
+Yeni araç: `farmex_rebuild/tools/orig_login_probe.py`. Yalnız
+`ReadProcessMemory` kullanır; yazma, enjeksiyon, ağ bağlantısı veya yeniden
+deneme döngüsü yapmaz. Ayrıştırıcıları sentetik bellekte dört birim testiyle
+doğrulandı.
+
+| Aşama | Hedef | Sonuç |
+|---|---|---|
+| Lisans girişi sonrası, oyun öncesi | `FarmexUS_ST_Loader.exe`, PID 16836 | 508 bölge, 124.887.040 bayt, 0 okuma hatası; tip-1/frame adayı yok |
+| Karakter oyundayken | `KnightOnLine.exe`, PID 37952 | 3.877 okunabilir bölgenin tamamında okuma reddedildi; 0 bayt okundu |
+
+Oyun öncesi taramada modül düz metninin bulunmaması, Damon/Salvatore/Richard
+modüllerinin oyun başlatma akışında devreye girmesiyle uyumludur. Karakter
+oyundayken ayrı loader süreci görünmedi ve lisans TCP bağlantısının sahibi KO
+PID 37952 idi. Bu nedenle koruma altındaki KO belleği K1 ile okunamadı.
+
+## 2. Pasif ağ gözlemi
+
+`pktmon` yalnız `185.106.209.68:19000` TCP trafiğini dinledi; trafik
+değiştirilmedi ve oturum yeniden başlatılmadı. Her kayıt sonunda yakalama ve
+filtreler kaldırıldı.
+
+- 20 saniyelik ilk kayıt: paket yok.
+- 60 saniyelik ikinci kayıt: aynı paketin 10 bileşen kopyası. Zaman damgaları
+  aynı mikrosaniye aralığında olduğundan bunlar tekrar iletimleri değildir.
+- Özgün istemci→sunucu frame'i: **tip 2**, toplam **108 B**, `ctLen=71`.
+  SHA-256: `5016c9a94190a8fe6137c4fe262bac0179dee37a4cc3a75ae315f4edd837ac4b`.
+- Bu pencerede sunucu→istemci uygulama yükü yakalanmadı.
+- Yakalama: `C:\Users\hakan\AppData\Local\Temp\opencode\farmex_license_60s.pcapng`
+  (geçici kanıt; repoya eklenmedi).
+
+Tarihsel orijinal pcap (`farmex_login2.pcapng`) yeniden ayrıştırıldı. IP total
+length kullanılarak Ethernet dolgusu ayıklandığında:
+
+- 8 × istemci tip-2 frame'i, her biri 112 B, `ctLen=75`;
+- 7 × sunucu tip-201 (`0xC9`) frame'i, her biri 60 B, `ctLen=23`;
+- her iki yönde TCP yeniden iletimi veya akış boşluğu yok.
+
+Bu, orijinal istemcinin giriş sonrası aynı bağlantıda heartbeat akışını
+sürdürdüğünün kanıtıdır. Güncel 108 B ile tarihsel 112 B heartbeat'in neden
+farklı olduğu şifreli yük açılmadan bilinemez.
+
+## 3. Yeniden yapımla karşılaştırma
+
+Aynı `Settings.ini` kimlikleri ve mevcut alanlarla (`ID`, `PW`, iki
+`"Undefined"`, yerel IP, boş alan) yeniden yapımın heartbeat'i:
+
+- alan uzunlukları: 9, 8, 9, 9, 13, 0 (kimliklerin içeriği kaydedilmedi);
+- `ctLen=56`, toplam frame **93 B**.
+
+Güncel orijinal frame 108 B olduğundan toplamda **15 B fark** vardır. Hangi
+alanın veya ek verinin farkı oluşturduğu doğrulanmadı; alanlar tahminle
+değiştirilmedi.
+
+## 4. Kanıtlanan farklara yapılan düzeltmeler
+
+### Kalıcı oturum
+
+`damon_session.establish_session(..., keep_alive=True)` başarıda soketi
+`DamonSession` nesnesine devreder. `session.heartbeat()` aynı bağlantıda sonraki
+heartbeat'i yapar; `session.close()` soketi kapatır. Varsayılan davranış
+(`keep_alive=False`) geriye dönük korunur. Otomatik heartbeat veya giriş
+döngüsü başlatılmaz.
+
+Önceki davranışta kendi açılan soket ilk tip-2/tip-120 değişiminden sonra
+kapanıyordu; döndürülen oturum orijinaldeki gibi bağlantıyı sürdüremiyordu.
+
+### Tek giriş denemesi
+
+`farmex_bot.fetch_profile` önceki 6 deneme × 120 saniye ve 30 saniyelik ara
+beklemeler yerine **tek giriş denemesi** yapar. Başarıda kalıcı oturum ister;
+başarısızlığı durum koduyla döndürür ve yeniden denemez. `farmex_bot.main`
+çıkışta `session.close()` kaydı yapar.
+
+Yeni regresyon testleri:
+
+- kalıcı sokette ikinci heartbeat (tip 120 ardından tip 201) ve açık kapatma;
+- `fetch_profile`'in tam bir çağrı yaptığı ve `keep_alive=True` istediği.
+
+## 5. Hâlâ doğrulanmamış noktalar
+
+1. Orijinal tip-1 düz metninin `b1/b2` değerleri ve alan sırası canlı
+   bellekten çıkarılamadı; statik çözümleme geçerli referans olmaya devam
+   ediyor.
+2. Güncel 108 B heartbeat'in 15 B farkının içeriği ve periyodik heartbeat
+   aralığı bilinmiyor.
+3. Tip 104/105/106 ret payload'larının hata anlamları bu çalışmada
+   çözülmedi; genel `status=5` ayrımı henüz iyileştirilmedi.
+4. Orijinal kapanış/logout akışı gözlemlenmedi; oturumun sunucuda nasıl
+   bırakıldığı kanıtlanmadı.
+5. Yeni kalıcı oturum kodu yalnız sahte sunucuyla sınandı. Orijinal bot
+   hesabı kullanırken ikinci canlı giriş yapılmadığı için yeni kodun canlı
+   sonucu yoktur.
+
+Bir sonraki doğal Farmex yeniden başlatmasında, kullanıcıdan ek tekrar
+istenmeden, yakalama bot başlatılmadan önce açılarak tip-1 girişi ve
+kapanış akışı gözlemlenmelidir. Heartbeat alan eşliği için şifreli yükü
+açacak oturum anahtarı/AAD kanıtı veya daha kesin statik yazıcı analizi
+gerekir.
+
+## 6. Aynı gün statik devam: tip-2 binary şeması çözüldü
+
+Yerel `C:\Temp\farmex_decrypted\Damon.bin` üzerinde `0x500CE0` kurucusu ve
+çağrıcıları Capstone ile incelendi. Önceki “altı uzunluk-önekli dize” modeli
+orijinal tip-2 kurucusu değildir. Yardımcılar:
+
+- `0x4FFF43`: 1 bayt ekler;
+- `0x4FFF86`: 2 bayt ekler;
+- `0x4FFFA8`: 4 bayt ekler;
+- `0x4FFFEC`: önceden ayrı yazılan uzunluktaki AnsiString verisini ekler.
+
+Kanıtlanan yük sırası (`seq` hariç):
+
+```
+[u8 flag]
+[u8 ID_len][ID]
+[u8 mode]
+[u8 getter_a][u8 getter_b][u8 getter_c][u8 getter_d]
+[u32 dword_a]
+[u16 word_a]
+[u32 dword_b][u32 dword_c][u32 dword_d][u32 dword_e][u32 dword_f]
+[u8 final_flag]
+[u8 PW_len][PW]
+[u8 third_len][third_text]
+```
+
+`seq` dahil sabit kısım 38 B'dir. Yerel kimlik uzunlukları 9 ve 8 iken
+`ctLen=71` olması için üçüncü dize 16 B çıkar: `38+9+8+16=71`. Böylece
+güncel 108 B orijinal frame'in uzunluğu statik şemayla tam açıklanır;
+içeriklerin canlı değerleri ayrı konudur.
+
+`third_text`, `0x464030` üzerinden kök nesne ve `0x55e750/0x55e754`
+ofsetleriyle üretilir. Diğer bayt/DWORD alanları da KO profili/kök
+nesnesinden gelir; tahmini sıfır veya `"Undefined"` değerleriyle
+doldurulmamalıdır.
+
+Zamanlama: `0x504680` çağrıcısı, profil haritası dolu ve `0x463474`
+pozitifken **0x7530 = 30.000 ms** eşiğiyle `0x500CE0` heartbeat kurucusunu
+çağırır. Alternatif yol `0x501384` üzerinden tip-6 zamanlayıcı frame'i
+üretir. Bu koşulun tüm canlı dalları henüz ölçülmedi.
+
+## 7. Yanıt tipi ayrımı ve yeni kod
+
+`0x5016A0` alıcısında tip `120` profil ayrıştırması dışında:
+
+| Yanıt tipi | Yazılan değer (`[0x5631f4]`) |
+|---|---:|
+| 102 | `0x0B23` |
+| 103 | `0x0F0C` |
+| 104 | `0x16D3` |
+| 105 | `0x066C` |
+| 106 | `0x1C07` |
+| 107 | `0x23D8` |
+
+Bunların kullanıcıya görünen anlamları bu turda çıkarılmadı; “hesap
+meşgul/şifre hatalı” gibi etiketler tahminle verilmedi.
+
+Yeni `HeartbeatObservation` ve `build_observed_heartbeat_payload` yukarıdaki
+binary şemayı uygular. `DamonSession` ve `establish_session` isteğe bağlı
+`heartbeat_observation` kabul eder. Gözlem verilmezse, daha önce canlıda
+kabul edildiği belgelenen altı-dize akışı `legacy` olarak korunur; gözlemli
+şema canlıda henüz sınanmamıştır.
+
+Login veya heartbeat yanıtı beklenen tip değilse artık gerçek frame tipi
+`status` olarak döner (örneğin 104 genel 5'e çevrilmez). Yeni testler:
+
+- 16 B üçüncü dizeyle 69 B yük ve 108 B/`ctLen=71` frame;
+- tip-104 login reddinde `session=None`, `status=104`.
+
+Orijinal kapanış/logout akışı hâlâ doğrulanmamıştır. Gözlemli heartbeat'in
+canlı alan değerleri ve sunucu kabulü de henüz kanıtlanmamıştır.
+
+## 8. Getter–profil eşlemesi ve sağlayıcı
+
+`0x55E5A4` profil tabanına göre mod-1 eşlemeleri:
+
+| Alan | Ofset | Mod-1 anahtarı | Okuma |
+|---|---:|---|---|
+| `getter_b` | `0x198` | `68e0d7a002da1de8` | kök nesne + ofsetten DWORD, yalnız `AL` |
+| `getter_c` | `0x1A4` | `04cdab380153b596` | kök nesne + ofsetten DWORD, yalnız `AL` |
+| `getter_a` | `0x1B8` | `de0fa5dd5f114b16` | kök nesne + ofsetten DWORD, yalnız `AL` |
+| `dword_a` | `0x1B4` | `0392e87cc97f66ff` | kök nesne + ofsetten DWORD |
+| `dword_e` | `0x1CC` | `b22f6749bd7b409f` | kök nesne + ofsetten float32, `ftol` |
+| `dword_f` | `0x1D4` | **mod-1 anahtar tablosunda yok** | eksikse ofset 0; float32, `ftol` |
+| `third_text` pointer | `0x1AC` | `bee5d4fa3d4aff3e` | kök nesne + ofsetten DWORD pointer |
+| `third_text` uzunluk | `0x1B0` | `7f994259ad5999a0` | kök nesne + ofsetten DWORD uzunluk |
+| `getter_d` pay | `0x18C` | `b5e782d741648ff1` | kök nesne + ofsetten QWORD |
+| `getter_d` payda | `0x190` | `218eed6389a010fa` | kök nesne + ofsetten QWORD |
+
+`0x45EB30` DWORD, `0x45ECA4` float32 okur. `getter_a/b/c` DWORD dönüşünün
+yalnız düşük baytını saklar; tek baytlık okuma varsayılmamıştır. Kök slot
+`filled[0x40]` önce DWORD okunarak nesne tabanına çözülür.
+
+Yeni `damon_profile.heartbeat_observation_from_profile`:
+
+- bu adres ve tür dönüşümlerini uygular;
+- `word_a` ve `dword_b/c/d` için kurucuda kanıtlı sıfırları kullanır;
+- `flag_byte`, `mode_code`, `final_flag` değerlerini ayrıca
+  çalışma-zamanı gözlemi olarak ister (tahmin etmez);
+- `getter_d` için iki QWORD alanından `signed A / (signed B * 100)` işlemini
+  uygular; `_llmul` düşük 64 biti korur, `_lldiv` sıfıra doğru keser ve AL
+  alınır. Sıfır bölen veya 64-bit taşma değer uydurulmadan reddedilir;
+- üçüncü dize 16 bayttan kısaysa alternatif dal modellenmediği için,
+  255 bayttan uzunsa u8 alanına sığmadığı için hata verir;
+- sonlu olmayan veya işaretli 32-bit aralığını aşan float dönüşümünü
+  reddeder; ham 4 bayta yazarken ikinin tümleyenini korur.
+
+`heartbeat_mode_code`, `[0x56f44c]` için `0→1, 1→2, 2→3, 3→4`,
+diğerleri `0xFF` eşlemesini uygular.
+
+Yeni testler sahte kök bellek üzerinde DWORD/AL/float/pointer okuma adreslerini,
+12,75 → 12 ve 15,9 → 15 dönüşümlerini, 69 B yük üretimini, kısa dize ve NaN
+retlerini doğrular. Canlı KO belleği bu aşamada okunmadı; sağlayıcı yalnız
+yerel sahte okuyucularla sınanmıştır.
+
+## 9. RPC bellek adapter'ı (25 Aralık 2026)
+
+Yeni `farmex_rebuild/rpc_memory.py`, `tools/live_rpc.Rpc` benzeri
+`read(pid, adres, boyut)` API'sini Damon okuma türlerine bağlar:
+
+- `read_dword`: NULL için 0, aksi halde `<I`;
+- `read_qword`: NULL için 0, aksi halde `<Q`;
+- `read_float`: NULL için 0.0, aksi halde `<f`;
+- `read_text`: 0..255 bayt, tam istenen uzunlukta ham veri; NUL veya diğer
+  içerik sonradan silinmez.
+
+RPC sessizliği (`None`), `status != 0` ve raporlanan/gerçek uzunluğu istenen
+boyuttan farklı yanıtlar `RpcMemoryError` üretir. Hatalı okuma sıfır veya
+başarılı değer gibi heartbeat'e girmez. NULL olmayan metin pointer'ı için
+sıfır adres ayrıca reddedilir.
+
+`damon_profile.heartbeat_observation_from_rpc(filled, rpc, pid, ...)`, bu
+reader ile profil sağlayıcısını tek çağrıda birleştirir. `flag_byte`,
+`mode_code`, `final_flag` yine ayrı çalışma-zamanı gözlemi olarak istenir;
+`getter_d` ise RPC'den okunan iki QWORD ile hesaplanır. Sağlayıcı ayrıca `read_text`
+sonucunun bildirilen `third_length` ile aynı bayt sayısında olduğunu denetler.
+
+`test_rpc_memory.py` içindeki uçtan uca sahte-RPC zinciri şudur:
+
+```
+profil ofsetleri -> RPC DWORD/float/metin okuma -> HeartbeatObservation
+-> 9 B ID + 8 B PW + 16 B third_text ile 69 B yük
+```
+
+Ayrıca NULL varsayılanları, erisim reddi, sessiz RPC, kısa veri ve metin
+uzunluk uyuşmazlığı test edilir. Bu test gerçek oyun veya lisans bağlantısı
+açmaz; canlı RPC sonucu hâlâ doğrulanmamıştır.
+
+`final_flag` sabit bir profil değeri değildir: `0x4DE0C9` noktasında oyun
+içi `0x11` olayı ve `0x4633CC` getter'ıyla eşleşen değer sonrası 1,
+`0x4DE10A` noktasında `0x12` olayı sonrası 0 yazılır. Bu nedenle canlı olay
+durumu olarak dışarıdan verilmeye devam eder; tahmini 0/1 atanmaz.
+
+## 10. Kontrollü canlı keşif ve root sorunu (26 Aralık 2026)
+
+Kullanıcı kontrollü akış artık `--wait-for-user` ve `--attach-launcher` ile
+çalışıyor: kullanıcı normal Launcher'ı açıyor, RPC ona bağlanıyor, Start'a
+kullanıcı basıyor ve keşif yalnız kullanıcının “girdim” bayrağından sonra
+yapılıyor. Oyun `--keep` ile açık bırakılıyor; heartbeat gönderilmiyor.
+
+Canlı kanıtlar:
+
+- Lisans girişi birçok koşuda **durum 12**; profil yükü 4463 B.
+- Profil değişken: örneklerde 61 kayıt/0 KO adresi, 133/36, 159/44, 179/51,
+  181/51, 200/57. Bu nedenle `fetch_profile` iyi profili oyun dosyasının
+  boyut+SHA-256 kimliğiyle `farmex_profile_cache.json` içine atomik kaydeder;
+  boş profil iyi önbelleği ezmez. Önbellek yalnız aynı oyun kimliğiyle okunur
+  ve anahtarlar protokoldeki ASCII dışı baytları da kabul eder.
+- RPC üzerinden KO `MZ` başlığı ve `GetCurrentProcessId()` doğrulandı.
+- Kullanıcı karakterdeyken yapılan taramada bir root adayı HP **165/165** ve
+  MP **380/380** verdi. Kullanıcı daha sonra gerçek oyun değerlerinin
+  **2481 HP / 3027 MP** olduğunu bildirdi; dolayısıyla bu aday ve kök
+  doğrulaması **geçersiz/yanıtlanmamış** kabul edilir. Gerçek değerlerle
+  sınırlı `scan_roots_for_values` taraması eklendi; sonucu ayrıca raporlanır.
+
+Root ve `third_text` sorunu:
+
+- Güncel profillerde `root` anahtarı (`filled[0x40]`) **0**. `0x45EB30`
+  tabanlı okumaya devam etmek `0xD70` gibi ofsetleri adres sanmaya yol
+  açıyordu; sağlayıcı artık sıfır root'u erken ve açık hatayla reddediyor.
+- HP+MP root adayı (`object_base=0x1BF7BCE0`) üzerinden ham değerler:
+  `off_750=0x6A4`, `off_754=0x6B4`, `third_pointer=0x8E`,
+  `third_length=162`. Bunlar geçerli pointer/uzunluk değil.
+- `find_third_text_root`, tüm profil adreslerinde geçerli pointer ve 16–255
+  uzunluk aradı; **aday bulunamadı**. Aynı nesnenin `+0x400..+0x800`
+  aralığındaki pointer/uzunluk taraması da 0 aday verdi.
+- Mod 2 profili 0 dolu alan verirken mod 1 184 dolu alan ve 57 KO adresi
+  veriyor; yanlış mod değil, mod 1 kullanılıyor.
+- `0x45EB94` uzak dize okuyucusunun okuma başarısızlığında `0x52B7AD`
+  içindeki `FF FF FF` yedek baytlarını döndürdüğü statik olarak bulundu;
+  bu yedek davranış canlıda henüz doğrulanmadı ve koda eklenmedi.
+
+Sonuç: lisans+RPC kanıtı güçlü, ancak gözlemli heartbeat için gerekli
+`third_text` modeli canlı veriyle uyuşmuyor. **Yeni gözlemli heartbeat
+gönderilmedi ve başarılı olarak raporlanmadı.** Sonraki iş, Salvatore'un
+root globalini nasıl yamadığını veya orijinal yedek dize dalını kesin
+kanıtla çözmek; aralıksız yeni login denemeleri yapılmadı.
+
+## 11. HP/MP taramasında RPC tampon hatası
+
+Gerçek değerleri kullanıcının bildirdiği 2481/3027 ile arayan ilk sınırlı
+tarama 0 sonuç verdi. Kod incelemesi RPC sonucunun `0x500` bayt, veri
+kapasitesinin `0x400` bayt olduğunu; tarayıcının ise `0x1000` bloklar
+istediğini gösterdi. Bu durum her bloğun yalnızca ilk `0x400` baytının
+taranmasına ve geniş boşluklara yol açıyordu; büyük istekler ayrıca sonuç
+alanını taşırabiliyordu.
+
+Düzeltmeler:
+
+- `Rpc.read` artık `0x400` üzeri istekleri **ValueError** ile reddeder;
+  taşma oluşmadan önce durur.
+- `RpcMemoryReader._read` de aynı sınırı uygular.
+- `scan_roots_for_values` blokları `0x400` bayta böler ve 32-bit yanında
+  16-bit değerleri de arar.
+- Yeni birim testleri taşma reddini ve iki genişlikte bulmayı doğrular.
+
+Yeni tarama sonucu bu rapora ayrıca eklenmelidir; önceki 0 sonucu tek başına
+“gerçek değerler bellekte yok” kanıtı değildir.
+
+## 12. RPC stale-response ve KO içi tarayıcı
+
+Yeni Python süreçlerinin `seq=0` ile başlaması, kalıcı `res` dosyasındaki eski
+cevapların yeni komut sanılmasına yol açıyordu. Bir `EXEC` bu yüzden ajan
+çalışmadan önceki okumanın sonucunu döndürdü. `Rpc` artık kilitli, monoton ve
+süreçler arasında benzersiz sıra üretir; hedefli test bunu kilitler. Bu değişiklik
+önceki stale-result kanıtlarının güvenilirliğini azaltır; önceki 0-hit sonuçları
+geçerli köprüyle yeniden ölçülmelidir.
+
+`ko_bridge.build_value_scan_agent` artık KO içinde sayfaları doğrudan
+`ReadProcessMemory(-1)` ile tarar; her bulgu `[deger][adres]` biçimindedir ve
+128 ile sınırlıdır. Sahte KO'da ekilen `2481/3027` DWORD değerleri gerçekten
+bulundu. `start_address`/`end_address` ile hedefli aralık desteklenir.
+
+Ayrıca `fetch_profile`, canlı profil boş olduğunda aynı oyun boyut+SHA-256
+kimliğindeki iyi önbelleği ana akışta kullanır; boş profil iyi önbelleği ezmez.
+Böylece 61 kayıt/0 KO adresi dönüşlerinde yeni login açmak yerine aynı kimlikteki
+geçerli profil kullanılabilir. Bu geri dönüşün testi de eklendi.

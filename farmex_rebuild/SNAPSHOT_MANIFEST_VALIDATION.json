@@ -1,17 +1,46 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-20T05:43:59.617625+00:00",
-  "scope": "Read-only snapshot hash, size and tracked file inventory validation. No changes to application or live game interfaces.",
-  "tests": 5051,
-  "new_tests": 5,
-  "targeted_tests": 5,
+  "verified_at_utc": "2026-12-26T07:17:46.491116+00:00",
+  "scope": "Farmex lisans, profil, kalici oturum, launcher/RPC, heartbeat semasi, profil onbellegi, RPC tampon ve stale-seq duzeltmeleri ile KO ici deger tarayici. Canli HP/MP eslesmesi ve observed heartbeat henuz kanitlanmadi; ayrintilar analysis/FarmexBot_birebir_giris_20261224.md ve devir promptundadir.",
+  "tests": 5171,
+  "new_tests": 120,
+  "targeted_tests": "ko_bridge, damon_profile, damon_session, farmex_bot, live_rpc, rpc_memory, x86_asm",
   "new_GUI_run": false,
+  "gui_smoke": {
+    "script": "farmex_rebuild/smoke_ui.py",
+    "exit_code": 0,
+    "passed_checks": 114,
+    "note": "Bu oturumda GUI smoke yeniden calistirilmadi; onceki 114 kontrolluk gizli Tk kaydi korunuyor."
+  },
   "previous_GUI_validation": "LOCAL_PATH_IDENTITY_VALIDATION.json",
-  "baseline_manifest_entries_verified": 1608,
-  "snapshot_manifest_entries": 1612,
+  "baseline_manifest_entries_verified": 1610,
+  "snapshot_manifest_entries": 1703,
+  "full_test_command": "python -m unittest discover -s farmex_rebuild -p \"test_*.py\"",
+  "full_test_result": "OK",
+  "full_test_log_committed": false,
+  "manifest_command": "python farmex_rebuild/verify_snapshot_manifest.py --root . --check-git",
+  "manifest_result": "1703/1703 manifest entries verified",
   "source_files": {
     "farmex_rebuild/verify_snapshot_manifest.py": "a453abb73fc1ebbe6fe2d413485c23d98a1ea037c89f63207db327ffebfc2075",
     "farmex_rebuild/test_snapshot_manifest.py": "b5aeeee98b66e369805e7ba301b6a46232d33226946fc5e853ee0f87d29df0ad"
   },
-  "test_log_sha256": "72a0b9afbc753498617d884e3a5e02476202fed537a03612063875c444dfad1b"
+  "live_verification": {
+    "license_login": "Multiple controlled runs returned status 12 and 4463 B profile; status 104 also observed during lock/expiry. User purchased time and confirmed original Farmex login.",
+    "profile_variability": "Observed 61 records/0 KO addresses through 200 records/57 addresses. Good profile is cached with game size+SHA-256 and used by fetch_profile on empty live profile.",
+    "bridge_rpc_exec_call_probe": "Passed in multiple real KO sessions; MZ header and GetCurrentProcessId matched the actual KO PID.",
+    "hp_mp_live_reading": "Not verified. 165/165 HP and 380/380 MP candidates were rejected by the user; actual reported values were 2481 HP / 3027 MP. In-KO value scanner passed sandbox with those exact values, but real-KO output file was not produced.",
+    "observed_heartbeat": "Not sent. Current profile has root=0; third_text pointer/length invalid and no valid alternative root found. mode_code/final_flag and short third_text branch remain open.",
+    "rpc_sequence": "Fixed: new Rpc instances now use unique monotonic sequence values; stale result-file responses are not accepted.",
+    "rpc_result_buffer": "Fixed: Rpc.read and RpcMemoryReader reject requests larger than 0x400 bytes before buffer overflow; scans use 0x400 chunks.",
+    "session_lifecycle": "keep_alive=True transfers the socket to DamonSession with heartbeat()/close(); fetch_profile makes a single login attempt. 30-second live keepalive and logout behavior remain unverified."
+  },
+  "native_fixture_verification": {
+    "compiler": "TinyCC 0.9.27 win32 (temp)",
+    "built_without_external_deps": 22,
+    "passed_own_host": 22,
+    "external_dll_fixtures_not_run": 10,
+    "ipc_fixture_us_steam": "passed with 64-bit native_ipc reader",
+    "suspended_variants": "default/transfer/copied/source passed; negative controls rejected safely"
+  },
+  "handoff_prompt": "analysis/FarmexBot_yeni_model_devir_promptu_20261226.md"
 }
