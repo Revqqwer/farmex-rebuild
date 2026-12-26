@@ -514,7 +514,15 @@ Pasif kayıt zaman damgaları üç farklı heartbeat için 0.000, 30.000 ve
 60.003 saniyedir; 30 saniyelik keep-alive periyodu böylece canlı olarak
 doğrulanmıştır. Üç frame de 105 B/ctLen=68'dir; sunucudan uygulama yanıtı
 bu yakalamada görünmemiştir. Son paket aynı seq/payload'ın pktmon bileşen
-kopyasıdır. Bununla birlikte istemci TCP ACK numarası ardışık heartbeat'ler
+kopyasıdır.
+
+Statik global yazıcı taraması: `[0x56F5A0]` yalnız `0x4DE5D1` noktasında 1
+yapılır; `[0x56F454]` için doğrudan yazıcı yoktur (BSS 0); `[0x56F460]` olay
+işleyicilerinde 0/1 yazılır. Oyun içi probe sonucu 1, 0x56F5A0=1 ve
+0x56F454=0 dalında `submode_byte=0x35` çıkar. Önceki 0x09 adayı yalnız
+0x56F5A0=0 dalına aittir. Bu globallerin canlı değerleri henüz okunamadı.
+
+Bununla birlikte istemci TCP ACK numarası ardışık heartbeat'ler
 arasında 60 bayt artar (`383502966 -> 383503026 -> 383503086`): sunucu her
 tip-2 heartbeat'e **60 B uygulama yanıtı** göndermiştir. Bu, tarihsel
 60 B'lik tip-0xC9 yanıtıyla uyumludur; istemci bu yanıtları kabul etmiştir.
