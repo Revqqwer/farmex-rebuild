@@ -509,3 +509,9 @@ ID/PW yerel string kopyalarına birer NUL/terminatör baytı eklendiğinde
 payload 66 B, ctLen 68 ve frame 105 B olur; bu yol da birim testte temsil
 edildi. Canlı değerlerin hangi dal ve terminatör davranışını kullandığı
 henüz doğrulanmadı.
+
+Pasif kayıt zaman damgaları üç farklı heartbeat için 0.000, 30.000 ve
+60.003 saniyedir; 30 saniyelik keep-alive periyodu böylece canlı olarak
+doğrulanmıştır. Üç frame de 105 B/ctLen=68'dir; sunucudan uygulama yanıtı
+bu yakalamada görünmemiştir. Son paket aynı seq/payload'ın pktmon bileşen
+kopyasıdır.
