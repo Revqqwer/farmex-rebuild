@@ -28,8 +28,13 @@
   Eski akışla legacy tip-2 sonrası tip-6 denenince sunucu kapattı; temiz
   akış tip-1 girişinden sonra ilk keep-alive olarak tip-6 ile başlamalı.
   `establish_session(..., first_frame="type6")` ve `DamonSession.type6()`
-  eklendi; aralık/yanıt testleri geçti. Sıradaki canlı deneme 15 dakikalık
-  giriş beklemesi dolunca tip-6-önce akışıyla yapılacak.
+  eklendi; aralık/yanıt testleri geçti.
+- 00:02 canlı denemesinde tip-6-önce akışıyla ilk yanıt **205 kayıt**
+  getirdi; eksik yalnız `0x1A4/0x1B4` idi. İkinci tip-6'ya 5 sn içinde
+  yanıt gelmedi (`TimeoutError`, sunucu kapanışı değil); orijinal akış
+  tip-6 yanıtını bloklamadan çalışır. Sıradaki deneme: ilk tip-120
+  haritasıyla (eksikler 0) 30,5 sn sonra doğrudan tek observed tip-2
+  gönderimi. 15 dakikalık giriş beklemesi dolmadan login açma.
 - **5177 test OK**, `compileall` başarılı; manifest doğrulaması bu
   değişikliklerle birlikte yapıldı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve

@@ -139,8 +139,13 @@ Ortam:
      eksik; observed gönderilmedi.
    - 23:47 denemesi: eski akışla önce legacy tip-2 gönderildi (179 kayıt,
      eksik 0x190/0x1A4/0x1B4); 30,29 sn sonra tip-6 gönderilince sunucu
-     bağlantıyı kapattı. Karışık akış geçersiz; tip-6-önce akışı henüz
-     canlı denenmedi. 15 dakikalık giriş beklemesi dolmadan login açma.
+     bağlantıyı kapattı. Karışık akış geçersiz.
+   - 00:02 denemesi: tip-6-önce akışıyla ilk yanıt 205 kayıt getirdi;
+     eksik yalnız 0x1A4/0x1B4. İkinci tip-6'ya 5 sn içinde yanıt gelmedi
+     (TimeoutError, kapanış değil). Orijinal döngü tip-6 yanıtını bloklamaz.
+     Sıradaki deneme: ilk tip-120 haritasıyla (0x1A4/0x1B4 = 0) 30,5 sn
+     sonra doğrudan tek observed tip-2 gönderimi. 15 dakikalık giriş
+     beklemesi (00:17:54'e kadar) dolmadan login açma.
 2. Zamanlı aday da reddedilirse kör varyasyon üretme: orijinal Farmex
    oturumunun çalışma zamanı değerlerini ve tip-2 frame düz metnini
    (oturum anahtarı/AAD ve pasif yakalama ile) gözlemle; hangi alanın

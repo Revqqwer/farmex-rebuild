@@ -617,3 +617,15 @@ başlamalıdır. `establish_session(..., first_frame="type6")` ve
 sahte sunucu testleriyle doğrulandı. Sıradaki canlı deneme bu tip-6-önce
 akışıyla, yalnız aynı oturumun profili biriktirilerek yapılmalı; 15 dakikalık
 giriş beklemesi dolmadan login denenmemelidir.
+
+00:02 canlı denemesinde (`farmex_candidate_log7.txt`) tip-6-önce akışı
+kullanıldı: tip-1 girişi sonrası ilk tip-6 (`elapsed_ms=0`) **durum 12** ve
+tip-120 yanıtıyla **205 kayıt** getirdi; eksik yalnız `0x1A4` ve
+`0x1B4` idi. Root HP 2731/2731, MP 3027/3027 doğrulandı. 30,29 saniye
+sonra ikinci tip-6 gönderildi; 5 saniyelik soket zaman aşımı içinde yanıt
+gelmedi (`TimeoutError`). Bu bir sunucu kapanışı değildir: orijinal
+`0x504680` döngüsü tip-6 yanıtını bloklayarak beklemez, gelen frame'leri
+ayrı işler. İkinci tip-6 yerine ilk yanıttaki haritayla (eksik
+`0x1A4/0x1B4` Damon semantiğiyle 0 kalır) 30,5 saniye sonra doğrudan
+observed tip-2 adayı gönderilmesi denenmelidir; gözlem kurucuyu engelleyen
+zorunlu ofsetler bu profilde mevcuttu.
