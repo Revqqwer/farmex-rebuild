@@ -526,3 +526,6 @@ Bununla birlikte istemci TCP ACK numarası ardışık heartbeat'ler
 arasında 60 bayt artar (`383502966 -> 383503026 -> 383503086`): sunucu her
 tip-2 heartbeat'e **60 B uygulama yanıtı** göndermiştir. Bu, tarihsel
 60 B'lik tip-0xC9 yanıtıyla uyumludur; istemci bu yanıtları kabul etmiştir.
+Birim regression artık `submode_byte=0x35`, ID/PW terminatörleri ve 10 B
+inline üçüncü dizeyle payload 66 B, `ctLen=68`, toplam frame 105 B üretimini
+doğruluyor.

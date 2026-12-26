@@ -216,7 +216,7 @@ class DamonProfileTests(unittest.TestCase):
             return b"QuicKsRevq\x00garbage"
 
         observation = p.heartbeat_observation_from_profile(
-            filled, flag_byte=1, mode_code=1, submode_byte=10, final_flag=0,
+            filled, flag_byte=1, mode_code=1, submode_byte=0x35, final_flag=0,
             read_dword=read_dword, read_qword=lambda address: 1,
             read_float=lambda address: 0.0, read_text=read_text)
         self.assertEqual(observation.third_text, b"QuicKsRevq")
@@ -227,6 +227,10 @@ class DamonProfileTests(unittest.TestCase):
         terminated = d.build_observed_heartbeat_payload(
             observation, "123456789\x00", "12345678\x00")
         self.assertEqual(len(terminated), 66)
+        frame = d.DamonSession(bytes(32), bytes(16)).seal(
+            d.TYPE2_HEARTBEAT, terminated)
+        self.assertEqual(len(frame), 105)
+        self.assertEqual(struct.unpack_from("<H", frame, 17)[0], 68)
 
     def test_heartbeat_observation_rejects_text_length_mismatch(self):
         def read_dword(address):
