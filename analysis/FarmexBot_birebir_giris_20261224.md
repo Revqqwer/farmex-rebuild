@@ -454,3 +454,17 @@ sunucu bağlantıyı kapattı. Böylece dört temel kombinasyonun tamamı
 (`1/0, 2/0, 1/1, 2/1`) gönderilip reddedildi. Daha fazla varyasyon denemesi
 yapılmayacak; alan değerleri/semantiği statik veya orijinal selector
 gözlemiyle açıklanmalı.
+
+## 17. Dört reddin yorumu ve güncel profil durumu
+
+Dört observed deneme farklı zamanlarda, farklı birleşmiş profillerle yapıldı.
+İlk denemelerde getter ofsetlerinin bir kısmı eksikti; sonraki 350 kayıtlı
+birleşimde yalnız `0x1A4` ve `0x1B4` eksik, diğer gerekli ofsetler mevcut.
+Bu nedenle dört red yalnızca `mode_code/final_flag` kombinasyonunun değil,
+aynı zamanda eksik/yanlış alan değerlerinin de sonucu olabilir. Kesin bir
+kombinasyon sonucu çıkarmadan önce tam ve kararlı bir profille alan değerleri
+yeniden okunmalıdır.
+
+`tools/live_rpc.py` lisans soketini süreç çıkışında kapatacak `atexit`
+kaydıyla güncellendi; eski canlı Python sürecinin `CloseWait` soketi tutması
+temizlendi.

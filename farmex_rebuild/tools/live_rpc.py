@@ -361,6 +361,8 @@ def main(argv=None):
     if session is None:
         log("lisans oturumu basarisiz")
         return 1
+    import atexit
+    atexit.register(session.close)
     if not addrs:
         log("profil KO adresi icermiyor")
         return 3
