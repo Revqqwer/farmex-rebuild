@@ -518,7 +518,9 @@ kopyasıdır.
 
 Statik global yazıcı taraması: `[0x56F5A0]` yalnız `0x4DE5D1` noktasında 1
 yapılır; `[0x56F454]` için doğrudan yazıcı yoktur (BSS 0); `[0x56F460]` olay
-işleyicilerinde 0/1 yazılır. Oyun içi probe sonucu 1, 0x56F5A0=1 ve
+işleyicilerinde 0/1 yazılır. `0x4DE5D1` dalı `packet byte[0]=0x27`,
+`byte[2] == getter(0x462E18)` ve 10 saniyelik zaman penceresi koşuluyla
+çalışır; yani karakter/oturum paketiyle `g56f5a0=1` olması beklenir. Oyun içi probe sonucu 1, 0x56F5A0=1 ve
 0x56F454=0 dalında `submode_byte=0x35` çıkar. Önceki 0x09 adayı yalnız
 0x56F5A0=0 dalına aittir. Bu globallerin canlı değerleri henüz okunamadı.
 

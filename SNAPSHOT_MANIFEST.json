@@ -8053,8 +8053,8 @@
     },
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
-      "size": 5206,
-      "sha256": "7641b5cada86e8431343d74b76cd75c19cfb63cdc2b745ae3f378d740a45b5bd"
+      "size": 5289,
+      "sha256": "1e75d4827afc09bbb41877c7eeeee2a7fa6a0c172d1012ad223e2ba247908423"
     },
     {
       "path": "verification/snapshot_manifest_full_tests_20261220.log",
@@ -8488,8 +8488,8 @@
     },
     {
       "path": "analysis/FarmexBot_birebir_giris_20261224.md",
-      "size": 27222,
-      "sha256": "73ba9eb58acc5cc0867d0cc2b9eac87fb670e5c009b06e52dfd4b708cfcc1178"
+      "size": 27409,
+      "sha256": "840e99d58eb8f2002587c71dbf0aeb756f9f362ddf0a14ce62b2f18abe5b1325"
     },
     {
       "path": "analysis/FarmexBot_yeni_model_devir_promptu_20261226.md",
