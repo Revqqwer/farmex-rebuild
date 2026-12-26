@@ -126,6 +126,10 @@ Ortam:
    ~30,5 saniye sonra `mode_code=1, submode_byte=0x35, final_flag=0`
    observed adayını bir kez gönder. Tip-120 dönerse 30,5 saniye sonra aynı
    frame'i bir kez daha dene; bağlantı kapanırsa dur.
+   - 14:53 denemesi: taze delta 56 kayıt, zorunlu dokuz ofsetin tamamı
+     eksik; observed gönderilmedi. İlk tip-120 kısmiyken aynı oturumda
+     eksik alanları nasıl dolduracağımız (0 varsayılanıyla ikinci heartbeat
+     mi, ek tip-120 yayını mı?) sonraki statik/akış sorusudur.
 2. Zamanlı aday da reddedilirse kör varyasyon üretme: orijinal Farmex
    oturumunun çalışma zamanı değerlerini ve tip-2 frame düz metnini
    (oturum anahtarı/AAD ve pasif yakalama ile) gözlemle; hangi alanın

@@ -580,3 +580,17 @@ yaklaşık 30,5 saniye bekleme, `mode_code=1, submode_byte=0x35,
 final_flag=0` observed adayı. Sunucu tip-120 dönerse 30,5 saniye sonra
 aynı frame bir kez daha gönderilip kalıcılık doğrulanır; bağlantı
 kapanırsa otomatik tekrar yapılmaz.
+
+14:53 temiz denemede (`farmex_candidate_log5.txt`) oturumlar arası
+önbellek birleştirme kapalıydı. Lisans durum 12 döndü; ilk taze profil
+yalnız **56 kayıt** içerdi ve gerekli dokuz ofsetin tamamı eksikti
+(`0x1B8, 0x18C, 0x190, 0x198, 0x1A4, 0x1B4, 0x1CC, 0x1AC, 0x1B0`).
+Root `0x32080048` üzerinden HP 2481/2481, MP 3027/3027 doğrulandı.
+Eksik zorunlu ofsetlerle observation kurulmadı ve observed heartbeat
+gönderilmedi; yani bu bir sunucu reddi değildir. Temiz oturumda ilk
+tip-120 yanıtının sık sık kısmi gelmesi, observed heartbeat'ten önce
+aynı oturumda profil güncellemelerini nasıl alacağımız sorusunu açık
+bırakıyor: eksik alanlarla/0 varsayılanıyla ikinci heartbeat mi
+gönderilmeli, yoksa sunucunun aynı sokette ek tip-120 güncellemesi mi
+beklenmeli? Sonraki statik/akış incelemesi bu noktaya odaklanmalı;
+ardışık login denemesi yapılmamalı.

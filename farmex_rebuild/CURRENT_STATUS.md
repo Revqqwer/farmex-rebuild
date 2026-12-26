@@ -18,6 +18,12 @@
 - Sıradaki tek temiz deney: yalnız aynı oturumun canlı profili, normal
   ID/PW, ilk heartbeat'ten ~30,5 sn sonra `mode_code=1, submode_byte=0x35,
   final_flag=0` observed adayı; kabulde +30,5 sn sonra bir doğrulama.
+- 14:53 temiz denemesinde oturum-önbellek birleştirme kapalıyken ilk
+  taze profil yalnız 56 kayıt geldi ve zorunlu dokuz ofsetin tamamı
+  eksikti; root HP 2481/MP 3027 doğrulandı, observed gönderilmedi
+  (sunucu reddi değil). Sonraki odak: ilk tip-120 yanıtı kısmiyken aynı
+  oturumda eksik alanları nasıl tamamlayacağımız (0 varsayılanıyla ikinci
+  heartbeat mi, ek tip-120 yayını mı?).
 - **5175 test OK**, `compileall` başarılı; manifest doğrulaması bu
   değişikliklerle birlikte yapıldı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
