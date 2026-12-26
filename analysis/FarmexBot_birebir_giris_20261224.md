@@ -418,3 +418,29 @@ yapılmadı. mode_code/final_flag ve eksik profil ofsetleri açık konudur.
 
 Profil önbelleği doğrulaması boş anahtarlı (`key_len=0`) sunucu kaydını da
 kabul edecek şekilde düzeltildi; path u8 sınırı 0..255.
+
+## 15. Kısmi profil birleştirme ve observed deneme sınırı
+
+Server tip-120 paketleri anahtar haritasını temizlemeden kısmi güncelleme
+gönderiyor. `fetch_profile` artık aynı oyun kimliğindeki önbellekle canlı
+profili birleştiriyor; canlı anahtar önceki aynı anahtarı günceller, eksik
+anahtarlar önceki değerini korur. Örnek: 163 ve 222 kayıtlı birleşimlerde
+45/162 eski anahtar korundu. Bu, orijinal Damon'un haritayı silmeden
+güncelleme davranışına yaklaşır.
+
+Canlı observation parçaları tekrarlandı; HP 2310/2481, MP 1674/3027 gibi
+değişen değerlerle birlikte getter alanları da değişti. Eksik ofsetlerin
+orijinal gibi 0 kabul edildiği durumda `third_text` için bilinen canlı
+ofsetler (0x6A4/0x6B4) kullanıldı.
+
+Sunucu denemeleri:
+
+- `mode_code=1, final_flag=0`: sunucu observed heartbeat yanıtında kapattı.
+- `mode_code=2, final_flag=0`: aynı şekilde kapattı.
+- `mode_code=2, final_flag=1`: lisans girişi daha heartbeat'e gelmeden
+  **durum 105** ile reddedildi; giriş yapılmadı, tekrar denenmedi.
+
+Hızlı art arda girişlerin 105/oturum sınırlamasına yol açabildiği görüldü.
+Bu nedenle canlı varyasyon denemeleri durduruldu. Sıradaki iş, `mode_code` ve
+`final_flag` kaynaklarını statik kanıtla çözmek veya orijinal Farmex'in aynı
+hesap/oturumdaki selector durumunu güvenli biçimde gözlemlemektir.

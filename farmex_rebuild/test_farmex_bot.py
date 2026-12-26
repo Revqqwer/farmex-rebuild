@@ -76,7 +76,7 @@ class ProfileDumpTests(unittest.TestCase):
                 return_value={}), \
                 mock.patch.object(
                 farmex_bot.damon_profile, "apply_profile",
-                side_effect=[{}, {0x40: 0x00400000}]), \
+                return_value={0x40: 0x00400000}), \
                 mock.patch.object(
                 farmex_bot.damon_profile, "load_profile_cache",
                 return_value=cached) as load_cache, \
@@ -90,6 +90,33 @@ class ProfileDumpTests(unittest.TestCase):
         load_cache.assert_called_once_with(farmex_bot.PROFILE_CACHE,
                                            farmex_bot.KO_EXE)
         save_cache.assert_not_called()
+
+    def test_fetch_profile_merges_partial_live_update_into_cache(self):
+        cached = {"old-key": 2, "shared-key": 0}
+        live = {"shared-key": 1, "new-key": 3}
+        with mock.patch.object(
+                farmex_bot.damon_session, "establish_session",
+                return_value=(object(), 12, b"")), \
+                mock.patch.object(
+                farmex_bot.damon_profile, "parse_profile_payload",
+                return_value=live), \
+                mock.patch.object(
+                farmex_bot.damon_profile, "apply_profile",
+                return_value={0x40: 0x00400000}) as apply, \
+                mock.patch.object(
+                farmex_bot.damon_profile, "load_profile_cache",
+                return_value=cached), \
+                mock.patch.object(
+                farmex_bot.damon_profile, "save_profile_cache") as save_cache:
+            session, addrs, entries = farmex_bot.fetch_profile(
+                "kullanici", "sifre", logger=lambda _msg: None)
+        merged = {"old-key": 2, "shared-key": 1, "new-key": 3}
+        self.assertIsNotNone(session)
+        self.assertEqual(addrs, {0x40: 0x00400000})
+        self.assertEqual(entries, merged)
+        self.assertEqual(apply.call_args.args[0], merged)
+        save_cache.assert_called_once_with(merged, farmex_bot.PROFILE_CACHE,
+                                           farmex_bot.KO_EXE)
 
     def test_report_bridge_trace_missing_file_logs_without_error(self):
         missing = os.path.join(tempfile.gettempdir(),

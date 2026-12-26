@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-26T08:00:19.078031+00:00",
+  "verified_at_utc": "2026-12-26T08:09:51.948599+00:00",
   "scope": "Farmex lisans, profil, kalici oturum, launcher/RPC, heartbeat semasi, profil onbellegi, RPC tampon ve stale-seq duzeltmeleri ile KO ici deger tarayici. Canli HP/MP eslesmesi ve observed heartbeat henuz kanitlanmadi; ayrintilar analysis/FarmexBot_birebir_giris_20261224.md ve devir promptundadir.",
-  "tests": 5173,
-  "new_tests": 122,
+  "tests": 5174,
+  "new_tests": 123,
   "targeted_tests": "ko_bridge, damon_profile, damon_session, farmex_bot, live_rpc, rpc_memory, x86_asm",
   "new_GUI_run": false,
   "gui_smoke": {
@@ -26,10 +26,10 @@
   },
   "live_verification": {
     "license_login": "Multiple controlled runs returned status 12 and 4463 B profile; status 104 also observed during lock/expiry. User purchased time and confirmed original Farmex login.",
-    "profile_variability": "Observed 61 records/0 KO addresses through 200 records/57 addresses. Good profile is cached with game size+SHA-256 and used by fetch_profile on empty live profile.",
+    "profile_variability": "Observed 61 records/0 KO addresses through 200 records/57 addresses. Good profile is cached with game size+SHA-256; partial live tip-120 updates are now merged into cached entries (missing keys retain previous values), matching Damon map accumulation.",
     "bridge_rpc_exec_call_probe": "Passed in multiple real KO sessions; MZ header and GetCurrentProcessId matched the actual KO PID.",
     "hp_mp_live_reading": "Verified live root object 0x31A14020 via pair scanner and user-reported values: root+0x6D4/0x6D8 = 2731/2731 maxHP/HP; root+0xD5C/0xD60 = 3027/3027 maxMP/MP. Subsequent reads showed MP changing to 2494 and 2553 while maxMP stayed 3027. Previous 165/380 and raw 2481/3027 occurrences remain rejected.",
-    "observed_heartbeat": "Sent once on an authenticated persistent session using verified observation parts, mode_code=1 and final_flag=0. Legacy profile heartbeat succeeded (status 12, 4463 B); server closed the connection on the observed heartbeat response. Not accepted with these values; no retry performed. mode_code/final_flag and complete stable profile offsets remain open.",
+    "observed_heartbeat": "mode_code=1/final_flag=0 and mode_code=2/final_flag=0 were each sent once on an authenticated persistent session with verified observation parts; legacy profile heartbeat succeeded, then server closed the connection on observed response. mode_code=2/final_flag=1 login was rejected with status 105 before heartbeat and was not sent. Live variation attempts stopped; mode_code/final_flag and stable full offsets remain open.",
     "third_text": "Verified live inline short-string branch: root+0x6A4 contains character name bytes, length 10 at +0x6B4; NUL-terminated read yields QuicKsRevq (10 B). Implemented and unit tested.",
     "rpc_sequence": "Fixed: new Rpc instances now use unique monotonic sequence values; stale result-file responses are not accepted.",
     "rpc_result_buffer": "Fixed: Rpc.read and RpcMemoryReader reject requests larger than 0x400 bytes before buffer overflow; scans use 0x400 chunks.",

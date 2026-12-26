@@ -797,24 +797,27 @@ def fetch_profile(user_id, password, logger=None):
         return None, {}, []
     logf(f"lisans oturumu kuruldu (durum={status}), profil yuku "
         f"{len(payload)} bayt")
-    entries = damon_profile.parse_profile_payload(payload)
+    live_entries = damon_profile.parse_profile_payload(payload)
+    entries = dict(live_entries)
+    cache_loaded = False
+    try:
+        cached_entries = damon_profile.load_profile_cache(PROFILE_CACHE, KO_EXE)
+        cache_loaded = True
+        # Orijinal Damon haritasi tip-120 paketlerinde silinmez: kismi yeni
+        # paket onceki anahtarlari korur, gelen anahtarlari gunceller.
+        entries = dict(cached_entries)
+        entries.update(live_entries)
+        preserved = len(set(cached_entries) - set(live_entries))
+        if preserved:
+            logf(f"profil birlestirildi: onceki {preserved} anahtar korundu")
+    except (OSError, ValueError) as error:
+        logf(f"profil onbellegi birlestirilemedi: {error}")
     filled = damon_profile.apply_profile(entries, 1)
     addrs = {o: v for o, v in filled.items()
              if v and 0x00400000 <= v < 0x02000000}
-    used_cache = False
-    if not addrs:
-        try:
-            cached_entries = damon_profile.load_profile_cache(PROFILE_CACHE, KO_EXE)
-            cached_filled = damon_profile.apply_profile(cached_entries, 1)
-            cached_addrs = {o: v for o, v in cached_filled.items()
-                            if v and 0x00400000 <= v < 0x02000000}
-            if cached_addrs:
-                logf("canli profil bos; ayni oyun kimlikli onbellek kullaniliyor")
-                entries, addrs, used_cache = cached_entries, cached_addrs, True
-        except (OSError, ValueError) as error:
-            logf(f"profil onbellegi kullanilamiyor: {error}")
-    logf(f"profil kayitlari={len(entries)}, KO adresi olan alan={len(addrs)}")
-    if addrs and not used_cache:
+    logf(f"profil kayitlari={len(entries)} (canli={len(live_entries)}), "
+         f"KO adresi olan alan={len(addrs)}")
+    if addrs and (live_entries or not cache_loaded):
         try:
             damon_profile.save_profile_cache(entries, PROFILE_CACHE, KO_EXE)
             logf(f"profil onbellege alindi: {PROFILE_CACHE}")
