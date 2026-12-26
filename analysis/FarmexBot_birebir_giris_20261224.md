@@ -539,3 +539,12 @@ uzunluğa eklenmez. Kalan 2 bayt daha olasılıkla orijinal oturumda
 `third_text`'in 12 B olmasından (profil/ofset değerlerine bağlı) geliyor;
 bu da henüz canlı kanıtlanmadı. NUL'lu 105 B testi yalnız bir uzunluk adayı
 olarak kalır, kanıt değildir.
+
+İkinci canlı denemede taze oturum profili 206 kayıt/59 KO adresiyle geldi;
+yalnız `0x1A4` ve `0x1B4` eksikti. Aynı oturumda 30 saniye sonra ikinci
+legacy heartbeat gönderildiğinde sunucu bağlantıyı kapattı; observed
+heartbeat'e sıra gelmedi. Sonuç: profil biriktirmek için legacy heartbeat
+kullanmak geçerli değildir; orijinal ikinci ve sonraki frame'leri observed
+binary formatta gönderir. Bir sonraki denemede ek legacy heartbeat
+göndermeden, ilk taze profildeki mevcut ofsetlerle (eksikler ofset 0)
+observed adayı doğrudan gönderilmelidir.
