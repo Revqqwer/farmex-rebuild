@@ -140,9 +140,22 @@ class DamonSessionTests(unittest.TestCase):
         ack = d.parse_type201_payload(payload)
         self.assertEqual(ack.time_ms, 82000)
         self.assertEqual(ack.counter_value, 0x1122334455667788)
+        self.assertEqual((ack.counter_low, ack.counter_high),
+                         (0x55667788, 0x11223344))
         for length in (0, 11):
             with self.assertRaises(ValueError):
                 d.parse_type201_payload(bytes(length))
+
+    def test_type201_counter_high_quarter_seconds_estimate(self):
+        first = d.HeartbeatAck(743657125, 0x00FE58C900000001)
+        second = d.HeartbeatAck(743687172, 0x00FE1CC900000001)
+        self.assertEqual(first.counter_low, 1)
+        self.assertEqual(first.counter_high, 0x00FE58C9)
+        self.assertAlmostEqual(first.remaining_seconds_estimate,
+                               0x00FE58C9 / 256.0)
+        self.assertAlmostEqual(
+            first.remaining_seconds_estimate
+            - second.remaining_seconds_estimate, 60.0)
 
     def test_heartbeat_returns_type201_ack_frame(self):
         session = d.DamonSession(bytes(range(32)), bytes(range(16)))

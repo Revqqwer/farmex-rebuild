@@ -121,6 +121,25 @@ class HeartbeatAck:
     time_ms: int
     counter_value: int
 
+    @property
+    def counter_low(self):
+        return self.counter_value & 0xFFFFFFFF
+
+    @property
+    def counter_high(self):
+        return (self.counter_value >> 32) & 0xFFFFFFFF
+
+    @property
+    def remaining_seconds_estimate(self):
+        """Ust 32 biti Q8.8 kalan saniye kabul eden guclu canli tahmin.
+
+        log17: ust 32 bit 0x00fe58c9 -> 0x00fe1cc9 -> 0x00fde0c9 ->
+        0x00fda4c9; her ~60 sn'de 0x3c00 (=60*256) azalir. 0x00fe58c9/256
+        ~65113 sn (~18.1 saat) ENDDATE'e yakin. Statik olarak kesin
+        isimlendirilmedi; yalniz teshis gostergesidir.
+        """
+        return self.counter_high / 256.0
+
 
 def parse_type201_payload(payload):
     if len(payload) < 12:

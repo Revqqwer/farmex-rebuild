@@ -10,6 +10,9 @@
   32 biti sabit `1`, üst 32 bit değişken; anlamı açık.
 - `classify_heartbeat_response`, `DamonSession.keepalive_cycle`,
   `build_maxima_root_agent` / `find_maxima_root` eklendi.
+- `counter_value`: alt 32 bit sabit `1`, üst 32 bit ~60 sn'de 0x3C00
+  azalıyor; üst/256 ~18 sa kalan lisans süresiyle uyumlu. `counter_low`,
+  `counter_high`, `remaining_seconds_estimate` eklendi (canlı tahmin).
 - `observed_session.py`: `apply_live_third_fallback`, `build_observed_observation`,
   `run_observed_heartbeats` (120/201 başarı, ret/açılamayan durur, tekrar yok).
 - `log17` soketi kapandıktan ~2 dk sonra tek giriş (`log18`) **durum 12 /

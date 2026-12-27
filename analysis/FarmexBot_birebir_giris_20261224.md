@@ -765,6 +765,18 @@ tamamı **tip-201, 21 B payload** aldı (seq 23083–23088). Gecikmeler
 kapatıldı; normal logout/oturumun sunucuda serbest bırakılması hâlâ
 doğrulanmadı.
 
+Tip-201 `counter_value` QWORD'ü için güçlü bir açıklama bulundu:
+log17 değerlerinde alt 32 bit sabit `1`, üst 32 bit `0x00FE58C9 →
+0x00FE1CC9 → 0x00FDE0C9 → 0x00FDA4C9` sırasıyla her ~60 saniyede
+`0x3C00 = 15360 = 60×256` azalıyor. Üst 32 bitin 256'ya bölümü ilk
+yanıtta ~65112,8 saniye (~18 saat 5 dakika) olup `Settings.ini`
+`ENDDATE` (28 Aralık 02:25) kalan süresiyle örtüşüyor. Yani üst 32 bit
+Q8.8 sabit noktalı **kalan lisans süresi** olabilir; alt 32 bit `1`
+büyük olasılıkla bayrak/sabit. Statik `0x501DD0` QWORD'ü işaretli
+pozitiflik/artış yönünden denetler, kesin alan adını vermez. Kodda
+`HeartbeatAck.counter_low`, `counter_high` ve `remaining_seconds_estimate`
+eklendi; bu bir canlı tahmin olarak etiketlendi.
+
 Repo akış yardımcıları `observed_session.py` modülüne taşındı:
 `apply_live_third_fallback` (iki üçüncü-dize ofseti de eksikse canlı
 doğrulanmış `0x6A4/0x6B4`), `build_observed_observation` (okuyucu
