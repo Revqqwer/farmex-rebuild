@@ -8558,8 +8558,8 @@
     },
     {
       "path": "analysis/FarmexBot_skill_ve_ajan_analizi_20261227.md",
-      "size": 15618,
-      "sha256": "cade85aa2d0e44621c286dfed0d060caf14bf2a6e49260a017fe7b36a1d243a1"
+      "size": 18386,
+      "sha256": "bca970c3f98ba390b3c1e29bd80c04c34a2198c6b0a2fd397024fea65aded944"
     },
     {
       "path": "farmex_rebuild/rpc_memory.py",

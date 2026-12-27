@@ -172,6 +172,39 @@ Modül: `farmex_rebuild/combat_runner.py`; test: `test_combat_runner.py`.
 `8269a0_*` (0x1600), `9292c0_*` (0xB40), `7a5e80_*` (0xE0).
 Not: `README_animasyon_derin_analiz.md` diğer ajana verilen görev notudur.
 
+### 4.4 Yardımcı ajanın deep-dive raporu (`Animasyonsuz_Skill_Deep_Analiz.md`)
+Rapor 27 Ara'da teslim edildi (`deepseek-harness\default-workspace\`; yanında
+`disasm_dumps.py` ile dump'ları anotasyonlu disassemble eder). Öne çıkanlar:
+- **Animasyon kaynağı [KESİN/disasm]:** `0x8CE980` (8 arg, `ret 0x20`) istemci görsel
+  efekt yöneticisi nesnesi kurar (`[0x1135AC8]`, `0x8CA730`, `0x8CA330`, `0x4F43B0`
+  liste append) → görünür animasyon buradan gelir; sunucu kabulüyle ilgisi yoktur.
+- **Hareket durması adayı [HİPOTEZ]:** `0x827F80` action güncellemesi `0x385` (901)
+  opcode'lu 2 baytlık paketi `0x708980`+`0x708700` ile gönderir ("aksiyon başladı");
+  asıl hareket durması `0x827F80(1,1)` koşullu dalı veya `0x8CE980`'in `state` etkisi
+  olabilir (kesin ayrım için ek dump).
+- **Sunucu kabulü için zorunlu görünenler:** `root+0x1170=action_id` (canlı doğrulandı),
+  `0x89D0E0` skill paketi (canlı doğrulandı) ve muhtemelen `0x827F80`'ın `0x385`
+  el sıkışması. `0x8CE980` ve `0x916090` istemci yan etkisi olup atlanabilir.
+- **Doğrudan 0x89D0E0 neden etkisiz [HİPOTEZ]:** `0x385` el sıkışması ve cast durumu
+  (`root+0x1170`, `ctx+0x50`, `root+0x660`) atlanıyor; arg1=2/3 farklı bir log/lookup
+  dalıdır, skill paketi yerine geçmez.
+- **Farmex'in eski yolu [KESİN/repo]:** `0x553EE4` ayrı bir dispatch'tir (arg sırası
+  `(lookup, actor_id)`); güncel aday profil `+0xBC = 0x886D80` (eski `0x88EB50`'ye en
+  yakın adres). `rogue_special_execution.py` dispatch sonrası yalnız `0x561F7E/80/84`
+  kilit alanlarını yazar; animasyon/efekt çağrısı yoktur.
+- **Önerilen minimal sekans [HİPOTEZ]:** `0x5066B0(208570)` → `root+0x1170=action_id`
+  → `0x827F80(root,1,0)` (0x385) → `0x89D0E0(9 arg)`; `0x8CE980` atlanır. Alternatif:
+  `0x886D80` dispatch doğrudan `0x89D0E0`'i animasyonsuz çağırıyor olabilir.
+- **İstenen ek dump'lar (oyun kapalı olduğu için sonraki oturumda alınacak):**
+  `0x886D80` (0x1200), `0x8737C0` (0x800), `0xB8EB50` (0x1000), `0xB782B0` (0x1000),
+  `0xDD8570` (0x1000), `0x9577C0` (0x800), `0x55ECB0` (0x800), `0x9573B0` (0x800),
+  `0x511AC0` (0x800), `0xBE80D0` (0x800), `0x7DEA80` (0x800), `0xC1A440` (0x800),
+  `0x960F60` (0x800), `0xB91290` (0x800), `0x8F6AF0` (0x600), `0x81A430` (0x400),
+  `0x8CA730`/`0x8CA330` (0x800).
+- **Hazırlanan canlı deney:** `C:\Temp\farmex_live_20261225\try_animless_minimal.py`
+  (kök alan yazımları + `0x827F80(root,1,0)` + doğrudan `0x89D0E0`; MP/log/hedef ve
+  kullanıcı animasyon gözlemi). Oyun yeniden açıldığında tek deneme yapılacak.
+
 ---
 
 ## 5. Yardımcı ajanlara verilen işler ve çıktıları
@@ -206,9 +239,11 @@ Not: `README_animasyon_derin_analiz.md` diğer ajana verilen görev notudur.
      Dark Pursuer kaydında `+0xB4=0` olmasıyla ve 31,76 birimde kabul edilen cast ile
      çelişiyor; tip-2 dalı silah menzili (`0x4FA1D0` kaydı `+0x10`) kullanıyor olabilir
      (ek canlı test gerekir). (c) `0x9292C0` giriş dump'ı bu turda eklendi.
-4. **Animasyonsuz skill deep-dive (verildi, çıktı bekleniyor):**
+4. **Animasyonsuz skill deep-dive — TESLİM EDİLDİ (27 Ara):**
+   `Animasyonsuz_Skill_Deep_Analiz.md` (+ `disasm_dumps.py`, `disasm_dumps.py`'nin
+   ürettiği anotasyonlu `.asm` çıktıları) ve görev notu
    `README_animasyon_derin_analiz.md` + yeni dump'lar (0x8CE980, 0x827F80, 0x8269A0,
-   0x9292C0, 0x7A5E80).
+   0x9292C0, 0x7A5E80). Özeti §4.4'tedir.
 
 ---
 
