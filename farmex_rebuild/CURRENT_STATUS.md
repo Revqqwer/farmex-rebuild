@@ -16,6 +16,9 @@
   `588.761902/557.329712` noktasına ulaştı (ΔX +9.547729, ΔY -0.000122;
   hedefe 0.452 birim kala durdu; moving=1/state=2 → moving=0/state=0).
   Durma eşiği ~0.45–0.49 birim, hız ~4.5 birim/sn.
+- Çapraz hareket: hedef +4 X, +3 Y = `592.761902/560.329712`; 1,4 sn'de
+  `592.387634/560.041809` (ΔX +3.625732, ΔY +2.712097; kalan ~0.472
+  birim). Çapraz hareket doğrulandı.
 - **5191 test OK**, `compileall` başarılı, manifest 1705/1705.
 - 08:20 uzun oturum: root `0x3252CA60`, tip-6-önce ilk profil 134 kayıt
   (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),

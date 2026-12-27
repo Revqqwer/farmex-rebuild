@@ -857,6 +857,15 @@ okundu; sonraki 2,1 sn boyunca sabit kaldı. Toplam ΔX **+9.547729**,
 yaklaşık 0.45–0.49 birim durma eşiğiyle çalıştığı ve 10 birimlik
 yürüyüşün ~2,1 saniyede tamamlandığı görüldü.
 
+Çapraz hareket (`farmex_move_diag_log.txt`): karakter
+588.761902/557.329712 noktasından **+4 X, +3 Y** hedefi
+592.761902/560.329712 noktasına yürütüldü. 0,7 sn sonra
+591.753845/559.676147 (moving=1, state=2), 1,4 sn sonra
+**592.387634/560.041809** (moving=0, state=0) okundu ve sonraki 4,2 sn
+sabit kaldı. Toplam ΔX **+3.625732**, ΔY **+2.712097**; hedefe kalan
+vektör (0.374268, 0.287903), Öklid uzaklığı **~0.472 birim**; bu da
+0.45–0.49 birim durma eşiğiyle tutarlıdır. Çapraz hareket de doğrulandı.
+
 Repo akış yardımcıları `observed_session.py` modülüne taşındı:
 `apply_live_third_fallback` (iki üçüncü-dize ofseti de eksikse canlı
 doğrulanmış `0x6A4/0x6B4`), `build_observed_observation` (okuyucu

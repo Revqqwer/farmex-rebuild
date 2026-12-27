@@ -148,8 +148,10 @@ Ortam:
    Uzun hareket: +10 birim X hedefi `589.214172/557.329834`, 2,1 sn'de
    `588.761902/557.329712` sonu (ΔX +9.547729, ΔY -0.000122); hedefe
    0.452 birim kala durdu, moving=1/state=2 → 0/0. Durma eşiği ~0.45–0.49
-   birim, hız ~4.5 birim/sn. Sıradaki iş: saldırı/loot gibi diğer eylemler
-   ve tek oturum sürücüsü.
+   birim, hız ~4.5 birim/sn. Çapraz hareket (+4 X, +3 Y) da doğrulandı:
+   `588.761902/557.329712` → `592.387634/560.041809` (ΔX +3.625732,
+   ΔY +2.712097; kalan ~0.472 birim; 1,4 sn'de durdu). Sıradaki iş:
+   saldırı/loot gibi diğer eylemler ve tek oturum sürücüsü.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 
