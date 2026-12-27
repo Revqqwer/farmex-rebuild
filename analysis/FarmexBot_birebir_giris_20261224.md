@@ -916,3 +916,12 @@ kapsar. Canlı iki noktalı rota (KO 35788, root 0x3234D028):
 `1443.295166/589.094482` (kalan 0.499164, 1.74 sn, reached); geri hedef
 `1439.746338/587.308044` sonu `1440.165771/587.518555` (kalan 0.469296,
 1.57 sn, reached). `ROUTE_OK True`.
+
+Diğer eylemler — hedef okuma başlangıcı: `observed_session.read_target_id`
+eklendi. Eski `0x462630` hedef getter zinciri, profil +0x208 ofseti
+üzerinden `root + ofset` DWORD okur; `0` veya `0xFFFFFFFF` "hedef yok"
+olarak `None` döner. Canlı root `0x3234D028` üzerinde eski önbellekteki
+`0x660` ofsetiyle `root+0x660 = 0xFFFFFFFF` okundu; o anda seçili hedef
+yok. Saldırı çağrısı için hedef hazırlığı (`0x462630` vb.) ve canlı
+hedefli deneme henüz yapılmadı; uydurma hedef/argümanla saldırı
+gönderilmedi.

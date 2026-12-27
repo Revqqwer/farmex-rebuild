@@ -33,6 +33,10 @@
   Canlı iki noktalı rota: `1439.746/587.308` → `+4,+2` hedefte kalan 0.499
   (1.74 sn), geri dönüşte kalan 0.469 (1.57 sn), `ROUTE_OK True`.
   **5201 test OK**, manifest 1707/1707.
+- Hedef okuma başlangıcı: `observed_session.read_target_id` (+0x208 ofseti;
+  0/0xFFFFFFFF -> None). Canlıda eski `0x660` ofsetiyle `root+0x660 =
+  0xFFFFFFFF` (hedef yok). Saldırı çağrısı için hedef hazırlığı ve canlı
+  hedefli deneme yapılmadı. **5202 test OK**.
 - **5191 test OK**, `compileall` başarılı, manifest 1705/1705.
 - 08:20 uzun oturum: root `0x3252CA60`, tip-6-önce ilk profil 134 kayıt
   (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),

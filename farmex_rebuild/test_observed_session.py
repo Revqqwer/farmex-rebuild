@@ -113,6 +113,20 @@ class ObservedSessionTests(unittest.TestCase):
                 {obs.FIELD_COORD_X: 0x3CC}, lambda address: float("inf"),
                 0x2000)
 
+    def test_read_target_id_uses_profile_offset_and_sentinels(self):
+        seen = []
+
+        def reader(address):
+            seen.append(address)
+            return {0x2660: 0x12345, 0x2664: 0xFFFFFFFF}.get(address, 0)
+
+        self.assertEqual(obs.read_target_id({0x208: 0x660}, reader, 0x2000),
+                         0x12345)
+        self.assertEqual(seen, [0x2660])
+        self.assertIsNone(obs.read_target_id({0x208: 0x660}, reader, 0x2004))
+        self.assertIsNone(obs.read_target_id({}, reader, 0x2000))
+        self.assertIsNone(obs.read_target_id({0x208: 0}, reader, 0x2000))
+
     def test_run_observed_heartbeats_accepts_ack_profile_stops_on_ret(self):
         ack_payload = struct.pack("<IQ", 1000, 1) + bytes(9)
         frames = [

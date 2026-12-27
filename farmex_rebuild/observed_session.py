@@ -29,6 +29,26 @@ LIVE_THIRD_OFFSETS = (0x6A4, 0x6B4)
 # varsayilanidir; alanlar geldiyse onlar kullanilir.
 FIELD_COORD_X = 0x1CC
 FIELD_COORD_Y = 0x1D4
+
+# Hedef ID getter zinciri (eski 0x462630): root + profil +0x208 ofseti.
+# 0 veya 0xFFFFFFFF "hedef yok" kabul edilir.
+FIELD_TARGET_ID_OFFSET = 0x208
+TARGET_NONE_VALUES = (0, 0xFFFFFFFF)
+
+
+def read_target_id(filled, read_dword, root_object_base):
+    """Profil +0x208 hedef-ofseti uzerinden hedef ID'sini okur.
+
+    Hedef yoksa (alan 0 veya deger 0/0xFFFFFFFF) None doner.
+    Okuma hatasi cagirana iletilir.
+    """
+    field = filled.get(FIELD_TARGET_ID_OFFSET, 0)
+    if not field:
+        return None
+    value = read_dword((root_object_base + field) & 0xFFFFFFFF)
+    if value in TARGET_NONE_VALUES:
+        return None
+    return value
 COORD_X_FALLBACK = 0x3CC
 COORD_Y_DELTA = 8
 

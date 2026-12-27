@@ -171,6 +171,11 @@ Ortam:
     (1.74 sn), geri dönüşte kalan 0.469 (1.57 sn); ROUTE_OK True.
     **5201 test OK**, manifest 1707/1707. Sıradaki iş: diğer eylemler
     (saldırı/loot) ve tek oturum sürücüsü.
+13. Hedef okuma başlangıcı: `observed_session.read_target_id` eklendi
+    (profil +0x208; 0/0xFFFFFFFF -> None). Canlı root 0x3234D028'de eski
+    0x660 ofsetiyle değer 0xFFFFFFFF (hedef yok). Hedef hazırlığı
+    (`0x462630` vb.) ve saldırı canlı denemesi henüz yapılmadı.
+    **5202 test OK**.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 
