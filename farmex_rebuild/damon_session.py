@@ -109,6 +109,27 @@ def build_observed_heartbeat_payload(observation, user_id, password):
 
 
 @dataclass(frozen=True)
+class HeartbeatAck:
+    """Tip-201 (0xC9) yanitinin ilk 12 bayti.
+
+    Damon 0x501BB7 dali: [u32 sayac][u64 deger]; ilk alan > 0 ise
+    0x5631EC'e yazilir, 60/3600'e bolunerek iki turetilmis alan guncellenir.
+    Canli dort yanitta bu alan her 30 sn'de ~30000 artti; yani artan bir
+    milisaniye sayacidir, kalan lisans suresi degildir. Ikinci QWORD'un
+    canli anlami henuz cozulmedi; yalniz tasinir, yorumlanmaz.
+    """
+    time_ms: int
+    counter_value: int
+
+
+def parse_type201_payload(payload):
+    if len(payload) < 12:
+        raise ValueError("tip-201 yuku en az 12 bayt olmali")
+    time_ms, counter_value = struct.unpack_from("<IQ", payload, 0)
+    return HeartbeatAck(time_ms=time_ms, counter_value=counter_value)
+
+
+@dataclass(frozen=True)
 class SealedFrame:
     frame_type: int
     seq: int

@@ -83,21 +83,22 @@ Ortam:
 - KO içi dosyasız değer/çift tarayıcı ajanı çalışıyor:
   `build_value_scan_agent`, `build_pair_scan_agent`; bulgular kendi uzak veri
   alanına yazılıp RPC ile okunuyor. Dosya API'si güvenilir değil.
-- Son tam regresyon: **5178 test OK**, `compileall` başarılı, manifest
+- Son tam regresyon: **5180 test OK**, `compileall` başarılı, manifest
   **1703/1703** doğrulandı; 30 sn `heartbeat_interval` koruması, tip-6
-  zamanlayıcı/`first_frame`/fire-and-forget `send_type6` akışı ve sahte
-  saatli testler dahil.
+  zamanlayıcı/`first_frame`/fire-and-forget `send_type6`, tip-201
+  `HeartbeatAck` ayrıştırıcısı ve sahte saatli testler dahil.
 
 ## Açık kalan kritik sorunlar
 
-1. **Observed heartbeat kabulü (27 Ara 03:41):** Temiz tip-6-önce oturumda
-   134 kayıtlık ilk profille (eksik 0x190/0x198/0x1A4/0x1B4, bilinen canlı
-   0x6A4/0x6B4 fallback'i) observation kuruldu; payload 64 B / frame 103 B
-   olarak 29,80 sn sonra gönderilen observed tip-2'ye sunucu 7,45 sn sonra
-   tip-201 (21 B payload, seq 23574) verdi, sonraki 30 sn sınırındaki aynı
-   frame'e yine tip-201 (seq 23575) verdi. Bağlantı kapanmadı. Tip-201
-   semantiği (başarı ACK'i mi, payload ne içeriyor), daha uzun oturum ve
-   logout henüz doğrulanmadı; "her şey tamam" değildir.
+1. **Observed heartbeat kabulü (27 Ara 08:04):** Uzun oturumda aynı root
+   `0x3252CA60`, tip-6-önce 160 kayıtlık ilk profil (eksik
+   0x190/0x1A4/0x1B4, bilinen canlı 0x6A4/0x6B4 fallback'i), payload 64 B
+   / frame 103 B ile **4/4 observed tip-2** gönderildi; dördü de tip-201
+   (21 B payload, seq 23077-23080, ~20-22 sn gecikme) aldı. Tip-201 ilk
+   DWORD'ü her 30 sn'de ~30000 artan milisaniye sayacıdır (`time_ms`),
+   kalan lisans süresi değildir; `HeartbeatAck.time_ms` ve
+   `counter_value` olarak modellendi. QWORD'ün canlı anlamı, daha uzun
+   oturum ve logout henüz doğrulanmadı; "her şey tamam" değildir.
 2. **NUL/terminatör adayı elendi:** `0x4038FC` ID/PW uzunluğunu `strlen`
    ile alır; `0x403878` ara yapının `+0x20` uzunluğuna NUL'u dahil etmez;
    `0x4FFFEC` yalnız o kadar bayt kopyalar. NUL eklemek string içeriği ve

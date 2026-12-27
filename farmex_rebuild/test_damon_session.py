@@ -135,6 +135,42 @@ class DamonSessionTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             session.send_type6(31000)
 
+    def test_parse_type201_payload_fields_and_short_guard(self):
+        payload = struct.pack("<IQ", 82000, 0x1122334455667788) + bytes(9)
+        ack = d.parse_type201_payload(payload)
+        self.assertEqual(ack.time_ms, 82000)
+        self.assertEqual(ack.counter_value, 0x1122334455667788)
+        for length in (0, 11):
+            with self.assertRaises(ValueError):
+                d.parse_type201_payload(bytes(length))
+
+    def test_heartbeat_returns_type201_ack_frame(self):
+        session = d.DamonSession(bytes(range(32)), bytes(range(16)))
+        server_sock, client_sock = socket.socketpair()
+        payload = struct.pack("<IQ", 3600, 123456789) + bytes(9)
+
+        def serve():
+            with server_sock:
+                opened = d.open_frame(
+                    d._recv_frame(server_sock), session.key, session.aad)
+                self.assertEqual(opened.frame_type, d.TYPE2_HEARTBEAT)
+                server_sock.sendall(d.seal_frame(
+                    session.key, session.aad, seq=9, frame_type=201,
+                    payload=payload, nonce=bytes(12)))
+
+        thread = threading.Thread(target=serve)
+        thread.start()
+        try:
+            response = session.heartbeat_once(client_sock,
+                                              ["kullanici", "sifre"])
+        finally:
+            thread.join(timeout=5)
+            client_sock.close()
+        self.assertEqual(response.frame_type, 201)
+        self.assertEqual(response.payload, payload)
+        ack = d.parse_type201_payload(response.payload)
+        self.assertEqual(ack.time_ms, 3600)
+
     def test_type6_type16_seal_roundtrip(self):
         session = d.DamonSession(bytes(range(32)), bytes(range(16)))
         f6 = session.seal_type6(123456)

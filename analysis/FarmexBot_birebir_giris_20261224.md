@@ -723,3 +723,21 @@ tip-2 frame'inin sunucu tarafından reddedilmediğini ve iki ardışık
 anlamı ve daha uzun oturum/logout henüz doğrulanmadı; "her şey tamam"
 değildir. Sıradaki iş: tip-201 semantiğini netleştirmek, aynı oturumda
 daha uzun (ör. 3–4 heartbeat) kalıcılık ve normal kapanışı gözlemlemek.
+
+08:04 uzun oturum denemesinde (`farmex_candidate_log16.txt`) aynı root
+`0x3252CA60` ile **4 observed heartbeat** gönderildi. Oturum durum 12,
+ilk profil 160 kayıt (eksik `0x190/0x1A4/0x1B4`, bilinen canlı
+`0x6A4/0x6B4` fallback'i), observation değerleri `getter_a=7, getter_b=70,
+getter_c=12, getter_d=0, dword_a=17013260, dword_e=1604, dword_f=0,
+third_text=10 B`; payload 64 B, `ctLen=66`, frame 103 B. Dört gönderimin
+tamamı **tip-201, 21 B payload** ile yanıtlandı (seq 23077–23080);
+yanıt gecikmeleri 21,77 / 21,30 / 20,82 / 20,36 sn, gönderim aralığı
+30 sn korundu. İlk 4 bayt `742606235 → 742636266 → 742666282 →
+742696329` değerleriyle her 30 sn'de ~30000 arttı. Bu, ilk alanın artan
+bir **milisaniye sayacı** olduğunu gösterir; önceki "remaining_seconds"
+adlandırması yanlıştı ve `time_ms` olarak düzeltildi. Statik `0x501BB7`
+dali ilk DWORD'ü `0x5631EC`'e yazar, 60 ve 3600'e bölerek türetilmiş
+alanları günceller; QWORD alanını `0x501DD0` ile denetler; yükün kalan
+9 baytını okumaz. QWORD'ün canlı anlamı henüz çözülmedi. Dört ACK'ten
+sonra soket kapatıldı; normal logout/oturum serbest bırakma henüz
+doğrulanmadı.

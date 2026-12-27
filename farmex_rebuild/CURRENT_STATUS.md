@@ -1,14 +1,16 @@
 # Güncel durum — 27 Aralık 2026
 
-**EN SON (27 Ara 03:41): OBSERVED TIP-2 İKİ ARDIŞIK KEZ TIP-201 (0xC9) ACK ALDI.**
-- Temiz oturum: tip-6-önce ilk profil 134 kayıt (eksik `0x190/0x198/0x1A4/0x1B4`),
-  canlı doğrulanmış `0x6A4/0x6B4` fallback'iyle observation kuruldu.
-- Payload 64 B, `ctLen=66`, frame **103 B**.
-- 29,80 sn sonra observed tip-2 → **tip-201, 21 B payload, seq 23574**
-  (7,45 sn); sonraki 30 sn sınırında aynı frame → **tip-201, 21 B, seq 23575**
-  (6,95 sn). Bağlantı kapanmadı.
-- Bu, observed tip-2'nin sunucu tarafından kabul edildiğini gösterir; tip-201
-  payload anlamı, daha uzun oturum ve logout henüz doğrulanmadı.
+**EN SON (27 Ara 08:04): OBSERVED TIP-2 DÖRT ARDIŞIK KEZ TIP-201 (0xC9) ACK ALDI.**
+- 08:04 uzun oturum: tip-6-önce, ilk profil 160 kayıt (eksik
+  `0x190/0x1A4/0x1B4`), canlı doğrulanmış `0x6A4/0x6B4` fallback'iyle
+  observation kuruldu; payload 64 B, `ctLen=66`, frame **103 B**.
+- Dört heartbeat gönderildi; dördü de **tip-201, 21 B payload**
+  (seq 23077–23080) ile yanıtlandı. Yanıt gecikmeleri ~20–22 sn,
+  gönderim aralığı 30 sn.
+- Tip-201 ilk 4 baytı her 30 sn'de ~30000 artan bir **milisaniye sayacı**
+  (`time_ms`); "kalan süre" değil. `parse_type201_payload` eklendi.
+- `HeartbeatAck` alanları `time_ms` ve `counter_value`; QWORD canlı anlamı,
+  uzun oturum kapanışı ve logout henüz doğrulanmadı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
   `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.
 
