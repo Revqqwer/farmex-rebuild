@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-27T07:15:45.437079+00:00",
-  "scope": "Farmex lisans, profil, kalici oturum, launcher/RPC, heartbeat semasi, 30 sn istege bagli heartbeat araligi, tip-6 zamanlayici, tip-201 ACK ayristirma/siniflama, keepalive_cycle, kullanici degeri olmadan otomatik root imza taramasi (dar + gevsek yedek + RPC dogrulama), observed_session akis yardimcilari, canli X/Y koordinat okuma, hedef ID okuma, KO ici uzak cagri ajani, atomik hareket ajani, yuksek seviye hareket/rota surucusu ve tek oturum surucusu (session_driver), arka plan heartbeat thread'i, eszamanli hareket ve salt-okunur oyun durumu ozeti (game_state) canli dogrulandi. Saldiri/loot gibi diger eylemler henuz kanitlanmadi; ayrintilar analysis/FarmexBot_birebir_giris_20261224.md ve devir promptundadir.",
-  "tests": 5212,
-  "new_tests": 161,
+  "verified_at_utc": "2026-12-27T09:07:54.317507+00:00",
+  "scope": "Farmex lisans, profil, kalici oturum, launcher/RPC, heartbeat semasi, 30 sn istege bagli heartbeat araligi, tip-6 zamanlayici, tip-201 ACK ayristirma/siniflama, keepalive_cycle, kullanici degeri olmadan otomatik root imza taramasi (dar + gevsek yedek + RPC dogrulama), observed_session akis yardimcilari, canli X/Y koordinat okuma, hedef ID okuma, KO ici uzak cagri ajani, atomik hareket ajani, yuksek seviye hareket/rota surucusu ve tek oturum surucusu (session_driver), arka plan heartbeat thread'i, eszamanli hareket, salt-okunur oyun durumu ozeti (game_state) ve skill kaydi arama + hedefe Dark Pursuer kullanimi (skill_runner) canli dogrulandi. Loot/NPC gibi diger eylemler henuz kanitlanmadi; ayrintilar analysis/FarmexBot_birebir_giris_20261224.md ve devir promptundadir.",
+  "tests": 5221,
+  "new_tests": 170,
   "targeted_tests": "ko_bridge, damon_profile, damon_session, farmex_bot, live_rpc, rpc_memory, x86_asm",
   "new_GUI_run": false,
   "gui_smoke": {
@@ -14,12 +14,12 @@
   },
   "previous_GUI_validation": "LOCAL_PATH_IDENTITY_VALIDATION.json",
   "baseline_manifest_entries_verified": 1610,
-  "snapshot_manifest_entries": 1703,
+  "snapshot_manifest_entries": 1713,
   "full_test_command": "python -m unittest discover -s farmex_rebuild -p \"test_*.py\"",
   "full_test_result": "OK",
   "full_test_log_committed": false,
   "manifest_command": "python farmex_rebuild/verify_snapshot_manifest.py --root . --check-git",
-  "manifest_result": "1703/1703 manifest entries verified",
+  "manifest_result": "1713/1713 manifest entries verified",
   "source_files": {
     "farmex_rebuild/verify_snapshot_manifest.py": "a453abb73fc1ebbe6fe2d413485c23d98a1ea037c89f63207db327ffebfc2075",
     "farmex_rebuild/test_snapshot_manifest.py": "b5aeeee98b66e369805e7ba301b6a46232d33226946fc5e853ee0f87d29df0ad"
@@ -49,7 +49,8 @@
     "target_reading": "observed_session.read_target_id added: profile +0x208 offset -> root+offset DWORD; 0 and 0xFFFFFFFF treated as no target (None). Unit test covers values/sentinels/no-offset. Live root 0x3234D028 using cached old offset 0x660 read root+0x660=0xFFFFFFFF, so no target was selected at that moment. Attack call preparation (0x462630 etc.) and live targeted attack not attempted.",
     "session_driver": "session_driver.py adds ObservedSessionDriver.connect (single type1 + type6-first login, live profile, auto root, coords/vitals, observation and session.heartbeat_observation), run_heartbeats (120/201 success, stops on ret/unreadable, no auto retry/relogin), move_to/move_route delegation, close. Live single-session run (farmex_session_driver_live3.txt): status 12, payload 4463B, 202 entries, third_fallback False, auto root 0x3234D028, coords 1440.165771/587.518555, HP 2481/2481, MP 3027/3027; 2/2 type-201 21B ACK seq 23818-23819 ack_ms 748821110/748851157; move +3 X reached at 1442.678955/587.511719, remaining 0.486864, elapsed 1.168s; closed=True. Earlier attempt exposed partial-profile single missing third offset (fallback fixed to either-missing) and one transient find_root_auto 0-candidate result followed by successful rescan; transient zero-candidate behavior remains to monitor.",
     "session_driver_background": "ObservedSessionDriver adds root_attempts/root_retry_delay (empty root scan retried; default 2 attempts), start_background_heartbeats/stop_background_heartbeats/is_background_heartbeat_running using threading.Event wait; heartbeat thread stops on ret/unreadable/exception with no auto retry; close stops thread then closes socket. Live test (farmex_session_bg_live.txt): status 12, 194 entries, 4463B, root 0x3234D028, start coords 1442.678955/587.511719, HP 2481/2481 MP 3027/3027. While background thread ran, 30-leg route alternating +6 X and base completed in 62.069s with 0 failures (all reached, remaining 0.462-0.495). During movement background heartbeat received type-201 21B ACK seq 21125 ack_ms 749271500. After route BG_RUNNING True, STOP_REASON None, BG_ERROR None; stop returned True; close set closed=True; BG_LIVE_OK True.",
-    "game_state_reader": "game_state.py adds read_game_state (read-only RPC snapshot): name, hp/maxhp, mp/maxmp, x/y, target_id (0/0xFFFFFFFF -> None; profile +0x208 or fallback 0x660), moving, state, dest_x/dest_y. Two unit tests cover full snapshot, sentinels, filled offset override, HP>max rejection and missing memory. Live snapshot after movement: GameState(name='QuicKsRevq', hp=2481, maxhp=2481, mp=3027, maxmp=3027, x=1450.344970703125, y=620.3485107421875, target_id=54065, moving=0, state=0, dest_x=1450.0, dest_y=620.0). Earlier character was moved from 1473.797241/644.040344 to target 1450.0/620.0: reached at 1450.344971/620.348511, remaining 0.490372, elapsed 7.742s; target 0xD331 remained selected."
+    "game_state_reader": "game_state.py adds read_game_state (read-only RPC snapshot): name, hp/maxhp, mp/maxmp, x/y, target_id (0/0xFFFFFFFF -> None; profile +0x208 or fallback 0x660), moving, state, dest_x/dest_y. Two unit tests cover full snapshot, sentinels, filled offset override, HP>max rejection and missing memory. Live snapshot after movement: GameState(name='QuicKsRevq', hp=2481, maxhp=2481, mp=3027, maxmp=3027, x=1450.344970703125, y=620.3485107421875, target_id=54065, moving=0, state=0, dest_x=1450.0, dest_y=620.0). Earlier character was moved from 1473.797241/644.040344 to target 1450.0/620.0: reached at 1450.344971/620.348511, remaining 0.490372, elapsed 7.742s; target 0xD331 remained selected.",
+    "skill_runner": "skill_runner.py adds skill_action_id(prefix, skill)=prefix*1000+skill, lookup_skill (0x5066B0 -> record action_id + name), read_context ([[0x1135ADC]+0x4A8]), read_target_id (root+0x660, 0/0xFFFFFFFF->None), use_skill (0x896F80 with ECX=ctx, args=(target_id, record.address); AL!=0 -> accepted; single call, no movement/retry). Nine fake-RPC unit tests. Root cause of earlier 'Casting failed' (msg 0xFA2): manual key sample showed hotkey writes root+0x1170=208570 (0x32EBA = Archer prefix 208*1000+570) and 0x5066B0(208570)->0x32CA24C4 'Dark pursuer' (350 SP, +0x94=0xD); previously used 108570->0x3190B344 same-name record rejected. Live: KO 35788 root 0x3234D028 ctx 0x2A5F97C8 target 0xD366, use_skill(208570) returned AL=1 (EAX=0x3234D001), MP 3027->2710 within 0.5s (350 SP + 33 regen), chat log 'Using Dark Pursuer', '350 SP Used', 'lost [Arrow] [1]', 'Shadow Seeker received 2568 damage'. Range is enforced inside 0x896F80->0x895FF0: out-of-range returns AL=0 with no packet and no character movement; callers should wait until target enters range."
   },
   "native_fixture_verification": {
     "compiler": "TinyCC 0.9.27 win32 (temp)",

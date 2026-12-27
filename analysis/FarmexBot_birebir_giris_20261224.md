@@ -975,3 +975,26 @@ salt-okunur RPC ile tek özet olarak döndürür. Canlı özet:
 `GameState(name='QuicKsRevq', hp=2481, maxhp=2481, mp=3027, maxmp=3027,
 x=1450.344970703125, y=620.3485107421875, target_id=54065, moving=0,
 state=0, dest_x=1450.0, dest_y=620.0)`. İki birim testi eklendi.
+
+**Dark Pursuer skill'i doğrudan tetiklendi (canlı, 27 Ara ~12:00).**
+Kullanıcı hedef seçiliyken `1` tuşuna bastığında yapılan bellek örneklemesi
+(`sample_manual_cast.py`) hotkey anında `root+0x1170 = 208570 (0x32EBA)`
+yazıldığını gösterdi: action ID = Archer prefix `208 × 1000 + 570`.
+`0x5066B0(208570)` → `0x32CA24C4` ("Dark pursuer", 350 SP, tip 7, +0x94=0xD).
+Önceden kullanılan `108570 (0x1A81A)` → `0x3190B344` kaydı da "Dark pursuer"
+adlıydı ama farklı prefix'li action ID'si yüzünden sunucu tarafından
+"Casting failed" ile reddediliyordu (mesaj 0xFA2). Manuel akış: hotkey →
+`0x929E00` tick'i → `0x5066B0(208570)` → `0x896F80(ctx, hedef_ID, kayıt)` →
+`0x894BE0` → `0x89D0E0` 48 byte paket → `0x708980`/`0x708700`.
+Yeni `skill_runner.py`: `skill_action_id(prefix, skill)`, `lookup_skill`
+(0x5066B0), `read_context` (`[[0x1135ADC]+0x4A8]`), `read_target_id`
+(`root+0x660`), `use_skill` (0x896F80 tek çağrı; `AL!=0` → accepted).
+Canlı test (KO 35788, root `0x3234D028`, ctx `0x2A5F97C8`, hedef `0xD366`):
+`use_skill(..., 208570)` → `AL=1`, `EAX=0x3234D001`; 0,5 sn içinde MP
+3027→2710 (350 SP + 33 SP regen); log: "Using Dark Pursuer", "350 SP Used",
+"You have lost the [Arrow] item(s), [1]", "Shadow Seeker received 2568
+damage". Menzil denetimi `0x896F80 → 0x895FF0` içindedir; menzil dışında
+`AL=0` döner, paket gitmez ve çağrı karakteri hedefe yürütmez (yaklaşma
+çağrısı yoktur; hedef menzile girince kabul edilir). Aynı çağrı 108570
+kaydıyla "Casting failed" üretiyordu. Dokuz birim testi eklendi;
+**5221 test OK**, manifest 1713/1713.

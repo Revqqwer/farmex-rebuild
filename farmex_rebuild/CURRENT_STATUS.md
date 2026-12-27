@@ -1,5 +1,24 @@
 # Güncel durum — 27 Aralık 2026
 
+**EN SON (27 Ara 12:05): DARK PURSUER SKILL'I DOĞRUDAN TETİKLENDİ (CANLI).**
+- Manuel `1` basışı örneklemesi (`sample_manual_cast.py`): hotkey anında
+  `root+0x1170 = 208570 (0x32EBA)` yazılıyor; action ID = Archer prefix
+  `208 × 1000 + 570`. `0x5066B0(208570)` → `0x32CA24C4` ("Dark pursuer",
+  350 SP). Önceden kullanılan `108570 (0x1A81A)` → `0x3190B344` aynı adlı
+  farklı kayıttı; sunucu onu "Casting failed" ile reddediyordu.
+- `skill_runner.py` eklendi: `skill_action_id(prefix, skill)`,
+  `lookup_skill` (`0x5066B0`), `read_context` (`[[0x1135ADC]+0x4A8]`),
+  `read_target_id` (`root+0x660`), `use_skill` → `0x896F80(ECX=ctx,
+  args=(hedef_ID, skill_kaydı))` tek çağrı (uzak çağrı ajanı).
+- Canlı doğrulama (KO 35788, root `0x3234D028`, ctx `0x2A5F97C8`, hedef
+  `0xD366`): `use_skill`/`0x896F80` `AL=1` (`EAX=0x3234D001`); MP 0,5 sn
+  içinde 3027→2710 (350 SP + 33 SP regen), logda "Using Dark Pursuer",
+  "350 SP Used", "[Arrow] [1]", "Shadow Seeker received 2568 damage".
+- Menzil: `0x896F80 → 0x895FF0` mesafeyi kendi denetler; menzil dışında
+  `AL=0` döner, paket gitmez ve `use_skill` karakteri hedefe yürütmez.
+  Hedef menzile girince çağrı kabul edilir; yaklaşma çağrısı yoktur.
+- **5221 test OK** (9 yeni), `compileall` başarılı, manifest 1713/1713.
+
 **EN SON (27 Ara 09:15): UYGULAMA İÇİ HAREKET CANLI DOĞRULANDI.**
 - Yeni oyun: KO PID 35788, root `0x3234D028`; HP 4603/4603, MP 3246/3246,
   ekran koordinatı El Morad 576,557; bellek `root+0x3CC=576.705139`,

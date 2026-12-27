@@ -195,6 +195,16 @@ Ortam:
     moving/state, dest X/Y); canlı doğrulandı: QuicKsRevq, HP 2481/2481,
     MP 3027/3027, X 1450.345, Y 620.349, hedef 54065. **5212 test OK**,
     manifest 1711/1711.
+17. Dark Pursuer skill'i doğrudan tetiklendi: manuel `1` basışı
+    `root+0x1170=208570 (0x32EBA = Archer prefix 208*1000+570)` yazar;
+    `0x5066B0(208570)` → `0x32CA24C4` ("Dark pursuer", 350 SP).
+    `skill_runner.py` (`skill_action_id`, `lookup_skill`, `read_context`,
+    `read_target_id`, `use_skill` → `0x896F80(ctx, hedef_ID, kayıt)`) eklendi.
+    Canlı: `use_skill(...,208570)` `AL=1`, MP 3027→2710 (350 SP), log
+    "Using Dark Pursuer / 350 SP Used / Shadow Seeker received 2568 damage".
+    108570 kaydı aynı adlı ama farklı prefix'li; "Casting failed" veriyordu.
+    Menzil içi denetim `0x896F80→0x895FF0` içindedir; menzil dışında AL=0,
+    paket yok, karakter yürümez. **5221 test OK**, manifest 1713/1713.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

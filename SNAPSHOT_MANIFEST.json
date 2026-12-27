@@ -743,8 +743,8 @@
     },
     {
       "path": "farmex_rebuild/CURRENT_STATUS.md",
-      "size": 36728,
-      "sha256": "7f034fbe764556992ba7b98a273e4a22bebea9988a5dd72d0bcaeae5baeea1c1"
+      "size": 38072,
+      "sha256": "d8d19f39bda8127918c0d07cf564f8613796bbc377ba1c5ea90772cff4ba3436"
     },
     {
       "path": "farmex_rebuild/DC_FULL_CHAIN.md",
@@ -4192,6 +4192,11 @@
       "sha256": "16d4010030ce81fc295a3a2de89aee6603bcbc60f791ee6314460eecaa3ec49d"
     },
     {
+      "path": "farmex_rebuild/skill_runner.py",
+      "size": 6833,
+      "sha256": "35b42a62a5eb197d5bf4dc94a1339aafc1d79e32d46817d0435c6ecf37f9f86b"
+    },
+    {
       "path": "farmex_rebuild/smoke_allocation_panel_ui.py",
       "size": 4897,
       "sha256": "a8b8bb0272a333e733095bd891cf2ce129776a387e0916e2b8edbd4267fddbe8"
@@ -6747,6 +6752,11 @@
       "sha256": "eb92d534f7d005fff2952a20a987f1714bbb49bf7ccf4c17d3fc519078b5d0d6"
     },
     {
+      "path": "farmex_rebuild/test_skill_runner.py",
+      "size": 6611,
+      "sha256": "6788545ba031018c38e747ac32ec7f8c0f8d3c1abb7b1b295988d1600f2972df"
+    },
+    {
       "path": "farmex_rebuild/test_source_bank_item.py",
       "size": 5863,
       "sha256": "2f09375b1758bdd7930e2ad08fb7a1092193c222479f74944685c2fc057e3b00"
@@ -8093,8 +8103,8 @@
     },
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
-      "size": 24168,
-      "sha256": "8c5c68432dcb5f07899633cddc7033cf049d6c05894aac781d21ea6632f7fae6"
+      "size": 25309,
+      "sha256": "dd72ebac4f052cfa77dffb892df4ebe580cdb1c5e711be2ac387e021c0af60be"
     },
     {
       "path": "verification/snapshot_manifest_full_tests_20261220.log",
@@ -8528,13 +8538,13 @@
     },
     {
       "path": "analysis/FarmexBot_birebir_giris_20261224.md",
-      "size": 55763,
-      "sha256": "5a39029a9a14960f5e89439a3f638a7a2cbfb009d6a66ef39ff36153a8501b20"
+      "size": 57391,
+      "sha256": "9365d0f9bdb74895b5f274acbe67fd89a2154a953eed4749ac1da4d9923f4b18"
     },
     {
       "path": "analysis/FarmexBot_yeni_model_devir_promptu_20261226.md",
-      "size": 18845,
-      "sha256": "1780dbc0114d8fbbfa1e53d08d142db5d81a3c197bafffe85aefa9639f559b5a"
+      "size": 19602,
+      "sha256": "7ca07c228c6c558310a1b8a157e3cc217f1fff615bd27b17d8a4c09eee1098ce"
     },
     {
       "path": "farmex_rebuild/rpc_memory.py",
