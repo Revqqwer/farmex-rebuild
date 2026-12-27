@@ -205,6 +205,35 @@ Rapor 27 Ara'da teslim edildi (`deepseek-harness\default-workspace\`; yanında
   (kök alan yazımları + `0x827F80(root,1,0)` + doğrudan `0x89D0E0`; MP/log/hedef ve
   kullanıcı animasyon gözlemi). Oyun yeniden açıldığında tek deneme yapılacak.
 
+### 4.5 v3 raporu ve yeni canlı deneyler (27 Ara ~14:00–14:35, KO PID 20832)
+Diğer ajanın v3 raporu (`Animasyonsuz_Skill_Deep_Analiz.md`, güncel):
+- **Gerçek saldırı tetikleyicisi `0x916090` → `0x920C00` (arg1=6) → `0x8FF9E0`**;
+  `0x89D0E0` bu yolda gereksizdir (canlı A: 0x916090 tek başına saldırıyı yaptı).
+- `0x385` paketi yalnız `[root+0x134]==0xE` dalında; normal cast'te (state=6) gitmez.
+- Animasyon `0x920C00` tail'inde `0x644BA0` çağrısından gelir (0x644A50 değil).
+- `0x8FF9E0` içindeki vtable çağrıları: `+0x3C` = `0x926AA0` (aksiyon objesiyle),
+  `+0x18` = `0x920C00` (recursive), `+0x78` = `0x91ECF0`; bunların dökümleri
+  `handoff_darkpursuer\INDEX_extra4.txt` olarak alındı (0x926AA0, 0x91ECF0, 0x913DC0,
+  0x8FE170).
+- `0x8FFB20` ayrı pose/action yardımcısı: arg1 6→action 0x4E21, 0xE→0x4E22;
+  `0x4FA1D0([0x11359F8], action)` → `vtable+0x3C(action,1)`; AL=1 ise `root+0x6E1=1`,
+  `root+0x6E4=0x4E21`; sonra `0x8FE170`, `vtable+0x18(0,1,0,1,-1,-1)`, `0x913DC0`,
+  `vtable+0x78`. Doğrudan paket gönderimi yok.
+
+Canlı deneyler (hedefler `farm_runner` ile otomatik seçildi):
+- **Kontrol (önceki):** yalnız `0x916090` atomik → MP 3027→2677, hedef öldü, animasyon+vuruş.
+- **state:** `0x916090` sonrası hemen `root+0x134=0`, `root+0x13C=0` → MP 3027 sabit, hedef
+  canlı; saldırı iptal.
+- **animonly:** `0x916090` sonrası hemen `root+0x580/584/588/58C=0` (134/13C'ye dokunulmadı) →
+  `s134=6` ~0.5 sn, `anim580=0` sonra `0x5C`'ye döndü; MP 3027 sabit, hedef canlı. Ekran:
+  **“Using Dark Pursuer” + animasyon görüldü**, fakat SP düşmedi ve hasar gitmedi.
+- **Doğrudan `0x8FFB20(ECX=root, 6, 0)` atomik** (durum yazımları + 134=6) → `root+0x6E1=1`,
+  `root+0x6E4=0x4E21`, `anim580=0`, `s134` kısa sürede 0; MP 3027, hedef canlı; ekranda
+  hiçbir şey görünmedi.
+- Sonuç: `root+0x580..58C` ve `root+0x134=6` saldırının tamamlanması için gerekli; bunları
+  çağrı sonrası sıfırlamak animasyonu değil saldırıyı iptal ediyor. “Using Dark Pursuer”
+  mesajı ve animasyon, SP/hasardan önce istemci tarafında tetiklenebiliyor.
+
 ---
 
 ## 5. Yardımcı ajanlara verilen işler ve çıktıları
