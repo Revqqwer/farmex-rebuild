@@ -75,6 +75,44 @@ class ObservedSessionTests(unittest.TestCase):
                           observation.submode_byte, observation.final_flag),
                          (1, 1, 0x35, 0))
 
+    def test_read_current_coordinates_uses_profile_offsets_and_y_fallback(self):
+        calls = []
+        values = {0x2000 + 0x3CC: 834.1648559570312,
+                  0x2000 + 0x3D4: 480.7931213378906}
+
+        def read_float(address):
+            calls.append(address)
+            return values[address]
+
+        result = obs.read_current_coordinates(
+            {obs.FIELD_COORD_X: 0x3CC}, read_float, 0x2000)
+        self.assertEqual(calls, [0x2000 + 0x3CC, 0x2000 + 0x3D4])
+        self.assertAlmostEqual(result["x"], 834.1648559570312)
+        self.assertAlmostEqual(result["y"], 480.7931213378906)
+        self.assertEqual(result["x_offset"], 0x3CC)
+        self.assertEqual(result["y_offset"], 0x3D4)
+        self.assertTrue(result["y_fallback"])
+        # Acik Y alani geldiyse +8 kurali kullanilmaz.
+        result2 = obs.read_current_coordinates(
+            {obs.FIELD_COORD_X: 0x3CC, obs.FIELD_COORD_Y: 0x500},
+            lambda address: 1.5 if address % 2 else 2.5, 0x2000)
+        self.assertFalse(result2["y_fallback"])
+        self.assertEqual(result2["y_offset"], 0x500)
+        # Iki alan da yoksa bilinen canli X varsayilani kullanilir.
+        result3 = obs.read_current_coordinates(
+            {}, lambda address: float(address - 0x2000), 0x2000)
+        self.assertEqual((result3["x_offset"], result3["y_offset"]),
+                         (0x3CC, 0x3D4))
+        # Sonsuz/NaN reddedilir.
+        with self.assertRaises(ValueError):
+            obs.read_current_coordinates(
+                {obs.FIELD_COORD_X: 0x3CC}, lambda address: float("nan"),
+                0x2000)
+        with self.assertRaises(ValueError):
+            obs.read_current_coordinates(
+                {obs.FIELD_COORD_X: 0x3CC}, lambda address: float("inf"),
+                0x2000)
+
     def test_run_observed_heartbeats_accepts_ack_profile_stops_on_ret(self):
         ack_payload = struct.pack("<IQ", 1000, 1) + bytes(9)
         frames = [

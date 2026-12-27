@@ -14,11 +14,14 @@
   azalıyor; üst/256 ~18 sa kalan lisans süresiyle uyumlu. `counter_low`,
   `counter_high`, `remaining_seconds_estimate` eklendi (canlı tahmin).
 - `observed_session.py`: `apply_live_third_fallback`, `build_observed_observation`,
-  `run_observed_heartbeats` (120/201 başarı, ret/açılamayan durur, tekrar yok).
-- `log17` soketi kapandıktan ~2 dk sonra tek giriş (`log18`) **durum 12 /
-  4463 B** verdi; soket kapatma oturumu kilitli bırakmıyor. Özel logout
-  frame'i gözlenmedi.
-- **5187 test OK**, `compileall` başarılı, manifest 1705/1705 (+2 yeni dosya).
+  `run_observed_heartbeats` (120/201 başarı, ret/açılamayan durur, tekrar yok),
+  `read_current_coordinates` (X: profil +0x1CC ofseti; Y alanı yoksa
+  `x_offset+8` fallback; NaN/sonsuz reddi).
+- 08:40 canlı koordinat okuması (`log19`): durum 12 / 4463 B, 136 kayıt;
+  `root+0x3CC = 834.1648559570312`, `root+0x3D4 = 480.7931213378906`;
+  X ofseti `0x3CC`; Y +8 fallback aynı değeri verdi. Ekranla bağımsız
+  koordinat doğrulaması henüz yapılmadı.
+- **5189 test OK**, `compileall` başarılı, manifest 1705/1705.
 - Logout / sunucu oturum serbest bırakma, daha uzun kalıcılık ve QWORD
   anlamı henüz doğrulanmadı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve

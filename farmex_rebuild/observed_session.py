@@ -8,6 +8,7 @@
 # saglayicilariyla calisir. Gizli veri (kimlik, oturum anahtari, ham
 # bellek) loglamaz.
 
+import math
 import time
 
 import damon_profile as dp
@@ -17,6 +18,35 @@ import damon_session as ds
 # profili bu iki anahtari gondermediginde yalnizca deneme/teshis akisinda
 # kullanilir; varsayilan profil degerlerini degistirmez.
 LIVE_THIRD_OFFSETS = (0x6A4, 0x6B4)
+
+# Koordinat getter zinciri: eski global 0x554008 -> yeni profil alani
+# +0x1CC (X ofseti); eski 0x554010 -> +0x1D4 (Y ofseti). Canli profilde
+# +0x1D4 gelmediginde Y, X ofsetinin +8'inde dogrulandi (log19:
+# root+0x3CC=834.1648559570312, root+0x3D4=480.7931213378906; +0x408/+0x410
+# ayni cift). Bu bir canli gozlem varsayilanidir; alanlar geldiyse onlar
+# kullanilir.
+FIELD_COORD_X = 0x1CC
+FIELD_COORD_Y = 0x1D4
+COORD_X_FALLBACK = 0x3CC
+COORD_Y_DELTA = 8
+
+
+def read_current_coordinates(filled, read_float, root_object_base):
+    """Profil ofsetlerinden X/Y float koordinatlarini okur.
+
+    Doner: {"x", "y", "x_offset", "y_offset", "y_fallback"}.
+    Sonlu olmayan float degerleri reddedilir. Okuma hatasi cagirana iletilir.
+    """
+    x_offset = filled.get(FIELD_COORD_X) or COORD_X_FALLBACK
+    y_field = filled.get(FIELD_COORD_Y) or 0
+    y_fallback = not bool(y_field)
+    y_offset = y_field if y_field else (x_offset + COORD_Y_DELTA) & 0xFFFFFFFF
+    x = read_float((root_object_base + x_offset) & 0xFFFFFFFF)
+    y = read_float((root_object_base + y_offset) & 0xFFFFFFFF)
+    if not (math.isfinite(x) and math.isfinite(y)):
+        raise ValueError("koordinat degeri sonlu degil")
+    return {"x": float(x), "y": float(y), "x_offset": x_offset,
+            "y_offset": y_offset, "y_fallback": y_fallback}
 
 
 def apply_live_third_fallback(filled):

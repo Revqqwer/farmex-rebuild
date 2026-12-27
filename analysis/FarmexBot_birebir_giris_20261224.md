@@ -777,6 +777,20 @@ pozitiflik/artış yönünden denetler, kesin alan adını vermez. Kodda
 `HeartbeatAck.counter_low`, `counter_high` ve `remaining_seconds_estimate`
 eklendi; bu bir canlı tahmin olarak etiketlendi.
 
+08:40 koordinat okuma denemesinde (`farmex_candidate_log19.txt`) lisans
+durum 12 / 4463 B, canlı profil 136 kayıt geldi. `FIELD_1CC=0x3CC`,
+`FIELD_1D4=0x0` (eksik) idi. Root `0x3252CA60` üzerinde:
+`root+0x3CC = 834.1648559570312`, `root+0x3D4 = 480.7931213378906`;
+`root+0x408/0x410` aynı çifti, `root+x_field` ve `root+(x_field+8)` de
+aynı değerleri verdi. Yani X koordinatı profil +0x1CC ofsetinden
+(`0x3CC`) float okunuyor; +0x1D4 eksikken Y `x_offset+8` (`0x3D4`)
+adresinden okunuyor. Daha önceki RPC okumasında aynı adreslerde
+725.36 / 477.89 görülmüştü; değerler canlı değişiyor. `observed_session.py`
+içine `read_current_coordinates(filled, read_float, root)` eklendi;
+profil Y alanı varsa onu kullanıyor, yoksa +8 fallback'ini uyguluyor,
+sonlu olmayan float'ı reddediyor. Oyun ekranıyla bağımsız koordinat
+doğrulaması henüz yapılmadı.
+
 Repo akış yardımcıları `observed_session.py` modülüne taşındı:
 `apply_live_third_fallback` (iki üçüncü-dize ofseti de eksikse canlı
 doğrulanmış `0x6A4/0x6B4`), `build_observed_observation` (okuyucu

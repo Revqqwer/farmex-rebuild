@@ -83,7 +83,7 @@ Ortam:
 - KO içi dosyasız değer/çift tarayıcı ajanı çalışıyor:
   `build_value_scan_agent`, `build_pair_scan_agent`; bulgular kendi uzak veri
   alanına yazılıp RPC ile okunuyor. Dosya API'si güvenilir değil.
-- Son tam regresyon: **5188 test OK**, `compileall` başarılı, manifest
+- Son tam regresyon: **5189 test OK**, `compileall` başarılı, manifest
   **1705/1705** doğrulandı; 30 sn `heartbeat_interval` koruması, tip-6
   zamanlayıcı/`first_frame`/fire-and-forget `send_type6`, tip-201
   `HeartbeatAck` ayrıştırıcısı, `classify_heartbeat_response`,
@@ -126,8 +126,10 @@ Ortam:
    sonra yapılan tek giriş (log18) durum 12 / 4463 B verdi, yani soket
    kapatma sunucu oturumunu kilitli bırakmıyor. Özel logout paketi ve anlık
    serbest bırakma süresi doğrulanmadı.
-7. Koordinat okuma ve oyun eylemi gönderimi başlamadı; bağlantı kabulü
-   kanıtlanmadan bunlara geçme.
+7. Koordinat okuma başladı: canlı `root+0x3CC` / `root+0x3D4` float X/Y
+   değerleri okundu (`log19`: 834.1648559570312 / 480.7931213378906),
+   `read_current_coordinates` eklendi. Oyun ekranıyla bağımsız doğrulama
+   ve hareket/eylem gönderimi henüz açık.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 
