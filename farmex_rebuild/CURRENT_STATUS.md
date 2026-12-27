@@ -1,6 +1,20 @@
-# Güncel durum — 26 Aralık 2026
+# Güncel durum — 27 Aralık 2026
 
-**EN SON (26 Ara): SESSION-ONLY PROFIL, 30 SN HEARTBEAT ARALIĞI VE STATİK KURUCU DÜZELTMESİ.**
+**EN SON (27 Ara 03:41): OBSERVED TIP-2 İKİ ARDIŞIK KEZ TIP-201 (0xC9) ACK ALDI.**
+- Temiz oturum: tip-6-önce ilk profil 134 kayıt (eksik `0x190/0x198/0x1A4/0x1B4`),
+  canlı doğrulanmış `0x6A4/0x6B4` fallback'iyle observation kuruldu.
+- Payload 64 B, `ctLen=66`, frame **103 B**.
+- 29,80 sn sonra observed tip-2 → **tip-201, 21 B payload, seq 23574**
+  (7,45 sn); sonraki 30 sn sınırında aynı frame → **tip-201, 21 B, seq 23575**
+  (6,95 sn). Bağlantı kapanmadı.
+- Bu, observed tip-2'nin sunucu tarafından kabul edildiğini gösterir; tip-201
+  payload anlamı, daha uzun oturum ve logout henüz doğrulanmadı.
+- Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
+  `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.
+
+Aşağıdaki 26 Aralık ve öncesi kayıtlar tarihsel aşamalardır.
+
+**26 Aralık sonu: lisans + kök + canlı HP/MP + RPC doğrulandı; observed heartbeat açıktı.**
 - Lisans girişi çok sayıda kontrollü denemede durum 12; 4463 B profil.
   Profiller kısmi geliyor; canlı oturum profili esas, önbellek yalnız canlı
   profil boşsa yedek. Oturumlar arası önbellek birleştirmesi geri alındı.

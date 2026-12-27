@@ -90,13 +90,14 @@ Ortam:
 
 ## Açık kalan kritik sorunlar
 
-1. **Observed heartbeat sunucu kabulü:** Son iki deneme dahil observed
-   adayları sunucu bağlantıyı kapatarak reddetti. Ancak bu denemeler
-   `establish_session` ilk legacy heartbeat'i yaptıktan hemen sonra aynı
-   sokette ikinci heartbeat'i beklemeden gönderdi; ayrıca eski oturum
-   önbelleği canlı profille birleştirildi. 15 dakikalık beklemeler giriş
-   denemeleri arasındaydı, heartbeat aralığına uygulanmadı. Bu yüzden
-   redler içerik ile zamanlama/profil kirliliğini ayıramaz.
+1. **Observed heartbeat kabulü (27 Ara 03:41):** Temiz tip-6-önce oturumda
+   134 kayıtlık ilk profille (eksik 0x190/0x198/0x1A4/0x1B4, bilinen canlı
+   0x6A4/0x6B4 fallback'i) observation kuruldu; payload 64 B / frame 103 B
+   olarak 29,80 sn sonra gönderilen observed tip-2'ye sunucu 7,45 sn sonra
+   tip-201 (21 B payload, seq 23574) verdi, sonraki 30 sn sınırındaki aynı
+   frame'e yine tip-201 (seq 23575) verdi. Bağlantı kapanmadı. Tip-201
+   semantiği (başarı ACK'i mi, payload ne içeriyor), daha uzun oturum ve
+   logout henüz doğrulanmadı; "her şey tamam" değildir.
 2. **NUL/terminatör adayı elendi:** `0x4038FC` ID/PW uzunluğunu `strlen`
    ile alır; `0x403878` ara yapının `+0x20` uzunluğuna NUL'u dahil etmez;
    `0x4FFFEC` yalnız o kadar bayt kopyalar. NUL eklemek string içeriği ve

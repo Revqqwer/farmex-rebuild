@@ -743,8 +743,8 @@
     },
     {
       "path": "farmex_rebuild/CURRENT_STATUS.md",
-      "size": 30097,
-      "sha256": "df5607165ae29b61b2c024a8be7ebcbcc5929abd329d3afcef59f72072a71a66"
+      "size": 30940,
+      "sha256": "216f1cf72bb375f63c83ba57a14df1e293ea2b985fe6640a8085e7c7bdf2fd12"
     },
     {
       "path": "farmex_rebuild/DC_FULL_CHAIN.md",
@@ -8053,8 +8053,8 @@
     },
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
-      "size": 11809,
-      "sha256": "288f7cf396f8a963cf2d234ed247342016e095fb976690a454617afa08d60d6b"
+      "size": 12665,
+      "sha256": "3b69daeaed4c2bfecdb928710192c9f96c2826ccfcc66293d65a946abc12c140"
     },
     {
       "path": "verification/snapshot_manifest_full_tests_20261220.log",
@@ -8488,13 +8488,13 @@
     },
     {
       "path": "analysis/FarmexBot_birebir_giris_20261224.md",
-      "size": 38725,
-      "sha256": "f6cba4b10179d62b0680c8757f6b7824977474cf4482d65137f6798b3b7560f0"
+      "size": 39895,
+      "sha256": "8252426564f3ff6e96b51203823385c7a9df71f5a2b34b45d9bf5bffbfcba9a0"
     },
     {
       "path": "analysis/FarmexBot_yeni_model_devir_promptu_20261226.md",
-      "size": 13382,
-      "sha256": "4f9ecc610b5524f650937278bea420ea713d564533ef8bf8db8a981f87383918"
+      "size": 13469,
+      "sha256": "bd06d0427caed658b1f6b2b6b40910fc48ad64590573c7d80928aafa71599e7e"
     },
     {
       "path": "farmex_rebuild/rpc_memory.py",

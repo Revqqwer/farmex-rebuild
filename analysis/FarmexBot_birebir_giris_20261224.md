@@ -706,3 +706,20 @@ observed deneme betiğine, profil `0x1AC/0x1B0` alanlarını atlarsa
 yalnızca doğrulandığı oturumda bilinen canlı üçüncü-dize ofsetlerine
 düşen bir geri dönüş eklendi; varsayılan uygulama kodu değişmedi.
 03:40:59'a kadar yeni login açılmamalıdır.
+
+03:41 temiz denemesinde (`farmex_candidate_log15.txt`) aynı root
+`0x3252CA60` ile tip-6-önce oturum **durum 12**, ilk profil **134 kayıt**
+(eksik `0x190/0x198/0x1A4/0x1B4`; `0x1AC/0x1B0` için canlı doğrulanmış
+`0x6A4/0x6B4` fallback'i kullanıldı) ile açıldı. Observation başarıyla
+kuruldu: `getter_a=7, getter_b=12, getter_c=12, getter_d=0,
+dword_a=17013260, dword_e=1604, dword_f=0, third_text=10 B`; payload
+64 B, `ctLen=66`, frame **103 B**. İlk heartbeat'ten 29,80 sn sonra tek
+observed tip-2 gönderildi; sunucu **7,45 sn sonra tip-201, 21 B payload
+(seq 23574)** ile yanıt verdi, bağlantı kapanmadı. Sonraki 30 sn
+sınırında (23,05 sn sonra) aynı frame tekrar gönderildi; sunucu tekrar
+**tip-201, 21 B payload (seq 23575)** ile yanıt verdi. Bu, observed
+tip-2 frame'inin sunucu tarafından reddedilmediğini ve iki ardışık
+30 saniyelik ACK aldığını gösterir. Tip-201 (0xC9) yanıt yükünün tam
+anlamı ve daha uzun oturum/logout henüz doğrulanmadı; "her şey tamam"
+değildir. Sıradaki iş: tip-201 semantiğini netleştirmek, aynı oturumda
+daha uzun (ör. 3–4 heartbeat) kalıcılık ve normal kapanışı gözlemlemek.
