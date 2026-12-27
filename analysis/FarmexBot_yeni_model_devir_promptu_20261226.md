@@ -83,7 +83,7 @@ Ortam:
 - KO içi dosyasız değer/çift tarayıcı ajanı çalışıyor:
   `build_value_scan_agent`, `build_pair_scan_agent`; bulgular kendi uzak veri
   alanına yazılıp RPC ile okunuyor. Dosya API'si güvenilir değil.
-- Son tam regresyon: **5189 test OK**, `compileall` başarılı, manifest
+- Son tam regresyon: **5190 test OK**, `compileall` başarılı, manifest
   **1705/1705** doğrulandı; 30 sn `heartbeat_interval` koruması, tip-6
   zamanlayıcı/`first_frame`/fire-and-forget `send_type6`, tip-201
   `HeartbeatAck` ayrıştırıcısı, `classify_heartbeat_response`,
@@ -130,7 +130,16 @@ Ortam:
    `root+0x3CC=837.9259643554688`, `root+0x3D4=491.2377319335938`;
    kullanıcı ekranı El Morad 837,491 (HP 2481/2481, MP 3027/3027).
    `read_current_coordinates` ve `find_maxima_root` canlı doğrulandı.
-   Sıradaki iş: hareket/eylem gönderimi ve ekran sonucu doğrulaması.
+8. Hareket yolu (`log20`, 08:55): kısmi profilde `+0x44=0x1135ADC`,
+   `+0x1CC=0x3CC`, `+0x1D8=0x1184`, `+0x1DC=0x1190`; eksikler
+   `+0x114/+0x1D4/+0x1E0/+0x1E4`. Eski önbellek değerleri canlı bellekte
+   doğrulandı: `root+0x1190=838.2165`, `root+0x1198=491.4764`,
+   moving=0, state=0; hedef işlev `0x827F80`, `ctx=0x327E3AB0`.
+   `ko_bridge.build_remote_call_agent` eklendi; `GetCurrentProcessId`
+   güvenli testi KO PID 37928 döndürdü. Aynı-nokta hareket çağrısı bir
+   kez yapıldı, KO ayakta kaldı; koordinat değişimi kullanıcı hareketiyle
+   karıştığı için hareket başarısı **kanıtlanmadı**. Yeni deneme
+   kullanıcı sabit dururken ve gerekli alanlar doğrulanmışken yapılmalı.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

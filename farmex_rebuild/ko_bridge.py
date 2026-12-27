@@ -1199,6 +1199,53 @@ def build_call_probe_agent(calls, path_str, api):
     return bytes(blob), path_off
 
 
+REMOTE_CALL_ESP_OFF = 0x800
+REMOTE_CALL_EAX_OFF = 0x808
+REMOTE_CALL_EDX_OFF = 0x80C
+
+
+def build_remote_call_agent(fn, ecx=0, args=()):
+    """KO icinde verilen islevi ECX ve yigin argumanlariyla cagirir.
+
+    RPC EXEC ile kullanilir: sayfa tabani `result['eax']` olarak doner.
+    Cagri oncesi ESP saklanir, cagri sonrasi geri yuklenir (stdcall/cdecl
+    fark etmez); EAX/EDX sonuclari sayfa tabanindan REMOTE_CALL_EAX_OFF /
+    REMOTE_CALL_EDX_OFF adreslerine yazilir. Cagri tek seferliktir; islev
+    kendi tarafinda ek thread/yan etki olusturabilir, bu yuzden yalniz
+    dogrulanmis hedeflerle kullanilmalidir.
+    """
+    if type(fn) is not int or not 0 < fn <= 0xFFFFFFFF:
+        raise ValueError("islev adresi 32-bit olmali")
+    if type(ecx) is not int or not 0 <= ecx <= 0xFFFFFFFF:
+        raise ValueError("ECX 32-bit olmali")
+    vals = []
+    for arg in args:
+        if type(arg) is not int or not -0x80000000 <= arg <= 0xFFFFFFFF:
+            raise ValueError("arguman 32-bit olmali")
+        vals.append(arg & 0xFFFFFFFF)
+    a = x86_asm.Asm()
+    a.call_next_pop("ebx")  # ebx = blob tabani + 5
+    a.mov_mem_reg_base("ebx", REMOTE_CALL_ESP_OFF - 5, "esp")
+    for value in reversed(vals):
+        a.push_imm(value)
+    a.mov_reg_imm("ecx", ecx)
+    a.mov_reg_imm("eax", fn)
+    a.call_reg("eax")
+    a.mov_mem_reg_base("ebx", REMOTE_CALL_EAX_OFF - 5, "eax")
+    a.mov_mem_reg_base("ebx", REMOTE_CALL_EDX_OFF - 5, "edx")
+    a.mov_reg_mem_base("esp", "ebx", REMOTE_CALL_ESP_OFF - 5)
+    a.xor_reg_reg("eax", "eax")
+    a.ret()
+    code = a.link()
+    if len(code) > REMOTE_CALL_ESP_OFF:
+        raise ValueError("uzak cagri kodu veri alanini asiyor")
+    blob = bytearray(0x1000)
+    blob[:len(code)] = code
+    return bytes(blob), {"esp_off": REMOTE_CALL_ESP_OFF,
+                         "eax_off": REMOTE_CALL_EAX_OFF,
+                         "edx_off": REMOTE_CALL_EDX_OFF}
+
+
 def build_self_manual_map_agent(image_bytes, path_str, api, verify_rva=None):
     """KO icinde calisan ajan: bir PE goruntusunu kendi surecine esler.
 

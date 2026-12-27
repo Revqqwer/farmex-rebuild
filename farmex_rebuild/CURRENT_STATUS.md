@@ -19,11 +19,20 @@
   `x_offset+8` fallback; NaN/sonsuz reddi).
 - 08:40 canlı koordinat okuması (`log19`): durum 12 / 4463 B, 136 kayıt;
   `root+0x3CC = 834.1648559570312`, `root+0x3D4 = 480.7931213378906`.
-- 08:47 ekran doğrulaması (`log20`): yeni KO PID 37928, root
+- 08:47 RPC doğrulaması: yeni KO PID 37928, root
   `0x3215B020`; `root+0x3CC = 837.9259643554688`, `root+0x3D4 =
   491.2377319335938`; kullanıcı ekranı **El Morad 837,491**, HP 2481/2481,
   MP 3027/3027. X/Y koordinat okuma bağımsız ekranla doğrulandı.
-- **5189 test OK**, `compileall` başarılı, manifest 1705/1705.
+- 08:55 hareket ön incelemesi (`log20`): 138 kayıt; `+0x44=0x1135ADC`,
+  `+0x1CC=0x3CC`, `+0x1D8=0x1184`, `+0x1DC=0x1190`; `+0x114/+0x1D4/+0x1E0/
+  +0x1E4` eksik. Eski önbellek değerleri canlı bellekte doğrulandı
+  (`root+0x1190=838.2165`, `root+0x1198=491.4764`, moving=0, state=0,
+  hedef `0x827F80`, `ctx=0x327E3AB0`).
+- `build_remote_call_agent` eklendi; `GetCurrentProcessId`→37928 ve
+  `GetTickCount` güvenli testleri geçti. Aynı-nokta hareket çağrısı bir
+  kez yapıldı; KO ayakta kaldı, koordinatlar sonradan değişti ama
+  kullanıcı hareketiyle karıştığı için hareket kanıtı sayılmadı.
+- **5190 test OK**, `compileall` başarılı, manifest 1705/1705.
 - Logout / sunucu oturum serbest bırakma, daha uzun kalıcılık ve QWORD
   anlamı henüz doğrulanmadı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve

@@ -206,6 +206,27 @@ class BridgeUnitTests(unittest.TestCase):
                          "base store disp = base_off - 5 olmali")
 
 
+    def test_build_remote_call_agent_layout_and_validation(self):
+        blob, info = kb.build_remote_call_agent(
+            0x827F80, ecx=0x327E3AB0, args=(1, 1))
+        self.assertEqual(len(blob), 0x1000)
+        self.assertEqual(info, {"esp_off": 0x800, "eax_off": 0x808,
+                                "edx_off": 0x80C})
+        self.assertEqual(blob[:5], b"\xe8\x00\x00\x00\x00")
+        self.assertIn(struct.pack("<I", 0x827F80), blob)
+        self.assertIn(struct.pack("<I", 0x327E3AB0), blob)
+        blob2, _ = kb.build_remote_call_agent(
+            0x827F80, ecx=0xFFFFFFFF, args=(-1, 0x80000000))
+        self.assertEqual(len(blob2), 0x1000)
+        for bad in (0, -1, 0x100000000, True):
+            with self.assertRaises(ValueError):
+                kb.build_remote_call_agent(bad)
+        with self.assertRaises(ValueError):
+            kb.build_remote_call_agent(0x827F80, ecx=-1)
+        with self.assertRaises(ValueError):
+            kb.build_remote_call_agent(0x827F80, args=(0x100000000,))
+
+
 class BridgeSandboxTests(unittest.TestCase):
     """Gercek surec listesinde koprunun KO'yu isimle bulup enjekte etmesi.
 

@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-27T05:49:22.892512+00:00",
-  "scope": "Farmex lisans, profil, kalici oturum, launcher/RPC, heartbeat semasi, 30 sn istege bagli heartbeat araligi, tip-6 zamanlayici, tip-201 ACK ayristirma/siniflama, keepalive_cycle, maxHP+0x688=maxMP root taramasi, observed_session akis yardimcilari, canli X/Y koordinat okuma (profil +0x1CC ofseti ve +8 Y fallback'i), profil onbellegi, RPC tampon ve stale-seq duzeltmeleri ile KO ici deger tarayici. Observed tip-2 alti kez tip-201 ACK aldi; soket kapatma sonrasi giris durum 12 verdi. Ozel logout frame'i, koordinat okuma ekranla dogrulandi; oyun eylemi henuz dogrulanmadi; ayrintilar analysis/FarmexBot_birebir_giris_20261224.md ve devir promptundadir.",
-  "tests": 5189,
-  "new_tests": 138,
+  "verified_at_utc": "2026-12-27T06:00:47.694802+00:00",
+  "scope": "Farmex lisans, profil, kalici oturum, launcher/RPC, heartbeat semasi, 30 sn istege bagli heartbeat araligi, tip-6 zamanlayici, tip-201 ACK ayristirma/siniflama, keepalive_cycle, maxHP+0x688=maxMP root taramasi, observed_session akis yardimcilari, canli X/Y koordinat okuma, KO ici uzak cagri ajani (build_remote_call_agent) ve hareket alani on incelemesi. Oyun eylemi/hareket henuz kanitlanmadi; ayrintilar analysis/FarmexBot_birebir_giris_20261224.md ve devir promptundadir.",
+  "tests": 5190,
+  "new_tests": 139,
   "targeted_tests": "ko_bridge, damon_profile, damon_session, farmex_bot, live_rpc, rpc_memory, x86_asm",
   "new_GUI_run": false,
   "gui_smoke": {
@@ -40,7 +40,9 @@
     "keepalive_helper": "classify_heartbeat_response separates profile(120)/ack(201)/ret; DamonSession.keepalive_cycle temporarily sets response_timeout and restores it; send_type6 fire-and-forget added earlier. Synthetic/fake-server tests pass.",
     "logout_release": "After six ACK session (log17) closed its socket, a single type-6-first login about 2 minutes later (08:25:26, farmex_candidate_log18.txt) returned status 12 with 4463-byte profile. Socket close does not leave the account session locked, at least within ~2 minutes; no explicit logout frame was observed.",
     "observed_session_module": "observed_session.py adds apply_live_third_fallback (only when both 0x1AC/0x1B0 are absent), build_observed_observation (injected reader functions, root override) and run_observed_heartbeats (interval-respecting loop; 120/201 success, stops on ret/unreadable/no retry). Three unit tests cover fallback, reader types and loop classification. Total tests 5187.",
-    "coordinate_reading": "At 08:40 (log19) status 12, 4463B, 136 entries, FIELD_1CC=0x3CC, FIELD_1D4=0; root 0x3252CA60 root+0x3CC=834.1648559570312, root+0x3D4=480.7931213378906. At 08:47 screen confirmation (log20): new KO PID 37928, user screen El Morad 837,491 with HP 2481/2481 MP 3027/3027; maxima scan found root 0x3215B020; RPC root+0x3CC=837.9259643554688, root+0x3D4=491.2377319335938; root+0x408/0x410 same pair. Memory values match screen within rounding/time drift; live X/Y coordinate reading independently confirmed. observed_session.read_current_coordinates added and unit-tested; movement/action dispatch not yet started."
+    "coordinate_reading": "At 08:40 (log19) status 12, 4463B, 136 entries, FIELD_1CC=0x3CC, FIELD_1D4=0; root 0x3252CA60 root+0x3CC=834.1648559570312, root+0x3D4=480.7931213378906. At 08:47 live RPC check: new KO PID 37928, user screen El Morad 837,491 with HP 2481/2481 MP 3027/3027; maxima scan found root 0x3215B020; RPC root+0x3CC=837.9259643554688, root+0x3D4=491.2377319335938; root+0x408/0x410 same pair. Memory values match screen within rounding/time drift; live X/Y coordinate reading independently confirmed. observed_session.read_current_coordinates added and unit-tested; movement/action dispatch not yet verified.",
+    "movement_probe": "08:55 (farmex_candidate_log20.txt): status 12, 4463B, 138 entries; profile +0x44=0x1135ADC, +0x1CC=0x3CC, +0x1D8=0x1184, +0x1DC=0x1190; +0x114/+0x1D4/+0x1E0/+0x1E4 missing. Old cached offsets verified in live root 0x3215B020: root+0x1184 byte 0, root+0x1190 float 838.2164916992188, root+0x1198 float 491.4764404296875, root+0x140 byte 0; ctx slot 0x1135ADC -> 0x327E3AB0; function 0x827F80 prologue bytes 53 8b dc 83 ec 08 valid.",
+    "remote_call_agent": "ko_bridge.build_remote_call_agent added and unit-tested (layout/validation). Live in-KO test: GetCurrentProcessId returned KO PID 37928, GetTickCount returned 119336343. A single same-point movement attempt wrote moving=1 and current coords to root+0x1184/1190/1198 (readback moving=0/state=0), called target 0x827F80 with ECX=0x327E3AB0 args (1,1); call status 0 and KO stayed alive. After 2s coords were 836.423/488.838; later reads showed coordinates and moving/state changing, but user motion could not be excluded. Movement is NOT proven; no further writes/calls made."
   },
   "native_fixture_verification": {
     "compiler": "TinyCC 0.9.27 win32 (temp)",

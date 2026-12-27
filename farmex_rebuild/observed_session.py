@@ -23,10 +23,10 @@ LIVE_THIRD_OFFSETS = (0x6A4, 0x6B4)
 # +0x1CC (X ofseti); eski 0x554010 -> +0x1D4 (Y ofseti). Canli profilde
 # +0x1D4 gelmediginde Y, X ofsetinin +8'inde dogrulandi (log19:
 # root+0x3CC=834.1648559570312, root+0x3D4=480.7931213378906; +0x408/+0x410
-# ayni cift). Log20'de yeni root 0x3215B020'de root+0x3CC=837.9259643554688,
-# root+0x3D4=491.2377319335938 okundu; kullanici ekrani El Morad 837,491
-# bildirdi. Bu bir canli gozlem varsayilanidir; alanlar geldiyse onlar
-# kullanilir.
+# ayni cift). 08:47 ekran dogrulamasinda yeni root 0x3215B020'de
+# root+0x3CC=837.9259643554688, root+0x3D4=491.2377319335938 okundu;
+# kullanici ekrani El Morad 837,491 bildirdi. Bu bir canli gozlem
+# varsayilanidir; alanlar geldiyse onlar kullanilir.
 FIELD_COORD_X = 0x1CC
 FIELD_COORD_Y = 0x1D4
 COORD_X_FALLBACK = 0x3CC

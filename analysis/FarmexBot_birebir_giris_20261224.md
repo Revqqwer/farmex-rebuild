@@ -801,6 +801,31 @@ böylece X/Y koordinat okuma bağımsız ekran değeriyle doğrulandı. Root
 bulma ve koordinat okuma artık canlı doğrulanmıştır; hareket/eylem
 gönderimi henüz başlamadı.
 
+08:55 hareket alanları ön incelemesi (`farmex_candidate_log20.txt`):
+lisans durum 12 / 4463 B, 138 profil kaydı. Profil alanları:
+`+0x44=0x1135ADC`, `+0x1CC=0x3CC`, `+0x1D8=0x1184`, `+0x1DC=0x1190`;
+`+0x114`, `+0x1D4`, `+0x1E0`, `+0x1E4` bu kısmi profilde yoktu. Canlı
+root `0x3215B020` üzerinde eski oturum önbelleğindeki değerlerin aynı
+olduğu görüldü: `root+0x1184` byte 0 (moving), `root+0x1190` float
+838.2164916992188 (dest_x), `root+0x1198` float 491.4764404296875
+(dest_y), `root+0x140` byte 0 (state). `[root_slot 0x1135ADC]` ilk DWORD
+`0x327E3AB0` (bağlam); hedef işlev adresi `0x827F80` canlı KO belleğinde
+geçerli prologue (`53 8b dc 83 ec 08 ...`) verdi.
+
+KO içi uzak çağrı aracı `ko_bridge.build_remote_call_agent` eklendi ve
+önce güvenli sistem çağrılarıyla sınandı: `GetCurrentProcessId` KO PID
+37928, `GetTickCount` 119336343 döndürdü. Ardından aynı-nokta hareket
+denemesi yapıldı: `root+0x1184/1190/1198` alanlarına moving=1 ve mevcut
+koordinatlar yazıldı; yazma sonrası okumada moving=0/state=0 görüldü
+(oyun bayrağı hemen sıfırlamış olabilir). `state != 2` olduğu için hedef
+işlev `ECX=0x327E3AB0`, argümanlar `(1,1)` ile bir kez çağrıldı; çağrı
+status 0 döndürdü ve KO süreci ayakta kaldı. 2 saniye sonra koordinatlar
+836.423/488.838 okundu; sonraki okumalarda koordinatlar ve
+moving/state alanları değişmeye devam etti. Bu değişimin çağrıdan mı
+yoksa kullanıcının o anki hareketinden mi kaynaklandığı izole
+edilemedi; bu yüzden hareket başarısı kanıtlanmış sayılmaz. Ek yazma/çağrı
+yapılmadı; karakter hareket ederken test tekrarlanmamalıdır.
+
 Repo akış yardımcıları `observed_session.py` modülüne taşındı:
 `apply_live_third_fallback` (iki üçüncü-dize ofseti de eksikse canlı
 doğrulanmış `0x6A4/0x6B4`), `build_observed_observation` (okuyucu
