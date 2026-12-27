@@ -741,3 +741,10 @@ alanları günceller; QWORD alanını `0x501DD0` ile denetler; yükün kalan
 9 baytını okumaz. QWORD'ün canlı anlamı henüz çözülmedi. Dört ACK'ten
 sonra soket kapatıldı; normal logout/oturum serbest bırakma henüz
 doğrulanmadı.
+
+Repo tarafında bu aşamanın kalıcı parçaları eklendi:
+`classify_heartbeat_response` (profile/ack/ret), `DamonSession.keepalive_cycle`
+(geçici yanıt zaman aşımı ve geri yükleme), `ko_bridge.build_maxima_root_agent`
+ve `tools/live_rpc.find_maxima_root` (current HP/MP max'tan farklıyken de
+`maxHP` + `0x688` = `maxMP` ile root bulur; sayfa sınırı aşımı ikinci RPM
+ile güvenli). Sahte RPC ve gerçek 32-bit native fixture testleri geçti.

@@ -11,6 +11,11 @@
   (`time_ms`); "kalan süre" değil. `parse_type201_payload` eklendi.
 - `HeartbeatAck` alanları `time_ms` ve `counter_value`; QWORD canlı anlamı,
   uzun oturum kapanışı ve logout henüz doğrulanmadı.
+- `classify_heartbeat_response` (profile/ack/ret), `DamonSession.keepalive_cycle`
+  (yanıt zaman aşımını geçici değiştirip geri yükler), `build_maxima_root_agent`
+  ve `tools/live_rpc.find_maxima_root` eklendi. Root taraması artık yalnız
+  `maxHP` ve `maxHP+0x688=maxMP` koşulunu kullanır; current HP/MP max'tan
+  farklıyken de çalışır. **5184 test OK**, manifest 1703/1703.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
   `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.
 

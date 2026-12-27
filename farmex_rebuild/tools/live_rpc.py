@@ -204,6 +204,48 @@ def find_vitals_root(rpc, ko_pid, filled):
     return None
 
 
+def find_maxima_root(rpc, ko_pid, max_hp, max_mp, timeout=180):
+    """maxHP ve maxHP+0x688=maxMP eslesmesinden root nesnelerini bulur.
+
+    Current HP/MP max'tan farkli oldugunda esit-cift taramasi bos donebilir;
+    bu tarama yalniz max degerleri kullanir. Doner: [root_address, ...].
+    """
+    bases = kb.module_bases_32(["kernel32.dll", "kernelbase.dll"])
+    api = kb.kernel32_api_addresses(bases)
+    agent, info = kb.build_maxima_root_agent(max_hp, max_mp, api)
+    result = rpc.exec(ko_pid, agent, timeout=timeout)
+    if not result or result.get("status") != 0 or not result.get("eax"):
+        return []
+    page = result["eax"]
+    diag = (0, 0, 0, 0)
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        response = rpc.read(ko_pid, page + info["diag_off"], 16)
+        if response and response.get("status") == 0 \
+                and len(response.get("data", b"")) == 16:
+            diag = struct.unpack("<IIII", response["data"])
+            if diag[0] == 0xAA:
+                break
+        time.sleep(0.1)
+    if diag[0] != 0xAA or diag[3] < info["result_off"]:
+        return []
+    count = (diag[3] - info["result_off"]) // 8
+    raw = b""
+    address = page + info["result_off"]
+    remaining = count * 8
+    while remaining > 0:
+        size = min(0x400, remaining)
+        response = rpc.read(ko_pid, address, size)
+        if not response or response.get("status") != 0:
+            return []
+        raw += response["data"]
+        address += size
+        remaining -= size
+    records = [struct.unpack_from("<II", raw, i)
+               for i in range(0, len(raw) - 7, 8)]
+    return [root for index, root in records if index == 0]
+
+
 def scan_roots_for_values(rpc, ko_pid, filled, values, span=0x1000, stats=None):
     """Profil root nesnelerinde gercek degerleri sinirli alanda arar.
 

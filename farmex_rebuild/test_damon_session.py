@@ -171,6 +171,55 @@ class DamonSessionTests(unittest.TestCase):
         ack = d.parse_type201_payload(response.payload)
         self.assertEqual(ack.time_ms, 3600)
 
+    def test_classify_heartbeat_response_kinds(self):
+        ack_payload = struct.pack("<IQ", 82000, 99) + bytes(9)
+        ack = d.classify_heartbeat_response(
+            d.SealedFrame(201, 7, ack_payload))
+        self.assertEqual((ack.kind, ack.frame_type, ack.payload_len, ack.seq),
+                         ("ack", 201, 21, 7))
+        self.assertEqual(ack.ack.time_ms, 82000)
+        profile = d.classify_heartbeat_response(
+            d.SealedFrame(120, 8, bytes(21)))
+        self.assertEqual((profile.kind, profile.ack), ("profile", None))
+        ret = d.classify_heartbeat_response(d.SealedFrame(105, 9, b""))
+        self.assertEqual((ret.kind, ret.frame_type), ("ret", 105))
+        short = d.classify_heartbeat_response(
+            d.SealedFrame(201, 10, b"abc"))
+        self.assertEqual((short.kind, short.ack), ("ack", None))
+        self.assertIsNone(d.classify_heartbeat_response(None))
+
+    def test_keepalive_cycle_restores_timeout_and_returns_ack(self):
+        now = [130.0]
+        session = d.DamonSession(
+            bytes(range(32)), bytes(range(16)), heartbeat_interval=30.0,
+            clock=lambda: now[0])
+        server_sock, client_sock = socket.socketpair()
+        server_sock.settimeout(5)
+        session.sock = client_sock
+        session.last_heartbeat_at = 100.0
+        payload = struct.pack("<IQ", 742606235, 77) + bytes(9)
+
+        def serve():
+            with server_sock:
+                d._recv_frame(server_sock)
+                server_sock.sendall(d.seal_frame(
+                    session.key, session.aad, seq=11, frame_type=201,
+                    payload=payload, nonce=bytes(12)))
+
+        thread = threading.Thread(target=serve)
+        thread.start()
+        try:
+            response = session.keepalive_cycle(
+                wait=False, response_timeout=2.0)
+        finally:
+            thread.join(timeout=5)
+            session.close()
+        result = d.classify_heartbeat_response(response)
+        self.assertEqual(result.kind, "ack")
+        self.assertEqual(result.ack.time_ms, 742606235)
+        self.assertEqual(result.ack.counter_value, 77)
+        self.assertEqual(session.last_heartbeat_at, 130.0)
+
     def test_type6_type16_seal_roundtrip(self):
         session = d.DamonSession(bytes(range(32)), bytes(range(16)))
         f6 = session.seal_type6(123456)

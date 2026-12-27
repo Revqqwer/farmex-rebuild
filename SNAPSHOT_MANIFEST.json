@@ -743,8 +743,8 @@
     },
     {
       "path": "farmex_rebuild/CURRENT_STATUS.md",
-      "size": 31052,
-      "sha256": "b8e7ec537b4e95ab95d25c15721dfca767d30cfc2fdb457245b43ae7d06ab5ab"
+      "size": 31451,
+      "sha256": "76b86c1ca225ac7f2c2e1251f39c8890efab0967648ecffae318deae372b0f8b"
     },
     {
       "path": "farmex_rebuild/DC_FULL_CHAIN.md",
@@ -8053,8 +8053,8 @@
     },
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
-      "size": 13765,
-      "sha256": "b3152e8cc22f81d553d5b4ba5a5f89f81732a64cf3ed1592d4f880dad85f3781"
+      "size": 14476,
+      "sha256": "4feca2cbb461b58f3a8ea7d090bbce26871abb4d5e189f1a55257271c301bea3"
     },
     {
       "path": "verification/snapshot_manifest_full_tests_20261220.log",
@@ -8133,8 +8133,8 @@
     },
     {
       "path": "farmex_rebuild/damon_session.py",
-      "size": 20994,
-      "sha256": "2e5baab493f850bf712a3e437dafa07c062a29df5e581ca4476de19d8fc5e68c"
+      "size": 22955,
+      "sha256": "fc40edf103074e81bec39f16e14b7109314744d1376d1ae3a23fce695d0db426"
     },
     {
       "path": "farmex_rebuild/farmex_auth_client.py",
@@ -8148,8 +8148,8 @@
     },
     {
       "path": "farmex_rebuild/ko_bridge.py",
-      "size": 82574,
-      "sha256": "d78071daba51bae9d77e9b79c27e81eb013b950fadc417cd423f02f7e4748641"
+      "size": 87655,
+      "sha256": "e28a863ce84e6eeb46281a11cf2c45b0bb1618aadd9beae47f351f76b874bd46"
     },
     {
       "path": "farmex_rebuild/ko_launch.py",
@@ -8183,8 +8183,8 @@
     },
     {
       "path": "farmex_rebuild/test_damon_session.py",
-      "size": 22456,
-      "sha256": "2cbb4d989c81105d08a202d19c87ce018671e4f164b5251f1488848fde02c03d"
+      "size": 24634,
+      "sha256": "11018e697d3d933cbe688480d38ed58089cec792f9b977eef1401349e9fdf28e"
     },
     {
       "path": "farmex_rebuild/test_farmex_auth_client.py",
@@ -8198,8 +8198,8 @@
     },
     {
       "path": "farmex_rebuild/test_ko_bridge.py",
-      "size": 43409,
-      "sha256": "c002a6027eb76472bfc1b2711c91a125c2a8b7fa083b9fbc2c0e6cd59c39558a"
+      "size": 46332,
+      "sha256": "a8b435ab746348f5a0c5a1395c84d090cf44256927592258bcf49b08d0548362"
     },
     {
       "path": "farmex_rebuild/test_ko_launcher.py",
@@ -8208,8 +8208,8 @@
     },
     {
       "path": "farmex_rebuild/test_live_rpc.py",
-      "size": 10859,
-      "sha256": "016c410c3f60b559b6efced3a8d080df5f10103261fb6caf0ef5f8937ab8bfc9"
+      "size": 11953,
+      "sha256": "7ebc82bf0f006de95739c1671e2ababf3e08efefb25de303ec4b974d8924e483"
     },
     {
       "path": "farmex_rebuild/test_manual_map.py",
@@ -8398,8 +8398,8 @@
     },
     {
       "path": "farmex_rebuild/tools/live_rpc.py",
-      "size": 21240,
-      "sha256": "30188ae93ce4d9064f0935cbc4ed7884e4f3e810f67c0eddcc2516df41ac4452"
+      "size": 22927,
+      "sha256": "0dff66551507fd723983ca77ec31ec06ac97dac85b43236cac9ca628f678f98e"
     },
     {
       "path": "farmex_rebuild/tools/micro_test.py",
@@ -8488,13 +8488,13 @@
     },
     {
       "path": "analysis/FarmexBot_birebir_giris_20261224.md",
-      "size": 41085,
-      "sha256": "dd969c0f447184eb7ce0e5bca9f3becfa9edf65b390c5919d01caaf1d880d436"
+      "size": 41542,
+      "sha256": "266b6747b770efcff195c3434252c56d18243418e82962efcd525ec7ac4165cb"
     },
     {
       "path": "analysis/FarmexBot_yeni_model_devir_promptu_20261226.md",
-      "size": 13549,
-      "sha256": "0282a9639d49c06e677dba04f4b88abe3470cf321b0aa4a532fa2346beb695a6"
+      "size": 13681,
+      "sha256": "be3d1e13efc7c4bb3c29e1c98c7a4a79731d97cde7ff3821285a12d539d0db74"
     },
     {
       "path": "farmex_rebuild/rpc_memory.py",

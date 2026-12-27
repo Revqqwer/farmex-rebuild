@@ -262,6 +262,30 @@ class SweepTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 lr.wait_for_character_ready(flag, ClosedProcess(), poll=0)
 
+    def test_find_maxima_root_parses_records_with_mocked_agent(self):
+        page = 0x500000
+        root = 0x3252CA60
+        mem = {}
+        put_u32(mem, page + 0, 0xAA)
+        put_u32(mem, page + 4, 0)
+        put_u32(mem, page + 8, 0)
+        put_u32(mem, page + 12, 16 + 16)
+        put_u32(mem, page + 16, 0)
+        put_u32(mem, page + 20, root)
+        put_u32(mem, page + 24, 0)
+        put_u32(mem, page + 28, root + 0x1000)
+        rpc = FakeRpc(mem)
+        rpc.exec = lambda pid, agent, timeout=0: {
+            "status": 0, "eax": page, "err": 0}
+        info = {"diag_off": 0, "result_off": 16, "result_capacity": 128}
+        with mock.patch.object(lr.kb, "module_bases_32", return_value={}), \
+                mock.patch.object(lr.kb, "kernel32_api_addresses",
+                                  return_value={}), \
+                mock.patch.object(lr.kb, "build_maxima_root_agent",
+                                  return_value=(b"", info)):
+            roots = lr.find_maxima_root(rpc, 1234, 2481, 3027, timeout=1)
+        self.assertEqual(roots, [root, root + 0x1000])
+
     def test_is_plausible_ptr_bounds(self):
         self.assertFalse(lr.is_plausible_ptr(None))
         self.assertFalse(lr.is_plausible_ptr(0xFFF))

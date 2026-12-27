@@ -83,10 +83,12 @@ Ortam:
 - KO içi dosyasız değer/çift tarayıcı ajanı çalışıyor:
   `build_value_scan_agent`, `build_pair_scan_agent`; bulgular kendi uzak veri
   alanına yazılıp RPC ile okunuyor. Dosya API'si güvenilir değil.
-- Son tam regresyon: **5180 test OK**, `compileall` başarılı, manifest
+- Son tam regresyon: **5184 test OK**, `compileall` başarılı, manifest
   **1703/1703** doğrulandı; 30 sn `heartbeat_interval` koruması, tip-6
   zamanlayıcı/`first_frame`/fire-and-forget `send_type6`, tip-201
-  `HeartbeatAck` ayrıştırıcısı ve sahte saatli testler dahil.
+  `HeartbeatAck` ayrıştırıcısı, `classify_heartbeat_response`,
+  `DamonSession.keepalive_cycle`, `build_maxima_root_agent` /
+  `tools/live_rpc.find_maxima_root` ve sahte saatli testler dahil.
 
 ## Açık kalan kritik sorunlar
 

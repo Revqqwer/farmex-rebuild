@@ -130,6 +130,34 @@ def parse_type201_payload(payload):
 
 
 @dataclass(frozen=True)
+class HeartbeatResult:
+    """Bir keep-alive yanitinin siniflandirilmis ozeti."""
+    kind: str                 # "profile", "ack" veya "ret"
+    frame_type: int
+    payload_len: int
+    seq: int
+    ack: HeartbeatAck | None = None
+
+
+def classify_heartbeat_response(frame):
+    """Tip-120 profili, tip-201 ACK'i ve diger ret tiplerini ayirir."""
+    if frame is None:
+        return None
+    ack = None
+    if frame.frame_type == 120:
+        kind = "profile"
+    elif frame.frame_type == 201:
+        kind = "ack"
+        if len(frame.payload) >= 12:
+            ack = parse_type201_payload(frame.payload)
+    else:
+        kind = "ret"
+    return HeartbeatResult(kind=kind, frame_type=frame.frame_type,
+                           payload_len=len(frame.payload), seq=frame.seq,
+                           ack=ack)
+
+
+@dataclass(frozen=True)
 class SealedFrame:
     frame_type: int
     seq: int
@@ -418,6 +446,34 @@ class DamonSession:
         frame = self.seal_type6(elapsed_ms)
         self.sock.sendall(frame)
         return frame
+
+    def keepalive_cycle(self, *, wait=True, sleep=time.sleep,
+                        response_timeout=None):
+        """Aralik korumali tek heartbeat gonderir ve ham yaniti dondurur.
+
+        response_timeout verilirse yalniz bu gonderim/alim sirasinda soket
+        zaman asimi degistirilir, sonra eski deger geri yuklenir. Siniflandirma
+        icin classify_heartbeat_response kullanilir.
+        """
+        if self.sock is None:
+            raise RuntimeError("oturum soketi kapali veya bu oturuma tasinmamis")
+        old_timeout = None
+        timeout_changed = False
+        if response_timeout is not None:
+            try:
+                old_timeout = self.sock.gettimeout()
+                self.sock.settimeout(response_timeout)
+                timeout_changed = True
+            except (AttributeError, OSError):
+                timeout_changed = False
+        try:
+            return self.heartbeat(wait=wait, sleep=sleep)
+        finally:
+            if timeout_changed:
+                try:
+                    self.sock.settimeout(old_timeout)
+                except OSError:
+                    pass
 
     def close(self):
         """keep_alive ile bu oturuma devredilen soketi kapatir."""

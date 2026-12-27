@@ -1631,6 +1631,128 @@ def build_pair_scan_agent(pairs, api, start_address=0x10000,
                          "result_capacity": 128}
 
 
+def build_maxima_root_agent(max_hp, max_mp, api, mp_delta=0x688,
+                            hp_offset=0x6D4, start_address=0x10000,
+                            end_address=0x7FFF0000):
+    """maxHP DWORD'ünü bulup +mp_delta adresinde maxMP'yi doğrular.
+
+    HP sağlık/MP sağlık değerleri doluyken (current == max) eşit-çift
+    taraması çalışır; current değerler max'tan farklıysa çalışmaz. Bu ajan
+    yalnız maxHP ve maxHP+mp_delta=maxMP koşulunu arar; her aday için
+    ikinci bir ReadProcessMemory yapar (sayfa sınırı aşımı güvenli).
+    Sonuç kayıtları 8 bayttır: [0][root = maxHP_adresi - hp_offset].
+    """
+    max_hp = int(max_hp) & 0xFFFFFFFF
+    max_mp = int(max_mp) & 0xFFFFFFFF
+    if not 0 <= mp_delta <= 0xFFFF or not 0 <= hp_offset <= 0xFFFF:
+        raise ValueError("gecersiz ofset")
+    if not 0 <= start_address < end_address <= 0x7FFF0000:
+        raise ValueError("gecersiz tarama araligi")
+
+    def build(diag_off, tmp_off, result_off, buf_off):
+        tmp2_off = tmp_off + 4
+        mpval_off = tmp_off + 8
+        a = x86_asm.Asm()
+        a.call_next_pop("ebx")
+        a.xor_reg_reg("eax", "eax")
+        for off in (0, 4, 8, 12):
+            a.mov_mem_reg_base("ebx", diag_off + off - 5, "eax")
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 1)
+        a.mov_mem_imm_base("ebx", diag_off + 12 - 5, result_off)
+        a.mov_reg_imm("esi", start_address)
+        a.label("region_loop")
+        a.cmp_reg_imm("esi", end_address)
+        a.jcc_rel("ae", "done")
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 2)
+        a.mov_reg_mem_base("eax", "ebx", diag_off + 4 - 5)
+        a.add_reg_imm("eax", 1)
+        a.mov_mem_reg_base("ebx", diag_off + 4 - 5, "eax")
+        a.push_addr_base("ebx", tmp_off - 5)
+        a.push_imm(0x1000)
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.push_reg("ecx")
+        a.push_reg("esi")
+        a.push_imm(-1)
+        a.call_abs(api["ReadProcessMemory"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "read_success")
+        a.mov_reg_mem_base("eax", "ebx", diag_off + 8 - 5)
+        a.add_reg_imm("eax", 1)
+        a.mov_mem_reg_base("ebx", diag_off + 8 - 5, "eax")
+        a.jmp_rel("next_region")
+        a.label("read_success")
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 3)
+        a.mov_reg_mem_base("edx", "ebx", tmp_off - 5)
+        a.cmp_reg_imm("edx", 4)
+        a.jcc_rel("b", "next_region")
+        a.mov_reg_imm("ebp", 0)
+        a.label("scan_loop")
+        a.mov_reg_mem_base("edx", "ebx", tmp_off - 5)
+        a.sub_reg_imm("edx", 4)
+        a.cmp_reg_reg("ebp", "edx")
+        a.jcc_rel("ae", "next_region")
+        a.lea_reg_base("ecx", "ebx", buf_off - 5)
+        a.add_reg_reg("ecx", "ebp")
+        a.mov_reg_mem_base("eax", "ecx", 0)
+        a.cmp_reg_imm("eax", max_hp)
+        a.jcc_rel("ne", "next_dword")
+        # Aday: [esi+ebp+mp_delta] ikinci RPM ile okunur.
+        a.mov_reg_reg("edx", "esi")
+        a.add_reg_reg("edx", "ebp")
+        a.add_reg_imm("edx", mp_delta)
+        a.push_addr_base("ebx", tmp2_off - 5)
+        a.push_imm(4)
+        a.lea_reg_base("ecx", "ebx", mpval_off - 5)
+        a.push_reg("ecx")
+        a.push_reg("edx")
+        a.push_imm(-1)
+        a.call_abs(api["ReadProcessMemory"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "next_dword")
+        a.mov_reg_mem_base("eax", "ebx", tmp2_off - 5)
+        a.cmp_reg_imm("eax", 4)
+        a.jcc_rel("b", "next_dword")
+        a.mov_reg_mem_base("eax", "ebx", mpval_off - 5)
+        a.cmp_reg_imm("eax", max_mp)
+        a.jcc_rel("ne", "next_dword")
+        a.mov_reg_mem_base("edx", "ebx", diag_off + 12 - 5)
+        a.cmp_reg_imm("edx", result_off + 0x400)
+        a.jcc_rel("ae", "done")
+        a.mov_reg_reg("ecx", "ebx")
+        a.add_reg_reg("ecx", "edx")
+        a.sub_reg_imm("ecx", 5)
+        a.mov_mem_imm_base("ecx", 0, 0)
+        a.mov_reg_reg("edx", "esi")
+        a.add_reg_reg("edx", "ebp")
+        a.sub_reg_imm("edx", hp_offset)
+        a.mov_mem_reg_base("ecx", 4, "edx")
+        a.mov_reg_mem_base("eax", "ebx", diag_off + 12 - 5)
+        a.add_reg_imm("eax", 8)
+        a.mov_mem_reg_base("ebx", diag_off + 12 - 5, "eax")
+        a.label("next_dword")
+        a.add_reg_imm("ebp", 4)
+        a.jmp_rel("scan_loop")
+        a.label("next_region")
+        a.add_reg_imm("esi", 0x1000)
+        a.jmp_rel("region_loop")
+        a.label("done")
+        a.mov_mem_imm_base("ebx", diag_off + 0 - 5, 0xAA)
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        return a.link()
+
+    probe = build(0x1000, 0x1010, 0x1020, 0x1500)
+    diag_off = len(probe)
+    tmp_off = diag_off + 16
+    result_off = tmp_off + 16
+    buf_off = result_off + 0x400
+    code = build(diag_off, tmp_off, result_off, buf_off)
+    blob = bytearray(buf_off + 0x1000)
+    blob[0:len(code)] = code
+    return bytes(blob), {"diag_off": diag_off, "result_off": result_off,
+                         "result_capacity": 128}
+
+
 # HP/MP aday tablosu (SOURCE_VERSIONS.md): kok slot -> karakter nesnesi,
 # sonra bu ofsetler. US/Steam kok slotlari surume gore degisir.
 VITALS_OFFSETS = ((0x6D4, "maxhp"), (0x6D8, "hp"),
