@@ -9,7 +9,13 @@
 - `time_ms` her 30 sn'de ~30000 artıyor. `counter_value` QWORD'ünün alt
   32 biti sabit `1`, üst 32 bit değişken; anlamı açık.
 - `classify_heartbeat_response`, `DamonSession.keepalive_cycle`,
-  `build_maxima_root_agent` / `find_maxima_root` eklendi; **5184 test OK**.
+  `build_maxima_root_agent` / `find_maxima_root` eklendi.
+- `observed_session.py`: `apply_live_third_fallback`, `build_observed_observation`,
+  `run_observed_heartbeats` (120/201 başarı, ret/açılamayan durur, tekrar yok).
+- `log17` soketi kapandıktan ~2 dk sonra tek giriş (`log18`) **durum 12 /
+  4463 B** verdi; soket kapatma oturumu kilitli bırakmıyor. Özel logout
+  frame'i gözlenmedi.
+- **5187 test OK**, `compileall` başarılı, manifest 1705/1705 (+2 yeni dosya).
 - Logout / sunucu oturum serbest bırakma, daha uzun kalıcılık ve QWORD
   anlamı henüz doğrulanmadı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve

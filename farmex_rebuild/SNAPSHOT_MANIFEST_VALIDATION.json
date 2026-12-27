@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-27T05:23:49.534303+00:00",
-  "scope": "Farmex lisans, profil, kalici oturum, launcher/RPC, heartbeat semasi, 30 sn istege bagli heartbeat araligi, tip-6 zamanlayici, tip-201 ACK ayristirma/siniflama, keepalive_cycle, maxHP+0x688=maxMP root taramasi, profil onbellegi, RPC tampon ve stale-seq duzeltmeleri ile KO ici deger tarayici. Canli HP/MP eslesmesi ve tip-6-once + observed tip-2 akisi dogrulandi; observed frame ardisik dort kez tip-201 ACK aldi. Daha uzun oturum kapanisi, logout ve tip-201 QWORD anlami henuz dogrulanmadi; ayrintilar analysis/FarmexBot_birebir_giris_20261224.md ve devir promptundadir.",
-  "tests": 5184,
-  "new_tests": 133,
+  "verified_at_utc": "2026-12-27T05:25:52.079432+00:00",
+  "scope": "Farmex lisans, profil, kalici oturum, launcher/RPC, heartbeat semasi, 30 sn istege bagli heartbeat araligi, tip-6 zamanlayici, tip-201 ACK ayristirma/siniflama, keepalive_cycle, maxHP+0x688=maxMP root taramasi, observed_session akis yardimcilari, profil onbellegi, RPC tampon ve stale-seq duzeltmeleri ile KO ici deger tarayici. Canli HP/MP eslesmesi ve tip-6-once + observed tip-2 akisi dogrulandi; observed frame ardisik alti kez tip-201 ACK aldi; soket kapatma sonrasi yeniden giris durum 12 verdi. Ozel logout frame'i ve tip-201 QWORD anlami henuz dogrulanmadi; ayrintilar analysis/FarmexBot_birebir_giris_20261224.md ve devir promptundadir.",
+  "tests": 5187,
+  "new_tests": 136,
   "targeted_tests": "ko_bridge, damon_profile, damon_session, farmex_bot, live_rpc, rpc_memory, x86_asm",
   "new_GUI_run": false,
   "gui_smoke": {
@@ -37,7 +37,9 @@
     "session_lifecycle": "keep_alive=True transfers the socket to DamonSession with heartbeat()/type6()/close(); fetch_profile makes a single login attempt. Observed heartbeat type-2 received type-201 ACK at 30s cadence twice; longer persistence and logout remain unverified.",
     "heartbeat_ack": "Static 0x501BB7 type-201 handler reads u32 time_ms at offset 0, stores it at 0x5631EC, divides by 60 and 3600, reads QWORD at offset 4 and checks monotonicity via 0x501DD0, ignores remaining payload bytes. Live 4 and 6 ACK runs showed first DWORD increasing ~30000 per 30s; QWORD hex values have low dword constant 1 and varying high dword; meaning not decoded.",
     "root_discovery": "Equal-pair scan failed when current HP/MP differed from max (user screen full 2481/3027 while memory was HP 2311/2481 MP 2062/3027). Targeted maxHP+0x688=maxMP scan found root 0x3252CA60; build_maxima_root_agent and tools/live_rpc.find_maxima_root added, native 32-bit fixture test covers cross-page maxMP read and differing current values; fake-RPC parsing test added.",
-    "keepalive_helper": "classify_heartbeat_response separates profile(120)/ack(201)/ret; DamonSession.keepalive_cycle temporarily sets response_timeout and restores it; send_type6 fire-and-forget added earlier. Synthetic/fake-server tests pass."
+    "keepalive_helper": "classify_heartbeat_response separates profile(120)/ack(201)/ret; DamonSession.keepalive_cycle temporarily sets response_timeout and restores it; send_type6 fire-and-forget added earlier. Synthetic/fake-server tests pass.",
+    "logout_release": "After six ACK session (log17) closed its socket, a single type-6-first login about 2 minutes later (08:25:26, farmex_candidate_log18.txt) returned status 12 with 4463-byte profile. Socket close does not leave the account session locked, at least within ~2 minutes; no explicit logout frame was observed.",
+    "observed_session_module": "observed_session.py adds apply_live_third_fallback (only when both 0x1AC/0x1B0 are absent), build_observed_observation (injected reader functions, root override) and run_observed_heartbeats (interval-respecting loop; 120/201 success, stops on ret/unreadable/no retry). Three unit tests cover fallback, reader types and loop classification. Total tests 5187."
   },
   "native_fixture_verification": {
     "compiler": "TinyCC 0.9.27 win32 (temp)",

@@ -764,3 +764,15 @@ tamamı **tip-201, 21 B payload** aldı (seq 23083–23088). Gecikmeler
 üst 32 bit değişken; anlamı henüz çözülmedi. Altı ACK'ten sonra soket
 kapatıldı; normal logout/oturumun sunucuda serbest bırakılması hâlâ
 doğrulanmadı.
+
+Repo akış yardımcıları `observed_session.py` modülüne taşındı:
+`apply_live_third_fallback` (iki üçüncü-dize ofseti de eksikse canlı
+doğrulanmış `0x6A4/0x6B4`), `build_observed_observation` (okuyucu
+türleriyle observation kurar) ve `run_observed_heartbeats` (aralık
+korumalı döngü; 120/201 başarı, ret veya açılamayan yanıtta durur, tekrar
+denemez). Sahte oturum/okuyucu testleri eklendi.
+
+08:25:26'da (log17 soketi kapandıktan ~2 dakika sonra) tek tip-6-önce
+giriş denemesi (`farmex_candidate_log18.txt`) **durum 12** ve **4463 B**
+profil yanıtı verdi. Bu, soket kapatıldıktan sonra sunucu oturumunun
+kilitli kalmadığını gösterir; özel bir logout frame'i gözlenmedi.
