@@ -138,8 +138,15 @@ Ortam:
    `ko_bridge.build_remote_call_agent` eklendi; `GetCurrentProcessId`
    güvenli testi KO PID 37928 döndürdü. Aynı-nokta hareket çağrısı bir
    kez yapıldı, KO ayakta kaldı; koordinat değişimi kullanıcı hareketiyle
-   karıştığı için hareket başarısı **kanıtlanmadı**. Yeni deneme
-   kullanıcı sabit dururken ve gerekli alanlar doğrulanmışken yapılmalı.
+   karıştığı için hareket başarısı o aşamada **kanıtlanmadı**.
+9. Atomik hareket (27 Ara 09:15): `ko_bridge.build_move_to_agent` eklendi;
+   yazma+state+koşullu çağrı tek uzak threadde yapıldı. Yeni oyun KO 35788,
+   root `0x3234D028`, ekran 576,557. Hedef `(579.705139, 557.329468)`;
+   çağrı `0x827F80`, `ECX=0x31F2CE38`, args `(1,1)` status 0 döndü; KO
+   ayakta kaldı. Koordinatlar **579.214172 / 557.329834** oldu ve 4,2 sn
+   sabit kaldı: ΔX **+2.509033**, ΔY +0.000366. **Hareket canlı doğrulandı.**
+   Sıradaki iş: daha uzun/mesafeli hareket, hedefe ulaşma eşiği, ardından
+   saldırı/loot gibi diğer eylemler ve tek oturum sürücüsü.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

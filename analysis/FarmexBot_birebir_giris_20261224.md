@@ -826,6 +826,27 @@ yoksa kullanıcının o anki hareketinden mi kaynaklandığı izole
 edilemedi; bu yüzden hareket başarısı kanıtlanmış sayılmaz. Ek yazma/çağrı
 yapılmadı; karakter hareket ederken test tekrarlanmamalıdır.
 
+Yeni oyunda (KO PID 35788) kullanıcı ekranı HP 4603/4603, MP 3141/3246,
+El Morad 576,557 bildirdi. `maxHP+0x688=maxMP` taraması root
+**`0x3234D028`** buldu. RPC: HP 4603/4603, MP 3246/3246 (anlık),
+`root+0x3CC=576.7051391601562`, `root+0x3D4=557.3294677734375`; ekranla
+uyumlu. Dört okumada (4,5 sn) koordinatlar, moving=0, state=0, dest
+577.1480712890625/557.34375 sabit kaldı.
+
+Atıl (atomik) hareket yardımcısı `ko_bridge.build_move_to_agent` eklendi:
+önceki başarısız denemede ayrı RPC yazımları arasında oyunun moving
+bayrağını sıfırladığı görüldü; yeni ajan yazma+state okuma+koşullu çağrıyı
+tek uzak threadde yapar. Canlı testte hedef `x=576.705139+3.0=579.705139`,
+`y=557.329468` seçildi; ajan `root+0x1184` byte moving=1, `root+0x1190`
+ve `root+0x1198` hedef bitlerini yazdı, state=0 olduğu için `0x827F80`
+işlevini `ECX=0x31F2CE38`, argümanlar `(1,1)` ile çağırdı. Çağrı status 0
+döndü, KO ayakta kaldı. 0,7 sn sonra koordinatlar
+**579.2141723632812 / 557.329833984375** okundu ve sonraki 4,2 sn boyunca
+sabit kaldı: X farkı **+2.509033**, Y farkı **+0.000366**. İlk kez
+uygulama içi hareket yardımcısıyla gerçek koordinat değişimi gözlendi;
+hedefe ~0.49 birim kala durdu (oyunun kendi eşiği olabilir). Hareket
+başarısı canlı koordinat kanıtıyla doğrulandı.
+
 Repo akış yardımcıları `observed_session.py` modülüne taşındı:
 `apply_live_third_fallback` (iki üçüncü-dize ofseti de eksikse canlı
 doğrulanmış `0x6A4/0x6B4`), `build_observed_observation` (okuyucu

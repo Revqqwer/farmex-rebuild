@@ -1,6 +1,18 @@
 # Güncel durum — 27 Aralık 2026
 
-**EN SON (27 Ara 08:20): 6/6 ARDIŞIK OBSERVED TIP-2 → TIP-201 ACK. ALTı HEARTBEAT KALICI.**
+**EN SON (27 Ara 09:15): UYGULAMA İÇİ HAREKET CANLI DOĞRULANDI.**
+- Yeni oyun: KO PID 35788, root `0x3234D028`; HP 4603/4603, MP 3246/3246,
+  ekran koordinatı El Morad 576,557; bellek `root+0x3CC=576.705139`,
+  `root+0x3D4=557.329468` ile eşleşti.
+- `ko_bridge.build_move_to_agent` eklendi: Damon 0x4646B4 sırasını
+  (moving=1, dest_x, dest_y, state!=2 ise `0x827F80` çağrısı) tek uzak
+  threadde atomik uygular. Ayrı RPC yazımları arasında oyun moving
+  bayrağını sıfırladığı için atomik ajan gerekliydi.
+- Canlı hareket: hedef `(579.705139, 557.329468)`; çağrı status 0, KO
+  ayakta; koordinatlar 0,7 sn sonra **579.214172 / 557.329834** oldu ve
+  4,2 sn sabit kaldı (ΔX +2.509033, ΔY +0.000366). Hareket ilk kez
+  gerçek koordinat değişimiyle doğrulandı.
+- **5191 test OK**, `compileall` başarılı, manifest 1705/1705.
 - 08:20 uzun oturum: root `0x3252CA60`, tip-6-önce ilk profil 134 kayıt
   (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),
   payload 64 B, `ctLen=66`, frame **103 B**.

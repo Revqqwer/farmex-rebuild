@@ -227,6 +227,32 @@ class BridgeUnitTests(unittest.TestCase):
             kb.build_remote_call_agent(0x827F80, args=(0x100000000,))
 
 
+    def test_build_move_to_agent_layout_and_validation(self):
+        xbits = struct.unpack("<I", struct.pack("<f", 579.7051391601562))[0]
+        ybits = struct.unpack("<I", struct.pack("<f", 557.3294677734375))[0]
+        blob, info = kb.build_move_to_agent(
+            0x3234D028, xbits, ybits, 0x31F2CE38, 0x827F80)
+        self.assertEqual(len(blob), 0x1000)
+        self.assertEqual(info["eax_off"], 0x808)
+        self.assertEqual(info["edx_off"], 0x80C)
+        # moving=1 yazimi: C6 05 <root+0x1184> 01
+        self.assertEqual(blob[:5], b"\xe8\x00\x00\x00\x00")
+        self.assertIn(b"\xc6\x05" + struct.pack("<I", 0x3234D028 + 0x1184)
+                      + b"\x01", blob)
+        self.assertIn(struct.pack("<I", xbits), blob)
+        self.assertIn(struct.pack("<I", ybits), blob)
+        self.assertIn(struct.pack("<I", 0x827F80), blob)
+        self.assertIn(struct.pack("<I", 0x31F2CE38), blob)
+        for bad_root, bad_x in ((-1, xbits), (0x3234D028, 0x100000000),
+                                (0x3234D028, True)):
+            with self.assertRaises(ValueError):
+                kb.build_move_to_agent(bad_root, bad_x, ybits,
+                                       0x31F2CE38, 0x827F80)
+        with self.assertRaises(ValueError):
+            kb.build_move_to_agent(0x3234D028, xbits, ybits,
+                                   0x31F2CE38, 0x827F80, moving_off=-1)
+
+
 class BridgeSandboxTests(unittest.TestCase):
     """Gercek surec listesinde koprunun KO'yu isimle bulup enjekte etmesi.
 

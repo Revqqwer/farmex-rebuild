@@ -1203,6 +1203,73 @@ REMOTE_CALL_ESP_OFF = 0x800
 REMOTE_CALL_EAX_OFF = 0x808
 REMOTE_CALL_EDX_OFF = 0x80C
 
+# Canli dogrulanan hareket alani ofsetleri (profil anahtarlari eksikse
+# kullanilabilecek fallback'ler; bkz. analysis/FarmexBot_birebir_giris_20261224.md).
+MOVE_MOVING_OFF = 0x1184
+MOVE_DEST_X_OFF = 0x1190
+MOVE_DEST_Y_OFF = 0x1198
+MOVE_STATE_OFF = 0x140
+MOVE_CTX_PTR = 0x327E3AB0
+MOVE_ACTION_FN = 0x827F80
+
+
+def build_move_to_agent(root_address, x_bits, y_bits, ctx, fn, *,
+                        moving_off=MOVE_MOVING_OFF,
+                        dest_x_off=MOVE_DEST_X_OFF,
+                        dest_y_off=MOVE_DEST_Y_OFF,
+                        state_off=MOVE_STATE_OFF):
+    """KO icinde atomik hareket yardimcisi: yaz, state oku, gerekirse cagir.
+
+    Damon 0x4646B4 sirasini tek uzak threadde uygular:
+      [root+moving_off]=1
+      [root+dest_x_off]=x_bits
+      [root+dest_y_off]=y_bits
+      state=[root+state_off]; state != 2 ise fn(ctx, 1, 1)
+    Boylece RPC turlari arasinda oyunun moving bayragini sifirlamasi
+    engellenir. Sonuc EAX/EDX sayfa tabanindan REMOTE_CALL_EAX_OFF /
+    REMOTE_CALL_EDX_OFF adreslerine yazilir; ESP cagri oncesi saklanip
+    sonra geri yuklenir. Tek cagri yapar; otomatik tekrar yoktur.
+    """
+    for name, value in (("root", root_address), ("x_bits", x_bits),
+                        ("y_bits", y_bits), ("ctx", ctx), ("fn", fn)):
+        if type(value) is not int or not 0 <= value <= 0xFFFFFFFF:
+            raise ValueError("%s 32-bit olmali" % name)
+    if not 0 < fn:
+        raise ValueError("fn sifir olamaz")
+    for value in (moving_off, dest_x_off, dest_y_off, state_off):
+        if type(value) is not int or not 0 <= value <= 0xFFFFFFFF:
+            raise ValueError("hareket ofseti 32-bit olmali")
+    a = x86_asm.Asm()
+    a.call_next_pop("ebx")
+    a.mov_mem_reg_base("ebx", REMOTE_CALL_ESP_OFF - 5, "esp")
+    a.db(0xC6, 0x05)
+    a.db(*struct.pack("<I", (root_address + moving_off) & 0xFFFFFFFF))
+    a.db(1)
+    a.mov_mem_imm((root_address + dest_x_off) & 0xFFFFFFFF, x_bits)
+    a.mov_mem_imm((root_address + dest_y_off) & 0xFFFFFFFF, y_bits)
+    a.mov_reg_imm("eax", (root_address + state_off) & 0xFFFFFFFF)
+    a.db(0x80, 0x38, 2)
+    a.jcc_rel("e", "skip_call")
+    a.push_imm(1)
+    a.push_imm(1)
+    a.mov_reg_imm("ecx", ctx)
+    a.mov_reg_imm("eax", fn)
+    a.call_reg("eax")
+    a.mov_mem_reg_base("ebx", REMOTE_CALL_EAX_OFF - 5, "eax")
+    a.mov_mem_reg_base("ebx", REMOTE_CALL_EDX_OFF - 5, "edx")
+    a.mov_reg_mem_base("esp", "ebx", REMOTE_CALL_ESP_OFF - 5)
+    a.label("skip_call")
+    a.xor_reg_reg("eax", "eax")
+    a.ret()
+    code = a.link()
+    if len(code) > REMOTE_CALL_ESP_OFF:
+        raise ValueError("hareket kodu veri alanini asiyor")
+    blob = bytearray(0x1000)
+    blob[:len(code)] = code
+    return bytes(blob), {"esp_off": REMOTE_CALL_ESP_OFF,
+                         "eax_off": REMOTE_CALL_EAX_OFF,
+                         "edx_off": REMOTE_CALL_EDX_OFF}
+
 
 def build_remote_call_agent(fn, ecx=0, args=()):
     """KO icinde verilen islevi ECX ve yigin argumanlariyla cagirir.
