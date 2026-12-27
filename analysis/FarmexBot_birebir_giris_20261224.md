@@ -693,3 +693,16 @@ sunucu yanıtı 5 saniyeden geç gelebilir ya da hiç gelmeyebilir. Sıradaki
 denemede yanıt bekleme süresi 40 saniyeye çıkarıldı ve tip-120/201
 yanıtları kabul/ACK olarak sınıflandırılıyor; 03:25:56'ya kadar yeni login
 açılmamalıdır.
+
+03:25 denemesinde (`farmex_candidate_log14.txt`) aynı root
+`0x3252CA60` ile tip-6-önce oturum **durum 12** döndü ancak ilk profil
+yalnız **62 kayıt** geldi ve zorunlu dokuz ofsetin tamamı eksikti
+(`0x1B8, 0x18C, 0x190, 0x198, 0x1A4, 0x1B4, 0x1CC, 0x1AC, 0x1B0`).
+`third_text` uzunluğu `root+0` üzerinden okununca kurucu
+`ValueError: third_text u8 uzunluk alanina sigmiyor` verdi; observed
+gönderilmedi (return 4). Bu bir sunucu reddi değildir. Canlı root'ta
+`root+0x6A4` hâlâ `QuicKsRevq`, `root+0x6B4=10` doğrulandı. Araçtaki
+observed deneme betiğine, profil `0x1AC/0x1B0` alanlarını atlarsa
+yalnızca doğrulandığı oturumda bilinen canlı üçüncü-dize ofsetlerine
+düşen bir geri dönüş eklendi; varsayılan uygulama kodu değişmedi.
+03:40:59'a kadar yeni login açılmamalıdır.

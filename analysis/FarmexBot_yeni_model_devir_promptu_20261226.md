@@ -179,6 +179,11 @@ Ortam:
      5 sn içinde yanıt veya kapanış gelmedi (TimeoutError). Sonuç
      kabul/ret kanıtı değil. Yanıt timeout'u 40 sn'ye çıkarıldı; 120/201
      kabul/ACK sayılıyor. 03:25:56'ya kadar login açma.
+   - 03:25 denemesi: durum 12, ilk profil yalnız 62 kayıt, dokuz zorunlu
+     ofset de eksik; third_text uzunluğu kurucuda hata verdi, observed
+     gitmedi (sunucu reddi değil). Canlı root'ta 0x6A4/0x6B4 doğrulandı;
+     deneme betiğine bu iki ofset eksikse bilinen canlı değere fallback
+     eklendi. 03:40:59'a kadar login açma.
 2. Zamanlı aday da reddedilirse kör varyasyon üretme: orijinal Farmex
    oturumunun çalışma zamanı değerlerini ve tip-2 frame düz metnini
    (oturum anahtarı/AAD ve pasif yakalama ile) gözlemle; hangi alanın

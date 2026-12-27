@@ -67,6 +67,11 @@
   29,79 sn sonra observed gönderildi, 5 sn içinde yanıt/kapanış yok
   (`TimeoutError`). Sonuç kabul/ret kanıtı değil. Yanıt timeout'u 40 sn'ye
   çıkarıldı; 120/201 kabul/ACK sayılıyor. 03:25:56'ya kadar login açma.
+- 03:25 denemesinde ilk profil yalnız **62 kayıt** geldi, dokuz zorunlu
+  ofset de eksikti; third_text uzunluğu okunamadığı için observed
+  gönderilmedi (sunucu reddi değil). Canlı root'ta `0x6A4/0x6B4`
+  doğrulandı; deneme betiğine bu ofsetler eksikse bilinen canlı değere
+  düşen fallback eklendi. 03:40:59'a kadar login açma.
 - **5178 test OK**, `compileall` başarılı; manifest doğrulaması bu
   değişikliklerle birlikte yapıldı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
