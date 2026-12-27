@@ -171,6 +171,14 @@ Ortam:
      `0x190/0x1A4/0x1B4` ile de çalışabilir. Önceki ofset bloğu fazla
      muhafazakârdı; kurucuyu doğrudan dene, yalnız gerçek istisnada
      gönderme. 03:02:27'ye kadar login açma.
+   - 03:10 denemesi: yeni KO root'u `maxHP+0x688=maxMP` taramasıyla
+     `0x3252CA60` bulundu; eşit-çift taraması HP current 2311/2481, MP
+     2062/3027 olduğu için boş döndü. Tip-6-önce oturum durum 12 /
+     201 kayıt (eksik `0x1A4/0x1B4`) verdi; observation kuruldu,
+     payload 64 B / frame 103 B; 29,79 sn sonra observed gönderildi,
+     5 sn içinde yanıt veya kapanış gelmedi (TimeoutError). Sonuç
+     kabul/ret kanıtı değil. Yanıt timeout'u 40 sn'ye çıkarıldı; 120/201
+     kabul/ACK sayılıyor. 03:25:56'ya kadar login açma.
 2. Zamanlı aday da reddedilirse kör varyasyon üretme: orijinal Farmex
    oturumunun çalışma zamanı değerlerini ve tip-2 frame düz metnini
    (oturum anahtarı/AAD ve pasif yakalama ile) gözlemle; hangi alanın

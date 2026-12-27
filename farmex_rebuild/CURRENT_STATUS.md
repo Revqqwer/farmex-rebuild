@@ -59,6 +59,14 @@
   eksik `0x190/0x1A4/0x1B4` kurucuyu engellemeyebilir; önceki ofset
   bloğu fazla muhafazakârdı. Sıradaki deneme kurucuyu doğrudan denemeli,
   yalnız gerçek istisnada göndermemeli. 03:02:27'ye kadar login açma.
+- 03:10 denemesinde yeni KO root'u **`0x3252CA60`** bulundu (maxHP=2481,
+  maxMP=3027; gerçek HP 2311/2481, MP 2062/3027). Eşit-çift taraması
+  current=max olmadığı için boş döndü; `maxHP+0x688=maxMP` taraması
+  kullanılmalı. Tip-6-önce giriş **durum 12 / 201 kayıt** (eksik
+  `0x1A4/0x1B4`), observation kuruldu (payload 64 B, frame 103 B);
+  29,79 sn sonra observed gönderildi, 5 sn içinde yanıt/kapanış yok
+  (`TimeoutError`). Sonuç kabul/ret kanıtı değil. Yanıt timeout'u 40 sn'ye
+  çıkarıldı; 120/201 kabul/ACK sayılıyor. 03:25:56'ya kadar login açma.
 - **5178 test OK**, `compileall` başarılı; manifest doğrulaması bu
   değişikliklerle birlikte yapıldı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve

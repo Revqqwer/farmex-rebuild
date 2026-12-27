@@ -676,3 +676,20 @@ muhafazakârdı ve orijinal davranıştan sapıyordu. Sıradaki deneyde
 observation doğrudan `heartbeat_parts_from_rpc` ile kurulmalı; gerçekten
 kurulum istisna verirse gönderilmemeli, eksik anahtar listesi tek başına
 engel sayılmamalıdır.
+
+03:10 denemesinde (`farmex_candidate_log13.txt`) yeni KO sürecinde root
+eşit-çift taramasıyla bulunamadı; çünkü ekranda 2481/3027 görünmesine
+rağmen bellekte o anda HP 2311/2481, MP 2062/3027 idi. `maxHP=2481` ve
+`maxHP+0x688=maxMP=3027` koşuluyla hedefli tarama root'u
+**`0x3252CA60`** olarak buldu (getter ofsetleri/Yapı aynı). Temiz
+tip-6-önce oturum **durum 12**, ilk profil **201 kayıt**, eksik yalnız
+`0x1A4/0x1B4` ile açıldı. Observation başarıyla kuruldu:
+`getter_a=71, getter_b=70, getter_c=12, getter_d=0, dword_a=17013260,
+dword_e=607, dword_f=0, third_text=10 B`; payload 64 B, `ctLen=66`,
+frame **103 B**. 29,79 saniye sonra tek observed tip-2 gönderildi;
+5 saniyelik soket zaman aşımı içinde yanıt gelmedi (`TimeoutError`),
+bağlantı kapanışı da görülmedi. Bu sonuç kabul veya ret kanıtı değildir;
+sunucu yanıtı 5 saniyeden geç gelebilir ya da hiç gelmeyebilir. Sıradaki
+denemede yanıt bekleme süresi 40 saniyeye çıkarıldı ve tip-120/201
+yanıtları kabul/ACK olarak sınıflandırılıyor; 03:25:56'ya kadar yeni login
+açılmamalıdır.
