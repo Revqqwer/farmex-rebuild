@@ -212,7 +212,11 @@ Ortam:
     Canlı hedef `0xD368` 19.9 birim: `cast_accepted`, MP 3027→2677,
     koordinat `1503.75/561.78` sabit. `0xD365` 2 cast (MP 3027→2327);
     `0xD368` tek cast sonrası `target_lost` (öldü), MP 3027→2710.
-    **5238 test OK**, manifest 1715/1715.
+    `resume_move=True, resume_delay=1.0`: yürürken cast kabul edildi, MP
+    3027→2677, hareket aynı hedefe tamamlandı; gecikme 0 iken cast iptal
+    oldu (MP değişmedi). Doğrudan `0x89D0E0` paketi gitti (conn değişti)
+    ama istemci MP/log güncellemedi; ön çağrılar gerekli. **5240 test OK**,
+    manifest 1715/1715.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

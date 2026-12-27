@@ -11,6 +11,7 @@ import math
 import struct
 from dataclasses import dataclass
 
+import ko_bridge as kb
 import skill_runner as sr
 
 ACTOR_TREE_SLOT = 0x1135A28
@@ -20,6 +21,12 @@ ACTOR_COORD_Y_OFF = 0x3D4
 PLAYER_COORD_X_OFF = 0x3CC
 PLAYER_COORD_Y_OFF = 0x3D4
 DEFAULT_MAX_RANGE = 40.0
+MOVE_MOVING_OFF = 0x1184
+MOVE_STATE_OFF = 0x140
+MOVE_DEST_X_OFF = 0x1190
+MOVE_DEST_Y_OFF = 0x1198
+MOVE_ACTION_FN = 0x827F80
+MOVE_CTX_SLOT = 0x1135ADC
 
 
 @dataclass(frozen=True)
@@ -58,6 +65,14 @@ class CombatSummary:
     detail: str = ""
 
 
+@dataclass(frozen=True)
+class MoveState:
+    moving: int
+    state: int
+    dest_x: float
+    dest_y: float
+
+
 def _read(rpc, pid, address, size, *, what="bellek"):
     response = rpc.read(pid, address & 0xFFFFFFFF, size)
     if not response or response.get("status") != 0:
@@ -77,6 +92,40 @@ def _f32(rpc, pid, address, *, what="koordinat"):
     if not math.isfinite(value):
         raise RuntimeError("%s sonlu degil" % what)
     return float(value)
+
+
+def _u8(rpc, pid, address, *, what="bayt"):
+    return _read(rpc, pid, address, 1, what=what)[0]
+
+
+def _float_bits(value):
+    return struct.unpack("<I", struct.pack("<f", float(value)))[0]
+
+
+def read_move_state(rpc, ko_pid, root):
+    """root+0x1184/0x140/0x1190/0x1198 -> MoveState."""
+    root &= 0xFFFFFFFF
+    return MoveState(
+        moving=_u8(rpc, ko_pid, root + MOVE_MOVING_OFF, what="moving"),
+        state=_u8(rpc, ko_pid, root + MOVE_STATE_OFF, what="state"),
+        dest_x=_f32(rpc, ko_pid, root + MOVE_DEST_X_OFF, what="dest_x"),
+        dest_y=_f32(rpc, ko_pid, root + MOVE_DEST_Y_OFF, what="dest_y"))
+
+
+def send_move_command(rpc, ko_pid, root, dest_x, dest_y, *,
+                      ctx_slot=MOVE_CTX_SLOT, action_fn=MOVE_ACTION_FN,
+                      timeout=10.0):
+    """Atomik hareket ajanini ayni hedefe yeniden gonderir (hareketi surdurme)."""
+    if not (math.isfinite(dest_x) and math.isfinite(dest_y)):
+        raise ValueError("hareket hedefi sonlu olmali")
+    ctx = _u32(rpc, ko_pid, ctx_slot, what="hareket baglami")
+    if not ctx:
+        raise RuntimeError("hareket baglami bos")
+    agent, _info = kb.build_move_to_agent(
+        root & 0xFFFFFFFF, _float_bits(dest_x), _float_bits(dest_y), ctx,
+        action_fn)
+    result = rpc.exec(ko_pid, agent, timeout=timeout)
+    return bool(result and result.get("status") == 0)
 
 
 def actor_position(rpc, ko_pid, target_id, *, tree_slot=ACTOR_TREE_SLOT,
@@ -188,18 +237,23 @@ def wait_and_cast(rpc, ko_pid, root, action_id, *, max_range=DEFAULT_MAX_RANGE,
 
 def cast_loop(rpc, ko_pid, root, action_id, *, max_range=DEFAULT_MAX_RANGE,
               max_casts=None, timeout=60.0, poll=0.25, cast_gap=1.8,
-              stop_on_target_change=True, ctx=None, offset=sr.TARGET_ID_OFFSET,
+              stop_on_target_change=True, resume_move=False, resume_delay=1.0,
+              ctx=None, offset=sr.TARGET_ID_OFFSET,
               tree_slot=ACTOR_TREE_SLOT, lookup_fn=ACTOR_LOOKUP_FN,
               skill_lookup_fn=sr.SKILL_LOOKUP_FN,
               dispatch_fn=sr.SKILL_DISPATCH_FN, timeout_per_call=10.0,
               sleep=None, monotonic=None):
     """Secili hedefe menzilde ve bekleme suresi dolunca skill atar.
 
-    Hareket çağırmaz. Varsayilan max_casts=None: hedef olene/kaybolana
-    kadar (veya sure dolana kadar) cast_gap araligiyla tekrar atar.
-    max_casts sayisina ulasilirsa 'max_casts', hedef kaybolursa
-    'target_lost' (hic cast yoksa 'no_target'), hedef degisirse
-    'target_changed', sure dolarsa 'timeout', hata olursa 'error' doner.
+    Varsayilan olarak hareket çağırmaz; resume_move=True ise cast oncesi
+    karakter yuruyorsa (moving=1 veya state=2) cast sonrasi resume_delay
+    kadar beklenip ayni hedefe hareket komutu yeniden gonderilir; hemen
+    hareket cast'i iptal edebildigi icin gecikme onemlidir.
+    Varsayilan max_casts=None: hedef olene/kaybolana kadar (veya sure
+    dolana kadar) cast_gap araligiyla tekrar atar. max_casts sayisina
+    ulasilirsa 'max_casts', hedef kaybolursa 'target_lost' (hic cast yoksa
+    'no_target'), hedef degisirse 'target_changed', sure dolarsa 'timeout',
+    hata olursa 'error' doner.
     """
     import time as _time
     sleep = _time.sleep if sleep is None else sleep
@@ -212,6 +266,8 @@ def cast_loop(rpc, ko_pid, root, action_id, *, max_range=DEFAULT_MAX_RANGE,
         raise ValueError("poll pozitif olmali")
     if cast_gap < 0:
         raise ValueError("cast_gap negatif olamaz")
+    if resume_delay < 0:
+        raise ValueError("resume_delay negatif olamaz")
     started = monotonic()
     deadline = started + timeout
     casts = []
@@ -221,6 +277,14 @@ def cast_loop(rpc, ko_pid, root, action_id, *, max_range=DEFAULT_MAX_RANGE,
         if now >= deadline:
             return CombatSummary("timeout", bool(casts), tuple(casts), target,
                                  now - started, "timeout")
+        moving_before = None
+        if resume_move:
+            try:
+                ms = read_move_state(rpc, ko_pid, root)
+            except Exception:
+                ms = None
+            if ms is not None and (ms.moving == 1 or ms.state == 2):
+                moving_before = (ms.dest_x, ms.dest_y)
         tick = combat_tick(rpc, ko_pid, root, action_id, max_range=max_range,
                            ctx=ctx, offset=offset, tree_slot=tree_slot,
                            lookup_fn=lookup_fn,
@@ -244,11 +308,24 @@ def cast_loop(rpc, ko_pid, root, action_id, *, max_range=DEFAULT_MAX_RANGE,
                                      monotonic() - started, "hedef_degisti")
         if tick.status == "cast_accepted":
             casts.append(tick)
+            waited = 0.0
+            if resume_move and moving_before is not None:
+                delay = min(max(0.0, resume_delay),
+                            max(0.0, deadline - monotonic()))
+                if delay > 0:
+                    sleep(delay)
+                    waited = delay
+                try:
+                    send_move_command(rpc, ko_pid, root, moving_before[0],
+                                      moving_before[1])
+                except Exception:
+                    pass
             if max_casts is not None and len(casts) >= max_casts:
                 return CombatSummary("max_casts", True, tuple(casts), target,
                                      monotonic() - started, "max_casts")
             now = monotonic()
-            wait_s = min(cast_gap, max(0.0, deadline - now))
+            wait_s = min(max(0.0, cast_gap - waited),
+                         max(0.0, deadline - now))
             if wait_s > 0:
                 sleep(wait_s)
             continue

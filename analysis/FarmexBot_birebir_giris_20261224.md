@@ -1017,3 +1017,19 @@ kabul (`max_casts=2`, 3.59 sn), MP 3027→2327 (700 SP), koordinat
 `1496.39/554.73` sabit; hedef `0xD368` (14.8 birim) tek cast sonrası
 `target_lost` (öldü), MP 3027→2710, koordinat `1488.01/552.09` sabit.
 On birim testi eklendi; **5238 test OK**, manifest 1715/1715.
+
+**Yürürken cast / animasyonsuz saldırı araştırması (27 Ara ~12:30-12:45).**
+`cast_loop`'a `resume_move=True, resume_delay=1.0` eklendi: cast öncesi
+karakter yürüyorsa (`moving=1` veya `state=2`) cast sonrası `resume_delay`
+kadar beklenip aynı hedefe `0x827F80` hareket komutu yeniden gönderilir.
+Canlı: hedef `0xD364` 31.76 birim; yürürken cast kabul edildi (`AL=1`),
+gecikme 0 ile hemen hareket edince cast iptal oldu (MP 3027 kaldı, hedef
+ölmedi); `resume_delay=1.0` ile MP 3027→2677 düştü, hareket aynı hedefe
+(1550.81/536.45 → 1551.27/536.64, kalan 0.49) tamamlandı. Kullanıcı
+gözlemi: yürürken animasyon deneniyor fakat oynamıyor. Doğrudan paket yolu:
+`0x89D0E0` aynı 9 argümanla çağrıldı; bağlantı nesnesi `+0x140/+0x141`
+normal cast'teki gibi değişti (paket gitti) fakat istemci MP/log
+güncellemedi; `0x894BE0` içindeki ön çağrılar (0x7A5E80, 0x8CE980,
+0x827F80, 0x916090, durum yazımları) olmadan sunucu yanıtı işlenmedi.
+`0x827F80(1,0)` tek başına yürüyen karakteri durdurmadı. İki birim test
+eklendi; **5240 test OK**, manifest 1715/1715.

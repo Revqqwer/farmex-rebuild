@@ -299,6 +299,51 @@ class CombatRunnerTests(unittest.TestCase):
         self.assertEqual(len(summary.casts), 3)
         self.assertEqual(sleeps, [1.5, 1.5, 1.5])
 
+    def test_read_move_state_and_send_move_command(self):
+        mem = self.make_mem()
+        put_bytes(mem, self.ROOT + cr.MOVE_MOVING_OFF, b"\x01")
+        put_bytes(mem, self.ROOT + cr.MOVE_STATE_OFF, b"\x02")
+        put_f32(mem, self.ROOT + cr.MOVE_DEST_X_OFF, 111.5)
+        put_f32(mem, self.ROOT + cr.MOVE_DEST_Y_OFF, 222.5)
+        put_u32(mem, cr.MOVE_CTX_SLOT, 0x31F2CE38)
+        rpc = FakeRpc(mem, [(0, 0)])
+        ms = cr.read_move_state(rpc, 1234, self.ROOT)
+        self.assertEqual(ms, cr.MoveState(1, 2, 111.5, 222.5))
+        self.assertTrue(cr.send_move_command(rpc, 1234, self.ROOT, 111.5, 222.5))
+        self.assertEqual(len(rpc.exec_calls), 1)
+        with self.assertRaises(ValueError):
+            cr.send_move_command(rpc, 1234, self.ROOT, float("nan"), 1.0)
+
+    def test_cast_loop_resume_move_only_when_requested(self):
+        acc = cr.CombatTick("cast_accepted", True, 0xD367, 20.0, None)
+        gone = cr.CombatTick("no_target", False, None, None, None)
+        now = [0.0]
+
+        def fake_sleep(seconds):
+            now[0] += seconds
+
+        rpc = FakeRpc({})
+        with mock.patch.object(cr, "combat_tick", side_effect=[acc, gone]), \
+                mock.patch.object(cr, "read_move_state",
+                                  return_value=cr.MoveState(1, 2, 120.0, 100.0)), \
+                mock.patch.object(cr, "send_move_command",
+                                  return_value=True) as mv:
+            summary = cr.cast_loop(rpc, 1, self.ROOT, 208570,
+                                   resume_move=True, timeout=10.0, poll=0.25,
+                                   cast_gap=1.5, sleep=fake_sleep,
+                                   monotonic=lambda: now[0])
+        self.assertEqual(summary.status, "target_lost")
+        mv.assert_called_once_with(rpc, 1, self.ROOT, 120.0, 100.0)
+
+        now[0] = 0.0
+        with mock.patch.object(cr, "combat_tick", side_effect=[acc, gone]), \
+                mock.patch.object(cr, "send_move_command") as mv2:
+            summary = cr.cast_loop(rpc, 1, self.ROOT, 208570,
+                                   timeout=10.0, poll=0.25, cast_gap=1.5,
+                                   sleep=fake_sleep, monotonic=lambda: now[0])
+        self.assertEqual(summary.status, "target_lost")
+        mv2.assert_not_called()
+
     def test_cast_loop_rejects_invalid_arguments(self):
         with self.assertRaises(ValueError):
             cr.cast_loop(FakeRpc({}), 1, self.ROOT, 208570, max_casts=0)

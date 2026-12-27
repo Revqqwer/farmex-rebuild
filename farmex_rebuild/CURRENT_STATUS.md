@@ -31,7 +31,20 @@
   Canlı: hedef `0xD365` (2.7 birim) iki cast kabul (`max_casts=2`, 3.59 sn),
   MP 3027→2327 (700 SP), koordinat sabit; ardından hedef `0xD368` tek cast
   (14.8 birim) sonrası `target_lost` (öldü), MP 3027→2710, koordinat sabit.
-- **5238 test OK** (26 yeni), `compileall` başarılı, manifest 1715/1715.
+- `cast_loop` `resume_move=True, resume_delay=1.0` destekler: cast öncesi
+  yürüyorsa (`moving=1` veya `state=2`) cast sonrası 1.0 sn beklenip aynı
+  hedefe hareket komutu yeniden gönderilir. Anında hareket (gecikme 0)
+  cast'i iptal etti (AL=1, MP 3027 kaldı, hareket hedefe ulaştı); 1.0 sn
+  gecikmeyle MP 3027→2677 düştü ve hareket hedefe (1551.27/536.64, kalan
+  0.49) tamamlandı. Yani yürürken cast + hareketi sürdürme canlı çalışıyor.
+- Farmex "animasyonsuz / yürürken" araştırması: 0x89D0E0'i doğrudan çağırmak
+  bağlantı durumunu değiştiriyor (paket gidiyor) ama istemci MP/log
+  güncellemedi, hedef etkilenmedi; `0x894BE0`'in ön çağrıları (0x916090,
+  0x8CE980, 0x827F80, durum yazımları) gerekli görünüyor. Normal cast
+  yürürken kabul ediliyor ancak hareketi durduruyor; kullanıcı gözlemi:
+  yürürken animasyon deneniyor ama oynamıyor. Doğrudan 0x89D0E0 paketinin
+  sunucuda işlenip işlenmediği sonraki hedefte ölüm testiyle sınanacak.
+- **5240 test OK** (28 yeni), `compileall` başarılı, manifest 1715/1715.
 
 **EN SON (27 Ara 09:15): UYGULAMA İÇİ HAREKET CANLI DOĞRULANDI.**
 - Yeni oyun: KO PID 35788, root `0x3234D028`; HP 4603/4603, MP 3246/3246,
