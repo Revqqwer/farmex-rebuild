@@ -189,6 +189,12 @@ Ortam:
     tip-201 ACK seq 21125 ack_ms 749271500; `BG_LIVE_OK True`, temiz kapanış.
     **5210 test OK**, manifest 1709/1709. Sıradaki iş: saldırı/loot (hedef
     gerektirir) ve veri okuyucuları.
+16. Karakter `1473.797/644.040` → `1450.0/620.0` hedefine götürüldü
+    (reached `1450.345/620.349`, kalan 0.490, 7.742 sn). `game_state.py`
+    `read_game_state` salt-okunur özeti eklendi (ad, HP/MP, X/Y, hedef ID,
+    moving/state, dest X/Y); canlı doğrulandı: QuicKsRevq, HP 2481/2481,
+    MP 3027/3027, X 1450.345, Y 620.349, hedef 54065. **5212 test OK**,
+    manifest 1711/1711.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

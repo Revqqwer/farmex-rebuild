@@ -965,3 +965,13 @@ seq 21125, ack_ms 749271500** yanıtını aldı. Rota sonunda thread hâlâ
 çalışıyordu (`BG_RUNNING True`, `STOP_REASON None`, `BG_ERROR None`);
 `stop_background_heartbeats` True, `close` sonrası `closed=True`,
 `BG_LIVE_OK True`.
+
+Karakter `1473.797241/644.040344` noktasından **1450.0/620.0** hedefine
+`move_to` ile götürüldü: `reached`, son koordinat
+1450.344971/620.348511, kalan 0.490372, süre 7.742 sn; hedef `0xD331`
+seçili kaldı. Yeni `game_state.py` (`read_game_state`) eklendi: ad,
+HP/maxHP, MP/maxMP, X/Y, hedef ID, moving/state ve dest X/Y alanlarını
+salt-okunur RPC ile tek özet olarak döndürür. Canlı özet:
+`GameState(name='QuicKsRevq', hp=2481, maxhp=2481, mp=3027, maxmp=3027,
+x=1450.344970703125, y=620.3485107421875, target_id=54065, moving=0,
+state=0, dest_x=1450.0, dest_y=620.0)`. İki birim testi eklendi.

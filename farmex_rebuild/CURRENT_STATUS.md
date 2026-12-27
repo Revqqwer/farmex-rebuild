@@ -51,6 +51,12 @@
   +6 X / geri rota 62,069 sn, 0 hata; bu sırada **tip-201 ACK seq 21125,
   ack_ms 749271500**; thread rotadan sonra çalışıyordu, temiz durdu,
   `closed=True`, `BG_LIVE_OK True`. **5210 test OK**, manifest 1709/1709.
+- Karakter `1473.797/644.040` → hedef **1450.0/620.0**: reached
+  `1450.345/620.349`, kalan 0.490, 7.742 sn; hedef `0xD331` seçili.
+- `game_state.py` / `read_game_state`: ad, HP/MP, X/Y, hedef ID, moving/state,
+  dest X/Y tek salt-okunur özet. Canlı özet: QuicKsRevq, 2481/2481,
+  3027/3027, 1450.345/620.349, target 54065, moving0 state0.
+  **5212 test OK**, manifest 1711/1711.
 - **5191 test OK**, `compileall` başarılı, manifest 1705/1705.
 - 08:20 uzun oturum: root `0x3252CA60`, tip-6-önce ilk profil 134 kayıt
   (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),
