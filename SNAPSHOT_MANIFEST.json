@@ -743,8 +743,8 @@
     },
     {
       "path": "farmex_rebuild/CURRENT_STATUS.md",
-      "size": 34638,
-      "sha256": "13b9fd620ee1577166f0393cb6f8f3c8a46bc77e08d61456954be61d2a86f348"
+      "size": 34996,
+      "sha256": "fcdb43bcba23c96758692fa1854c7490928b373a11bc6ea331c133dad4a378fa"
     },
     {
       "path": "farmex_rebuild/DC_FULL_CHAIN.md",
@@ -2730,6 +2730,11 @@
       "path": "farmex_rebuild/MOTION_GENIE_HELPERS_VALIDATION.json",
       "size": 1317,
       "sha256": "e2de2de22e3e7922c202290a6df2904c2afff32dd26b2ed80b1e91fb7123d0fe"
+    },
+    {
+      "path": "farmex_rebuild/movement_runner.py",
+      "size": 6419,
+      "sha256": "69b59a731ca3bf911278c4d41710477747b7fc45f05a304f7545fe4b8e7e18ab"
     },
     {
       "path": "farmex_rebuild/MS_ACHIEVEMENT.md",
@@ -6112,6 +6117,11 @@
       "sha256": "a8c77aaeea19e2a574ed32032024595a28df139f2c29c8af9a60ce1ab501b5ef"
     },
     {
+      "path": "farmex_rebuild/test_movement_runner.py",
+      "size": 5757,
+      "sha256": "7b8356bb698cf98661bc98914c52d396306b78fa8cf4691e4b98ac6125375a4c"
+    },
+    {
       "path": "farmex_rebuild/test_ms_achievement.py",
       "size": 3608,
       "sha256": "4ffa9f0b0f0b8c994cd4f859a18cacda82c8ec2b8adb1956e0a195c3a7151064"
@@ -8063,8 +8073,8 @@
     },
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
-      "size": 20401,
-      "sha256": "5a1bf2468ded8abf87f18beaf418cf811f7607efe3b887803289f7e9b854edd1"
+      "size": 20995,
+      "sha256": "4ef6e5581f1fe890565457a7d9090abe63758773b12b35d153eb52aa00b56a1c"
     },
     {
       "path": "verification/snapshot_manifest_full_tests_20261220.log",
@@ -8498,13 +8508,13 @@
     },
     {
       "path": "analysis/FarmexBot_birebir_giris_20261224.md",
-      "size": 51404,
-      "sha256": "932233d9e3e112167786958b601178840adae1ac6ea1062d264e61a5f8b464da"
+      "size": 52160,
+      "sha256": "9ed4faae108ae225d270152772ab44b17e537452fce11aceb9a4a1ca72fe9ef5"
     },
     {
       "path": "analysis/FarmexBot_yeni_model_devir_promptu_20261226.md",
-      "size": 16688,
-      "sha256": "3d7e81278f1aa5ac2128c0befe3d4afcec75e50d60b250d6b15796cfa076ab98"
+      "size": 17184,
+      "sha256": "9150e10342b6a5b613925c6cff10ec27eec50581966da7c70ae8797b2a56b44f"
     },
     {
       "path": "farmex_rebuild/rpc_memory.py",

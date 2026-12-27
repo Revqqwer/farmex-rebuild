@@ -28,6 +28,11 @@
   Canlı KO 35788'de yine tek aday `0x3234D028` (HP 2731/2731, MP 3027/3027).
   Native fixture ölü karakter + negatif koordinat testini de geçti.
 - **5195 test OK**, `compileall` başarılı, manifest 1705/1705.
+- Hareket yüksek seviye: `movement_runner.py` eklendi (`move_to`, `move_route`;
+  `reached/stopped_short/timeout/stuck/error`, tolerans 0.75, otomatik tekrar yok).
+  Canlı iki noktalı rota: `1439.746/587.308` → `+4,+2` hedefte kalan 0.499
+  (1.74 sn), geri dönüşte kalan 0.469 (1.57 sn), `ROUTE_OK True`.
+  **5201 test OK**, manifest 1707/1707.
 - **5191 test OK**, `compileall` başarılı, manifest 1705/1705.
 - 08:20 uzun oturum: root `0x3252CA60`, tip-6-önce ilk profil 134 kayıt
   (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),

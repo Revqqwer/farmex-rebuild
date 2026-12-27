@@ -164,6 +164,13 @@ Ortam:
     35788'de kullanıcı değeri olmadan tek aday `0x3234D028` (HP 2731/2731,
     MP 3027/3027). Native fixture ölü+negatif koordinat testini geçti.
     **5195 test OK**. Kullanıcıdan HP/MP isteme bağımlılığı kalktı.
+12. Hareket yüksek seviye: `movement_runner.py` (`move_to`, `move_route`).
+    Durumlar: reached (kalan<=0.75), stopped_short, timeout, stuck, error;
+    otomatik tekrar yok, rota ilk hatada durur. Canlı iki noktalı rota
+    (root 0x3234D028): `1439.746/587.308` → `+4,+2` hedefte kalan 0.499
+    (1.74 sn), geri dönüşte kalan 0.469 (1.57 sn); ROUTE_OK True.
+    **5201 test OK**, manifest 1707/1707. Sıradaki iş: diğer eylemler
+    (saldırı/loot) ve tek oturum sürücüsü.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

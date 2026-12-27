@@ -904,3 +904,15 @@ Canlı KO 35788 üzerinde kullanıcı değeri olmadan `find_root_auto` tek aday
 `0x3234D028` döndürdü; HP/MP okuması 2731/2731, 3027/3027 geldi. Sahte
 bellege karşı doğrulama/red testleri ve 32-bit native fixture'da ölü
 karakter + negatif koordinat gevşek tarama testi geçti.
+
+Hareket akışı yüksek seviyeye taşındı: `movement_runner.py` içinde
+`move_to(rpc, ko_pid, root, x, y)` ve `move_route(points)` eklendi.
+`move_to`, atomik ajanı çalıştırıp koordinat/moving/state alanlarını
+yoklar; durumlar: `reached` (kalan <= 0.75), `stopped_short`, `timeout`,
+`stuck`, `error`. Otomatik tekrar yapmaz. `move_route` noktaları sırayla
+dener ve ilk başarısızlıkta durur. Sahte RPC/zaman testleri altı senaryoyu
+kapsar. Canlı iki noktalı rota (KO 35788, root 0x3234D028):
+`1439.746338/587.308044` → hedef `1443.746338/589.308044` sonu
+`1443.295166/589.094482` (kalan 0.499164, 1.74 sn, reached); geri hedef
+`1439.746338/587.308044` sonu `1440.165771/587.518555` (kalan 0.469296,
+1.57 sn, reached). `ROUTE_OK True`.
