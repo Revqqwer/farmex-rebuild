@@ -998,3 +998,16 @@ damage". Menzil denetimi `0x896F80 → 0x895FF0` içindedir; menzil dışında
 çağrısı yoktur; hedef menzile girince kabul edilir). Aynı çağrı 108570
 kaydıyla "Casting failed" üretiyordu. Dokuz birim testi eklendi;
 **5221 test OK**, manifest 1713/1713.
+
+**Menzil bekleyen savaş döngüsü (`combat_runner.py`, canlı 27 Ara ~12:15).**
+`actor_position` hedef aktörü `0x5057C0([0x1135A28], hedef_id, 1)` ile
+bulup `+0x3CC/+0x3D4` koordinatlarını okur; `target_distance` oyuncu
+`root+0x3CC/+0x3D4` ile Öklid mesafesini hesaplar; `combat_tick` hedef
+yoksa `no_target`, mesafe `max_range` üstündeyse `out_of_range` döner ve
+skill çağırmaz; `wait_and_cast` `poll` aralığıyla menzile girmeyi bekler
+ve tek `use_skill` çağrısı yapar. Modül hiçbir hareket fonksiyonu
+çağırmaz (0x827F80 yok). Canlı test (KO 35788, root `0x3234D028`, hedef
+`0xD368`, oyuncu `1503.75/561.78`): `wait_and_cast(208570, max_range=40)`
+→ `cast_accepted`, `OK`, mesafe 19.9, `EAX=0x3234D001`, MP 3027→2677
+(350 SP), koordinatlar `1503.75/561.78` sabit, hedef `0xD368` korundu.
+On birim testi eklendi; **5231 test OK**, manifest 1715/1715.

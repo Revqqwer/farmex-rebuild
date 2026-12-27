@@ -205,6 +205,11 @@ Ortam:
     108570 kaydı aynı adlı ama farklı prefix'li; "Casting failed" veriyordu.
     Menzil içi denetim `0x896F80→0x895FF0` içindedir; menzil dışında AL=0,
     paket yok, karakter yürümez. **5221 test OK**, manifest 1713/1713.
+18. `combat_runner.py`: `actor_position` (`0x5057C0`), `target_distance`
+    (Öklid), `combat_tick`, `wait_and_cast` (menzile girince tek çağrı,
+    hareket çağrısı yok). Canlı hedef `0xD368` 19.9 birim: `cast_accepted`,
+    MP 3027→2677, koordinat `1503.75/561.78` sabit. **5231 test OK**,
+    manifest 1715/1715.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

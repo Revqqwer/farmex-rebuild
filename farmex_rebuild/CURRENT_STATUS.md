@@ -17,7 +17,14 @@
 - Menzil: `0x896F80 → 0x895FF0` mesafeyi kendi denetler; menzil dışında
   `AL=0` döner, paket gitmez ve `use_skill` karakteri hedefe yürütmez.
   Hedef menzile girince çağrı kabul edilir; yaklaşma çağrısı yoktur.
-- **5221 test OK** (9 yeni), `compileall` başarılı, manifest 1713/1713.
+- `combat_runner.py` eklendi: `actor_position` (`0x5057C0` ile hedef
+  aktör), `target_distance` (oyuncu/aktör X/Y Öklid), `combat_tick`
+  (no_target / out_of_range / cast_accepted / cast_rejected),
+  `wait_and_cast` (hedef menzile girince tek skill çağrısı; hiçbir
+  hareket çağrısı yapmaz, karakteri yürütmez). Canlı (hedef `0xD368`,
+  19.9 birim): `cast_accepted`, `EAX=0x3234D001`, MP 3027→2677,
+  koordinat `1503.75/561.78` sabit kaldı. 10 yeni birim test.
+- **5231 test OK** (19 yeni), `compileall` başarılı, manifest 1715/1715.
 
 **EN SON (27 Ara 09:15): UYGULAMA İÇİ HAREKET CANLI DOĞRULANDI.**
 - Yeni oyun: KO PID 35788, root `0x3234D028`; HP 4603/4603, MP 3246/3246,
