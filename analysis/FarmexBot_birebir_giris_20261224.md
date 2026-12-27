@@ -847,6 +847,16 @@ uygulama içi hareket yardımcısıyla gerçek koordinat değişimi gözlendi;
 hedefe ~0.49 birim kala durdu (oyunun kendi eşiği olabilir). Hareket
 başarısı canlı koordinat kanıtıyla doğrulandı.
 
+Uzun mesafe hareketi (`farmex_move_long_log.txt`): karakter
+579.214172/557.329834 noktasından hedef **589.214172/557.329834**
+(+10 birim X) noktasına yürütüldü. 0,7 sn sonra 583.213196/557.329712
+(moving=1, state=2), 1,4 sn sonra 587.612122/557.329712 (moving=1,
+state=2), 2,1 sn sonra **588.761902/557.329712** (moving=0, state=0)
+okundu; sonraki 2,1 sn boyunca sabit kaldı. Toplam ΔX **+9.547729**,
+ΔY -0.000122; hedefe 0.452270 birim kala durdu. Böylece hareketin
+yaklaşık 0.45–0.49 birim durma eşiğiyle çalıştığı ve 10 birimlik
+yürüyüşün ~2,1 saniyede tamamlandığı görüldü.
+
 Repo akış yardımcıları `observed_session.py` modülüne taşındı:
 `apply_live_third_fallback` (iki üçüncü-dize ofseti de eksikse canlı
 doğrulanmış `0x6A4/0x6B4`), `build_observed_observation` (okuyucu

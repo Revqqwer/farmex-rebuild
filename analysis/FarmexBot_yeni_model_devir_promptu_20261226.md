@@ -145,8 +145,11 @@ Ortam:
    çağrı `0x827F80`, `ECX=0x31F2CE38`, args `(1,1)` status 0 döndü; KO
    ayakta kaldı. Koordinatlar **579.214172 / 557.329834** oldu ve 4,2 sn
    sabit kaldı: ΔX **+2.509033**, ΔY +0.000366. **Hareket canlı doğrulandı.**
-   Sıradaki iş: daha uzun/mesafeli hareket, hedefe ulaşma eşiği, ardından
-   saldırı/loot gibi diğer eylemler ve tek oturum sürücüsü.
+   Uzun hareket: +10 birim X hedefi `589.214172/557.329834`, 2,1 sn'de
+   `588.761902/557.329712` sonu (ΔX +9.547729, ΔY -0.000122); hedefe
+   0.452 birim kala durdu, moving=1/state=2 → 0/0. Durma eşiği ~0.45–0.49
+   birim, hız ~4.5 birim/sn. Sıradaki iş: saldırı/loot gibi diğer eylemler
+   ve tek oturum sürücüsü.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

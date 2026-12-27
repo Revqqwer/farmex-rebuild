@@ -12,6 +12,10 @@
   ayakta; koordinatlar 0,7 sn sonra **579.214172 / 557.329834** oldu ve
   4,2 sn sabit kaldı (ΔX +2.509033, ΔY +0.000366). Hareket ilk kez
   gerçek koordinat değişimiyle doğrulandı.
+- Uzun hareket: +10 birim X hedefi `589.214172/557.329834`; 2,1 sn'de
+  `588.761902/557.329712` noktasına ulaştı (ΔX +9.547729, ΔY -0.000122;
+  hedefe 0.452 birim kala durdu; moving=1/state=2 → moving=0/state=0).
+  Durma eşiği ~0.45–0.49 birim, hız ~4.5 birim/sn.
 - **5191 test OK**, `compileall` başarılı, manifest 1705/1705.
 - 08:20 uzun oturum: root `0x3252CA60`, tip-6-önce ilk profil 134 kayıt
   (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),
