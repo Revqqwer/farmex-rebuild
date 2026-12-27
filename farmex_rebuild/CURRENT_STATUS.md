@@ -1,5 +1,24 @@
 # Güncel durum — 27 Aralık 2026
 
+**EN SON (27 Ara 14:05): OTOMATİK TEST/ÇİFTLİK DÖNGÜSÜ CANLI DOĞRULANDI.**
+- Ev noktası kaydedildi: `495.574249/664.940125`
+  (`C:\Temp\farmex_live_20261225\home_point.json`); her tur başında/sonunda
+  `return_home` (`move_to`) ile buraya dönülür.
+- `farm_runner.py` eklendi: `list_monsters` (aktör ağacı; canavar =
+  `[actor+0x6CC]==0xFFFFFFFF`, ad `[actor+0x6A4]` Lycan/Loup-Garou/Gloomwing/
+  Spoiler, `[actor+0x6DC]!=0xFA`; yeni spawn'larda HP alanı 0 olabildiği için
+  HP filtresi yok), `nearest_monster`, `select_target` (`root+0x660` ve
+  `ctx+0x50` yazıp okumayla doğrular), `save_home`/`load_home`, `return_home`,
+  `farm_cycles` (eve dön → en yakın canavarı seç → `cast_loop` ile ölene kadar
+  vur → eve dön).
+- Canlı (KO 20832, root `0x328FC020`, ev `495.57/664.94`): 33 canavar
+  listelendi; en yakın **Lycan `0x11FEE`** 6.1 birimden seçildi, **1 cast**
+  ile öldü (`target_lost`), eve dönüş `home_ok=True`. Manuel 2 turluk testte
+  `0x11FEF` (5.02 birim) ve `0xB774` (12.16 birim) birer cast ile öldü;
+  MP 3027→2393, koordinat evde sabit. `0xB772` (3.44 birim) 1 cast, `0xB771`
+  (11.07 birim) 2 cast (6.83 sn) ile öldü. 8 birim test.
+- **5248 test OK** (37 yeni), `compileall` başarılı, manifest 1718/1718.
+
 **EN SON (27 Ara 12:05): DARK PURSUER SKILL'I DOĞRUDAN TETİKLENDİ (CANLI).**
 - Manuel `1` basışı örneklemesi (`sample_manual_cast.py`): hotkey anında
   `root+0x1170 = 208570 (0x32EBA)` yazılıyor; action ID = Archer prefix

@@ -748,8 +748,8 @@
     },
     {
       "path": "farmex_rebuild/CURRENT_STATUS.md",
-      "size": 40702,
-      "sha256": "67e984fb33511a54680ecf500bea79806bc12261739ba8707b8951baddccb637"
+      "size": 41995,
+      "sha256": "1c4ca0a6a4d316d4eb691fc8071f55fcd28be80808d4332fc5521643d3f904ea"
     },
     {
       "path": "farmex_rebuild/DC_FULL_CHAIN.md",
@@ -1060,6 +1060,11 @@
       "path": "farmex_rebuild/family_runner.py",
       "size": 1257,
       "sha256": "d3bdb2bc16c718cf64d6dc2b6250c1dd0ea85ee3d8740560e7bfc79fcba44c28"
+    },
+    {
+      "path": "farmex_rebuild/farm_runner.py",
+      "size": 10371,
+      "sha256": "56bdff5ecc97cf490acfb23fc6b9636d9f0609941eae1d0c61a4f2d140a7c7d1"
     },
     {
       "path": "farmex_rebuild/FIXED_CALLBACK_GUARD.md",
@@ -5402,6 +5407,11 @@
       "sha256": "71e8506322f49d6a592644941c081322ac67fbe0b52465531b11f91f5a99aee6"
     },
     {
+      "path": "farmex_rebuild/test_farm_runner.py",
+      "size": 9001,
+      "sha256": "7997fdb4c94c0f9ee69bc0261ac01a34c391febb1dfab86a8640843c6134bde7"
+    },
+    {
       "path": "farmex_rebuild/test_fixed_callback_guard.py",
       "size": 7254,
       "sha256": "991ef11e26d0c7e7cb0d7a3b9c94af98363215f9dac961b6955eabb53f72f78a"
@@ -8113,8 +8123,8 @@
     },
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
-      "size": 27480,
-      "sha256": "9e13366bffe40f755780fdd1253fcc340f3b484c206e78bf5761b4d238626f86"
+      "size": 28653,
+      "sha256": "2e40b9e4c1a5180d74a64228aee338533c229eacd203e6327b641ef06e4694bf"
     },
     {
       "path": "verification/snapshot_manifest_full_tests_20261220.log",
@@ -8548,13 +8558,13 @@
     },
     {
       "path": "analysis/FarmexBot_birebir_giris_20261224.md",
-      "size": 60473,
-      "sha256": "67c67685d6e152e9a65168811e6671a6d9da22fe67edf7757896dd9aa90997d5"
+      "size": 61581,
+      "sha256": "16453c64eadd37cc07667707db3290d465a1051fcaabb86ee7a2010b5b72a1cc"
     },
     {
       "path": "analysis/FarmexBot_yeni_model_devir_promptu_20261226.md",
-      "size": 20470,
-      "sha256": "f88711cd4f19bf1b1867c4d17652a3406638d29bc956d63a14534d364ea100a8"
+      "size": 20955,
+      "sha256": "6abbfaecd4a6c7ec158be25ce7cc0874a17c1165a7b6f279e1d3037b1d3d2b42"
     },
     {
       "path": "analysis/FarmexBot_skill_ve_ajan_analizi_20261227.md",

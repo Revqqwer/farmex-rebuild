@@ -1018,6 +1018,22 @@ kabul (`max_casts=2`, 3.59 sn), MP 3027→2327 (700 SP), koordinat
 `target_lost` (öldü), MP 3027→2710, koordinat `1488.01/552.09` sabit.
 On birim testi eklendi; **5238 test OK**, manifest 1715/1715.
 
+**Otomatik test/çiftlik döngüsü (`farm_runner.py`, canlı 27 Ara ~14:05).**
+Ev noktası `495.574249/664.940125` `home_point.json`'a kaydedildi.
+`farm_runner.list_monsters` aktör ağacını gezer: canavar `[actor+0x6CC]==
+0xFFFFFFFF`, ad `[actor+0x6A4]` (Lycan/Loup-Garou/Gloomwing/Spoiler),
+`[actor+0x6DC]!=0xFA`; yeni spawn'larda `+0x6D4/+0x6D8` HP alanı 0
+olabildiği için HP filtresi kullanılmaz. `nearest_monster` en yakını seçer;
+`select_target` `root+0x660` ve `ctx+0x50` alanlarına hedef ID yazıp okumayla
+doğrular; `save_home`/`load_home`/`return_home` (`move_to`) ev noktasını
+yönetir; `farm_cycles` her turda eve döner, en yakın canavarı seçer,
+`cast_loop` ile ölene kadar vurur, eve döner. Canlı test: 33 canavar
+listelendi, en yakın Lycan `0x11FEE` 6.1 birimden seçildi, 1 cast ile öldü
+(`target_lost`), `home_ok=True`. Manuel 2 turda `0x11FEF` (5.02) ve `0xB774`
+(12.16) birer cast ile öldü, MP 3027→2393, ev koordinatı sabit. `0xB772`
+(3.44 birim) 1 cast, `0xB771` (11.07 birim) 2 cast (6.83 sn) ile öldü.
+8 birim test; **5248 test OK**, manifest 1718/1718.
+
 **Yürürken cast / animasyonsuz saldırı araştırması (27 Ara ~12:30-12:45).**
 `cast_loop`'a `resume_move=True, resume_delay=1.0` eklendi: cast öncesi
 karakter yürüyorsa (`moving=1` veya `state=2`) cast sonrası `resume_delay`

@@ -217,6 +217,13 @@ Ortam:
     oldu (MP değişmedi). Doğrudan `0x89D0E0` paketi gitti (conn değişti)
     ama istemci MP/log güncellemedi; ön çağrılar gerekli. **5240 test OK**,
     manifest 1715/1715.
+19. `farm_runner.py`: ev noktası (`495.574/664.940`) kaydı; `list_monsters`
+    (aktör ağacı, ad +0x6A4, sınıf +0x6CC==0xFFFFFFFF, durum != 0xFA; HP
+    filtresi yok), `nearest_monster`, `select_target` (root+0x660 +
+    ctx+0x50), `save_home`/`load_home`/`return_home`, `farm_cycles` (eve dön,
+    en yakın canavarı seç, ölene kadar vur). Canlı: 33 canavar; Lycan
+    0x11FEE 6.1 birimden 1 cast ile öldü, home_ok True. **5248 test OK**,
+    manifest 1718/1718.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 
