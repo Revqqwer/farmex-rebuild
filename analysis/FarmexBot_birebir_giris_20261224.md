@@ -1031,5 +1031,14 @@ gözlemi: yürürken animasyon deneniyor fakat oynamıyor. Doğrudan paket yolu:
 normal cast'teki gibi değişti (paket gitti) fakat istemci MP/log
 güncellemedi; `0x894BE0` içindeki ön çağrılar (0x7A5E80, 0x8CE980,
 0x827F80, 0x916090, durum yazımları) olmadan sunucu yanıtı işlenmedi.
-`0x827F80(1,0)` tek başına yürüyen karakteri durdurmadı. İki birim test
-eklendi; **5240 test OK**, manifest 1715/1715.
+`0x827F80(1,0)` tek başına yürüyen karakteri durdurmadı. Doğrudan paket
+yolunun sunucuda işlenip işlenmediği hedef `0xD364`'e 5 doğrudan çağrıyla
+(0.6 sn arayla) sınandı: MP 3027 kaldı, hedef seçili kaldı (ölmedi) →
+0x89D0E0 tek başına yeterli değil. Aynı hedef normal `cast_loop` ile 2
+cast (31.39, 27.49 birim) sonucu 6.84 sn'de `target_lost` (öldü), MP
+3027→2393, koordinat `1539.14/554.58` sabit. `root+0x1170` cast sırasında
+`0x32EBA` iken hemen `0xFFFFFFFF` yapılınca cast tamamlanmadı (MP 3027
+kaldı, hareket durdu); `0x1170/0x1178` action timer'ı tamamlanma için
+gerekli. `resume_delay=0.5` yürürken cast: MP 3027→2677, hareket
+`1526.87/545.59` noktasına tamamlandı. İki birim test eklendi;
+**5240 test OK**, manifest 1715/1715.

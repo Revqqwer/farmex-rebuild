@@ -42,8 +42,16 @@
   güncellemedi, hedef etkilenmedi; `0x894BE0`'in ön çağrıları (0x916090,
   0x8CE980, 0x827F80, durum yazımları) gerekli görünüyor. Normal cast
   yürürken kabul ediliyor ancak hareketi durduruyor; kullanıcı gözlemi:
-  yürürken animasyon deneniyor ama oynamıyor. Doğrudan 0x89D0E0 paketinin
-  sunucuda işlenip işlenmediği sonraki hedefte ölüm testiyle sınanacak.
+  yürürken animasyon deneniyor ama oynamıyor. Doğrudan 0x89D0E0 paketi
+  hedef `0xD364`'e 5 kez gönderildi (0.6 sn arayla): MP 3027 ve hedef
+  değişmedi, yaratık ölmedi → tek başına yeterli değil. Aynı hedefte
+  normal `cast_loop`: 2 cast kabul (31.39 ve 27.49 birim), 6.84 sn'de
+  `target_lost` (öldü), MP 3027→2393, koordinat `1539.14/554.58` sabit.
+- `root+0x1170` (action/animation id) cast sırasında `0x32EBA` iken hemen
+  `0xFFFFFFFF` yapılınca cast tamamlanmadı (MP 3027 kaldı, hareket durdu):
+  `0x1170/0x1178` timer'ı cast tamamlanması için gerekli. `resume_delay=0.5`
+  ile yürürken cast: MP 3027→2677, hareket aynı hedefe (1526.87/545.59)
+  tamamlandı.
 - **5240 test OK** (28 yeni), `compileall` başarılı, manifest 1715/1715.
 
 **EN SON (27 Ara 09:15): UYGULAMA İÇİ HAREKET CANLI DOĞRULANDI.**

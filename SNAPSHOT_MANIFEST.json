@@ -748,8 +748,8 @@
     },
     {
       "path": "farmex_rebuild/CURRENT_STATUS.md",
-      "size": 40152,
-      "sha256": "08632a508ae93f6c4cda5e054ad2dc7acc44fb0b0f84cccb417941742f655d9d"
+      "size": 40702,
+      "sha256": "67e984fb33511a54680ecf500bea79806bc12261739ba8707b8951baddccb637"
     },
     {
       "path": "farmex_rebuild/DC_FULL_CHAIN.md",
@@ -8548,8 +8548,8 @@
     },
     {
       "path": "analysis/FarmexBot_birebir_giris_20261224.md",
-      "size": 59817,
-      "sha256": "cb162ee3096bc23390bbb44e638d09ccf6475f8adc271ca07d23ecbd70d4f182"
+      "size": 60473,
+      "sha256": "67c67685d6e152e9a65168811e6671a6d9da22fe67edf7757896dd9aa90997d5"
     },
     {
       "path": "analysis/FarmexBot_yeni_model_devir_promptu_20261226.md",
