@@ -19,6 +19,9 @@
 - Çapraz hareket: hedef +4 X, +3 Y = `592.761902/560.329712`; 1,4 sn'de
   `592.387634/560.041809` (ΔX +3.625732, ΔY +2.712097; kalan ~0.472
   birim). Çapraz hareket doğrulandı.
+- Otomatik root: `build_root_signature_agent` + `find_root_signature`
+  eklendi; kullanıcı HP/MP değeri olmadan canlı KO 35788'de tek aday
+  `0x3234D028` buldu. HP/MP isteme bağımlılığı kalktı. **5193 test OK**.
 - **5191 test OK**, `compileall` başarılı, manifest 1705/1705.
 - 08:20 uzun oturum: root `0x3252CA60`, tip-6-önce ilk profil 134 kayıt
   (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),

@@ -1313,6 +1313,225 @@ def build_remote_call_agent(fn, ecx=0, args=()):
                          "edx_off": REMOTE_CALL_EDX_OFF}
 
 
+def build_root_signature_agent(api, min_vital=100, max_vital=1000000,
+                               start_address=0x10000,
+                               end_address=0x7FFF0000, min_coord=10.0,
+                               max_coord=10000.0):
+    """Kullanici degeri olmadan HP/MP/kok imzasindan root bulur.
+
+    Aday A = root+0x6D4 icin:
+      min_vital <= [A] (maxHP) <= max_vital, 0 < [A+4] <= maxHP
+      min_vital <= [A+0x688] (maxMP) <= max_vital, 0 < [A+0x68C] <= maxMP
+      1 <= [A-0x20] (inline ad uzunlugu) <= 16, ilk ad baytı A-Z/a-z
+      float bitleri [A-0x308] (X) ve [A-0x300] (Y) min_coord..max_coord
+      (aradaki A-0x304 dword'u atlanir)
+    Kosullari saglayan her A icin sonuc kaydi: [0][root=A-0x6D4].
+    Boylece kullanicidan HP/MP yazmasini istemeden karakter koku bulunur.
+    Varsayilan koordinat araligi 10..10000 birimdir; cok kucuk sahte
+    float eslesmelerini eler.
+    """
+    min_vital = int(min_vital)
+    max_vital = int(max_vital)
+    if not 1 <= min_vital <= max_vital <= 0xFFFFFFFF:
+        raise ValueError("gecersiz vital araligi")
+    if not 0 <= start_address < end_address <= 0x7FFF0000:
+        raise ValueError("gecersiz tarama araligi")
+    def _float_bits(value):
+        if not isinstance(value, (int, float)) or value != value:
+            raise ValueError("gecersiz koordinat siniri")
+        bits = struct.unpack("<I", struct.pack("<f", float(value)))[0]
+        if bits >= 0x80000000:
+            raise ValueError("koordinat siniri pozitif olmali")
+        return bits
+    min_coord_bits = _float_bits(min_coord)
+    max_coord_bits = _float_bits(max_coord)
+    if min_coord_bits > max_coord_bits:
+        raise ValueError("koordinat araligi ters")
+
+    def build(diag_off, tmp1_off, tmp2_off, tmp3_off, result_off,
+              main_buf_off, sec_buf_off, name_buf_off):
+        def rel(off):
+            return off - 5
+        a = x86_asm.Asm()
+        a.call_next_pop("ebx")
+        a.xor_reg_reg("eax", "eax")
+        for off in (0, 4, 8, 12):
+            a.mov_mem_reg_base("ebx", rel(diag_off + off), "eax")
+        a.mov_mem_imm_base("ebx", rel(diag_off + 0), 1)
+        a.mov_mem_imm_base("ebx", rel(diag_off + 12), result_off)
+        a.mov_reg_imm("esi", start_address)
+        a.label("region_loop")
+        a.cmp_reg_imm("esi", end_address)
+        a.jcc_rel("ae", "done")
+        a.mov_mem_imm_base("ebx", rel(diag_off + 0), 2)
+        a.mov_reg_mem_base("eax", "ebx", rel(diag_off + 4))
+        a.add_reg_imm("eax", 1)
+        a.mov_mem_reg_base("ebx", rel(diag_off + 4), "eax")
+        a.push_addr_base("ebx", rel(tmp1_off))
+        a.push_imm(0x1000)
+        a.lea_reg_base("ecx", "ebx", rel(main_buf_off))
+        a.push_reg("ecx")
+        a.push_reg("esi")
+        a.push_imm(-1)
+        a.call_abs(api["ReadProcessMemory"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("nz", "read_success")
+        a.mov_reg_mem_base("eax", "ebx", rel(diag_off + 8))
+        a.add_reg_imm("eax", 1)
+        a.mov_mem_reg_base("ebx", rel(diag_off + 8), "eax")
+        a.jmp_rel("next_region")
+        a.label("read_success")
+        a.mov_mem_imm_base("ebx", rel(diag_off + 0), 3)
+        a.mov_reg_mem_base("edx", "ebx", rel(tmp1_off))
+        a.cmp_reg_imm("edx", 8)
+        a.jcc_rel("b", "next_region")
+        a.mov_reg_imm("ebp", 0)
+        a.label("scan_loop")
+        a.mov_reg_mem_base("edx", "ebx", rel(tmp1_off))
+        a.sub_reg_imm("edx", 8)
+        a.cmp_reg_reg("ebp", "edx")
+        a.jcc_rel("ae", "next_region")
+        a.lea_reg_base("ecx", "ebx", rel(main_buf_off))
+        a.add_reg_reg("ecx", "ebp")
+        a.mov_reg_mem_base("eax", "ecx", 0)       # maxHP
+        a.cmp_reg_imm("eax", min_vital)
+        a.jcc_rel("b", "next_dword")
+        a.cmp_reg_imm("eax", max_vital)
+        a.jcc_rel("a", "next_dword")
+        a.mov_reg_mem_base("edx", "ecx", 4)       # current HP
+        a.test_reg_reg("edx")
+        a.jcc_rel("z", "next_dword")
+        a.cmp_reg_reg("edx", "eax")
+        a.jcc_rel("a", "next_dword")
+        # Ikinci okuma: A+0x688 -> maxMP/current MP
+        a.mov_reg_reg("edi", "esi")
+        a.add_reg_reg("edi", "ebp")
+        a.add_reg_imm("edi", 0x688)
+        a.push_addr_base("ebx", rel(tmp2_off))
+        a.push_imm(16)
+        a.lea_reg_base("ecx", "ebx", rel(sec_buf_off))
+        a.push_reg("ecx")
+        a.push_reg("edi")
+        a.push_imm(-1)
+        a.call_abs(api["ReadProcessMemory"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "next_dword")
+        a.mov_reg_mem_base("eax", "ebx", rel(tmp2_off))
+        a.cmp_reg_imm("eax", 8)
+        a.jcc_rel("b", "next_dword")
+        a.lea_reg_base("ecx", "ebx", rel(sec_buf_off))
+        a.mov_reg_mem_base("eax", "ecx", 0)       # maxMP
+        a.cmp_reg_imm("eax", min_vital)
+        a.jcc_rel("b", "next_dword")
+        a.cmp_reg_imm("eax", max_vital)
+        a.jcc_rel("a", "next_dword")
+        a.mov_reg_mem_base("edx", "ecx", 4)       # current MP
+        a.test_reg_reg("edx")
+        a.jcc_rel("z", "next_dword")
+        a.cmp_reg_reg("edx", "eax")
+        a.jcc_rel("a", "next_dword")
+        # Ucuncu okuma: A-0x30 -> inline ad (16 B) + uzunluk (4 B)
+        a.mov_reg_reg("edi", "esi")
+        a.add_reg_reg("edi", "ebp")
+        a.sub_reg_imm("edi", 0x30)
+        a.push_addr_base("ebx", rel(tmp3_off))
+        a.push_imm(24)
+        a.lea_reg_base("ecx", "ebx", rel(name_buf_off))
+        a.push_reg("ecx")
+        a.push_reg("edi")
+        a.push_imm(-1)
+        a.call_abs(api["ReadProcessMemory"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "next_dword")
+        a.mov_reg_mem_base("eax", "ebx", rel(tmp3_off))
+        a.cmp_reg_imm("eax", 20)
+        a.jcc_rel("b", "next_dword")
+        a.lea_reg_base("ecx", "ebx", rel(name_buf_off))
+        a.mov_reg_mem_base("eax", "ecx", 16)      # inline ad uzunlugu
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "next_dword")
+        a.cmp_reg_imm("eax", 16)
+        a.jcc_rel("a", "next_dword")
+        # Ilk karakter ad baytgi A-Z veya a-z olmali (movzx eax, byte [ecx])
+        a.lea_reg_base("ecx", "ebx", rel(name_buf_off))
+        a.db(0x0F, 0xB6, 0x01)
+        a.cmp_reg_imm("eax", 0x41)
+        a.jcc_rel("b", "next_dword")
+        a.cmp_reg_imm("eax", 0x7A)
+        a.jcc_rel("a", "next_dword")
+        # Dorduncu okuma: koordinat float bitleri A-0x308 (root+0x3CC) ve
+        # A-0x300 (root+0x3D4); 0.1..10000.0 araliginda pozitif olmali.
+        a.mov_reg_reg("edi", "esi")
+        a.add_reg_reg("edi", "ebp")
+        a.sub_reg_imm("edi", 0x308)
+        a.push_addr_base("ebx", rel(tmp3_off))
+        a.push_imm(12)
+        a.lea_reg_base("ecx", "ebx", rel(name_buf_off))
+        a.push_reg("ecx")
+        a.push_reg("edi")
+        a.push_imm(-1)
+        a.call_abs(api["ReadProcessMemory"])
+        a.test_reg_reg("eax")
+        a.jcc_rel("z", "next_dword")
+        a.mov_reg_mem_base("eax", "ebx", rel(tmp3_off))
+        a.cmp_reg_imm("eax", 12)
+        a.jcc_rel("b", "next_dword")
+        a.lea_reg_base("ecx", "ebx", rel(name_buf_off))
+        a.mov_reg_mem_base("eax", "ecx", 0)
+        a.cmp_reg_imm("eax", min_coord_bits)
+        a.jcc_rel("b", "next_dword")
+        a.cmp_reg_imm("eax", max_coord_bits)
+        a.jcc_rel("a", "next_dword")
+        a.mov_reg_mem_base("edx", "ecx", 8)
+        a.cmp_reg_imm("edx", min_coord_bits)
+        a.jcc_rel("b", "next_dword")
+        a.cmp_reg_imm("edx", max_coord_bits)
+        a.jcc_rel("a", "next_dword")
+        # Hit: root = A - 0x6D4
+        a.mov_reg_mem_base("edx", "ebx", rel(diag_off + 12))
+        a.cmp_reg_imm("edx", result_off + 0x400)
+        a.jcc_rel("ae", "done")
+        a.mov_reg_reg("ecx", "ebx")
+        a.add_reg_reg("ecx", "edx")
+        a.sub_reg_imm("ecx", 5)
+        a.mov_mem_imm_base("ecx", 0, 0)
+        a.mov_reg_reg("edx", "esi")
+        a.add_reg_reg("edx", "ebp")
+        a.sub_reg_imm("edx", 0x6D4)
+        a.mov_mem_reg_base("ecx", 4, "edx")
+        a.mov_reg_mem_base("eax", "ebx", rel(diag_off + 12))
+        a.add_reg_imm("eax", 8)
+        a.mov_mem_reg_base("ebx", rel(diag_off + 12), "eax")
+        a.label("next_dword")
+        a.add_reg_imm("ebp", 4)
+        a.jmp_rel("scan_loop")
+        a.label("next_region")
+        a.add_reg_imm("esi", 0x1000)
+        a.jmp_rel("region_loop")
+        a.label("done")
+        a.mov_mem_imm_base("ebx", rel(diag_off + 0), 0xAA)
+        a.xor_reg_reg("eax", "eax")
+        a.ret()
+        return a.link()
+
+    probe = build(0x1000, 0x1010, 0x1014, 0x1018, 0x1020, 0x1500,
+                  0x2500, 0x2530)
+    diag_off = len(probe)
+    tmp1_off = diag_off + 16
+    tmp2_off = tmp1_off + 4
+    tmp3_off = tmp2_off + 4
+    result_off = tmp3_off + 4
+    main_buf_off = result_off + 0x400
+    sec_buf_off = main_buf_off + 0x1000
+    name_buf_off = sec_buf_off + 0x20
+    code = build(diag_off, tmp1_off, tmp2_off, tmp3_off, result_off,
+                 main_buf_off, sec_buf_off, name_buf_off)
+    blob = bytearray(name_buf_off + 0x20)
+    blob[0:len(code)] = code
+    return bytes(blob), {"diag_off": diag_off, "result_off": result_off,
+                         "result_capacity": 128}
+
+
 def build_self_manual_map_agent(image_bytes, path_str, api, verify_rva=None):
     """KO icinde calisan ajan: bir PE goruntusunu kendi surecine esler.
 

@@ -150,8 +150,14 @@ Ortam:
    0.452 birim kala durdu, moving=1/state=2 → 0/0. Durma eşiği ~0.45–0.49
    birim, hız ~4.5 birim/sn. Çapraz hareket (+4 X, +3 Y) da doğrulandı:
    `588.761902/557.329712` → `592.387634/560.041809` (ΔX +3.625732,
-   ΔY +2.712097; kalan ~0.472 birim; 1,4 sn'de durdu). Sıradaki iş:
-   saldırı/loot gibi diğer eylemler ve tek oturum sürücüsü.
+   ΔY +2.712097; kalan ~0.472 birim; 1,4 sn'de durdu).
+10. Otomatik root (kullanıcı HP/MP değeri olmadan): `ko_bridge.build_root_signature_agent`
+    + `tools/live_rpc.find_root_signature` eklendi. HP/MP çiftleri,
+    `maxHP+0x688=maxMP`, inline ad uzunluğu/ilk harf ve koordinat
+    float'ları 10..10000 kontrol edilir. Canlı KO 35788'de tek aday
+    `0x3234D028` döndü. Kullanıcıdan HP/MP isteme bağımlılığı kalktı.
+    **5193 test OK**. Sıradaki iş: saldırı/loot gibi diğer eylemler ve
+    tek oturum sürücüsü.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

@@ -877,3 +877,16 @@ denemez). Sahte oturum/okuyucu testleri eklendi.
 giriş denemesi (`farmex_candidate_log18.txt`) **durum 12** ve **4463 B**
 profil yanıtı verdi. Bu, soket kapatıldıktan sonra sunucu oturumunun
 kilitli kalmadığını gösterir; özel bir logout frame'i gözlenmedi.
+
+Otomatik root keşfi (kullanıcıdan HP/MP istemeden):
+`ko_bridge.build_root_signature_agent` ve
+`tools/live_rpc.find_root_signature` eklendi. Ajan tüm bellekte
+`maxHP`/`HP` çifti (100..1.000.000), `maxHP+0x688=maxMP`/`MP` çifti,
+inline ad uzunluğu 1..16 + ilk harf A-Z/a-z ve X/Y float'ları
+10..10000 birim koşullarını arar; sonuç `[0][root=A-0x6D4]` kaydıdır.
+Canlı KO PID 35788 üzerinde kullanıcı değeri verilmeden çalıştırıldı ve
+tek aday olarak **`0x3234D028`** döndü; root üzerinden HP 2877/2877
+(o an), MP 3246/3246 ve X 592.387634 doğrulandı. Bu, kullanıcıdan HP/MP
+isteme bağımlılığını ortadan kaldıran otomatik yoldur; eski
+`find_maxima_root` kullanıcı değeri verildiğinde yedek/karşılaştırma
+olarak kalır.

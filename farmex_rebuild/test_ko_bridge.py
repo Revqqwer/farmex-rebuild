@@ -800,6 +800,74 @@ class BridgeSandboxTests(unittest.TestCase):
                 except Exception:
                     pass
 
+    def test_root_signature_agent_finds_root_without_vital_values(self):
+        probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
+                             "farmex_bridge_test")
+        os.makedirs(probe, exist_ok=True)
+        fake = os.path.join(probe, "KnightOnLine.exe")
+        if os.path.exists(fake):
+            try:
+                os.remove(fake)
+            except OSError:
+                self.skipTest("sahte KO kilitli")
+        shutil.copy(r"C:\Windows\SysWOW64\ping.exe", fake)
+        target = None
+        k = mm._kernel()
+        h = None
+        try:
+            target = sp.Popen([fake, "-n", "30", "127.0.0.1"],
+                              stdin=sp.DEVNULL, stdout=sp.DEVNULL,
+                              stderr=sp.DEVNULL)
+            time.sleep(1.0)
+            h = k.OpenProcess(0x1FFFFF, False, target.pid)
+            self.assertTrue(h)
+            page = k.VirtualAllocEx(h, None, 0x2000, 0x3000, 0x40)
+            self.assertTrue(page)
+            root = page
+            mm._write(k, h, root + 0x6A4, b"TestChar\x00" + bytes(7))
+            mm._write(k, h, root + 0x6B4, struct.pack("<I", 10))
+            mm._write(k, h, root + 0x6D4, struct.pack("<II", 4603, 3000))
+            mm._write(k, h, root + 0xD5C, struct.pack("<II", 3246, 2500))
+            mm._write(k, h, root + 0x3CC, struct.pack("<f", 576.7))
+            mm._write(k, h, root + 0x3D4, struct.pack("<f", 557.3))
+            bases = kb.module_bases_32(["kernel32.dll", "kernelbase.dll"])
+            api = kb.kernel32_api_addresses(bases)
+            agent, info = kb.build_root_signature_agent(
+                api, start_address=page, end_address=page + 0x2000)
+            remote = k.VirtualAllocEx(h, None, len(agent) + 0x100,
+                                      0x3000, 0x40)
+            self.assertTrue(remote)
+            mm._write(k, h, remote, agent)
+            tid = wintypes.DWORD(0)
+            ht = k.CreateRemoteThread(h, None, 0, ctypes.c_void_p(remote),
+                                      None, 0, ctypes.byref(tid))
+            self.assertTrue(ht)
+            k.CloseHandle(ht)
+            diag = (0, 0, 0, 0)
+            deadline = time.time() + 10
+            while time.time() < deadline:
+                diag = struct.unpack(
+                    "<IIII", mm._read(k, h, remote + info["diag_off"], 16))
+                if diag[0] == 0xAA:
+                    break
+                time.sleep(0.05)
+            self.assertEqual(diag[0], 0xAA)
+            result_off = info["result_off"]
+            raw = mm._read(k, h, remote + result_off,
+                           diag[3] - result_off)
+            records = [struct.unpack_from("<II", raw, i)
+                       for i in range(0, len(raw), 8)]
+            self.assertIn((0, root), records)
+        finally:
+            if h:
+                k.CloseHandle(h)
+            if target is not None:
+                try:
+                    target.terminate()
+                    target.wait(timeout=5)
+                except Exception:
+                    pass
+
     def test_vitals_probe_agent_reads_pointer_chain(self):
         """HP/MP zinciri: [kok slot] -> nesne -> +0x6d8 vb. KO cokmeden."""
         probe = os.path.join(os.environ.get("TEMP", r"C:\Temp"),
