@@ -308,6 +308,84 @@ class SweepTests(unittest.TestCase):
             roots = lr.find_root_signature(rpc, 1234, timeout=1)
         self.assertEqual(roots, [root])
 
+    def _fake_root_memory(self, root=0x3234D028, name=b"QuicKsRevq",
+                          maxhp=4603, hp=3000, maxmp=3246, mp=2500,
+                          x=576.7051391601562, y=557.3294677734375):
+        mem = {}
+        put_u32(mem, root + 0x6D4, maxhp)
+        put_u32(mem, root + 0x6D8, hp)
+        put_u32(mem, root + 0xD5C, maxmp)
+        put_u32(mem, root + 0xD60, mp)
+        for i, byte in enumerate(name + bytes(16 - len(name))):
+            mem[root + 0x6A4 + i] = byte
+        put_u32(mem, root + 0x6B4, len(name))
+        for i, byte in enumerate(struct.pack("<f", x)):
+            mem[root + 0x3CC + i] = byte
+        for i, byte in enumerate(struct.pack("<f", y)):
+            mem[root + 0x3D4 + i] = byte
+        return mem
+
+    def test_validate_root_candidate_reads_real_layout(self):
+        root = 0x3234D028
+        info = lr.validate_root_candidate(
+            FakeRpc(self._fake_root_memory(root)), 1234, root)
+        self.assertEqual(info["root"], root)
+        self.assertEqual((info["hp"], info["maxhp"], info["mp"],
+                          info["maxmp"]), (3000, 4603, 2500, 3246))
+        self.assertAlmostEqual(info["x"], 576.7051391601562)
+        self.assertAlmostEqual(info["y"], 557.3294677734375)
+        self.assertEqual(info["name_len"], 10)
+        # Bozuk ad, HP>maxHP, sonsuz koordinat reddedilir.
+        bad_name = self._fake_root_memory(root, name=b"1uicKsRevq")
+        self.assertIsNone(lr.validate_root_candidate(
+            FakeRpc(bad_name), 1234, root))
+        bad_hp = self._fake_root_memory(root, hp=5000)
+        self.assertIsNone(lr.validate_root_candidate(
+            FakeRpc(bad_hp), 1234, root))
+        bad_coord = self._fake_root_memory(root, x=float("inf"))
+        self.assertIsNone(lr.validate_root_candidate(
+            FakeRpc(bad_coord), 1234, root))
+        # Olu karakter HP=0 kabul edilir (validation asamasinda).
+        dead = self._fake_root_memory(root, hp=0, mp=0)
+        self.assertIsNotNone(lr.validate_root_candidate(
+            FakeRpc(dead), 1234, root))
+        self.assertIsNone(lr.validate_root_candidate(
+            FakeRpc(self._fake_root_memory(root)), 1234, 0x10))
+
+    def test_find_root_auto_falls_back_to_relaxed_scan_after_validation(self):
+        root = 0x3234D028
+        rpc = FakeRpc(self._fake_root_memory(root))
+        calls = []
+
+        def fake_scan(_rpc, _pid, timeout=0, min_vital=0, max_vital=0, **opts):
+            calls.append(dict(opts))
+            if len(calls) == 1:
+                return [0x11111111]       # dogrulamayi gecemez
+            return [root]
+
+        with mock.patch.object(lr, "find_root_signature",
+                               side_effect=fake_scan):
+            roots = lr.find_root_auto(rpc, 1234, timeout=1)
+        self.assertEqual(roots, [root])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0], {})
+        self.assertTrue(calls[1]["allow_zero_current"])
+        self.assertEqual(calls[1]["min_coord"], 0.0)
+        self.assertEqual(calls[1]["max_coord"], 100000.0)
+        self.assertEqual(calls[1]["result_capacity"], 1024)
+
+        # Dar tarama gecerli aday dondururse gevsek taramaya gecilmez.
+        calls.clear()
+
+        def primary_ok(_rpc, _pid, timeout=0, min_vital=0, max_vital=0, **opts):
+            calls.append(dict(opts))
+            return [root]
+
+        with mock.patch.object(lr, "find_root_signature",
+                               side_effect=primary_ok):
+            self.assertEqual(lr.find_root_auto(rpc, 1234, timeout=1), [root])
+        self.assertEqual(len(calls), 1)
+
     def test_is_plausible_ptr_bounds(self):
         self.assertFalse(lr.is_plausible_ptr(None))
         self.assertFalse(lr.is_plausible_ptr(0xFFF))

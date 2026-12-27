@@ -21,7 +21,13 @@
   birim). Çapraz hareket doğrulandı.
 - Otomatik root: `build_root_signature_agent` + `find_root_signature`
   eklendi; kullanıcı HP/MP değeri olmadan canlı KO 35788'de tek aday
-  `0x3234D028` buldu. HP/MP isteme bağımlılığı kalktı. **5193 test OK**.
+  `0x3234D028` buldu. HP/MP isteme bağımlılığı kalktı.
+- Otomatik root sağlamlaştırıldı: `find_root_auto` önce dar tarar, adayları
+  `validate_root_candidate` ile doğrular; yoksa HP/MP=0 ve negatif/düşük
+  koordinatları kabul eden gevşek yedek taramayı çalıştırır (1024 sonuç).
+  Canlı KO 35788'de yine tek aday `0x3234D028` (HP 2731/2731, MP 3027/3027).
+  Native fixture ölü karakter + negatif koordinat testini de geçti.
+- **5195 test OK**, `compileall` başarılı, manifest 1705/1705.
 - **5191 test OK**, `compileall` başarılı, manifest 1705/1705.
 - 08:20 uzun oturum: root `0x3252CA60`, tip-6-önce ilk profil 134 kayıt
   (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),

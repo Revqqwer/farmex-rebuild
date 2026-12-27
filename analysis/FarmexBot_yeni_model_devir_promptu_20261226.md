@@ -158,6 +158,12 @@ Ortam:
     `0x3234D028` döndü. Kullanıcıdan HP/MP isteme bağımlılığı kalktı.
     **5193 test OK**. Sıradaki iş: saldırı/loot gibi diğer eylemler ve
     tek oturum sürücüsü.
+11. Otomatik root sağlamlaştırma (27 Ara): `find_root_auto` + `validate_root_candidate`
+    eklendi; dar tarama (HP/MP>0, |koord| 10..10000) → doğrulama → gerekirse
+    gevşek yedek tarama (HP/MP=0, |koord| 0..100000, 1024 sonuç). Canlı KO
+    35788'de kullanıcı değeri olmadan tek aday `0x3234D028` (HP 2731/2731,
+    MP 3027/3027). Native fixture ölü+negatif koordinat testini geçti.
+    **5195 test OK**. Kullanıcıdan HP/MP isteme bağımlılığı kalktı.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

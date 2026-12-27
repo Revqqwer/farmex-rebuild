@@ -1316,19 +1316,25 @@ def build_remote_call_agent(fn, ecx=0, args=()):
 def build_root_signature_agent(api, min_vital=100, max_vital=1000000,
                                start_address=0x10000,
                                end_address=0x7FFF0000, min_coord=10.0,
-                               max_coord=10000.0):
+                               max_coord=10000.0, allow_zero_current=False,
+                               result_capacity=512):
     """Kullanici degeri olmadan HP/MP/kok imzasindan root bulur.
 
     Aday A = root+0x6D4 icin:
-      min_vital <= [A] (maxHP) <= max_vital, 0 < [A+4] <= maxHP
-      min_vital <= [A+0x688] (maxMP) <= max_vital, 0 < [A+0x68C] <= maxMP
+      min_vital <= [A] (maxHP) <= max_vital, [A+4] (HP) <= maxHP; HP>0
+        (allow_zero_current=True ise HP=0 da kabul)
+      min_vital <= [A+0x688] (maxMP) <= max_vital, [A+0x68C] <= maxMP;
+        MP>0 (allow_zero_current=True ise MP=0 da kabul)
       1 <= [A-0x20] (inline ad uzunlugu) <= 16, ilk ad baytı A-Z/a-z
-      float bitleri [A-0x308] (X) ve [A-0x300] (Y) min_coord..max_coord
-      (aradaki A-0x304 dword'u atlanir)
+      |X| ve |Y| float bitleri (isaret biti atilmis) min_coord..max_coord;
+        X=A-0x308 (root+0x3CC), Y=A-0x300 (root+0x3D4), aradaki A-0x304
+        dword'u atlanir. Negatif koordinatlar da eslesir.
     Kosullari saglayan her A icin sonuc kaydi: [0][root=A-0x6D4].
     Boylece kullanicidan HP/MP yazmasini istemeden karakter koku bulunur.
     Varsayilan koordinat araligi 10..10000 birimdir; cok kucuk sahte
-    float eslesmelerini eler.
+    float eslesmelerini eler. Daha gevsek ikincil tarama icin
+    allow_zero_current=True, min_coord=0.0, max_coord=100000.0 ve daha
+    buyuk result_capacity kullanilabilir.
     """
     min_vital = int(min_vital)
     max_vital = int(max_vital)
@@ -1336,9 +1342,15 @@ def build_root_signature_agent(api, min_vital=100, max_vital=1000000,
         raise ValueError("gecersiz vital araligi")
     if not 0 <= start_address < end_address <= 0x7FFF0000:
         raise ValueError("gecersiz tarama araligi")
+    if type(allow_zero_current) is not bool:
+        raise ValueError("allow_zero_current bool olmali")
+    if type(result_capacity) is not int or not 1 <= result_capacity <= 1024:
+        raise ValueError("gecersiz sonuc kapasitesi")
     def _float_bits(value):
         if not isinstance(value, (int, float)) or value != value:
             raise ValueError("gecersiz koordinat siniri")
+        if value < 0:
+            raise ValueError("koordinat siniri negatif olamaz")
         bits = struct.unpack("<I", struct.pack("<f", float(value)))[0]
         if bits >= 0x80000000:
             raise ValueError("koordinat siniri pozitif olmali")
@@ -1347,6 +1359,7 @@ def build_root_signature_agent(api, min_vital=100, max_vital=1000000,
     max_coord_bits = _float_bits(max_coord)
     if min_coord_bits > max_coord_bits:
         raise ValueError("koordinat araligi ters")
+    result_cap_off = result_capacity * 8
 
     def build(diag_off, tmp1_off, tmp2_off, tmp3_off, result_off,
               main_buf_off, sec_buf_off, name_buf_off):
@@ -1399,8 +1412,9 @@ def build_root_signature_agent(api, min_vital=100, max_vital=1000000,
         a.cmp_reg_imm("eax", max_vital)
         a.jcc_rel("a", "next_dword")
         a.mov_reg_mem_base("edx", "ecx", 4)       # current HP
-        a.test_reg_reg("edx")
-        a.jcc_rel("z", "next_dword")
+        if not allow_zero_current:
+            a.test_reg_reg("edx")
+            a.jcc_rel("z", "next_dword")
         a.cmp_reg_reg("edx", "eax")
         a.jcc_rel("a", "next_dword")
         # Ikinci okuma: A+0x688 -> maxMP/current MP
@@ -1426,8 +1440,9 @@ def build_root_signature_agent(api, min_vital=100, max_vital=1000000,
         a.cmp_reg_imm("eax", max_vital)
         a.jcc_rel("a", "next_dword")
         a.mov_reg_mem_base("edx", "ecx", 4)       # current MP
-        a.test_reg_reg("edx")
-        a.jcc_rel("z", "next_dword")
+        if not allow_zero_current:
+            a.test_reg_reg("edx")
+            a.jcc_rel("z", "next_dword")
         a.cmp_reg_reg("edx", "eax")
         a.jcc_rel("a", "next_dword")
         # Ucuncu okuma: A-0x30 -> inline ad (16 B) + uzunluk (4 B)
@@ -1478,18 +1493,20 @@ def build_root_signature_agent(api, min_vital=100, max_vital=1000000,
         a.jcc_rel("b", "next_dword")
         a.lea_reg_base("ecx", "ebx", rel(name_buf_off))
         a.mov_reg_mem_base("eax", "ecx", 0)
+        a.db(0x25, *struct.pack("<I", 0x7FFFFFFF))  # and eax,7fffffff
         a.cmp_reg_imm("eax", min_coord_bits)
         a.jcc_rel("b", "next_dword")
         a.cmp_reg_imm("eax", max_coord_bits)
         a.jcc_rel("a", "next_dword")
         a.mov_reg_mem_base("edx", "ecx", 8)
+        a.db(0x81, 0xE2, *struct.pack("<I", 0x7FFFFFFF))  # and edx,7fffffff
         a.cmp_reg_imm("edx", min_coord_bits)
         a.jcc_rel("b", "next_dword")
         a.cmp_reg_imm("edx", max_coord_bits)
         a.jcc_rel("a", "next_dword")
         # Hit: root = A - 0x6D4
         a.mov_reg_mem_base("edx", "ebx", rel(diag_off + 12))
-        a.cmp_reg_imm("edx", result_off + 0x400)
+        a.cmp_reg_imm("edx", result_off + result_cap_off)
         a.jcc_rel("ae", "done")
         a.mov_reg_reg("ecx", "ebx")
         a.add_reg_reg("ecx", "edx")
@@ -1521,7 +1538,7 @@ def build_root_signature_agent(api, min_vital=100, max_vital=1000000,
     tmp2_off = tmp1_off + 4
     tmp3_off = tmp2_off + 4
     result_off = tmp3_off + 4
-    main_buf_off = result_off + 0x400
+    main_buf_off = result_off + result_cap_off
     sec_buf_off = main_buf_off + 0x1000
     name_buf_off = sec_buf_off + 0x20
     code = build(diag_off, tmp1_off, tmp2_off, tmp3_off, result_off,
@@ -1529,7 +1546,7 @@ def build_root_signature_agent(api, min_vital=100, max_vital=1000000,
     blob = bytearray(name_buf_off + 0x20)
     blob[0:len(code)] = code
     return bytes(blob), {"diag_off": diag_off, "result_off": result_off,
-                         "result_capacity": 128}
+                         "result_capacity": result_capacity}
 
 
 def build_self_manual_map_agent(image_bytes, path_str, api, verify_rva=None):

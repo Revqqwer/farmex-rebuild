@@ -247,16 +247,17 @@ def find_maxima_root(rpc, ko_pid, max_hp, max_mp, timeout=180):
 
 
 def find_root_signature(rpc, ko_pid, timeout=180,
-                        min_vital=100, max_vital=1000000):
+                        min_vital=100, max_vital=1000000, **options):
     """Kullanici HP/MP degeri olmadan HP/MP/kok imzasindan root bulur.
 
     Kosul: maxHP/HP ve maxHP+0x688=maxMP yapilari makul aralikta ve
     A-0x20'de 1..16 arasi inline ad uzunlugu. Doner: [root_address, ...].
+    options: allow_zero_current, min_coord, max_coord, result_capacity.
     """
     bases = kb.module_bases_32(["kernel32.dll", "kernelbase.dll"])
     api = kb.kernel32_api_addresses(bases)
     agent, info = kb.build_root_signature_agent(
-        api, min_vital=min_vital, max_vital=max_vital)
+        api, min_vital=min_vital, max_vital=max_vital, **options)
     result = rpc.exec(ko_pid, agent, timeout=timeout)
     if not result or result.get("status") != 0 or not result.get("eax"):
         return []
@@ -288,6 +289,94 @@ def find_root_signature(rpc, ko_pid, timeout=180,
     records = [struct.unpack_from("<II", raw, i)
                for i in range(0, len(raw) - 7, 8)]
     return [root for index, root in records if index == 0]
+
+
+def validate_root_candidate(rpc, ko_pid, root,
+                            min_vital=100, max_vital=1000000):
+    """Bir root adayini gercek RPC okumalariyla dogrular.
+
+    Doner: {"root", "hp", "maxhp", "mp", "maxmp", "x", "y", "name_len"}
+    veya gecersizse None. Ad icerigi loglanmaz; yalniz uzunluk doner.
+    """
+    import math
+    if not is_plausible_ptr(root):
+        return None
+
+    def u32(addr):
+        value = rpc.u32(ko_pid, addr)
+        return value
+
+    maxhp = u32(root + 0x6D4)
+    hp = u32(root + 0x6D8)
+    maxmp = u32(root + 0xD5C)
+    mp = u32(root + 0xD60)
+    if any(value is None for value in (maxhp, hp, maxmp, mp)):
+        return None
+    if not (min_vital <= maxhp <= max_vital
+            and min_vital <= maxmp <= max_vital):
+        return None
+    if not (0 <= hp <= maxhp and 0 <= mp <= maxmp):
+        return None
+
+    def read(addr, size):
+        response = rpc.read(ko_pid, addr, size)
+        if not response or response.get("status") != 0:
+            return None
+        data = response.get("data", b"")
+        return data if len(data) == size else None
+
+    name_blob = read(root + 0x6A4, 20)
+    if name_blob is None:
+        return None
+    name_len = struct.unpack_from("<I", name_blob, 16)[0]
+    if not 1 <= name_len <= 16:
+        return None
+    name = name_blob[:name_len]
+    if not (0x41 <= name[0] <= 0x7A) or any(
+            not 0x20 <= byte <= 0x7E for byte in name):
+        return None
+    xb = read(root + 0x3CC, 4)
+    yb = read(root + 0x3D4, 4)
+    if xb is None or yb is None:
+        return None
+    x = struct.unpack("<f", xb)[0]
+    y = struct.unpack("<f", yb)[0]
+    if not (math.isfinite(x) and math.isfinite(y)):
+        return None
+    if abs(x) > 100000.0 or abs(y) > 100000.0:
+        return None
+    return {"root": root, "hp": hp, "maxhp": maxhp, "mp": mp,
+            "maxmp": maxmp, "x": x, "y": y, "name_len": name_len}
+
+
+def find_root_auto(rpc, ko_pid, timeout=180, min_vital=100,
+                   max_vital=1000000):
+    """Otomatik root: once dar imza, sonra gevsek yedek tarama + dogrulama.
+
+    Dar tarama: HP/MP>0, |koordinat| 10..10000, 512 sonuc.
+    Gevsek yedek: HP/MP=0 kabul, |koordinat| 0..100000, 1024 sonuc.
+    Her aday validate_root_candidate ile gercek okumalarla suzulur.
+    """
+    def run(options):
+        candidates = find_root_signature(
+            rpc, ko_pid, timeout=timeout, min_vital=min_vital,
+            max_vital=max_vital, **options)
+        valid = []
+        for root in candidates:
+            if root in valid:
+                continue
+            info = validate_root_candidate(
+                rpc, ko_pid, root, min_vital=min_vital,
+                max_vital=max_vital)
+            if info is not None:
+                valid.append(root)
+        return valid
+
+    primary = run({})
+    if primary:
+        return primary
+    return run({"allow_zero_current": True, "min_coord": 0.0,
+                "max_coord": 100000.0, "result_capacity": 1024})
 
 
 def scan_roots_for_values(rpc, ko_pid, filled, values, span=0x1000, stats=None):

@@ -858,6 +858,38 @@ class BridgeSandboxTests(unittest.TestCase):
             records = [struct.unpack_from("<II", raw, i)
                        for i in range(0, len(raw), 8)]
             self.assertIn((0, root), records)
+
+            # Gevsek ikincil tarama: HP=MP=0 (olu) ve negatif koordinatlar.
+            mm._write(k, h, root + 0x6D4, struct.pack("<II", 1500, 0))
+            mm._write(k, h, root + 0xD5C, struct.pack("<II", 800, 0))
+            mm._write(k, h, root + 0x3CC, struct.pack("<f", -123.5))
+            mm._write(k, h, root + 0x3D4, struct.pack("<f", -45.25))
+            agent2, info2 = kb.build_root_signature_agent(
+                api, allow_zero_current=True, min_coord=0.0,
+                max_coord=100000.0, result_capacity=1024,
+                start_address=page, end_address=page + 0x2000)
+            remote2 = k.VirtualAllocEx(h, None, len(agent2) + 0x100,
+                                       0x3000, 0x40)
+            self.assertTrue(remote2)
+            mm._write(k, h, remote2, agent2)
+            ht = k.CreateRemoteThread(h, None, 0, ctypes.c_void_p(remote2),
+                                      None, 0, ctypes.byref(tid))
+            self.assertTrue(ht)
+            k.CloseHandle(ht)
+            diag = (0, 0, 0, 0)
+            deadline = time.time() + 10
+            while time.time() < deadline:
+                diag = struct.unpack(
+                    "<IIII", mm._read(k, h, remote2 + info2["diag_off"], 16))
+                if diag[0] == 0xAA:
+                    break
+                time.sleep(0.05)
+            self.assertEqual(diag[0], 0xAA)
+            raw = mm._read(k, h, remote2 + info2["result_off"],
+                           diag[3] - info2["result_off"])
+            records = [struct.unpack_from("<II", raw, i)
+                       for i in range(0, len(raw), 8)]
+            self.assertIn((0, root), records)
         finally:
             if h:
                 k.CloseHandle(h)

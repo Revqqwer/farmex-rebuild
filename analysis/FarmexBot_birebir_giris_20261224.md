@@ -890,3 +890,17 @@ tek aday olarak **`0x3234D028`** döndü; root üzerinden HP 2877/2877
 isteme bağımlılığını ortadan kaldıran otomatik yoldur; eski
 `find_maxima_root` kullanıcı değeri verildiğinde yedek/karşılaştırma
 olarak kalır.
+
+Otomatik root sağlamlaştırması: `build_root_signature_agent` artık
+`allow_zero_current`, `result_capacity` (varsayılan 512, en çok 1024) ve
+işaret bitini atan mutlak koordinat aralığı parametrelerini alıyor;
+negatif koordinatlar ve HP/MP=0 (ölü) gevşek taramada eşleşir.
+`tools/live_rpc.find_root_auto` önce dar taramayı (HP/MP>0, |koord|
+10..10000) çalıştırır; adayları `validate_root_candidate` ile gerçek RPC
+okumalarıyla (HP/MP aralığı, 1..16 ad uzunluğu, harf başlangıç,
+yazdırılabilir ad, sonlu koordinat) doğrular. Geçerli aday yoksa gevşek
+yedek taramayı (HP/MP=0 kabul, |koord| 0..100000, 1024 sonuç) çalıştırır.
+Canlı KO 35788 üzerinde kullanıcı değeri olmadan `find_root_auto` tek aday
+`0x3234D028` döndürdü; HP/MP okuması 2731/2731, 3027/3027 geldi. Sahte
+bellege karşı doğrulama/red testleri ve 32-bit native fixture'da ölü
+karakter + negatif koordinat gevşek tarama testi geçti.
