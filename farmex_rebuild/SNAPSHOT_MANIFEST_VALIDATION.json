@@ -14,12 +14,12 @@
   },
   "previous_GUI_validation": "LOCAL_PATH_IDENTITY_VALIDATION.json",
   "baseline_manifest_entries_verified": 1610,
-  "snapshot_manifest_entries": 1715,
+  "snapshot_manifest_entries": 1716,
   "full_test_command": "python -m unittest discover -s farmex_rebuild -p \"test_*.py\"",
   "full_test_result": "OK",
   "full_test_log_committed": false,
   "manifest_command": "python farmex_rebuild/verify_snapshot_manifest.py --root . --check-git",
-  "manifest_result": "1715/1715 manifest entries verified",
+  "manifest_result": "1716/1716 manifest entries verified",
   "source_files": {
     "farmex_rebuild/verify_snapshot_manifest.py": "a453abb73fc1ebbe6fe2d413485c23d98a1ea037c89f63207db327ffebfc2075",
     "farmex_rebuild/test_snapshot_manifest.py": "b5aeeee98b66e369805e7ba301b6a46232d33226946fc5e853ee0f87d29df0ad"

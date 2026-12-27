@@ -8114,7 +8114,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 27480,
-      "sha256": "115046efd0240a4ab3f24a7beb4c1441ed70b8e1130d26dd1d0f5566a45b074f"
+      "sha256": "9e13366bffe40f755780fdd1253fcc340f3b484c206e78bf5761b4d238626f86"
     },
     {
       "path": "verification/snapshot_manifest_full_tests_20261220.log",
@@ -8555,6 +8555,11 @@
       "path": "analysis/FarmexBot_yeni_model_devir_promptu_20261226.md",
       "size": 20470,
       "sha256": "f88711cd4f19bf1b1867c4d17652a3406638d29bc956d63a14534d364ea100a8"
+    },
+    {
+      "path": "analysis/FarmexBot_skill_ve_ajan_analizi_20261227.md",
+      "size": 15618,
+      "sha256": "cade85aa2d0e44621c286dfed0d060caf14bf2a6e49260a017fe7b36a1d243a1"
     },
     {
       "path": "farmex_rebuild/rpc_memory.py",
