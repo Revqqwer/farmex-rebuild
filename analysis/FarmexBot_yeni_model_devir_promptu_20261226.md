@@ -176,6 +176,13 @@ Ortam:
     0x660 ofsetiyle değer 0xFFFFFFFF (hedef yok). Hedef hazırlığı
     (`0x462630` vb.) ve saldırı canlı denemesi henüz yapılmadı.
     **5202 test OK**.
+14. Tek oturum sürücüsü: `session_driver.py` (`ObservedSessionDriver`:
+    connect, run_heartbeats, move_to/move_route, close). Canlı: durum 12,
+    202 kayıt, otomatik root `0x3234D028`, koordinat 1440.166/587.519,
+    HP 2481/2481, MP 3027/3027; 2/2 tip-201 ACK; +3 X hareket reached
+    (kalan 0.487, 1.17 sn); closed=True. `apply_live_third_fallback` tek
+    eksik ofsette de çalışır. **5207 test OK**, manifest 1709/1709.
+    Bir kez geçici root 0-aday gözlendi; tekrar okumada bulundu.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

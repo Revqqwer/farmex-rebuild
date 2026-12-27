@@ -37,6 +37,14 @@
   0/0xFFFFFFFF -> None). Canlıda eski `0x660` ofsetiyle `root+0x660 =
   0xFFFFFFFF` (hedef yok). Saldırı çağrısı için hedef hazırlığı ve canlı
   hedefli deneme yapılmadı. **5202 test OK**.
+- Tek oturum sürücüsü: `session_driver.py` eklendi (`connect`, `run_heartbeats`,
+  `move_to`, `move_route`, `close`; otomatik relogin yok). Canlı tek oturum:
+  durum 12, 4463 B, 202 kayıt, otomatik root `0x3234D028`, koordinat
+  1440.166/587.519, HP 2481/2481, MP 3027/3027; 2/2 tip-201 ACK (seq 23818–23819);
+  +3 X hareket `reached` (kalan 0.487, 1.17 sn); `closed=True`.
+  `apply_live_third_fallback` tek eksik ofsette de devreye giriyor.
+  **5207 test OK**, manifest 1709/1709. Bir kez geçici `find_root_auto` 0 aday
+  gözlendi; tekrar okumada root bulundu, izlenmeli.
 - **5191 test OK**, `compileall` başarılı, manifest 1705/1705.
 - 08:20 uzun oturum: root `0x3252CA60`, tip-6-önce ilk profil 134 kayıt
   (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),

@@ -19,11 +19,13 @@ class ObservedSessionTests(unittest.TestCase):
         prepared2, used2 = obs.apply_live_third_fallback(prepared)
         self.assertFalse(used2)
         self.assertEqual(prepared2, prepared)
-        # Biri doluysa dokunulmaz.
+        # Iki ofsetten biri bile eksikse dogrulanmis canli cift kullanilir.
         partial = {dp.FIELD_OFF_750: 0x123, dp.FIELD_OFF_754: 0}
         prepared3, used3 = obs.apply_live_third_fallback(partial)
-        self.assertFalse(used3)
-        self.assertEqual(prepared3, partial)
+        self.assertTrue(used3)
+        self.assertEqual(prepared3[dp.FIELD_OFF_750], 0x6A4)
+        self.assertEqual(prepared3[dp.FIELD_OFF_754], 0x6B4)
+        self.assertEqual(partial[dp.FIELD_OFF_750], 0x123)
 
     def test_build_observed_observation_uses_fallback_and_reader_types(self):
         filled = {dp.FIELD_ROOT: 0x1000,

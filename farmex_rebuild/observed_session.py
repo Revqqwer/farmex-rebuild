@@ -75,10 +75,10 @@ def apply_live_third_fallback(filled):
     """Eksik ucuncu-dize ofsetlerine canli dogrulanmis degeri koyar.
 
     Doner: (yeni_sozluk, fallback_kullanildi). Girdi sozlugu degistirilmez.
-    Iki ofsetten biri bile doluysa dokunulmaz.
+    Iki ofsetten biri bile eksikse canli dogrulanmis cift kullanilir.
     """
     result = dict(filled)
-    if not result.get(dp.FIELD_OFF_750) and not result.get(dp.FIELD_OFF_754):
+    if not result.get(dp.FIELD_OFF_750) or not result.get(dp.FIELD_OFF_754):
         result[dp.FIELD_OFF_750], result[dp.FIELD_OFF_754] = \
             LIVE_THIRD_OFFSETS
         return result, True

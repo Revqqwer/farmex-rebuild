@@ -925,3 +925,25 @@ olarak `None` döner. Canlı root `0x3234D028` üzerinde eski önbellekteki
 yok. Saldırı çağrısı için hedef hazırlığı (`0x462630` vb.) ve canlı
 hedefli deneme henüz yapılmadı; uydurma hedef/argümanla saldırı
 gönderilmedi.
+
+Tek oturum sürücüsü (`session_driver.py`) eklendi:
+`ObservedSessionDriver.connect` tip-1 + tip-6 ilk profili alır, otomatik
+root'u bulur, HP/MP/koordinatları okur, observation kurup
+`session.heartbeat_observation` yapar; `run_heartbeats` 120/201 başarı,
+ret/açılamayan durur, otomatik tekrar/relogin yapmaz; `move_to` /
+`move_route` hareket sürücüsüne devreder; `close` soketi kapatır. Hata
+olursa açık oturum kapatılır. `apply_live_third_fallback` artık üçüncü
+dize ofsetlerinden biri bile eksikse canlı doğrulanmış `0x6A4/0x6B4`
+çiftini kullanır.
+
+Canlı tek oturum denemesi (`farmex_session_driver_live3.txt`):
+durum 12, payload 4463 B, 202 kayıt, `third_fallback=False`; otomatik root
+kullanıcı değeri olmadan **`0x3234D028`** (842321960); koordinat
+1440.165771/587.518555; HP 2481/2481, MP 3027/3027. İki heartbeat
+**tip-201, 21 B payload** (seq 23818–23819, ack_ms 748821110 / 748851157)
+aldı. `move_to(start_x+3, start_y)` sonucu `reached`, son koordinat
+1442.678955/587.511719, kalan 0.486864, süre 1.168 sn. Sürücü
+`closed=True`. Not: önceki iki denemede biri eksik üçüncü-dize ofseti
+(fallback düzeltildi) ve bir kez geçici `find_root_auto` 0 aday (hemen
+sonraki okumada root bulundu) görüldü; bu geçici 0-aday durumu ayrıca
+izlenmeli.
