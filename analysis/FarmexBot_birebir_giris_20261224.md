@@ -789,7 +789,17 @@ adresinden okunuyor. Daha önceki RPC okumasında aynı adreslerde
 içine `read_current_coordinates(filled, read_float, root)` eklendi;
 profil Y alanı varsa onu kullanıyor, yoksa +8 fallback'ini uyguluyor,
 sonlu olmayan float'ı reddediyor. Oyun ekranıyla bağımsız koordinat
-doğrulaması henüz yapılmadı.
+doğrulaması o anda henüz yapılmamıştı.
+
+08:47'de yeni KO sürecinde (PID 37928) kullanıcı ekranı El Morad
+**837,491**, HP 2481/2481, MP 3027/3027 bildirdi. `maxHP+0x688=maxMP`
+taraması root **`0x3215B020`** buldu (maxHP adresi 0x3215B6F4). RPC
+okuması: HP 2481/2481, MP 3027/3027, `root+0x3CC = 837.9259643554688`,
+`root+0x3D4 = 491.2377319335938`; `root+0x408/0x410` aynı çift. Bellek
+değerleri ekrandaki 837,491 ile yuvarlama/zaman farkı içinde eşleşti;
+böylece X/Y koordinat okuma bağımsız ekran değeriyle doğrulandı. Root
+bulma ve koordinat okuma artık canlı doğrulanmıştır; hareket/eylem
+gönderimi henüz başlamadı.
 
 Repo akış yardımcıları `observed_session.py` modülüne taşındı:
 `apply_live_third_fallback` (iki üçüncü-dize ofseti de eksikse canlı

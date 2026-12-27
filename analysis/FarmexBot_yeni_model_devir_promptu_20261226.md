@@ -126,10 +126,11 @@ Ortam:
    sonra yapılan tek giriş (log18) durum 12 / 4463 B verdi, yani soket
    kapatma sunucu oturumunu kilitli bırakmıyor. Özel logout paketi ve anlık
    serbest bırakma süresi doğrulanmadı.
-7. Koordinat okuma başladı: canlı `root+0x3CC` / `root+0x3D4` float X/Y
-   değerleri okundu (`log19`: 834.1648559570312 / 480.7931213378906),
-   `read_current_coordinates` eklendi. Oyun ekranıyla bağımsız doğrulama
-   ve hareket/eylem gönderimi henüz açık.
+7. Koordinat okuma **ekranla doğrulandı**: yeni root 0x3215B020'de
+   `root+0x3CC=837.9259643554688`, `root+0x3D4=491.2377319335938`;
+   kullanıcı ekranı El Morad 837,491 (HP 2481/2481, MP 3027/3027).
+   `read_current_coordinates` ve `find_maxima_root` canlı doğrulandı.
+   Sıradaki iş: hareket/eylem gönderimi ve ekran sonucu doğrulaması.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 
