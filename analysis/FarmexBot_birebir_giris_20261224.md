@@ -748,3 +748,19 @@ Repo tarafında bu aşamanın kalıcı parçaları eklendi:
 ve `tools/live_rpc.find_maxima_root` (current HP/MP max'tan farklıyken de
 `maxHP` + `0x688` = `maxMP` ile root bulur; sayfa sınırı aşımı ikinci RPM
 ile güvenli). Sahte RPC ve gerçek 32-bit native fixture testleri geçti.
+
+08:20 altı-heartbeat oturumunda (`farmex_candidate_log17.txt`) aynı root
+`0x3252CA60` (HP 2731/2731, MP 3027/3027), tip-6-önce ilk profil 134
+kayıt (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),
+observation `getter_a=71, getter_b=12, getter_c=12, getter_d=0,
+dword_a=17013260, dword_e=639, dword_f=0, third_text=10 B`, payload 64 B,
+`ctLen=66`, frame 103 B ile **6/6 observed tip-2** gönderildi ve
+tamamı **tip-201, 21 B payload** aldı (seq 23083–23088). Gecikmeler
+22,12 / 21,66 / 21,20 / 20,72 / 20,22 / 19,75 sn; `time_ms` değerleri
+`743657125 → 743687172 → 743717204 → 743747235 → 743777235 → 743807266`
+(~30000 artış). `counter_value` QWORD'ü `00fe58c900000001`,
+`00fe1cc900000001`, `00fe1cc900000001`, `00fde0c900000001`,
+`00fde0c900000001`, `00fda4c900000001` biçiminde: alt 32 bit sabit `1`,
+üst 32 bit değişken; anlamı henüz çözülmedi. Altı ACK'ten sonra soket
+kapatıldı; normal logout/oturumun sunucuda serbest bırakılması hâlâ
+doğrulanmadı.

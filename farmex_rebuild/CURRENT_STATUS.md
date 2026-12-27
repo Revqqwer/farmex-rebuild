@@ -1,21 +1,17 @@
 # Güncel durum — 27 Aralık 2026
 
-**EN SON (27 Ara 08:04): OBSERVED TIP-2 DÖRT ARDIŞIK KEZ TIP-201 (0xC9) ACK ALDI.**
-- 08:04 uzun oturum: tip-6-önce, ilk profil 160 kayıt (eksik
-  `0x190/0x1A4/0x1B4`), canlı doğrulanmış `0x6A4/0x6B4` fallback'iyle
-  observation kuruldu; payload 64 B, `ctLen=66`, frame **103 B**.
-- Dört heartbeat gönderildi; dördü de **tip-201, 21 B payload**
-  (seq 23077–23080) ile yanıtlandı. Yanıt gecikmeleri ~20–22 sn,
-  gönderim aralığı 30 sn.
-- Tip-201 ilk 4 baytı her 30 sn'de ~30000 artan bir **milisaniye sayacı**
-  (`time_ms`); "kalan süre" değil. `parse_type201_payload` eklendi.
-- `HeartbeatAck` alanları `time_ms` ve `counter_value`; QWORD canlı anlamı,
-  uzun oturum kapanışı ve logout henüz doğrulanmadı.
-- `classify_heartbeat_response` (profile/ack/ret), `DamonSession.keepalive_cycle`
-  (yanıt zaman aşımını geçici değiştirip geri yükler), `build_maxima_root_agent`
-  ve `tools/live_rpc.find_maxima_root` eklendi. Root taraması artık yalnız
-  `maxHP` ve `maxHP+0x688=maxMP` koşulunu kullanır; current HP/MP max'tan
-  farklıyken de çalışır. **5184 test OK**, manifest 1703/1703.
+**EN SON (27 Ara 08:20): 6/6 ARDIŞIK OBSERVED TIP-2 → TIP-201 ACK. ALTı HEARTBEAT KALICI.**
+- 08:20 uzun oturum: root `0x3252CA60`, tip-6-önce ilk profil 134 kayıt
+  (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),
+  payload 64 B, `ctLen=66`, frame **103 B**.
+- **6/6** observed tip-2 yanıtı **tip-201, 21 B payload** (seq 23083–23088);
+  gecikmeler ~20–22 sn, gönderim aralığı 30 sn.
+- `time_ms` her 30 sn'de ~30000 artıyor. `counter_value` QWORD'ünün alt
+  32 biti sabit `1`, üst 32 bit değişken; anlamı açık.
+- `classify_heartbeat_response`, `DamonSession.keepalive_cycle`,
+  `build_maxima_root_agent` / `find_maxima_root` eklendi; **5184 test OK**.
+- Logout / sunucu oturum serbest bırakma, daha uzun kalıcılık ve QWORD
+  anlamı henüz doğrulanmadı.
 - Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
   `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.
 

@@ -92,15 +92,16 @@ Ortam:
 
 ## Açık kalan kritik sorunlar
 
-1. **Observed heartbeat kabulü (27 Ara 08:04):** Uzun oturumda aynı root
-   `0x3252CA60`, tip-6-önce 160 kayıtlık ilk profil (eksik
-   0x190/0x1A4/0x1B4, bilinen canlı 0x6A4/0x6B4 fallback'i), payload 64 B
-   / frame 103 B ile **4/4 observed tip-2** gönderildi; dördü de tip-201
-   (21 B payload, seq 23077-23080, ~20-22 sn gecikme) aldı. Tip-201 ilk
-   DWORD'ü her 30 sn'de ~30000 artan milisaniye sayacıdır (`time_ms`),
-   kalan lisans süresi değildir; `HeartbeatAck.time_ms` ve
-   `counter_value` olarak modellendi. QWORD'ün canlı anlamı, daha uzun
-   oturum ve logout henüz doğrulanmadı; "her şey tamam" değildir.
+1. **Observed heartbeat kabulü (27 Ara 08:20):** Altı heartbeat'lik uzun
+   oturumda aynı root `0x3252CA60`, tip-6-önce 134 kayıtlık ilk profil
+   (eksik 0x190/0x198/0x1A4/0x1B4, bilinen canlı 0x6A4/0x6B4 fallback'i),
+   payload 64 B / frame 103 B ile **6/6 observed tip-2** gönderildi; hepsi
+   tip-201 (21 B payload, seq 23083-23088, ~20-22 sn gecikme) aldı. Tip-201
+   ilk DWORD'ü ~30000/30sn artan milisaniye sayacıdır (`time_ms`); QWORD
+   `counter_value` alt 32 biti sabit 1, üst 32 bit değişken, anlamı açık.
+   `HeartbeatAck`, `classify_heartbeat_response`, `keepalive_cycle`,
+   `find_maxima_root` eklendi. Logout/sunucu oturum serbest bırakma ve
+   QWORD anlamı henüz doğrulanmadı; "her şey tamam" değildir.
 2. **NUL/terminatör adayı elendi:** `0x4038FC` ID/PW uzunluğunu `strlen`
    ile alır; `0x403878` ara yapının `+0x20` uzunluğuna NUL'u dahil etmez;
    `0x4FFFEC` yalnız o kadar bayt kopyalar. NUL eklemek string içeriği ve
