@@ -10,6 +10,7 @@ import threading
 import time
 from dataclasses import dataclass
 
+import combat_runner as cr
 import damon_profile as dp
 import damon_session as ds
 import movement_runner as mr
@@ -251,6 +252,16 @@ class ObservedSessionDriver:
     def move_route(self, points, **kwargs):
         return mr.move_route(self.rpc, self.ko_pid, self.root, points,
                              **kwargs)
+
+    def wait_and_cast(self, action_id, **kwargs):
+        """Menzile girince tek skill cagrisi yapar; karakteri yurutmez."""
+        return cr.wait_and_cast(self.rpc, self.ko_pid, self.root, action_id,
+                                **kwargs)
+
+    def cast_loop(self, action_id, **kwargs):
+        """Secili hedefe menzilde ve cast_gap dolunca tekrar skill atar."""
+        return cr.cast_loop(self.rpc, self.ko_pid, self.root, action_id,
+                            **kwargs)
 
     def close(self):
         if not self.closed:

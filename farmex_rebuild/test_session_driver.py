@@ -243,6 +243,18 @@ class SessionDriverTests(unittest.TestCase):
             self.assertEqual(driver.move_route([(1, 2)]), ["R"])
         mr.assert_called_once_with("RPC", 77, self.ROOT, [(1, 2)])
 
+    def test_cast_delegates_to_combat_runner(self):
+        driver = sd.ObservedSessionDriver(
+            FakeSession(), rpc="RPC", ko_pid=77, root=self.ROOT, filled={},
+            entries={}, observation="OBS", snapshot=None)
+        with mock.patch.object(sd.cr, "wait_and_cast", return_value="W") as m:
+            self.assertEqual(driver.wait_and_cast(208570, max_range=40),
+                             "W")
+        m.assert_called_once_with("RPC", 77, self.ROOT, 208570, max_range=40)
+        with mock.patch.object(sd.cr, "cast_loop", return_value="L") as m:
+            self.assertEqual(driver.cast_loop(208570, max_casts=3), "L")
+        m.assert_called_once_with("RPC", 77, self.ROOT, 208570, max_casts=3)
+
 
 if __name__ == "__main__":
     unittest.main()

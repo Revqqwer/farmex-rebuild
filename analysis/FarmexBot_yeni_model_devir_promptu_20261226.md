@@ -207,9 +207,12 @@ Ortam:
     paket yok, karakter yürümez. **5221 test OK**, manifest 1713/1713.
 18. `combat_runner.py`: `actor_position` (`0x5057C0`), `target_distance`
     (Öklid), `combat_tick`, `wait_and_cast` (menzile girince tek çağrı,
-    hareket çağrısı yok). Canlı hedef `0xD368` 19.9 birim: `cast_accepted`,
-    MP 3027→2677, koordinat `1503.75/561.78` sabit. **5231 test OK**,
-    manifest 1715/1715.
+    hareket çağrısı yok), `cast_loop` (varsayılan `max_casts=None`, hedef
+    ölene kadar `cast_gap` ile tekrar; `target_lost/target_changed/timeout`).
+    Canlı hedef `0xD368` 19.9 birim: `cast_accepted`, MP 3027→2677,
+    koordinat `1503.75/561.78` sabit. `0xD365` 2 cast (MP 3027→2327);
+    `0xD368` tek cast sonrası `target_lost` (öldü), MP 3027→2710.
+    **5238 test OK**, manifest 1715/1715.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

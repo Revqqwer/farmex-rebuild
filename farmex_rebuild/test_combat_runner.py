@@ -198,6 +198,119 @@ class CombatRunnerTests(unittest.TestCase):
         self.assertEqual(m.call_count, 3)
         self.assertEqual(sleeps, [0.1, 0.1])
 
+    def test_cast_loop_two_casts_then_target_lost(self):
+        acc = cr.CombatTick("cast_accepted", True, 0xD367, 20.0, None)
+        gone = cr.CombatTick("no_target", False, None, None, None)
+        now = [0.0]
+        sleeps = []
+
+        def fake_sleep(seconds):
+            sleeps.append(round(seconds, 3))
+            now[0] += seconds
+
+        with mock.patch.object(cr, "combat_tick",
+                               side_effect=[acc, acc, gone]) as m:
+            summary = cr.cast_loop(FakeRpc({}), 1, self.ROOT, 208570,
+                                   max_casts=5, timeout=30.0, poll=0.25,
+                                   cast_gap=1.8, sleep=fake_sleep,
+                                   monotonic=lambda: now[0])
+        self.assertEqual(summary.status, "target_lost")
+        self.assertTrue(summary.ok)
+        self.assertEqual(len(summary.casts), 2)
+        self.assertEqual(summary.target_id, 0xD367)
+        self.assertEqual(m.call_count, 3)
+        self.assertEqual(sleeps, [1.8, 1.8])
+
+    def test_cast_loop_stops_at_max_casts(self):
+        acc = cr.CombatTick("cast_accepted", True, 0xD367, 20.0, None)
+        now = [0.0]
+        sleeps = []
+
+        def fake_sleep(seconds):
+            sleeps.append(round(seconds, 3))
+            now[0] += seconds
+
+        with mock.patch.object(cr, "combat_tick", return_value=acc) as m:
+            summary = cr.cast_loop(FakeRpc({}), 1, self.ROOT, 208570,
+                                   max_casts=2, timeout=30.0, poll=0.25,
+                                   cast_gap=1.8, sleep=fake_sleep,
+                                   monotonic=lambda: now[0])
+        self.assertEqual((summary.status, summary.ok), ("max_casts", True))
+        self.assertEqual(len(summary.casts), 2)
+        self.assertEqual(m.call_count, 2)
+        self.assertEqual(sleeps, [1.8])
+
+    def test_cast_loop_polls_out_of_range_until_timeout(self):
+        out = cr.CombatTick("out_of_range", False, 0xD367, 55.0, None)
+        now = [0.0]
+        sleeps = []
+
+        def fake_sleep(seconds):
+            sleeps.append(round(seconds, 3))
+            now[0] += seconds
+
+        with mock.patch.object(cr, "combat_tick", return_value=out) as m:
+            summary = cr.cast_loop(FakeRpc({}), 1, self.ROOT, 208570,
+                                   max_casts=3, timeout=1.0, poll=0.25,
+                                   cast_gap=1.8, sleep=fake_sleep,
+                                   monotonic=lambda: now[0])
+        self.assertEqual((summary.status, summary.ok), ("timeout", False))
+        self.assertEqual(summary.casts, ())
+        self.assertEqual(sleeps, [0.25, 0.25, 0.25, 0.25])
+        self.assertEqual(m.call_count, 4)
+
+    def test_cast_loop_stops_on_target_change(self):
+        acc = cr.CombatTick("cast_accepted", True, 0xD367, 20.0, None)
+        other = cr.CombatTick("out_of_range", False, 0xD368, 80.0, None)
+        now = [0.0]
+
+        def fake_sleep(seconds):
+            now[0] += seconds
+
+        with mock.patch.object(cr, "combat_tick",
+                               side_effect=[acc, other]) as m:
+            summary = cr.cast_loop(FakeRpc({}), 1, self.ROOT, 208570,
+                                   max_casts=3, timeout=30.0, poll=0.25,
+                                   cast_gap=1.8, sleep=fake_sleep,
+                                   monotonic=lambda: now[0])
+        self.assertEqual((summary.status, summary.ok),
+                         ("target_changed", True))
+        self.assertEqual(summary.target_id, 0xD367)
+        self.assertEqual(len(summary.casts), 1)
+        self.assertEqual(m.call_count, 2)
+
+    def test_cast_loop_default_unlimited_until_target_lost(self):
+        acc = cr.CombatTick("cast_accepted", True, 0xD367, 20.0, None)
+        gone = cr.CombatTick("no_target", False, None, None, None)
+        now = [0.0]
+        sleeps = []
+
+        def fake_sleep(seconds):
+            sleeps.append(round(seconds, 3))
+            now[0] += seconds
+
+        with mock.patch.object(cr, "combat_tick",
+                               side_effect=[acc, acc, acc, gone]) as m:
+            summary = cr.cast_loop(FakeRpc({}), 1, self.ROOT, 208570,
+                                   timeout=30.0, poll=0.25, cast_gap=1.5,
+                                   sleep=fake_sleep, monotonic=lambda: now[0])
+        self.assertEqual(summary.status, "target_lost")
+        self.assertTrue(summary.ok)
+        self.assertEqual(len(summary.casts), 3)
+        self.assertEqual(sleeps, [1.5, 1.5, 1.5])
+
+    def test_cast_loop_rejects_invalid_arguments(self):
+        with self.assertRaises(ValueError):
+            cr.cast_loop(FakeRpc({}), 1, self.ROOT, 208570, max_casts=0)
+        with self.assertRaises(ValueError):
+            cr.cast_loop(FakeRpc({}), 1, self.ROOT, 208570, max_casts=True)
+        with self.assertRaises(ValueError):
+            cr.cast_loop(FakeRpc({}), 1, self.ROOT, 208570, timeout=0)
+        with self.assertRaises(ValueError):
+            cr.cast_loop(FakeRpc({}), 1, self.ROOT, 208570, poll=0)
+        with self.assertRaises(ValueError):
+            cr.cast_loop(FakeRpc({}), 1, self.ROOT, 208570, cast_gap=-1)
+
 
 if __name__ == "__main__":
     unittest.main()

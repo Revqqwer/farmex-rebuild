@@ -24,7 +24,14 @@
   hareket çağrısı yapmaz, karakteri yürütmez). Canlı (hedef `0xD368`,
   19.9 birim): `cast_accepted`, `EAX=0x3234D001`, MP 3027→2677,
   koordinat `1503.75/561.78` sabit kaldı. 10 yeni birim test.
-- **5231 test OK** (19 yeni), `compileall` başarılı, manifest 1715/1715.
+- `cast_loop` eklendi (varsayılan `max_casts=None`): seçili hedef menzilde
+  oldukça `cast_gap` (1.8 sn) aralığıyla tekrar atar; hedef ölünce/kaybolunca
+  `target_lost`, değişince `target_changed`, süre dolunca `timeout` döner;
+  hareket çağrısı yok. `session_driver` `wait_and_cast`/`cast_loop` metodları.
+  Canlı: hedef `0xD365` (2.7 birim) iki cast kabul (`max_casts=2`, 3.59 sn),
+  MP 3027→2327 (700 SP), koordinat sabit; ardından hedef `0xD368` tek cast
+  (14.8 birim) sonrası `target_lost` (öldü), MP 3027→2710, koordinat sabit.
+- **5238 test OK** (26 yeni), `compileall` başarılı, manifest 1715/1715.
 
 **EN SON (27 Ara 09:15): UYGULAMA İÇİ HAREKET CANLI DOĞRULANDI.**
 - Yeni oyun: KO PID 35788, root `0x3234D028`; HP 4603/4603, MP 3246/3246,

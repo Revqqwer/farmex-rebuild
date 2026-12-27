@@ -1010,4 +1010,10 @@ ve tek `use_skill` çağrısı yapar. Modül hiçbir hareket fonksiyonu
 `0xD368`, oyuncu `1503.75/561.78`): `wait_and_cast(208570, max_range=40)`
 → `cast_accepted`, `OK`, mesafe 19.9, `EAX=0x3234D001`, MP 3027→2677
 (350 SP), koordinatlar `1503.75/561.78` sabit, hedef `0xD368` korundu.
-On birim testi eklendi; **5231 test OK**, manifest 1715/1715.
+`cast_loop` (varsayılan `max_casts=None`) hedef ölene/kaybolana kadar
+`cast_gap` aralığıyla tekrar atar; `session_driver` `wait_and_cast` ve
+`cast_loop` metodları eklendi. Canlı: hedef `0xD365` (2.7 birim) iki cast
+kabul (`max_casts=2`, 3.59 sn), MP 3027→2327 (700 SP), koordinat
+`1496.39/554.73` sabit; hedef `0xD368` (14.8 birim) tek cast sonrası
+`target_lost` (öldü), MP 3027→2710, koordinat `1488.01/552.09` sabit.
+On birim testi eklendi; **5238 test OK**, manifest 1715/1715.

@@ -48,6 +48,16 @@ class CombatTick:
     detail: str = ""
 
 
+@dataclass(frozen=True)
+class CombatSummary:
+    status: str  # max_casts, target_lost, target_changed, timeout, error, no_target
+    ok: bool
+    casts: tuple
+    target_id: int | None
+    elapsed: float
+    detail: str = ""
+
+
 def _read(rpc, pid, address, size, *, what="bellek"):
     response = rpc.read(pid, address & 0xFFFFFFFF, size)
     if not response or response.get("status") != 0:
@@ -173,4 +183,77 @@ def wait_and_cast(rpc, ko_pid, root, action_id, *, max_range=DEFAULT_MAX_RANGE,
         if now >= deadline:
             return CombatTick("timeout", False, tick.target_id, tick.distance,
                               tick.skill, tick.status)
+        sleep(min(poll, max(0.0, deadline - now)))
+
+
+def cast_loop(rpc, ko_pid, root, action_id, *, max_range=DEFAULT_MAX_RANGE,
+              max_casts=None, timeout=60.0, poll=0.25, cast_gap=1.8,
+              stop_on_target_change=True, ctx=None, offset=sr.TARGET_ID_OFFSET,
+              tree_slot=ACTOR_TREE_SLOT, lookup_fn=ACTOR_LOOKUP_FN,
+              skill_lookup_fn=sr.SKILL_LOOKUP_FN,
+              dispatch_fn=sr.SKILL_DISPATCH_FN, timeout_per_call=10.0,
+              sleep=None, monotonic=None):
+    """Secili hedefe menzilde ve bekleme suresi dolunca skill atar.
+
+    Hareket çağırmaz. Varsayilan max_casts=None: hedef olene/kaybolana
+    kadar (veya sure dolana kadar) cast_gap araligiyla tekrar atar.
+    max_casts sayisina ulasilirsa 'max_casts', hedef kaybolursa
+    'target_lost' (hic cast yoksa 'no_target'), hedef degisirse
+    'target_changed', sure dolarsa 'timeout', hata olursa 'error' doner.
+    """
+    import time as _time
+    sleep = _time.sleep if sleep is None else sleep
+    monotonic = _time.monotonic if monotonic is None else monotonic
+    if max_casts is not None and (type(max_casts) is not int or max_casts < 1):
+        raise ValueError("max_casts None veya en az 1 tamsayi olmali")
+    if timeout <= 0:
+        raise ValueError("timeout pozitif olmali")
+    if poll <= 0:
+        raise ValueError("poll pozitif olmali")
+    if cast_gap < 0:
+        raise ValueError("cast_gap negatif olamaz")
+    started = monotonic()
+    deadline = started + timeout
+    casts = []
+    target = None
+    while True:
+        now = monotonic()
+        if now >= deadline:
+            return CombatSummary("timeout", bool(casts), tuple(casts), target,
+                                 now - started, "timeout")
+        tick = combat_tick(rpc, ko_pid, root, action_id, max_range=max_range,
+                           ctx=ctx, offset=offset, tree_slot=tree_slot,
+                           lookup_fn=lookup_fn,
+                           skill_lookup_fn=skill_lookup_fn,
+                           dispatch_fn=dispatch_fn,
+                           timeout=timeout_per_call)
+        if tick.status == "no_target":
+            status = "target_lost" if casts else "no_target"
+            return CombatSummary(status, bool(casts), tuple(casts), target,
+                                 monotonic() - started, "hedef_yok")
+        if tick.status == "error":
+            return CombatSummary("error", bool(casts), tuple(casts),
+                                 tick.target_id, monotonic() - started,
+                                 tick.detail)
+        if tick.target_id is not None:
+            if target is None:
+                target = tick.target_id
+            elif tick.target_id != target and stop_on_target_change:
+                return CombatSummary("target_changed", bool(casts),
+                                     tuple(casts), target,
+                                     monotonic() - started, "hedef_degisti")
+        if tick.status == "cast_accepted":
+            casts.append(tick)
+            if max_casts is not None and len(casts) >= max_casts:
+                return CombatSummary("max_casts", True, tuple(casts), target,
+                                     monotonic() - started, "max_casts")
+            now = monotonic()
+            wait_s = min(cast_gap, max(0.0, deadline - now))
+            if wait_s > 0:
+                sleep(wait_s)
+            continue
+        now = monotonic()
+        if now >= deadline:
+            return CombatSummary("timeout", bool(casts), tuple(casts), target,
+                                 now - started, "timeout")
         sleep(min(poll, max(0.0, deadline - now)))
