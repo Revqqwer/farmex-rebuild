@@ -743,8 +743,8 @@
     },
     {
       "path": "farmex_rebuild/CURRENT_STATUS.md",
-      "size": 35874,
-      "sha256": "b7c7f223339fe5636490c2a2da036f18709e72d84dc6de9ae89001c805137ddc"
+      "size": 36336,
+      "sha256": "54d668862b9f759d237fac2f232cf3e61fa760f7055d88c7e2c0bb31fc551934"
     },
     {
       "path": "farmex_rebuild/DC_FULL_CHAIN.md",
@@ -4133,8 +4133,8 @@
     },
     {
       "path": "farmex_rebuild/session_driver.py",
-      "size": 6658,
-      "sha256": "1f578f0bd93f8d03f304a0b0b538666d473ca18360df6b89ea74968b409eb904"
+      "size": 10785,
+      "sha256": "60f1ddcb54774931301597b1a663c0ebde2f0d5acad6ec2b820c2d86ae3ac554"
     },
     {
       "path": "farmex_rebuild/SESSION_RATIO64.md",
@@ -6718,8 +6718,8 @@
     },
     {
       "path": "farmex_rebuild/test_session_driver.py",
-      "size": 7696,
-      "sha256": "d516985ba505c206a7dfc3551890569ac50898b1eee469cde4e5d50989486047"
+      "size": 10326,
+      "sha256": "d0e7fa95a6865b955ac57ae5487c4bbd7c20cb16e306c5b32ebe8ad6ff274994"
     },
     {
       "path": "farmex_rebuild/test_session_status_selection.py",
@@ -8083,8 +8083,8 @@
     },
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
-      "size": 22480,
-      "sha256": "f9c56b103a16fd4ebbc12ea81a2116c048c8da9c813d91fe23bc2594b66ca59d"
+      "size": 23405,
+      "sha256": "d2b7da3bf25007044877b01c16f0f90e64f2b764a4c54d5c8f383899c4f3b4a6"
     },
     {
       "path": "verification/snapshot_manifest_full_tests_20261220.log",
@@ -8518,13 +8518,13 @@
     },
     {
       "path": "analysis/FarmexBot_birebir_giris_20261224.md",
-      "size": 53997,
-      "sha256": "b359a02d4e42bc539fea2ea0441733a98d9cd86306434092ddba1a4b024cb95a"
+      "size": 55150,
+      "sha256": "714d0251f69cdac4dc6c550e611d2a77762b46298282e92db98573c693fd271b"
     },
     {
       "path": "analysis/FarmexBot_yeni_model_devir_promptu_20261226.md",
-      "size": 18010,
-      "sha256": "ed95a38866969ee50dbb2b7d0b22a4601ed9e295cba1c5887c59770694feed65"
+      "size": 18444,
+      "sha256": "5914ff4af0097bbe6f97fb5490ec94805d6011795b1cc447d9727fb7ecfd34f2"
     },
     {
       "path": "farmex_rebuild/rpc_memory.py",

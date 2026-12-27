@@ -947,3 +947,21 @@ aldı. `move_to(start_x+3, start_y)` sonucu `reached`, son koordinat
 (fallback düzeltildi) ve bir kez geçici `find_root_auto` 0 aday (hemen
 sonraki okumada root bulundu) görüldü; bu geçici 0-aday durumu ayrıca
 izlenmeli.
+
+Arka plan heartbeat ve eşzamanlı hareket (`farmex_session_bg_live.txt`):
+`ObservedSessionDriver.connect` artık boş root taramasını en fazla iki kez
+dener (`root_attempts=2`, `root_retry_delay=0.5`). `start_background_heartbeats`
+ayrı bir thread'de 30 sn aralıklı observed heartbeat çalıştırır; hareket/rota
+bu thread'den bağımsız ilerler. Ret/acılamayan yanıt veya istisnada thread
+durur, otomatik tekrar yoktur; `stop_background_heartbeats` bekleme sırasında
+olayla uyanır, `close` önce thread'i durdurur sonra soketi kapatır.
+
+Canlı test: durum 12, 194 kayıt, 4463 B, otomatik root `0x3234D028`,
+koordinat 1442.678955/587.511719, HP 2481/2481, MP 3027/3027. Arka plan
+heartbeat başlatıldıktan sonra +6 X ile başlangıç arasında 30 bacaklık
+rota 62,069 saniyede hatasız tamamlandı (her bacak `reached`, kalan
+0.462–0.495). Bu sırada arka plan thread'i **tip-201, 21 B payload,
+seq 21125, ack_ms 749271500** yanıtını aldı. Rota sonunda thread hâlâ
+çalışıyordu (`BG_RUNNING True`, `STOP_REASON None`, `BG_ERROR None`);
+`stop_background_heartbeats` True, `close` sonrası `closed=True`,
+`BG_LIVE_OK True`.

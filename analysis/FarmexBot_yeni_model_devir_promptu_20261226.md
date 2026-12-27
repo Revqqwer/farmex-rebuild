@@ -183,6 +183,12 @@ Ortam:
     (kalan 0.487, 1.17 sn); closed=True. `apply_live_third_fallback` tek
     eksik ofsette de çalışır. **5207 test OK**, manifest 1709/1709.
     Bir kez geçici root 0-aday gözlendi; tekrar okumada bulundu.
+15. Arka plan heartbeat + eşzamanlı hareket: `start_background_heartbeats`,
+    `stop_background_heartbeats`, `root_attempts=2`. Canlı: 194 kayıt, root
+    `0x3234D028`, 30 bacaklık +6 X/geri rota 62,069 sn 0 hata; bu sırada
+    tip-201 ACK seq 21125 ack_ms 749271500; `BG_LIVE_OK True`, temiz kapanış.
+    **5210 test OK**, manifest 1709/1709. Sıradaki iş: saldırı/loot (hedef
+    gerektirir) ve veri okuyucuları.
 
 ## Önerilen sıradaki işler (maliyet kontrollü)
 

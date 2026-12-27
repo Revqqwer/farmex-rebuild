@@ -1,4 +1,5 @@
 import struct
+import time
 import unittest
 from unittest import mock
 
@@ -37,11 +38,15 @@ def put_f32(mem, addr, value):
 
 
 class FakeSession:
-    def __init__(self, frames=None):
+    def __init__(self, frames=None, until=0.0):
         self.frames = list(frames) if frames is not None else []
+        self.until = until
         self.calls = []
         self.closed = False
         self.heartbeat_observation = None
+
+    def seconds_until_heartbeat(self):
+        return self.until
 
     def keepalive_cycle(self, *, wait, sleep, response_timeout):
         self.calls.append((wait, response_timeout))
@@ -122,6 +127,7 @@ class SessionDriverTests(unittest.TestCase):
                 "u", "p", rpc=rpc, ko_pid_provider=lambda: 1,
                 establish=lambda *a, **k: (session, 12, b"\x00\x00"),
                 find_root=lambda _r, _p: [],
+                root_retry_delay=0,
                 observation_builder=lambda *a: "OBS")
         self.assertTrue(session.closed)
         session = FakeSession()
@@ -172,6 +178,58 @@ class SessionDriverTests(unittest.TestCase):
         self.assertEqual(session.calls, [(True, 40.0)])
         with self.assertRaises(ValueError):
             driver.run_heartbeats(0)
+
+    def test_connect_retries_empty_root_scan_then_succeeds(self):
+        session = FakeSession()
+        calls = []
+
+        def finder(_rpc, _pid):
+            calls.append(1)
+            return [] if len(calls) == 1 else [self.ROOT]
+
+        driver = sd.ObservedSessionDriver.connect(
+            "u", "p", rpc=self.make_rpc(), ko_pid_provider=lambda: 35788,
+            establish=lambda *a, **k: (session, 12, b"\x00\x00"),
+            find_root=finder, observation_builder=lambda *a: "OBS",
+            root_retry_delay=0.01, sleep=lambda _s: None)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(driver.root, self.ROOT)
+
+    def test_background_heartbeats_run_and_stop_on_ret(self):
+        ack = ds.SealedFrame(201, 1, struct.pack("<IQ", 1000, 1) + bytes(9))
+        ret = ds.SealedFrame(105, 2, b"")
+        session = FakeSession([ack, ack, ret, ack], until=0.0)
+        driver = sd.ObservedSessionDriver(
+            session, rpc=None, ko_pid=1, root=self.ROOT, filled={},
+            entries={}, observation="OBS", snapshot=None)
+        driver.start_background_heartbeats(response_timeout=5.0)
+        self.assertTrue(driver.stop_background_heartbeats(timeout=2.0))
+        self.assertEqual([r.kind for r in driver.heartbeat_results],
+                         ["ack", "ack", "ret"])
+        self.assertEqual(driver.background_stop_reason, "ret")
+        self.assertIsNone(driver.background_error)
+        self.assertFalse(driver.is_background_heartbeat_running())
+
+    def test_background_stop_interrupts_wait_and_close_is_clean(self):
+        session = FakeSession([], until=10.0)
+        driver = sd.ObservedSessionDriver(
+            session, rpc=None, ko_pid=1, root=self.ROOT, filled={},
+            entries={}, observation="OBS", snapshot=None)
+        driver.start_background_heartbeats()
+        time.sleep(0.02)
+        self.assertTrue(driver.is_background_heartbeat_running())
+        with self.assertRaises(sd.SessionDriverError):
+            driver.run_heartbeats(1)
+        with self.assertRaises(sd.SessionDriverError):
+            driver.start_background_heartbeats()
+        self.assertTrue(driver.stop_background_heartbeats(timeout=1.0))
+        self.assertEqual(driver.heartbeat_results, [])
+        driver.start_background_heartbeats()
+        time.sleep(0.02)
+        driver.close()
+        self.assertTrue(driver.closed)
+        self.assertTrue(session.closed)
+        self.assertFalse(driver.is_background_heartbeat_running())
 
     def test_move_delegates_to_movement_runner(self):
         driver = sd.ObservedSessionDriver(

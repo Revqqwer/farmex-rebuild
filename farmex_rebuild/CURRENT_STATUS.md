@@ -45,6 +45,12 @@
   `apply_live_third_fallback` tek eksik ofsette de devreye giriyor.
   **5207 test OK**, manifest 1709/1709. Bir kez geçici `find_root_auto` 0 aday
   gözlendi; tekrar okumada root bulundu, izlenmeli.
+- Arka plan heartbeat + eşzamanlı hareket: `start_background_heartbeats`
+  (ayrı thread, stop_event ile uyanır, ret/hata durur), root taraması boşsa
+  `root_attempts=2` tekrar. Canlı: 194 kayıt, root `0x3234D028`, 30 bacaklık
+  +6 X / geri rota 62,069 sn, 0 hata; bu sırada **tip-201 ACK seq 21125,
+  ack_ms 749271500**; thread rotadan sonra çalışıyordu, temiz durdu,
+  `closed=True`, `BG_LIVE_OK True`. **5210 test OK**, manifest 1709/1709.
 - **5191 test OK**, `compileall` başarılı, manifest 1705/1705.
 - 08:20 uzun oturum: root `0x3252CA60`, tip-6-önce ilk profil 134 kayıt
   (eksik `0x190/0x198/0x1A4/0x1B4`, canlı `0x6A4/0x6B4` fallback'i),

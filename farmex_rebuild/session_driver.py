@@ -6,6 +6,7 @@ import importlib.util
 import math
 import os
 import struct
+import threading
 import time
 from dataclasses import dataclass
 
@@ -75,6 +76,11 @@ class ObservedSessionDriver:
         self.snapshot = snapshot
         self.payload_len = payload_len
         self.heartbeat_results = []
+        self.background_error = None
+        self.background_stop_reason = None
+        self._stop_event = None
+        self._heartbeat_thread = None
+        self._result_lock = threading.Lock()
         self.closed = False
         if self.session is not None:
             self.session.heartbeat_observation = observation
@@ -82,11 +88,18 @@ class ObservedSessionDriver:
     @classmethod
     def connect(cls, user_id, password, *, rpc, ko_pid_provider,
                 establish=None, find_root=None, observation_builder=None,
+                root_attempts=2, root_retry_delay=0.5, sleep=time.sleep,
                 **establish_kwargs):
-        """Tek giris ve otomatik root ile surucuyu kurar; hata olursa soketi kapatir."""
+        """Tek giris ve otomatik root ile surucuyu kurar; hata olursa soketi kapatir.
+
+        find_root bos liste dondururse (gecici tarama bosu) en fazla
+        root_attempts kez denenir; coklu aday hata sayilir.
+        """
         establish = establish or ds.establish_session
         find_root = find_root or _load_default_root_finder()
         observation_builder = observation_builder or _default_observation_builder
+        if type(root_attempts) is not int or root_attempts < 1:
+            raise ValueError("root_attempts en az 1 olmali")
         session = None
         try:
             session, status, payload = establish(
@@ -101,7 +114,12 @@ class ObservedSessionDriver:
             ko_pid = ko_pid_provider()
             if type(ko_pid) is not int or ko_pid <= 0:
                 raise SessionDriverError("KO pid yok")
-            roots = list(find_root(rpc, ko_pid) or [])
+            roots = []
+            for attempt in range(root_attempts):
+                roots = list(find_root(rpc, ko_pid) or [])
+                if roots or attempt + 1 >= root_attempts:
+                    break
+                sleep(root_retry_delay)
             if len(roots) != 1:
                 raise SessionDriverError("root adayi sayisi %d" % len(roots))
             root = roots[0]
@@ -135,7 +153,8 @@ class ObservedSessionDriver:
         frame = self.session.keepalive_cycle(
             wait=wait, sleep=sleep, response_timeout=response_timeout)
         result = ds.classify_heartbeat_response(frame)
-        self.heartbeat_results.append(result)
+        with self._result_lock:
+            self.heartbeat_results.append(result)
         return result
 
     def run_heartbeats(self, count, *, on_result=None, sleep=time.sleep,
@@ -144,7 +163,10 @@ class ObservedSessionDriver:
 
         Zaman asimi veya baglanti kapanisi istisna olarak yukselir; otomatik
         tekrar/relogin yapilmaz. Basarili HeartbeatResult listesi doner.
+        Arka plan heartbeat'i calisirken cagrilamaz.
         """
+        if self.is_background_heartbeat_running():
+            raise SessionDriverError("arka plan heartbeat calisiyor")
         if type(count) is not int or count < 1:
             raise ValueError("count en az 1 tamsayi olmali")
         results = []
@@ -158,6 +180,70 @@ class ObservedSessionDriver:
                 on_result(index, result)
         return results
 
+    def is_background_heartbeat_running(self):
+        thread = self._heartbeat_thread
+        return bool(thread is not None and thread.is_alive())
+
+    def _heartbeat_worker(self, response_timeout):
+        try:
+            while not self._stop_event.is_set():
+                while not self._stop_event.is_set():
+                    remaining = self.session.seconds_until_heartbeat()
+                    if remaining <= 0:
+                        break
+                    if self._stop_event.wait(remaining):
+                        return
+                if self._stop_event.is_set():
+                    return
+                remaining = self.session.seconds_until_heartbeat()
+                if remaining > 0:
+                    if self._stop_event.wait(min(remaining + 0.02, 1.0)):
+                        return
+                    continue
+                result = self.heartbeat(wait=False,
+                                        response_timeout=response_timeout)
+                if result is None or result.kind == "ret":
+                    self.background_stop_reason = (
+                        "unreadable" if result is None else "ret")
+                    self._stop_event.set()
+                    return
+        except Exception as error:
+            self.background_error = error
+            self.background_stop_reason = "error"
+            self._stop_event.set()
+
+    def start_background_heartbeats(self, *, response_timeout=40.0):
+        """30 sn aralikli heartbeat'i ayri thread'de baslatir.
+
+        Hareket/rota komutlari bu thread'den bagimsiz calisabilir. Ret,
+        acilamayan yanit veya istisnada thread durur; otomatik tekrar yok.
+        """
+        if self.closed:
+            raise SessionDriverError("oturum kapali")
+        if self.is_background_heartbeat_running():
+            raise SessionDriverError("arka plan heartbeat zaten calisiyor")
+        self.background_error = None
+        self.background_stop_reason = None
+        self._stop_event = threading.Event()
+        self._heartbeat_thread = threading.Thread(
+            target=self._heartbeat_worker,
+            args=(float(response_timeout),),
+            name="farmex-heartbeat", daemon=True)
+        self._heartbeat_thread.start()
+
+    def stop_background_heartbeats(self, timeout=5.0):
+        """Arka plan thread'ini durdurur; timeout icinde bittiyse True."""
+        thread = self._heartbeat_thread
+        if thread is None:
+            return True
+        if self._stop_event is not None:
+            self._stop_event.set()
+        thread.join(timeout)
+        alive = thread.is_alive()
+        if not alive:
+            self._heartbeat_thread = None
+        return not alive
+
     def move_to(self, x, y, **kwargs):
         return mr.move_to(self.rpc, self.ko_pid, self.root, float(x),
                           float(y), **kwargs)
@@ -167,6 +253,19 @@ class ObservedSessionDriver:
                              **kwargs)
 
     def close(self):
-        if not self.closed and self.session is not None:
-            self.session.close()
+        if not self.closed:
+            stopped = self.stop_background_heartbeats(timeout=2.0)
+            if not stopped and self.session is not None:
+                try:
+                    self.session.close()
+                except Exception:
+                    pass
+                thread = self._heartbeat_thread
+                if thread is not None:
+                    thread.join(timeout=1.0)
+            if self.session is not None:
+                try:
+                    self.session.close()
+                except Exception:
+                    pass
         self.closed = True
