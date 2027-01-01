@@ -2,7 +2,7 @@
 
 REA 7.2.0 (`rea-agents`), Windows 11. Hiçbir dosya çalıştırılmadı; incelemeler kopyalar üzerinde yapıldı.
 
-**Sınır:** Ghidra veya IDA kurulu olmadığı için REA'nın decompile, fonksiyon listesi ve çapraz referans komutları kullanılmadı. Bu rapor yalnızca motor gerektirmeyen komutlara dayanır. Fonksiyon düzeyindeki bulgular ayrı dosyada: [Damon çözümlemeleri](FarmexBot_damon_cozumlemeler_20270101.md).
+İki aşama yapıldı: motor gerektirmeyen PE incelemeleri ve Ghidra 12.2 (Temurin JDK 25.0.5.1) ile decompile. Fonksiyon düzeyindeki bulgular ayrı dosyada: [Damon çözümlemeleri](FarmexBot_damon_cozumlemeler_20270101.md).
 
 ## Dosyalar
 
@@ -54,20 +54,57 @@ REA'nın metin ofsetleri bölüm tablosuyla VA'ya çevrildi ve elle bulunan adre
 
 `chFTJoin`, `chFTJoinClick`, `bBotAktif`, `bBotAktifClick`, `rdUseLegalSkill`, `rdUseNormalSkill`, `chrunmob`, `chmerkezedon`, `rdotosec`, `rdautoz`, `chcounteratak` ve `chratak` adları da REA çıktısında var.
 
-Bu kontrol metin adreslerini ve kontrol adlarını doğrular. Fonksiyonların ne yaptığına dair yorumları bağımsız olarak doğrulamaz.
+Bu kontrol yalnızca metin adreslerini ve kontrol adlarını doğrular.
+
+## Ghidra decompile sonuçları (Damon)
+
+Ghidra 4.380 yordam listeledi (importlar dahil). `0x401000–0x50FFFF` aralığındaki 3.373 fonksiyonun hepsi yazıldı, hata yok; 25'inin gövdesi boş veya çok kısa. Adresler bu bölümde VA.
+
+**Çağrı zinciri:** Capstone ile bulunan 32 çağrı bağlantısı decompile çıktısında arandı, 32'si de var:
+
+```
+0x4AACDC, 0x4B3D2C → 0x40AE2C → 0x40AC30
+0x470118 → 0x46FA0C, 0x45B44C, 0x4C78B0 → 0x465694
+0x46FA0C → 0x417344, 0x40D308, 0x40E3AC, 0x40D63C
+0x40D308 → 0x40BA68, 0x40BC20, 0x4658B0
+0x40E3AC → 0x40E2EC → 0x465430 → 0x466C74;  0x465490 → 0x466C74
+0x40D63C → 0x4E2198 → 0x4E14B8 → 0x4E0DEC → 0x46632C
+0x40D63C → 0x4E4098 → 0x4E3E78 → 0x4E3938, 0x465490, 0x4E5348 → 0x4C7620
+           0x4E4098 → 0x4E5E88 → 0x4E5690 → 0x4C7620
+0x4B18F8 → 0x458228
+```
+
+**Doğrulanan mantık**
+- Legal Rogue durum sayacı `0x57D468`: 0, 1, 3, 4, 5, 6, 7 adımları ve 460/650, 5, 100/1000/1280 ms beklemeleri aynı. Sayacı yalnızca `0x4E14B8` kullanıyor.
+- Hedef seçiminin beş modu (`bot+0x30`), iki ağaç taraması ve hedefin `+0x118/+0x11C/+0x128` alanlarına yazılması aynı.
+- `0x4666A4` saldırı döngüsünden çağrılmıyor; sekiz çağıranı var, hiçbiri bu zincirde değil.
+- FT bayrağı `+0x69`'a yalnızca `0x458228` (yazan) ve `0x45B44C` (okuyan) erişiyor.
+
+**Yeni bulgular**
+- **`0x4DEF10` paket hook'u:** `C0 01` ile başlayan paketi `0x425F20`'ye veriyor, diğerlerinin hepsini geçiriyor. FT event'iyle ilgisi yok. `0x425F20` incelenmedi.
+- **Chaos, BDW ve Knight Royale zamanlayıcısı ters görünüyor.** `0x45B44C`, FT/UTC/JR için son denemeden 200 ms'den **fazla** geçmesini isterken bu üçü için 200 ms veya **daha az** geçmesini istiyor (`0x45B491`: `cmp eax, 0xC8` / `jbe`). Ortak zamanlayıcı `0x55E470` diskte 0 ve yalnızca bu fonksiyon yazıyor. Koda göre sonuçları:
+  - Yalnızca bu üç kutudan biri açıksa paket normalde hiç gönderilmez.
+  - FT, UTC veya JR da açıksa ilk denemeden sonra bu grup hemen hemen her tick'te gönderir ve zamanlayıcıyı tazeler. Tick'ler 200 ms'den sık olduğu sürece FT/UTC/JR bir daha sıra bulamaz.
+
+  Bu, koddan çıkarımdır; canlı denenmedi.
+
+Ghidra çağrı argümanlarının ve kayan nokta değerlerinin çoğunu bu dosyada eksik gösteriyor (`in_ST0`, boş parametre listesi). Paket alanları ve mesafe sınırları için Capstone okuması esas alındı.
 
 ## Açık kalanlar
 
 - `.slv` çözme yöntemi ve Salvatore ile Stephan'ın içeriği.
 - Loader'daki `RTL` kaynağının içeriği.
-- REA + Ghidra ile Damon'un tam fonksiyon listesi ve decompile çıktısı.
+- Fonksiyonların çoğu decompile edildi ama tek tek yorumlanmadı.
 
 ## Yeniden üretme
 
 ```powershell
 npx rea-agents@7.2.0 inspect-pe-imports C:\yol\Damon_new.bin --json
+npx rea-agents@7.2.0 decompile-all C:\yol\Damon_new.bin --provider ghidra --output C:\yol\cikti --json
 ```
+
+Decompile için `JAVA_HOME` ve `GHIDRA_INSTALL_DIR` ayarlı olmalı.
 
 Kullanılan diğer komutlar: `inspect-artifact`, `inspect-binary-hardening`, `inspect-byte-entropy`, `inspect-native-exports`, `inspect-pe-resources`, `inspect-pe-certificates`, `inspect-pe-overlay`, `inspect-pe-load-config`, `inspect-file-strings`. Node.js 24.15 reddedildi; 24.24.0 ile çalıştı.
 
-Binary dosyalar, `Settings.ini` ve ham REA çıktıları repoya eklenmedi.
+Binary dosyalar, `Settings.ini` ham REA çıktıları ve decompile dosyaları repoya eklenmedi.

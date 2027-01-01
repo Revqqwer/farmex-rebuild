@@ -465,7 +465,7 @@ oyun tick'i → 0x470118 → 0x6FA0C
 - Bayrağa erişen üç yer buldum: yazan `0x58228`, okuyan `0x5B44C` içinde iki satır. Gelen paket hook'u `0xDDEA4` bu bayrağa dokunmuyor.
 - `0x5B44C`'de saat, duyuru, opcode veya "event açık" kontrolü yok.
 - Arayüzdeki not da bunu destekliyor: "FT, JR, UTC Girmek icin Npc yanında olunuz !"
-- `0xDEF10`'u ayrıca okumadım.
+- `0xDEF10` yalnızca `C0 01` paketini ayırıyor, FT ile ilgisi yok (Ghidra ile doğrulandı).
 
 ### 3. Zamanlama: `0x5B44C`
 
