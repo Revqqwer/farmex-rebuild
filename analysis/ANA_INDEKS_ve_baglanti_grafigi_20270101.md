@@ -43,7 +43,8 @@ Kare-başı hook (`0x470118`) → koruma/bakım fazları → **5 moddan birine d
 | Pazar | `0x46fdb0` | [[damon_pazar_modu_20270101]] |
 | Eşya kırma | `0x471e7c` | [[damon_esya_kirma_modu_20270101]] |
 
-Mod-dışı omurga: koruma + yeniden bağlanma → [[damon_koruma_ve_yeniden_baglanma_20270101]].
+Mod-dışı omurga: koruma + yeniden bağlanma → [[damon_koruma_ve_yeniden_baglanma_20270101]];
+gelen paketler (`0x4DDEA4`) ve sohbet → [[damon_gelen_paket_isleyici_20270101]].
 
 ### Çekirdek kavramlar (modlar arası ortak)
 - **Legal vs paket yolu:** `rdUseLegalSkill` → oyun fonksiyonu mu, ham paket mi
@@ -80,8 +81,9 @@ Mod-dışı omurga: koruma + yeniden bağlanma → [[damon_koruma_ve_yeniden_bag
 
 ## 6. Durum ve güven düzeyi
 
-Bileşenler ve ana alt sistemler statik olarak incelendi. Derinlik eşit değildir: mod ve alt sistem
-belgelerinin önemli kısmı çağrı haritası ile katalog etiketlerine dayanır ve her iddia komut
-düzeyinde doğrulanmamıştır. 2027-01-01 düzeltme turunda yalnızca şüpheli iddiaların bir kısmı
-sınandı ve birkaç hata bulundu; kalanlar için aynı güvence yoktur. Yeniden yazımda kritik noktalar
-koddan ayrıca doğrulanmalıdır.
+- **Komut düzeyinde doğrulandı (2027-01-01):** gelen paket belgesi ile maden, pazar, upgrade ve eşya
+  kırma belgelerinin "doğrulanan" bölümleri.
+- **Kısmen doğrulandı:** bellek haritası, legal/paket, çekirdek motor, koruma/yeniden bağlanma.
+- **Yeniden sınanmadı:** diğer belgeler ve fonksiyon kataloğunun etiketleri. "68 27 pazar
+  kapatma" etiketli yedi fonksiyonun altısı aslında başka paket gönderiyordu (`5F`, `B7`, `6A`, `2F`,
+  `75`); düzeltildi. Başka yanlış etiketler de olabilir.

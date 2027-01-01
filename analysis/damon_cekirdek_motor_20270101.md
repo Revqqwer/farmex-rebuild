@@ -14,8 +14,9 @@ yönlendirmesi. Adresler VA (RVA+0x400000). Captcha alt sistemi kapsam dışı.
          └─ 0x40d63c  sınıfa göre saldırı dağıtımı
 ```
 
-`0x470118`'in doğrudan `call` çağıranı yoktur. Kare-başı geri-çağırım (hook) olduğu katalog
-etiketine ve bu duruma dayanan bir **çıkarımdır**; hook'u kuran komut doğrulanmadı.
+`0x470118`'in doğrudan `call` çağıranı yoktur; oyunun fonksiyon tablosuna **kanca olarak** konur.
+Kuran komut: karakter seçim ekranı kancası içinde `0x412D9F`–`0x412DAF` (`push 0x470118`, hedef
+`[0x55e980]`, `call 0x46c524`).
 
 ## 1) Kare-başı ana döngü — `0x470118`
 

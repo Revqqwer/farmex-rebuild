@@ -1,79 +1,47 @@
-# Damon — Maden (Mining) Modu Derin Analizi
+# Damon — Maden (Mining) Modu
 
-> Adres notu: büyük harfli `0x1E8F0` biçimindeki katalog adresleri **RVA**'dır (VA = RVA + 0x400000).
+> Adresler VA'dır; `0x718BC` gibi 5 haneli katalog adresleri RVA'dır (VA = RVA + 0x400000).
+> **Güven:** "Doğrulanan" bölümleri 2027-01-01'de komut düzeyinde okundu. Fonksiyon adları katalog
+> etiketidir. Captcha zinciri kapsam dışıdır.
 
-Statik analiz (Damon_new.bin). Kare-başı ana döngünün mod dağıtıcısından çağrılan maden modu
-(`0x47c36c`) iç döngüsü. Omurga için bkz. [[damon_cekirdek_motor_20270101]]. Adresler VA.
+## Ana döngü — `0x47C36C` (doğrulanan)
 
-## Ana döngü — `0x47c36c` (sıra)
+1. Ölüyse, ayardaki süre + 3 sn sonra yeniden doğma paketi (`12 01`, en sık 1 sn'de bir).
+2. Ayar açıksa hız skilli (`0x47BEF4`).
+3. Başka bir kol etkinse rota yürütme (`0x4F1DC4`).
+4. Maden kontrolleri (`0x47B18C`).
+5. Kırma kolu etkinse `0x47A8E0`.
+6. Kazmıyorsa iki seçenekten biri:
+   - Ayar açık ve çantada **"MP Rice Cake"** varsa: en sık 2 sn'de bir `0x4C81A0`.
+   - Değilse 5 sn'de bir: yuva 6'da sağlam alet varsa, çanta dolu değilse ve `0x468418` sonucu
+     `0x44` ise **`86 01`**.
 
-1. `4c8c58` ölünce yeniden doğma paketi (12 01).
-2. `47bef4` yürürken hız skilli (sprint).
-3. `4f1dc4` rota yürütme (kaçış, tedarik mesajı, slota dönüş).
-4. **`47b18c` maden kontrolleri** (alet/çanta/dayanıklılık kapıları — aşağıda).
-5. **`47a8e0` cevher kırma kolu** (Miner NPC'ye gidip cevheri kırdırma — aşağıda).
-6. `463f24` kazma durumu; `4646cc` çantada gerekli eşya var mı.
-7. **`4c81a0` maden skilli (31 03, skill 500010) + iptal (31 06)**.
-8. `464220`/`464308` yuva eşya kimliği/dayanıklılığı; `46483c` çanta dolu mu.
-9. `468418` oyun köprüsü: kazma durumu; **`4c7f7c` 86 01/03 kazı paketi**.
-10. `462e18`/`462e38` bölge no → ad (Moradon, Luferson, EMC…); `463328`/`463354` kendi X/Y.
-11. Arayüz (düğme) metni güncelleme.
+## Paketler (doğrulanan)
 
-## Kazı paketi — `0x4c7f7c` (opcode 86)
+- **`86 01`** kazmaya başlama: yalnızca kazmıyorken. **`86 03`** durdurma: yalnızca kazarken; kırma
+  kolu başlarken (`0x47854C`) ve mod başlat/durdur kodundan çağrılır.
+- **Skill 500010** (`0x4C81A0`): `31 03` (30 bayt), ardından 100–500 ms rastgele gecikmeyle `31 06`
+  (38 bayt). **Düzeltme:** bu bir kazma skilli değildir; yalnızca "MP Rice Cake" koşuluyla kullanılır
+  ve kazı bitince değil hemen ardından iptal edilir.
 
-- Paket opcode word'ü global `[0x54f3af]`'ten alınır (2 bayt).
-- Param `[ebp+0xc]`:
-  - `== 1` → kazma durumu (463f24) **kazmıyorsa**, 2 baytlık **`86 01`** (kazmaya başla) paketini
-    gecikmeli kuyruğa (`4c7620`) bırak.
-  - `== 0` → kazma durumu **== 1 ise**, paketin 2. baytını `3` yapıp (**`86 03`**) gönder.
-- Yani `86 01` = kazmayı başlat, `86 03` = durum/bitiş. Uzunluk 2, gecikmeli gönderim.
+## Kontroller — `0x47B18C` (doğrulanan)
 
-## Maden skilli — `0x4c81a0` (skill 500010)
+- VIP depo veya banka penceresi açıksa ayrı davranır.
+- Yuva 6'daki alet bozulduysa yedek arar (`0x4780B4`) ve takar (Mattock / Golden Mattock).
+- Magic Hammer açıksa en sık 4 sn'de bir oyunun cast fonksiyonuyla skill **490202** (`0x77ADA`) atar.
+  Bitince ayara göre "Magic Hammer Bitti ! Bot Durduruldu !" ve durma.
+- Çanta dolunca ayara göre VIP depo, cevher kırma ya da bilgi kutusu + alarm + durma.
+- Bölgeye göre (EMC, Luferson, Moradon) /Town veya rota; kazı noktasından 50 birimden az
+  uzaksa geri yürür, daha uzaksa dönüş rotası seçer (`0x478744`).
 
-- Skill kimliği **`0x7a50a` = 500010** (`mov [ebp-0x2c], 0x7a50a`).
-- Sabit `31 03` skill-paket şablonu `0x54f3cc`'ten (7 dword + word) ve `0x54f3ea`'dan kopyalanır;
-  içine kendi karakter kimliği (`4633cc`) ve skill 500010 `_memcpy` ile gömülür.
-- Kazma bittiğinde skill iptal paketi (`31 06`, `0xC8298`) gönderilir.
+## Cevher kırma kolu — `0x47A8E0` (doğrulanan)
 
-## Maden kontrolleri — `0x47b18c`
+Durum makinesi (0–7): bekleme → bölgeye göre noktaya gidip "[Miner]" NPC'sini bulma (80 birim) →
+**8 birimden yakınsa** kırma (`0x47A208`) → ürünleri ayıklama → varsa VIP depo → dönüş rotası.
 
-- VIP depo / banka penceresi açık mı.
-- Yuva eşya adı/kimlik/dayanıklılık okuma → dayanıklılık bitince **`4780b4` yedek kazma arama**
-  → **`465f00` otomatik kuşanma/değiştirme** (alet aşınınca yenisini tak).
-- `4633cc` kendi kimliği → **`466384` oyunun kendi cast fonksiyonunu çağırma** (legal tarz).
-- **Çanta dolu mu (`46483c`) → `404278` alarm çal + `40ae2c` botu durdur** (ayara göre).
-- `4782e0` çantadaki cevher sayısı; `47854c` kırma kolunu başlat; `465a94` oyun içi bilgi kutusu.
+## Ayarlar (katalog)
 
-## Cevher kırma kolu — `0x47a8e0`
-
-- Bölge tespiti (Moradon / Luferson / EMC / Mine).
-- **`47a4f8` Miner NPC bulma** + **`4666a4` ada göre NPC arama (80 birim içinde)** ([Miner]).
-- `4612c4` uzaklık ölçme; `4663bc` /Town; `465430` koordinata yürüme.
-- Miner NPC'ye yürüyüp çantadaki cevheri kırdırır (ham cevher → kullanılır eşya); `4782e0` sayım.
-
-## Ayarlar (INI + arayüz)
-
-`0x4F84C` INI yaz/oku, `0x76E6C` 31 maden ayarını arayüzden okur. Başlıca seçenekler:
-
-| Ayar | Anlamı |
-|---|---|
-| `rdMiningStartKord` | başlangıç koordinat kipi |
-| `chMiningChangeMattock` | alet aşınınca otomatik değiştir |
-| Mattock / Golden Mattock / **Magic Hammer** | kullanılan kazma aleti türü |
-| `chMiningUseMagicHammer` / `chMiningMHBotStop` | Magic Hammer kullan / bitince botu durdur |
-| `chMiningAutoBank` / `chMiningAutoSell` | cevheri otomatik bankala / sat |
-| `chMiningVipStorage` | VIP depoya koy |
-| `chOreFullAlarm` | çanta dolunca alarm |
-| `chGoCrash` / `chGoCrashWait` / `txtGoCrashWait` | kırma NPC'sine git + bekleme süresi |
-| `chPitmanFollow` | madenci (Pitman) takibi |
-| `chMiningGoRPR` | ölünce RPR'a dönüş |
-| `rdUseSprint` | koşu (hız skilli) |
-| `chOreCrashWS` / `txtOreCrashSpeed` | tek cevher kırma hız (Mysterious gold mine / Mysterious Ore) |
-| Dönüş rotası | Mine / EMC / Luferson / Moradon |
-
-## Özet
-
-Maden modu: sprint ile rotada ilerle → kazma aletini (Mattock/Golden Mattock/Magic Hammer)
-dayanıklılık bitince otomatik değiştir → skill 500010 (`31 03`) + `86 01` kazı paketiyle kaz →
-çanta dolunca Miner NPC'ye gidip cevheri kır (`47a8e0`) veya bankala/sat/VIP-depola, ya da alarm
-verip dur. Zamanlama GetTickCount kapılarıyla; hedef NPC arama ada ve mesafeye (80 birim) göre.
+Arayüz okuma `0x76E6C`, INI `0x4F84C`: `chMiningChangeMattock`, `chMiningUseMagicHammer`,
+`chMiningMHBotStop`, `chMiningAutoBank`, `chMiningAutoSell`, `chMiningVipStorage`, `chOreFullAlarm`,
+`chGoCrash`, `chGoCrashWait`, `chMattockExtract`, `chOreCrashWS`, `txtOreCrashSpeed`,
+`rdMiningStartKord`, `rdUseSprint`, `chMiningGoRPR`, `chPitmanFollow`.

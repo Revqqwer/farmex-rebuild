@@ -2183,16 +2183,16 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xBD1F0` — pazar içeriğini okuma _(önceki bölümler)_
 - `0xBF27C` — pazar taramasını başlatma/durdurma _(gövde okundu)_
 - `0xBFBE0` — yakındaki pazarları bulma _(önceki bölümler)_
-- `0xC011C` — 68 27 pazar kapatma _(önceki bölümler)_
+- `0xC011C` — 68 08 / 68 27 paketi _(önceki bölümler)_
 - `0xC0170` — 68 11/51 pazar açma _(önceki bölümler)_
 - `0xC057C` — pazar tarayıcı _(önceki bölümler)_
 - `0xC07FC` — çevredeki pazarları tek seferde tarama _(gövde okundu)_
-- `0xC7D58` — 68 27 pazar kapatma _(kalıp)_
-- `0xC7DF8` — 68 27 pazar kapatma _(kalıp)_
-- `0xC902C` — 68 27 pazar kapatma _(kalıp)_
-- `0xCA680` — 68 27 pazar kapatma _(kalıp)_
-- `0xCA6C4` — 68 27 pazar kapatma _(kalıp)_
-- `0xCA77C` — 68 27 pazar kapatma _(kalıp)_
+- `0xC7D58` — 5F 08 paketi _(kalıp)_
+- `0xC7DF8` — B7 xx paketi (2. bayt parametre) _(kalıp)_
+- `0xC902C` — 6A 02 paketi _(kalıp)_
+- `0xCA680` — 2F xx paketi (2. bayt parametre) _(kalıp)_
+- `0xCA6C4` — 2F xx paketi (2. bayt parametre) _(kalıp)_
+- `0xCA77C` — 75 04 paketi _(kalıp)_
 
 ### skill (30)
 

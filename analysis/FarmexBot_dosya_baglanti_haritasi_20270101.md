@@ -74,7 +74,7 @@ ile eşleşir.
   dizüstü gibi göstererek ortam kontrollerini atlatma).
 - `0xE851C` — ortam doğrulaması: `xxd-0.xem` adlı sürecin çalışıp çalışmadığını kontrol eder
   (botun kendi bileşeni; yoksa davranış değişir).
-- `0x4DEF10` — gelen paket ara-işleyicisi: opcode `2B` (3 bayt) yakalar, `C0 01`'i captcha alt
+- `0x4DEF10` — **giriş ekranı** gelen paket ara-işleyicisi (oyun içi: `0x4DDEA4`): opcode `2B` (3 bayt) yakalar, `C0 01`'i captcha alt
   sistemine yönlendirir (kapsam dışı), kalanı değiştirmeden geçirir.
 
 ## Özet bağ grafiği

@@ -112,12 +112,12 @@ Toplam 95 fonksiyon, ilk opcode baytına göre gruplu.
 - `0x213DC` **[68 03]** 68 03 item ekleme
 - `0xC011C` **[68 27]** 68 27 pazar kapatma
 - `0xC0170` **[68 11]** 68 11/51 pazar açma
-- `0xC7D58` **[68 27]** 68 27 pazar kapatma
-- `0xC7DF8` **[68 27]** 68 27 pazar kapatma
-- `0xC902C` **[68 27]** 68 27 pazar kapatma
-- `0xCA680` **[68 27]** 68 27 pazar kapatma
-- `0xCA6C4` **[68 27]** 68 27 pazar kapatma
-- `0xCA77C` **[68 27]** 68 27 pazar kapatma
+- `0xC7D58` **[5F 08]** (düzeltme: pazar paketi değil)
+- `0xC7DF8` **[B7 xx]** (düzeltme: pazar paketi değil)
+- `0xC902C` **[6A 02]** (düzeltme: pazar paketi değil)
+- `0xCA680` **[2F xx]** (düzeltme: pazar paketi değil)
+- `0xCA6C4` **[2F xx]** (düzeltme: pazar paketi değil)
+- `0xCA77C` **[75 04]** (düzeltme: pazar paketi değil)
 
 ## `76` — pet  (1)
 
@@ -173,7 +173,8 @@ adım adım izleyerek çıkarılabilir; bu turda yapılmadı, tahmin yürütülm
 
 ## Gelen paketler (alım tarafı)
 
-`0x4DEF10` gelen paket ara-işleyicisidir: her gelen paketin ilk opcode baytına bakar.
+Oyun içindeki asıl işleyici **`0x4DDEA4`**'tür; opcode tablosu [[damon_gelen_paket_isleyici_20270101]]
+içindedir. `0x4DEF10` ise yalnızca **giriş ekranının** ara-işleyicisidir: her gelen paketin ilk opcode baytına bakar.
 
 - **`2B`**: paketin 2. ofsetinden 3 bayt alınır (amaç ayrıca detaylandırılmadı).
 - **`C0 01`**: captcha kontrol resmi bildirimi → captcha alt sistemine (`0x425F20`) yönlendirilir.
@@ -181,5 +182,4 @@ adım adım izleyerek çıkarılabilir; bu turda yapılmadı, tahmin yürütülm
   belgelenmemiştir**; kapsam dışıdır.
 - Diğer tüm opcode'lar değiştirilmeden geçirilir.
 
-Yani loader/Damon'un giden paketleri oyun eylemleridir (skill, pazar, etkinlik, onarım vb.);
-gelen tarafta bot yalnızca dar bir kümeyi (bir durum baytı ve captcha tetikleyicisi) yakalar.
+Oyun içi işleyici (`0x4DDEA4`) çok daha geniş bir kümeyi yakalar (sohbet, ölüm, ganimet, bölge, pazar…).

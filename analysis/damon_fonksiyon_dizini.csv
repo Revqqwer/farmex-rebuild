@@ -2059,7 +2059,7 @@
 0xBFFC8,19,yok,,,,,1,,C++ şablon kodu,0x70118,vector: eleman sayısı veya kapasite (2 bayt),önceki bölümler
 0xBFFF0,38,yok,,,,,1,,C++ şablon kodu,0x70118,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0xC0050,77,dolayli,,,,,1,,,,C++ şablon kodu: 2 baytlık vector'e ekleme,gövde okundu
-0xC011C,27,dogrudan,,,,evet,1,,,,68 27 pazar kapatma,önceki bölümler
+0xC011C,27,dogrudan,,,,evet,1,,,,68 08 / 68 27 paketi,önceki bölümler
 0xC0170,204,dogrudan,,,,evet,1,,,,68 11/51 pazar açma,önceki bölümler
 0xC03E8,60,dogrudan,,,invalid vector<T> subscript,,1,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
 0xC0498,26,dolayli,,,,,1,,,,iterator çifti döndürme (begin/end),kalıp
@@ -2228,9 +2228,9 @@
 0xC7CD4,11,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: iterator ilerletme,kalıp
 0xC7CEC,19,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: 84 baytlık elemanları kopyalama,çağrı bağı
 0xC7D1C,22,dogrudan,,,,evet,7,,,,"bağlantıyı kesme paketi (00, 1 bayt)",gövde okundu
-0xC7D58,22,dogrudan,,,,evet,1,,,,68 27 pazar kapatma,kalıp
+0xC7D58,22,dogrudan,,,,evet,1,,,,5F 08 paketi,kalıp
 0xC7D94,35,dogrudan,,,,evet,1,,,,BDW etkinliğine kayıt paketi (ırka göre 5F 08 02/01),gövde okundu
-0xC7DF8,21,dogrudan,,,,evet,1,,,,68 27 pazar kapatma,kalıp
+0xC7DF8,21,dogrudan,,,,evet,1,,,,B7 xx paketi (2. bayt parametre),kalıp
 0xC7E3C,67,dogrudan,,,,evet,1,,,,"Button42 düğmesinin sabit skill paketleri (31 01 ve 31 03, skill 500117)",gövde okundu
 0xC7EF4,47,dogrudan,,,,evet,1,,,,pet davranış kipi paketi (76 01 05),gövde okundu
 0xC7F7C,41,dogrudan,,,,evet,3,,,,86 01/03 kazı paketi,önceki bölümler
@@ -2250,7 +2250,7 @@
 0xC8E8C,30,dogrudan,,,,evet,4,,,,NPC ile konuşma paketi (20 01),gövde okundu
 0xC8EEC,52,dogrudan,,,,evet,1,,,,üzerindeki eşyayı onarma paketi (3B 01),gövde okundu
 0xC8F88,54,dogrudan,,,,evet,1,,,,çantadaki eşyayı onarma paketi (3B 02),gövde okundu
-0xC902C,20,dogrudan,,,,evet,1,,,,68 27 pazar kapatma,kalıp
+0xC902C,20,dogrudan,,,,evet,1,,,,6A 02 paketi,kalıp
 0xC9068,349,dogrudan,,,Sundries / Armor / Weapon / Potion,evet,1,,,,NPC'ye satış paketi kurma,gövde okundu
 0xC94B4,451,dogrudan,,,Sundries / Armor / Weapon / Potion,evet,1,,,,"NPC'den alış paketi kurma: ağırlık, para ve adet denetimi",gövde okundu
 0xC9A84,573,dogrudan,,,,evet,4,,,,"sohbet paketi kurma, kanal türüne göre",gövde okundu
@@ -2259,10 +2259,10 @@
 0xCA3D4,64,dogrudan,,,,evet,2,,,,Genie açma/kapama paketi (97 01 01 / 97 01 00),gövde okundu
 0xCA498,86,dogrudan,,,Spirit of Genie,evet,1,,,,çantadaki Spirit of Genie eşyasını kullanma paketi,gövde okundu
 0xCA5A4,70,dogrudan,,,,evet,1,,,,sohbetten istenince partiye davet paketi (iki paket),gövde okundu
-0xCA680,21,dogrudan,,,,evet,1,,,,68 27 pazar kapatma,kalıp
-0xCA6C4,21,dogrudan,,,,evet,1,,,,68 27 pazar kapatma,kalıp
+0xCA680,21,dogrudan,,,,evet,1,,,,2F xx paketi (2. bayt parametre),kalıp
+0xCA6C4,21,dogrudan,,,,evet,1,,,,2F xx paketi (2. bayt parametre),kalıp
 0xCA708,39,dogrudan,,,,evet,1,,,,klan davetine yanıt paketi (3C 11),gövde okundu
-0xCA77C,20,dogrudan,,,,evet,1,,,,68 27 pazar kapatma,kalıp
+0xCA77C,20,dogrudan,,,,evet,1,,,,75 04 paketi,kalıp
 0xCA7B8,29,dogrudan,,,,evet,1,,,,Monster Stone'u EXP'ye çevirme paketi (5F 0B),gövde okundu
 0xCA810,29,dogrudan,,,,evet,1,,,,Monster Stone kullanma paketi (5F 06),gövde okundu
 0xCA868,29,dogrudan,,,,evet,1,,,,başarım ödülü alma paketi (99 02),gövde okundu
