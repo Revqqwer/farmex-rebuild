@@ -1,59 +1,59 @@
-# Damon — Koruma (Safety) ve Yeniden Bağlanma Alt Sistemleri
+# Damon — Koruma denetimleri, bağlantı kopması ve yeniden giriş
 
-> Adres notu: büyük harfli `0x1E8F0` biçimindeki katalog adresleri **RVA**'dır (VA = RVA + 0x400000).
-
-Statik analiz (Damon_new.bin). Kare-başı ana döngünün mod-dışı iki büyük bileşeni: koruma/güvenlik
-denetimleri (`0x459ad4`) ve bağlantı kopması/yeniden giriş (`0x45a4ac`). Omurga:
-[[damon_cekirdek_motor_20270101]]. Adresler VA.
-
-> Not: "anti-CR" (captcha tepkisi) ayarları (`rdAntiCRDisconnect`, `chanticr*`) ve captcha
-> algılama/çözme zinciri kalıcı olarak kapsam dışıdır; burada yalnızca var oldukları belirtilir,
-> mekaniği incelenmez.
+Statik analiz (`Damon_new.bin`). `0x4…` adresleri VA, diğerleri RVA. Koşullar komut düzeyinde okundu,
+ayar adları [ayar haritasından](damon_ayar_haritasi.md) alındı. Captcha zinciri incelenmedi; eksik.
 
 ## Koruma denetimleri — `0x459ad4`
 
-Ayarlar `0x59AD4`'te okunur: `chNPControl`, `chCoinControl`, `chLevelKontrol`, `chGameCloseClock`,
-`chPartyCountAlarm`, `chPartyCountBotStop`, `chHelpChatBuff/AC/Cure/SW`, `chDevilItemAlarm`,
-`chNoLootedItemAlarm`. Zincir:
+Ayarları arayüzden `0x58228` okur; `0x459ad4` bot açıkken her tick kullanır.
 
-| Denetim | Eylem |
+| Ayar | Koşul | Eylem |
+|---|---|---|
+| `chNPControl` | NP (`463494`) **0** | bot dur, `/Town` |
+| `chCoinControl` | para (`463308`) sınıra **eşit veya altında** | bot dur, `/Town` |
+| `chLevelKontrol` | seviye (`4633ec`) ayardakine **eşit** | bot dur, `/Town` |
+| `chGameCloseClock` | yerel saat ve dakika ayara eşit | `TerminateProcess` (oyun süreci) |
+| `chPartyCountBotStop` / `chPartyCountAlarm` | parti sayısı (`465360`) ayardakinden **az** (yalnız normal modda) | bot dur + `/Town` / alarm |
+| `+0xEA` / `+0xEB` | partide Priest yok | bot dur + `/Town` / alarm |
+| `chHelpChatBuff` / `AC` | buff (`46504c`) / AC (`4650e0`) yok | parti sohbetine yazma (`4c9a84`) |
+| `chHelpChatSW` | Swift yok: okunan hız alanı `0x3f80` | parti sohbetine yazma |
+| `chHelpChatCure` | zararlı etki var (`465174`) | parti sohbetine yazma |
+| `chNoLootedItemAlarm` | 10 dakika kutu gelmemiş | alarm |
+| `chDevilItemAlarm` | çantada `… of Devil` parçalarından biri | alarm |
+
+Yardım mesajlarının her biri en az 10 sn arayla yazılır.
+
+`0x6DF34` çevredeki oyunculara (kara liste, karşı ırk) tepki verir; `0x6DBF4` oyuncu taramasıdır.
+
+## Bağlantı kopması — `0x45a4ac`
+
+`4634b4` bağlı değil derse ana döngüden çağrılır. Nesne `0x56F698`.
+
+1. `chdckapat` açıksa `46e52c` çalışan bütün oyun süreçlerinde, `chdchkapatlist` açıksa `46e998` yalnız
+   listedeki karakterlerde küçük bir kod parçası çalıştırır (`4655b0`). Arayüzdeki adı "Acik Tum Oyunlar DC".
+2. `chDCControl` açıksa bot durdurulur; `dcDCControlAlarm` açıksa alarm çalar.
+3. `chDCControlProc` açıksa `cmbDCControlProcIndex` seçimi uygulanır:
+
+| Değer | Eylem |
 |---|---|
-| **NP** (`463494`) | eşik aşılınca bot dur + `/Town` (`4663bc`) |
-| **Para** (`463308`) | coin sınırı aşılınca bot dur + `/Town` |
-| **Seviye** (`4633ec`) | hedef seviyeye ulaşınca bot dur + `/Town` |
-| **Saat** (`_time`/`_localtime`) | `chGameCloseClock`: belirlenen saatte **`TerminateProcess`** (oyunu kapat) |
-| **Parti sayısı** (`465360`) | alarm (`404278`) ve/veya bot durdurma |
-| **Yardım sohbeti** | buff yok (`46504c`) / AC yok (`4650e0`) / üzerinde zararlı etki (`465174`) → `4c9a84` sohbet paketiyle partiden buff/cure/AC iste |
-| Devil eşyası / ganimetsizlik | alarm |
+| 0 | `WinExec("shutdown -s")` |
+| 1 | `TerminateProcess` (oyun süreci) |
+| 2 | yeniden giriş |
 
-İlgili: `0x6DBF4` çevredeki 3000 kimliği tarayıp oyuncu/düşman/kara-liste denetimi;
-`0x6CDC8`/`0x6CED4` ad beyaz/kara listede mi; `0x58228` 75 koruma ayarı (`chPartyBlock`,
-`chTradeBlock`, `chTBLNoCastingFailed`).
+## Yeniden giriş
 
-## Bağlantı kopması / yeniden giriş — `0x45a4ac`
+Loader yeniden başlatılmaz; giriş aynı oyun sürecinde yapılır.
 
-Sunucu bağlantısı koptuğunda (`4634b4` "bağlı mı" negatifken ana döngüden çağrılır):
+1. `0x45a8c4` `0x56f70c` (giriş isteniyor) ve `0x56f70d` (geri sayım) bayraklarını 1 yapar. `41334c` sunucu ve
+   karakter sırasını saklar.
+2. `txtDCAutoLoginWaitSeconds` boyunca saniyede bir "… Saniye Sonra Relog Atilacak.." yazılır; süre bitince
+   geri sayım bayrağı silinir.
+3. Giriş ekranı kancası `0x412EE8`, `0x56f70c` açıkken en az 5 sn arayla `4128a4`'ü çağırır. Bu fonksiyon
+   `Settings.ini`'den okunan kullanıcı bilgilerini oyunun giriş fonksiyonuna verir.
+4. Karakter seçim kancası `0x412CBC` aynı bayrağa bakıp karakteri seçer (`412ca0`, `412c70`).
+5. Oyuna girilince ana döngü bayrağı siler, 5 sn bekler; ayarlara göre PM/sohbet yazar
+   (`chRelogAfterSendPM`, `chRelogAfterSendChat`), slota döner (`chRelogAfterReturnSlot`) ve botu başlatır
+   (`chDCControlStartBot`).
 
-1. `40ae2c` botu durdur; oyun belleğini oku/yaz (`45ed38`) — durum temizliği.
-2. **`41334c` yeniden giriş için karakter sırası + sunucu bilgisini saklama** (hangi slot/sunucu).
-3. **`46e52c` / `46e998` diğer/listedeki oyun süreçlerinde çıkış kodu çalıştırma** — **çoklu-istemci**
-   yönetimi: kopunca yönetilen diğer KO süreçlerini de düzgün kapatır.
-4. `404278` alarm.
-5. Bir ayar bayrağı açıksa **`WinExec("shutdown -s")`** (`0x45a835`–`0x45a863`): bilgisayarı kapatır.
-6. `GetCurrentProcess` + **`TerminateProcess`**: süreci sonlandırır.
-
-> **Düzeltme:** ilk sürümde `WinExec`'in loader'ı yeniden başlattığı ve zincirin baştan kurulduğu
-> yazıyordu. Bu **yanlıştı**. Bu yolda yeniden başlatma gösterilemedi. `41334c`'nin sakladığı
-> karakter/sunucu bilgisiyle yeniden giriş katalog etiketine dayanır, komut düzeyinde doğrulanmadı.
-
-## Bağlantılar
-
-- **Çoklu-istemci:** `46e52c`/`46e998` listedeki diğer oyun süreçlerinde çıkış kodu çalıştırır
-  (katalog etiketi).
-- **Zamanlı kapatma:** `chGameCloseClock` + `TerminateProcess`.
-
-## Özet
-
-Koruma: NP/para/seviye eşiklerinde town'a çekip durma, saatli kapatma, parti alarmları, partiden
-buff/cure isteme. Kopma: botu durdurma, bilgi saklama, diğer süreçleri kapatma, alarm, ayara göre
-bilgisayarı kapatma.
+`0x56F706` bayrağı açıkken aynı akışın ayrı bir geri sayım kolu çalışır; bu alan arayüz ayarı değildir ve onu
+kuran kod incelenmedi.

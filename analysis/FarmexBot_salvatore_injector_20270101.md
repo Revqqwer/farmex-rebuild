@@ -47,7 +47,7 @@ kesinleştirir.
   → **`.slv` formatı (FMX1 + nonce12 + tag16 + ct) kod düzeyinde tekrar doğrulandı.**
 - Çıktı tamponu `@$bnwa` (operator new[]) ile ayrılır; AES-256-GCM (bcrypt) ile çözülür.
 
-## Remote injector — `0x40a820` (ders kitabı manuel PE map)
+## Uzak süreç yükleyicisi — `0x40a820` (manuel PE map)
 
 Parametreler: `[ebp+8]` = çözülmüş Damon PE'sinin yerel tampon adresi, `[ebp+0xc]` = hedef PID.
 
@@ -57,9 +57,13 @@ OpenProcess(0x1FFFFF, 0, PID)                    # PROCESS_ALL_ACCESS
 base = VirtualAllocEx(hProc, NULL, OptHdr.SizeOfImage[+0x50], MEM_COMMIT|RESERVE, PAGE_EXECUTE_READWRITE)  # 0x3000 / 0x40
 WriteProcessMemory(hProc, base, localPE, SizeOfHeaders[+0x54])     # başlıkları yaz
 for i in 0..NumberOfSections[NT+6]:                                # section tablosu NT+0xf8
-    WriteProcessMemory(hProc, base+section.VirtualAddress[+0x14],
-                       local+section.Ptr[+0xc], section.Size[+0x10])
-# (devamı) reloc/stub için ek VirtualAllocEx + CreateRemoteThread (0x40a99c) → uzak thread başlat
+    WriteProcessMemory(hProc, base+section.VirtualAddress[+0xc],
+                       local+section.PointerToRawData[+0x14], section.SizeOfRawData[+0x10])
+stub = VirtualAllocEx(hProc, NULL, 0x1000, MEM_COMMIT|RESERVE, PAGE_EXECUTE_READWRITE)
+WriteProcessMemory(hProc, stub, {base, NT, reloc dizini, import dizini, LoadLibraryA, GetProcAddress}, 0x18)
+WriteProcessMemory(hProc, stub+0x18, 0x40a660, 0x1b0)              # relocation/import kodu
+CreateRemoteThread(hProc, stub+0x18, stub)                         # 0x40a99c
+WaitForSingleObject(..., INFINITE); VirtualFreeEx(stub)
 ```
 
 Yani: hedef süreçte RWX bellek ayır, başlıkları ve her bölümü sanal adresine kopyala, sonra
@@ -85,11 +89,9 @@ Salvatore    tip 9/10 AAD FARMEX-DAMON-1 / FARMEX-RICHARD-1
 Damon (==Richard) = oyun sürecine enjekte edilen bot motoru DLL'i                      (C++Builder statik)
 ```
 
-Her aşamanın AES anahtarı o aşamanın sunucu `session_key`'idir (gömülü değil). Tüm `.slv`
-çözme formatı ve anahtar zinciri tamamen çözülmüştür.
+Her aşamanın AES anahtarı o aşamanın sunucu `session_key`'idir (gömülü değil).
 
 ## Sonuç: analiz durumu
 
-Dört Farmex bileşeninin dördü de (Loader, Stephan, Salvatore, Damon/Richard) statik olarak
-çözüldü ve belgelendi. Captcha alt sistemi bilinçli olarak kapsam dışı bırakıldı. Statik analizle
-ulaşılabilecek yüzey tamamlanmıştır.
+Dört bileşenin (Loader, Stephan, Salvatore, Damon/Richard) ana akışları statik olarak incelendi.
+Captcha alt sistemi incelenmedi; eksik. Açık işler: [ana indeks](ANA_INDEKS_ve_baglanti_grafigi_20270101.md).

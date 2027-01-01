@@ -2,7 +2,7 @@
 
 > Adresler VA'dır; `0x718BC` gibi 5 haneli katalog adresleri RVA'dır (VA = RVA + 0x400000).
 > **Güven:** "Doğrulanan" bölümleri 2027-01-01'de komut düzeyinde okundu. Fonksiyon adları katalog
-> etiketidir. Captcha zinciri kapsam dışıdır.
+> etiketidir. Captcha zinciri incelenmedi; eksik.
 
 > **Düzeltme:** İlk sürümdeki opcode tablosu yanlıştı. Tarama `0x4DEF10`'un sonunu (`0x4DEFAC`) aşıp
 > sonraki Rogue fonksiyonlarına taşmıştı. Oradaki `0x64` MP sınırı, `0x30`/`0x24` skill puanı,
@@ -71,4 +71,4 @@ Hastalık, zararlı etki ve skill bekleme durumu bu işleyiciden gelmez; ilgili 
 
 ## Bağlantı
 
-Giden paketler: [[damon_paket_opcode_haritasi_20270101]]. Ana döngü: [[damon_cekirdek_motor_20270101]].
+Giden paketler: [damon_paket_opcode_haritasi_20270101](damon_paket_opcode_haritasi_20270101.md). Ana döngü: [damon_cekirdek_motor_20270101](damon_cekirdek_motor_20270101.md).

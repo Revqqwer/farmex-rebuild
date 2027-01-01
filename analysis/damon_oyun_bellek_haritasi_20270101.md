@@ -1,62 +1,43 @@
-# Damon — Oyun Bellek Haritası (Legal Yolun Bağımlılıkları)
+# Damon — Oyun belleğine erişim
 
-Statik analiz (Damon_new.bin). Legal yolun ([[damon_legal_paket_mekanigi_20270101]]) oyun
-istemcisini okumak/sürmek için kullandığı bellek yapıları: okuma köprüleri, istemci nesne
-düzeni (vtable/alan ofsetleri), sabit-kodlu istemci adresleri ve çalışma-zamanı doldurulan
-globaller. Adresler VA (Damon imaj tabanı 0x400000).
+Statik analiz (`Damon_new.bin`). Adresler VA.
 
-> **Düzeltme (2027-01-01):** Bu belgenin ilk sürümündeki "istemci nesne düzeni" ve "sabit istemci
-> adresleri" bölümleri **yanlıştı** ve kaldırıldı. `[0x55e164]` değeri `0x57d00c`'dir; bu adres
-> Damon'ın kendi `_frmMain` export'udur (botun ana penceresi). `0x46c550`'nin okuduğu `+0x748…`
-> alanları ve `vtable+0x130` çağrıları botun **arayüz denetimlerini** okur (katalog: "koruma
-> (AntiCR, enemy) ayarlarını arayüzden okuma"), oyunun bellek düzenini değil.
+> Belgenin ilk sürümündeki "istemci nesne düzeni" ve "sabit istemci adresleri" bölümleri yanlıştı ve kaldırıldı:
+> `[0x55e164]`, Damon'ın kendi ana penceresidir (`_frmMain`). `+0x748…` alanları ve `vtable+0x130` çağrıları
+> botun arayüz denetimlerini okur.
 
 ## Okuma yardımcıları
 
-| Fonksiyon | Yaptığı (komut düzeyinde) |
+| Fonksiyon | Yaptığı |
 |---|---|
 | `0x45eb30` | adres 0 değilse `VirtualProtect(adres,4,0x40)`, başarılıysa 4 baytı doğrudan okur |
 | `0x45eac8` | aynı kalıp, 1 bayt |
 | `0x45eca4` | aynı kalıp, float |
 
-`ReadProcessMemory` kullanılmaz; Damon süreç içinde çalıştığı için işaretçiyi doğrudan okur.
-Yan etki: okunan sayfa RWX (`0x40`) yapılır. `0x46c524` bu sayede `_memcpy` ile yazabilir.
+Oyun süreci içindeki okumalarda `ReadProcessMemory` kullanılmaz. Okunan sayfa RWX (`0x40`) olur. Başka oyun
+süreçlerinden okuma `45ea88` / `45eaa8` ile yapılır (bağlantı kopması kolu).
 
 ## Oyunun cast fonksiyonu
 
-`0x46632c` ve `0x466384`, oyundaki bir fonksiyonu işaretçiyle çağırır:
-`ecx = *(*[0x55e5e8] + [0x55e808])`, `call [0x55e64c]`. Bu globallerin sayısal değerleri
-bu analizde çıkarılmadı.
-
-## `0x55e5b0`
-
-`0x49fffd`/`0x4a0011`, bir bayrağa göre `0x10097f` veya `0x1009d4` yazar. Anlamı **belirlenmedi**;
-istemci adresi olduğuna dair kanıt yoktur.
-
-## Zamanlama / mesafe sabitleri (statik)
-
-`c7 05` ile atanan sabitler. Değerler koddan okundu; **"Yorum" sütunu tahmindir**, kullanım yerleri doğrulanmadı.
-
-| Global | Değer(ler) | Yorum |
-|---|---|---|
-| `0x55e594`, `0x55e59c` | `0x28a` = 650 | saldırı aralığı (ms) |
-| `0x55e4c0` | `0x64,0x1f4,0x28a` = 100/500/650 | mesafe/gecikme kademeleri |
-| `0x55e4e8` | `0x280` = 640 | gecikme (ms) |
-| `0x55e3a4` | `0x32,0xbb8` = 50/3000 | aralık sınırları (ms) |
-| `0x56f484` | `0x4b0..0xdac` = 1200,1300,1500,1600,1700,1800,2000,2100,2400,2500,3000,3500 | **rastgele gecikme havuzu** (ms) — insan benzeri zamanlama |
-| `0x5631f4` | `0x66c..0x23d8` = 1644,2851,3852,5843,7175,9176 | artan eşik dizisi (mesafe/EXP) |
-
-Rastgele gecikme havuzu ([[damon_cekirdek_motor_20270101]] içindeki `4688ec` "aralıktan rastgele
-sayı" ile birlikte), botun sabit ritimden kaçınıp insan gibi görünmesini sağlar.
+`0x46632c` ve `0x466384`: `ecx = *(*[0x55e5e8] + [0x55e808])`, `call [0x55e64c]`.
 
 ## Taban ve ofset globalleri
 
-`0x55e5e4`, `0x55e794`, `0x55e798`, `0x55e79c` yükte sıfırdır (`.data`'nın ham veri dışındaki kısmı).
-Taranan mutlak yazma ve `push adres` kalıplarında bunları dolduran komut **bulunamadı**. Dolaylı bir
-yazma (işaretçi/taban+ofset üzerinden) olabilir; ne zaman ve nereden doldurulduğu bilinmiyor.
+`0x55e5e4`, `0x55e5e8`, `0x55e64c`, `0x55e7xx` statik dosyada sıfırdır. Hepsi `0x55e5a4` tabanlı profil
+yapısının alanlarıdır ve denetim sunucusundan gelen profille dolar; yazım taban+ofset üzerinden olduğu için
+mutlak adres araması yazanı bulmaz. Doldurucular `0x504744` ve `0x4ea91c`:
+[Damon statik raporu](arsiv/FarmexBot_damon_statik_20261221.md) ve `farmex_rebuild/damon_profile.py`.
 
-## Sonuç ve sınır
+Canlı okunan bazı değerler: [birebir giriş gözlemi](arsiv/FarmexBot_birebir_giris_20261224.md).
 
-Botun hangi istemci sürümüne bağlı olduğu bu analizden **çıkarılamadı**. Kesin olan: süreç içi
-doğrudan okuma, oyunun cast fonksiyonunun işaretçiyle çağrılması ve taban/ofsetlerin statik imajda
-hazır değer olarak bulunmaması.
+## Sabitle yazılan globaller
+
+| Global | Değer | Kullanım |
+|---|---|---|
+| `0x55e594`, `0x55e59c` | 650 | Mage atak aralığı (legal / paket), ms |
+| `0x55e4c0` | 100 / 500 / 650 | Kurian legal kolunda atak aralığı, ms |
+| `0x55e3a4` | 50 / 3000 | pot döngüsü aralığı, ms |
+| `0x56f484` | 1200–3500 | son kullanılan skillin meşgul süresi, ms. Değer skille birlikte sabit seçilir, rastgele değildir |
+| `0x55e4e8` | 640 | `GetAdaptersInfo` tampon boyutu |
+| `0x5631f4` | 1644, 2851, 3852, 5843, 7175, 9176 | denetim sunucusundan gelen komutu işlerken (`0x501ad7`–`0x501b70`) yazılan kod; okuyan komut bulunmadı |
+| `0x55e5b0` | `0x10097f` / `0x1009d4` | oyun türüne (`0x55e5ae` = 2 / 1) göre seçilir; anlamı belirlenmedi |

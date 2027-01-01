@@ -45,7 +45,7 @@ bizim bot sürecimiz (yönetici)          <- %SystemRoot% yönetici
 → XIGNCODE koruması **hedefin ata zincirindeki** süreçlere izin veriyor.
 `OpenProcess` başarılı; yalnızca bellek yazma/okuma engelleniyor.
 Orijinal bot da KO'nun büyükbabası (Loader→Launcher→xldr→KO) — bu yüzden
-çalışıyor. *Kaynak: `analysis/FarmexBot_damon_statik_20261221.md` §13, §15.*
+çalışıyor. *Kaynak: `analysis/arsiv/FarmexBot_damon_statik_20261221.md` §13, §15.*
 
 ### 2.2 Resmi launcher'ın gizli "start" butonu
 
@@ -143,7 +143,7 @@ yüklendi** (`C:\Temp\farmex\carved\pe_0x7b3ebc1_base0x400000_5357568.bin`,
   giriş `status=5` (generic hata) veya takılıyor → lisans oturumu
   **tek seferlik açılıp heartbeats ile sürdürülmeli**.
 
-## 4. Statik bulgular (Damon) — `analysis/FarmexBot_damon_statik_20261221.md`
+## 4. Statik bulgular (Damon) — `analysis/arsiv/FarmexBot_damon_statik_20261221.md`
 
 - **Global yazıcıları çözüldü**: kök/bağlam/işlev globalleri
   (`0x55e5e4` / `0x55e5ec` / `0x55e5f8`) ayrı değişkenler değil;

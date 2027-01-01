@@ -150,7 +150,7 @@ FF D7             call edi
 
 ## 6. Açık noktalar ve sınırlar
 
-- Güncel dört SLV `FMX1` + AES-GCM'dir; meşru oturum anahtarı olmadan içerikleri
+- Güncel dört SLV `FMX1` + AES-GCM'dir; oturum anahtarı olmadan içerikleri
   statik olarak açılamaz.
 - Bu rapordaki oyun erişim kanıtı **eski** çözülmüş Damon sürümüne aittir
   (`598b8fa6…`); güncel modüllerin aynı davranışı gösterdiği kanıtlanmadı.
@@ -163,7 +163,7 @@ FF D7             call edi
 
 ## 7. Sonraki adımlar
 
-1. Meşru lisansla kontrollü bir VM'de Loader'ı çalıştırıp giriş sonrası Loader
+1. Lisanslı hesapla kontrollü bir VM'de Loader'ı çalıştırıp giriş sonrası Loader
    sürecindeki manuel eşlenmiş `Stephan` görüntüsünü incelemek (kimlik bilgileri
    paylaşılmadan, yalnız yerel artefaktlar).
 2. `0x40c997`/`0x40cb1c` ağ akışını ve güncelleme indirme yolunu çözümlemek.

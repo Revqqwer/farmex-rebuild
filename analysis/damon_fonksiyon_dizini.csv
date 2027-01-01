@@ -271,7 +271,7 @@
 0x12EE8,321,yok,,,,,0,,oyun belleği okuyucu,,giriş ekranı kancası: otomatik giriş adımları ve denetim bağlantısı döngüsü,gövde okundu
 0x1334C,14,dolayli,,,,,1,,,,yeniden giriş için karakter sırası ve sunucu bilgisini saklama,gövde okundu
 0x13378,21,dolayli,,,,,1,,,,yeniden giriş düğmesi işi: oyuna bağlıysa bağlantıyı kesme,gövde okundu
-0x133C4,886,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
+0x133C4,886,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x14138,10,dolayli,,,,,20,,,,çalışma zamanı: AnsiString başlık adresi (veri - 12),gövde okundu
 0x14148,10,yok,,,,,2,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
 0x1415B,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
@@ -466,53 +466,53 @@
 0x251B9,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
 0x251CF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
 0x251E5,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0x2530B,15,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x2532C,15,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x2534E,15,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x25370,15,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x25392,15,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x253B4,30,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x253F8,40,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x25494,20,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x254D4,114,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x25618,62,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x256DC,56,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x25788,100,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x258B4,212,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x25B5C,16,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x25B80,18,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x25BB0,267,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x25F20,458,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x26574,205,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x267DC,27,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x26830,780,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x272FC,585,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x27B4C,38,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x27BB8,594,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x2842C,48,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x284B4,72,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x28580,44,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x285F8,46,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x2866C,478,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x28AD0,62,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x28BA0,74,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x28C6C,224,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x28E74,18,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x28E9C,70,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x28F54,91,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x29014,23,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x29058,43,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x290CC,20,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x29104,53,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x291A4,14,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x291C0,48,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x29250,13,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x2926C,80,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x29318,24,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0x29364,1442,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
+0x2530B,15,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x2532C,15,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x2534E,15,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x25370,15,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x25392,15,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x253B4,30,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x253F8,40,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x25494,20,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x254D4,114,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x25618,62,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x256DC,56,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x25788,100,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x258B4,212,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x25B5C,16,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x25B80,18,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x25BB0,267,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x25F20,458,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x26574,205,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x267DC,27,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x26830,780,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x272FC,585,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x27B4C,38,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x27BB8,594,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x2842C,48,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x284B4,72,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x28580,44,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x285F8,46,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x2866C,478,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x28AD0,62,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x28BA0,74,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x28C6C,224,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x28E74,18,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x28E9C,70,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x28F54,91,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x29014,23,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x29058,43,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x290CC,20,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x29104,53,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x291A4,14,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x291C0,48,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x29250,13,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x2926C,80,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x29318,24,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x29364,1442,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x2A8A8,201,dogrudan,,,Default,,1,,,,kayıtlı ayar dosyalarını listeye doldurma,gövde okundu
 0x2AB30,123,dolayli,,,,,3,,,,ayar listesinde ada göre seçim yapma,gövde okundu
-0x2ACA4,13876,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
+0x2ACA4,13876,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x3847C,22,dolayli,,,,,11,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
 0x384C0,23,dogrudan,,,%lli,,4,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
 0x38508,17,dolayli,,,,,6,,,,vector: eleman sayısı veya kapasite,kalıp
@@ -520,7 +520,7 @@
 0x385E0,17,dolayli,,,,,6,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x38604,24,dolayli,,,,,5,,,,iterator çifti döndürme (begin/end),kalıp
 0x38644,7,dolayli,,,,,5,,,,metin uzunluğu,kalıp
-0x38650,11962,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
+0x38650,11962,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x44298,17,dolayli,,,,,3,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x442BC,67,dolayli,,,,,3,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
 0x4436C,22,dolayli,,,,,2,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
@@ -712,7 +712,7 @@
 0x5FDB0,91,dolayli,,,,,1,,,,metni sayıya çevirip alt/üst sınıra sıkıştırma,gövde okundu
 0x5FEB4,93,dolayli,,,,,10,,,,INI dosyasına metin yazma,gövde okundu
 0x5FFC8,120,dolayli,,,,,14,,,,INI dosyasından metin okuma,gövde okundu
-0x60138,123,kapsam disi,,,,,1,,kapsam dışı,0x5A70,yalnızca captcha zincirinden çağrılıyor; incelenmedi,kapsam dışı
+0x60138,123,incelenmedi,,,,,1,,incelenmedi,0x5A70,yalnızca captcha zincirinden çağrılıyor; incelenmedi,incelenmedi
 0x602A8,82,dolayli,,,,,12,,,,INI dosyasından doğru/yanlış okuma,gövde okundu
 0x60394,76,dolayli,,,,,13,,,,INI dosyasından sayı okuma,gövde okundu
 0x60474,8,dolayli,,,,,9,,,,sabit bayrak değerini döndürme,gövde okundu
@@ -991,7 +991,7 @@
 0x6FE9C,24,dolayli,,,,,2,,,,iterator çifti döndürme (begin/end),kalıp
 0x6FEDC,7,dolayli,,,,,1,,,,metin uzunluğu,kalıp
 0x6FEE8,29,yok,,,,,1,Bot,C++ şablon kodu,,eleman aralığını yok etme sarmalayıcısı,önceki bölümler
-0x6FF34,123,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
+0x6FF34,123,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x70118,393,dogrudan,,chDCControlStartBot; chRelogAfterReturnSlot; chwh,Relog,,0,,,,"oyunun her karesinde çalışan ana döngü: yeniden giriş, NPC işleri, moda yönlendirme",gövde okundu
 0x70730,71,dolayli,,,,,7,,,,NPC seçip tıklama,önceki bölümler
 0x70804,38,dolayli,,,,,1,,,,oyun penceresi sanal fonksiyonunu çağırma (banka),gövde okundu
@@ -1601,11 +1601,11 @@
 0xAE5A0,14,dogrudan,chDeadShutdownClick,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
 0xAE5C4,14,dogrudan,chReturnManuelRouteClick,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
 0xAE5E8,18,dogrudan,cmbActiveModeClick,,,,0,,,,olay: çalışma modunu seçilen değere değiştirme,gövde okundu
-0xAE618,14,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0xAE63C,14,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0xAE660,14,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0xAE684,14,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
-0xAE6A8,14,kapsam disi,,,,,,,,,captcha zinciri; bilinçli olarak incelenmedi,kapsam dışı
+0xAE618,14,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0xAE63C,14,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0xAE660,14,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0xAE684,14,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0xAE6A8,14,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0xAE6CC,13,dogrudan,btnResetStaticsClick,,,,0,,,,olay: oturum istatistiklerini sıfırlama,olay bağı
 0xAE6E8,21,dogrudan,chwhClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAE724,30,dogrudan,btnSaveSettingsClick,,Default,,0,,,,olay: ayarları Default adıyla kaydetme,gövde okundu
@@ -2228,9 +2228,9 @@
 0xC7CD4,11,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: iterator ilerletme,kalıp
 0xC7CEC,19,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: 84 baytlık elemanları kopyalama,çağrı bağı
 0xC7D1C,22,dogrudan,,,,evet,7,,,,"bağlantıyı kesme paketi (00, 1 bayt)",gövde okundu
-0xC7D58,22,dogrudan,,,,evet,1,,,,5F 08 paketi,kalıp
+0xC7D58,22,dogrudan,,,,evet,1,,,,Chaos etkinliğine katılma paketi (5F 08 18 00),kalıp
 0xC7D94,35,dogrudan,,,,evet,1,,,,BDW etkinliğine kayıt paketi (ırka göre 5F 08 02/01),gövde okundu
-0xC7DF8,21,dogrudan,,,,evet,1,,,,B7 xx paketi (2. bayt parametre),kalıp
+0xC7DF8,21,dogrudan,,,,evet,1,,,,Knight Royale etkinliğine katılma paketi (B7 07 01),kalıp
 0xC7E3C,67,dogrudan,,,,evet,1,,,,"Button42 düğmesinin sabit skill paketleri (31 01 ve 31 03, skill 500117)",gövde okundu
 0xC7EF4,47,dogrudan,,,,evet,1,,,,pet davranış kipi paketi (76 01 05),gövde okundu
 0xC7F7C,41,dogrudan,,,,evet,3,,,,86 01/03 kazı paketi,önceki bölümler
@@ -2250,19 +2250,19 @@
 0xC8E8C,30,dogrudan,,,,evet,4,,,,NPC ile konuşma paketi (20 01),gövde okundu
 0xC8EEC,52,dogrudan,,,,evet,1,,,,üzerindeki eşyayı onarma paketi (3B 01),gövde okundu
 0xC8F88,54,dogrudan,,,,evet,1,,,,çantadaki eşyayı onarma paketi (3B 02),gövde okundu
-0xC902C,20,dogrudan,,,,evet,1,,,,6A 02 paketi,kalıp
+0xC902C,20,dogrudan,,,,evet,1,,,,upgrade modunda alıştan sonra gönderilen paket (6A 02),kalıp
 0xC9068,349,dogrudan,,,Sundries / Armor / Weapon / Potion,evet,1,,,,NPC'ye satış paketi kurma,gövde okundu
 0xC94B4,451,dogrudan,,,Sundries / Armor / Weapon / Potion,evet,1,,,,"NPC'den alış paketi kurma: ağırlık, para ve adet denetimi",gövde okundu
 0xC9A84,573,dogrudan,,,,evet,4,,,,"sohbet paketi kurma, kanal türüne göre",gövde okundu
 0xCA130,103,dogrudan,,,,evet,2,,,,PM hedefi seçme paketi,gövde okundu
 0xCA268,119,dogrudan,,,,evet,2,,,,verilen ada PM gönderme,gövde okundu
-0xCA3D4,64,dogrudan,,,,evet,2,,,,Genie açma/kapama paketi (97 01 01 / 97 01 00),gövde okundu
+0xCA3D4,64,dogrudan,,,,evet,2,,,,Genie başlatma/durdurma paketi (97 01 04 / 97 01 05),gövde okundu
 0xCA498,86,dogrudan,,,Spirit of Genie,evet,1,,,,çantadaki Spirit of Genie eşyasını kullanma paketi,gövde okundu
 0xCA5A4,70,dogrudan,,,,evet,1,,,,sohbetten istenince partiye davet paketi (iki paket),gövde okundu
-0xCA680,21,dogrudan,,,,evet,1,,,,2F xx paketi (2. bayt parametre),kalıp
-0xCA6C4,21,dogrudan,,,,evet,1,,,,2F xx paketi (2. bayt parametre),kalıp
+0xCA680,21,dogrudan,,,,evet,1,,,,parti davetini kabul paketi (2F 02 01),kalıp
+0xCA6C4,21,dogrudan,,,,evet,1,,,,parti davetini ret paketi (2F 02 00),kalıp
 0xCA708,39,dogrudan,,,,evet,1,,,,klan davetine yanıt paketi (3C 11),gövde okundu
-0xCA77C,20,dogrudan,,,,evet,1,,,,75 04 paketi,kalıp
+0xCA77C,20,dogrudan,,,,evet,1,,,,savaş davetini ret paketi (75 04),kalıp
 0xCA7B8,29,dogrudan,,,,evet,1,,,,Monster Stone'u EXP'ye çevirme paketi (5F 0B),gövde okundu
 0xCA810,29,dogrudan,,,,evet,1,,,,Monster Stone kullanma paketi (5F 06),gövde okundu
 0xCA868,29,dogrudan,,,,evet,1,,,,başarım ödülü alma paketi (99 02),gövde okundu

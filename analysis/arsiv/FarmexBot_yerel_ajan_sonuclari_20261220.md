@@ -27,4 +27,4 @@ Bu sonuçlar hedefli test çalıştırmalarından alınmıştır. Ek, yeniden ü
 | `Salvatore.slv` | 123936 | `22b5fded8262c6a9731a9dec6d6b0390716078945a1ddb962b0a0d2a1c3b6cdd` | Eski kayıt bulunamadı |
 | `Stephan.slv` | 234016 | `c8fb69149cf927b81208ad02ef7979f9fd2dd48d9297b6aa7755590f30df9b31` | Farklı |
 
-Karşılaştırma kaynağı [CURRENT_SOURCE_IDENTITY.md](../farmex_rebuild/CURRENT_SOURCE_IDENTITY.md). Eski kimlik kayıtları korunmuştur. Dosya kimliği farkları güncel çalışma zamanı uyumluluğunu kanıtlamaz. İkili dosyalar ve eski oturumların doğrulanmamış ara raporları bu kayda alınmamıştır.
+Karşılaştırma kaynağı [CURRENT_SOURCE_IDENTITY.md](../../farmex_rebuild/CURRENT_SOURCE_IDENTITY.md). Eski kimlik kayıtları korunmuştur. Dosya kimliği farkları güncel çalışma zamanı uyumluluğunu kanıtlamaz. İkili dosyalar ve eski oturumların doğrulanmamış ara raporları bu kayda alınmamıştır.

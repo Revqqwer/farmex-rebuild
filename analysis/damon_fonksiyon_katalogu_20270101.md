@@ -10,10 +10,10 @@ her satırın ayrıntısı (kanıt, çağıran sayısı, okuduğu ayar, paket al
 |---|---|
 | Botun kendi kodu (anlamlı) | 2425 |
 | C++Builder RTL/VCL/STL kütüphanesi | 894 |
-| Kapsam dışı / çok kısa | 54 |
+| İncelenmedi / çok kısa | 54 |
 | **Toplam** | **3373** |
 
-Çözüm kaynağı dağılımı: kalıp 1525, gövde okundu 887, önceki bölümler 402, kütüphane sınıfı 229, çağrı bağı 141, olay bağı 110, kapsam dışı 54, aynı gövde 25.
+Çözüm kaynağı dağılımı: kalıp 1525, gövde okundu 887, önceki bölümler 402, kütüphane sınıfı 229, çağrı bağı 141, olay bağı 110, incelenmedi 54, aynı gövde 25.
 
 ## Botun kendi fonksiyonları (2425) — tek tek
 
@@ -1765,7 +1765,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xC94B4` — NPC'den alış paketi kurma: ağırlık, para ve adet denetimi _(gövde okundu)_
 - `0xC9A84` — sohbet paketi kurma, kanal türüne göre _(gövde okundu)_
 - `0xCA130` — PM hedefi seçme paketi _(gövde okundu)_
-- `0xCA3D4` — Genie açma/kapama paketi (97 01 01 / 97 01 00) _(gövde okundu)_
+- `0xCA3D4` — Genie başlatma/durdurma paketi (97 01 04 / 97 01 05) _(gövde okundu)_
 - `0xCA498` — çantadaki Spirit of Genie eşyasını kullanma paketi _(gövde okundu)_
 - `0xCA5A4` — sohbetten istenince partiye davet paketi (iki paket) _(gövde okundu)_
 - `0xCA708` — klan davetine yanıt paketi (3C 11) _(gövde okundu)_
@@ -2187,12 +2187,12 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xC0170` — 68 11/51 pazar açma _(önceki bölümler)_
 - `0xC057C` — pazar tarayıcı _(önceki bölümler)_
 - `0xC07FC` — çevredeki pazarları tek seferde tarama _(gövde okundu)_
-- `0xC7D58` — 5F 08 paketi _(kalıp)_
-- `0xC7DF8` — B7 xx paketi (2. bayt parametre) _(kalıp)_
-- `0xC902C` — 6A 02 paketi _(kalıp)_
-- `0xCA680` — 2F xx paketi (2. bayt parametre) _(kalıp)_
-- `0xCA6C4` — 2F xx paketi (2. bayt parametre) _(kalıp)_
-- `0xCA77C` — 75 04 paketi _(kalıp)_
+- `0xC7D58` — Chaos etkinliğine katılma paketi (5F 08 18 00) _(kalıp)_
+- `0xC7DF8` — Knight Royale etkinliğine katılma paketi (B7 07 01) _(kalıp)_
+- `0xC902C` — upgrade modunda alıştan sonra gönderilen paket (6A 02) _(kalıp)_
+- `0xCA680` — parti davetini kabul paketi (2F 02 01) _(kalıp)_
+- `0xCA6C4` — parti davetini ret paketi (2F 02 00) _(kalıp)_
+- `0xCA77C` — savaş davetini ret paketi (75 04) _(kalıp)_
 
 ### skill (30)
 
@@ -2616,59 +2616,59 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
 (+ 194 ek tür.) Bu fonksiyonlar Embarcadero RTL/VCL/Indy ve C++ STL şablon kodudur; botun davranışını taşımazlar.
 
-## Kapsam dışı / çok kısa (54)
+## İncelenmedi / çok kısa (54)
 
-- `0x133C4` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x2530B` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x2532C` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x2534E` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x25370` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x25392` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x253B4` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x253F8` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x25494` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x254D4` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x25618` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x256DC` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x25788` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x258B4` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x25B5C` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x25B80` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x25BB0` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x25F20` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x26574` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x267DC` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x26830` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x272FC` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x27B4C` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x27BB8` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x2842C` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x284B4` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x28580` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x285F8` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x2866C` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x28AD0` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x28BA0` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x28C6C` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x28E74` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x28E9C` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x28F54` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x29014` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x29058` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x290CC` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x29104` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x291A4` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x291C0` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x29250` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x2926C` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x29318` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x29364` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x2ACA4` — captcha zinciri; bilinçli olarak incelenmedi
-- `0x38650` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x133C4` — captcha zinciri; incelenmedi
+- `0x2530B` — captcha zinciri; incelenmedi
+- `0x2532C` — captcha zinciri; incelenmedi
+- `0x2534E` — captcha zinciri; incelenmedi
+- `0x25370` — captcha zinciri; incelenmedi
+- `0x25392` — captcha zinciri; incelenmedi
+- `0x253B4` — captcha zinciri; incelenmedi
+- `0x253F8` — captcha zinciri; incelenmedi
+- `0x25494` — captcha zinciri; incelenmedi
+- `0x254D4` — captcha zinciri; incelenmedi
+- `0x25618` — captcha zinciri; incelenmedi
+- `0x256DC` — captcha zinciri; incelenmedi
+- `0x25788` — captcha zinciri; incelenmedi
+- `0x258B4` — captcha zinciri; incelenmedi
+- `0x25B5C` — captcha zinciri; incelenmedi
+- `0x25B80` — captcha zinciri; incelenmedi
+- `0x25BB0` — captcha zinciri; incelenmedi
+- `0x25F20` — captcha zinciri; incelenmedi
+- `0x26574` — captcha zinciri; incelenmedi
+- `0x267DC` — captcha zinciri; incelenmedi
+- `0x26830` — captcha zinciri; incelenmedi
+- `0x272FC` — captcha zinciri; incelenmedi
+- `0x27B4C` — captcha zinciri; incelenmedi
+- `0x27BB8` — captcha zinciri; incelenmedi
+- `0x2842C` — captcha zinciri; incelenmedi
+- `0x284B4` — captcha zinciri; incelenmedi
+- `0x28580` — captcha zinciri; incelenmedi
+- `0x285F8` — captcha zinciri; incelenmedi
+- `0x2866C` — captcha zinciri; incelenmedi
+- `0x28AD0` — captcha zinciri; incelenmedi
+- `0x28BA0` — captcha zinciri; incelenmedi
+- `0x28C6C` — captcha zinciri; incelenmedi
+- `0x28E74` — captcha zinciri; incelenmedi
+- `0x28E9C` — captcha zinciri; incelenmedi
+- `0x28F54` — captcha zinciri; incelenmedi
+- `0x29014` — captcha zinciri; incelenmedi
+- `0x29058` — captcha zinciri; incelenmedi
+- `0x290CC` — captcha zinciri; incelenmedi
+- `0x29104` — captcha zinciri; incelenmedi
+- `0x291A4` — captcha zinciri; incelenmedi
+- `0x291C0` — captcha zinciri; incelenmedi
+- `0x29250` — captcha zinciri; incelenmedi
+- `0x2926C` — captcha zinciri; incelenmedi
+- `0x29318` — captcha zinciri; incelenmedi
+- `0x29364` — captcha zinciri; incelenmedi
+- `0x2ACA4` — captcha zinciri; incelenmedi
+- `0x38650` — captcha zinciri; incelenmedi
 - `0x60138` — yalnızca captcha zincirinden çağrılıyor; incelenmedi
-- `0x6FF34` — captcha zinciri; bilinçli olarak incelenmedi
-- `0xAE618` — captcha zinciri; bilinçli olarak incelenmedi
-- `0xAE63C` — captcha zinciri; bilinçli olarak incelenmedi
-- `0xAE660` — captcha zinciri; bilinçli olarak incelenmedi
-- `0xAE684` — captcha zinciri; bilinçli olarak incelenmedi
-- `0xAE6A8` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x6FF34` — captcha zinciri; incelenmedi
+- `0xAE618` — captcha zinciri; incelenmedi
+- `0xAE63C` — captcha zinciri; incelenmedi
+- `0xAE660` — captcha zinciri; incelenmedi
+- `0xAE684` — captcha zinciri; incelenmedi
+- `0xAE6A8` — captcha zinciri; incelenmedi

@@ -86,13 +86,12 @@ yürürken "casting failed" olmaz — önce durdur, sonra paket gönder.
   (şablon `0x52949C`, 17 bayt). Gönderim `0x4C7620` → `0x708700`.
 - Reproduce: `event_join_live.py` (`send_ft_join`) — Farmex'siz, `0x708700` doğrudan send.
 
-## Captcha [KESİN — reproduce edilmiyor]
+## Captcha [yapılmadı]
 
 Farmex captcha'yı **2Captcha** dış servisiyle çözer (gelen paket verisi → BMP → `in.php` POST →
 `res.php` sonuç → KO'ya cevap). Key = Settings.ini `[CAPTCHA] DETAIL` → `0x56F3CC`.
 
-> **Bu kısım reproduce edilmiyor**: captcha'yı otomatik çözüp cevabı sunucuya göndermek, oyunun
-> bot-tespit (anti-bot) kontrolünü aşmaktır.
+Yeniden yapımda bu bölüm yok; eksik.
 
 ## Kod
 

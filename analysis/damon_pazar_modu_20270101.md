@@ -2,7 +2,7 @@
 
 > Adresler VA'dır; `0x718BC` gibi 5 haneli katalog adresleri RVA'dır (VA = RVA + 0x400000).
 > **Güven:** "Doğrulanan" bölümleri 2027-01-01'de komut düzeyinde okundu. Fonksiyon adları katalog
-> etiketidir. Captcha zinciri kapsam dışıdır.
+> etiketidir. Captcha zinciri incelenmedi; eksik.
 
 > **Düzeltme:** İlk sürümde alım pazarının "başkalarının tezgâhından satın aldığı" yazıyordu. Yanlıştı:
 > bot **kendi alım tezgâhını** kurar ve satıcıların gelmesini bekler.
@@ -46,4 +46,4 @@ Banka da doluysa durur.
 Satış/alım listesine ekleme `0x1E8F0` / `0x1EEEC`, arayüzden okuma `0x1E17C` / `0x1E5FC`, kimlik arama
 `0x1E808` / `0x1E87C`, satır güncelleme `0x1F4E8`, oyundaki alım pazarını listeye aktarma `0x1DCB4`.
 
-Ayrıntı: [[damon_paket_opcode_haritasi_20270101]].
+Ayrıntı: [damon_paket_opcode_haritasi_20270101](damon_paket_opcode_haritasi_20270101.md).

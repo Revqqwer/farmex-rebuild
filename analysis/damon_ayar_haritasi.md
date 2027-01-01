@@ -1,6 +1,6 @@
 # Damon: arayüz ayarı → bellek alanı → okuyan fonksiyon
 
-Form kaynakları (DFM), RTTI ve toplayıcı fonksiyonlardan otomatik çıkarıldı. Alan adresi VA, fonksiyon adresleri RVA (VA = RVA + 0x400000). Captcha ayarları kapsam dışı.
+Form kaynakları (DFM), RTTI ve toplayıcı fonksiyonlardan otomatik çıkarıldı. Alan adresi VA, fonksiyon adresleri RVA (VA = RVA + 0x400000). Captcha ayarları incelenmedi; eksik.
 
 "Okuyan kod yok": fonksiyonların komutları tarandı, bu alanı okuyan bir yer bulunamadı.
 

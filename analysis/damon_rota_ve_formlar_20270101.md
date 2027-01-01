@@ -1,54 +1,48 @@
-# FarmexBot Damon — Rota Sistemi ve Formlar
+# Damon — Rota sistemi ve formlar
 
-Statik analiz. Captcha formu/alt sistemi kapsam dışıdır.
+Statik analiz. `0x4…` adresleri VA, diğerleri RVA. Captcha formu incelenmedi; eksik.
 
 ## Rota sistemi
 
-Rotalar adım dizisidir; kullanıcı arayüzden adım ekler (`0xABA20`–`0xAC358`), dosyaya kaydedilir
-(`0xAD29C`/`0xF0B38`, kapılar dahil seçeneği `0xAEED8`), adım dizilerine aktarılır (`0xF2510`) ve
-`0xF926C` yorumlayıcısı her adımı sırayla yürütür. Yürütme durumu `0xF1888` ile sıfırlanır;
-`0xF1DC4` kaçış/tedarik mesajı/slota dönüş mantığını taşır.
+Adımlar arayüzden eklenir (`0xABA20`–`0xAC358`), dosyaya kaydedilir (`0xAD29C` / `0xF0B38`), adım dizilerine
+aktarılır (`0xF2510`). `0xF27BC` ada göre rota yükler, `0xF1888` durumu sıfırlayıp başlatır, `0xF1DC4` yürütür
+(kaçış, tedarik mesajı, slota dönüş) ve her adım için `0xF926C` yorumlayıcısını çağırır.
 
-Her adımın struct'ında bayrak (`+0x5e8`), indeks (`+0x5ec`), zamanlayıcı bayrağı (`+0x5f4`) ve
-son-işlem zamanı (`+0x5f8`, `GetTickCount` ile karşılaştırılır) alanları var.
+Rota nesnesinin alanları: `+0x224` adım değerleri, `+0x5e8` adım durumu, `+0x5ec` adım sırası, `+0x5f4` bekleme
+bayrağı, `+0x5f8` son işlem zamanı (64 bit).
 
-### Rota adım (komut) türleri
+### Adım türleri (`0x4f926c`)
 
-Yorumlayıcının tanıdığı komut anahtar kelimeleri:
-
-| Komut | İşlev |
+| Adım | İşlev |
 |---|---|
-| `Koordinat` | Belirtilen (x,y) koordinatına yürü |
-| `Town` | Şehre dön (`48 00` paketi) |
-| `Bekle` | Belirtilen süre bekle |
-| `Otur` / `Kalk` | Karakteri oturt / kaldır (HP/MP yenileme) |
-| `NPC` | Seçili NPC ile etkileşim (tür sorularak eklenir, `0xAC358`) |
-| `Arrow` | Ok/yön adımı |
-| `Change Camp` | Kamp/bölge değiştirme (`27 04`) |
-| `Gate` / `Gate Open` / `Gate Skill` | Kapı kullanımı / kapı açma / kapı skill'i |
-| `Delos Gate` / `Delos Gate Open` / `[Teleport Gate]` | Delos kalesi / teleport kapıları |
-| `Randomize` | Rota listesini rastgeleleştirme |
+| `Town` | şehre dön (`48 00`), 2 sn bekleme |
+| `Koordinat` | noktaya yürü, 2,0 birim yaklaşınca tamam |
+| `Bekle` | ayardaki saniye |
+| `Otur` / `Kalk` | oyunun `/Sit/Stand` komutu |
+| `Gate Skill` | Mage/Priest sınıf+700 skilli (`31 01` + `31 03`) |
+| `Gate Open` | `33` + 4 baytlık değer |
+| `Gate` | `4B` + 4 baytlık değer |
+| `Delos Gate Open` | `[Teleport Gate]` adlı NPC'ye yaklaş, `20 01` |
+| `Delos Gate` | `55 00 10 "70…"` iletişim kutusu paketi |
+| `Change Camp` | `27 04`; değer `Randomize` ise rastgele kamp (`4c89a8`) |
+| `NPC` ve diğer adlar | NPC ziyareti (`0xF7CBC`) |
 
-Rastgele rota listeleri üç kategoride tutulur: maden (`0xC5844`), dönüş (`0xDF0C4`),
-tedarik (`0xEBA3C`). Böylece bot birden çok rotayı dönüşümlü/rastgele kullanabilir.
+`Randomize` ayrı bir adım değil, `Change Camp` değeridir; `[Teleport Gate]` de adım değil, NPC adıdır.
 
-## Formlar (arayüz pencereleri)
+Rastgele rota listeleri maden (`0xC5844`), dönüş (`0xDF0C4`) ve tedarik (`0xEBA3C`) için ayrı tutulur.
 
-Damon modülü 11 VCL formu içerir (PE export'larında `frm…`). İşlevleri:
+## Formlar
 
 | Form | İşlev |
 |---|---|
-| `frmMain` | Ana bot kontrol paneli (tüm sekmeler, skill/koruma/chat/maden ayarları) |
-| `frmFirst` | Açılış / ilk çalıştırma penceresi |
-| `frmBlackList` | Kara liste: saldırılmayacak veya kaçınılacak hedef/oyuncu adları |
-| `frmCoordList` | Koordinat listesi: rota/konum noktaları |
-| `frmMiningRoutes` | Maden rotaları listesi |
-| `frmReturnRoutes` | Dönüş rotaları listesi |
-| `frmSupplyRoutes` | Tedarik (supply) rotaları listesi |
-| `frmNoticeNickList` | Belirli nick'ler görününce uyarı verilecek liste |
-| `frmPMList` | Özel mesaj (PM) listesi / otomatik yanıt hedefleri |
-| `frmDCWindow` | Bağlantı kopması (DC) / yeniden bağlanma penceresi |
-| `frmCaptcha` | Captcha penceresi — **kapsam dışı, incelenmedi** |
+| `frmMain` | ana pencere, bütün sekmeler |
+| `frmFirst` | açılış penceresi |
+| `frmBlackList` | kara liste |
+| `frmCoordList` | gezinti koordinatları |
+| `frmMiningRoutes` / `frmReturnRoutes` / `frmSupplyRoutes` | rastgele rota listeleri |
+| `frmNoticeNickList` | duyuruda aranacak adlar |
+| `frmPMList` | PM listesi |
+| `frmDCWindow` | bağlantı kopunca DC edilecek karakterlerin listesi |
+| `frmCaptcha` | captcha penceresi; incelenmedi |
 
-Liste formları (BlackList, CoordList, *Routes, NoticeNickList, PMList) az sayıda olay
-fonksiyonuyla ilgili listeyi düzenler; asıl otomasyon mantığı `frmMain` ve bot motorundadır.
+Form işlevleri ad ve olay etiketlerinden çıkarıldı; olay gövdeleri tek tek doğrulanmadı.

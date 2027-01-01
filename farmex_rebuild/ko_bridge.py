@@ -1204,7 +1204,7 @@ REMOTE_CALL_EAX_OFF = 0x808
 REMOTE_CALL_EDX_OFF = 0x80C
 
 # Canli dogrulanan hareket alani ofsetleri (profil anahtarlari eksikse
-# kullanilabilecek fallback'ler; bkz. analysis/FarmexBot_birebir_giris_20261224.md).
+# kullanilabilecek fallback'ler; bkz. analysis/arsiv/FarmexBot_birebir_giris_20261224.md).
 MOVE_MOVING_OFF = 0x1184
 MOVE_DEST_X_OFF = 0x1190
 MOVE_DEST_Y_OFF = 0x1198

@@ -146,6 +146,6 @@ Canlı RPC koşusu **lisans sunucusunda** takıldı:
   `test_x86_asm.py`.
 - Araçlar: `tools/live_rpc.py`, `tools/live_bridge_test.py`,
   `tools/live_chain_measure.py`, `tools/bridge_scan_diag.py`.
-- Belgeler: `analysis/FarmexBot_kopru_cozum_20261223.md` (ayrıntılı),
-  `analysis/FarmexBot_KAPSAMLI_RAPOR_20261222.md` (önceki devir,
+- Belgeler: `analysis/arsiv/FarmexBot_kopru_cozum_20261223.md` (ayrıntılı),
+  `analysis/arsiv/FarmexBot_KAPSAMLI_RAPOR_20261222.md` (önceki devir,
   §3.4/§8 çözüldü notuyla), `farmex_rebuild/CURRENT_STATUS.md`.

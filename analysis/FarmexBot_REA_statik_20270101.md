@@ -18,7 +18,7 @@ REA 7.2.0 (`rea-agents`), Windows 11. Hiçbir dosya çalıştırılmadı; incele
 
 - `Loader.exe` ve iki `FarmexUS_ST_Loader.exe` kopyası bayt bayt aynı.
 - Çözülmüş Damon ve Richard aynı dosya, ama `.slv` halleri farklı.
-- Damon ve Richard'ın `.slv` hali çözülmüşünden 32 bayt uzun. İlk 4 bayt `FMX1`; kalan 28 baytın ne olduğu çözülmedi.
+- Damon ve Richard'ın `.slv` hali çözülmüşünden 32 bayt uzun. Fark: `FMX1` (4) + nonce (12) + GCM etiketi (16); bkz. [.slv formatı](FarmexBot_slv_cozme_formati_20270101.md).
 - Klasördeki iki kurulumda Damon ve Richard `.slv` dosyaları farklı, Salvatore ve Stephan aynı. Eldeki çözülmüş dosyanın hangi kopyadan çıktığı doğrulanmadı.
 - Entropi tek başına şifrelemeyi kanıtlamaz; sıkıştırma da aynı değeri verir. "Şifreli" ifadesi başlık, entropi ve çözülmüş kopyanın varlığından çıkarımdır.
 
@@ -93,12 +93,11 @@ Ghidra çağrı argümanlarının ve kayan nokta değerlerinin çoğunu bu dosya
 
 ## Açık kalanlar
 
-- `.slv` çözme yöntemi loader tarafında çözüldü (bkz. `FarmexBot_loader_cozumlemeler_20270101.md`): `FMX1`+nonce+tag+ciphertext AES-GCM. Salvatore/Stephan'ın **çözülmüş içeriği** hâlâ elde yok (anahtar sunucudan gelir); Damon/Richard çözülmüş haldedir.
+- `.slv` formatı çözüldü ([belge](FarmexBot_slv_cozme_formati_20270101.md)). Dört modülün de çözülmüş kopyası sonradan incelendi; anahtar sunucudan gelir.
 - Loader'daki `RTL` kaynağı çözüldü: gömülü C++Builder runtime ZIP'i.
-- **3.373 fonksiyonun tamamı tek tek yorumlandı.** Tam liste: `damon_fonksiyon_katalogu_20270101.md` (okunur) ve `damon_fonksiyon_dizini.csv` (satır ayrıntısı). Dağılım: botun kendi kodu 2.425, C++Builder RTL/VCL/STL kütüphanesi 894, kapsam dışı/çok kısa 54. Kütüphane fonksiyonları grup etiketiyle (şablon/vector/iostream vb.), bot fonksiyonları tek tek verildi. "diğer" grubunda birkaç çalışma-zamanı yapıştırıcısı (delay-load, bellek kopyalama) da bot tarafında sayılmıştır; işlev metinleri doğrudur.
+- **3.373 fonksiyonun 54'ü (captcha) dışında hepsine etiket verildi.** Etiketlerin büyük kısmı kalıp eşleştirmesine dayanır, tek tek doğrulanmadı. Tam liste: `damon_fonksiyon_katalogu_20270101.md` (okunur) ve `damon_fonksiyon_dizini.csv` (satır ayrıntısı). Dağılım: botun kendi kodu 2.425, C++Builder RTL/VCL/STL kütüphanesi 894, incelenmeyen (captcha) 54. Kütüphane fonksiyonları grup etiketiyle (şablon/vector/iostream vb.), bot fonksiyonları tek tek verildi. "diğer" grubunda birkaç çalışma-zamanı yapıştırıcısı (delay-load, bellek kopyalama) da bot tarafında sayılmıştır.
 - Kalıpla etiketlenip veri taşıyan 65 fonksiyon elle doğrulandı; 5'i (listeye hedef ekle butonları `0xADFB4/0xAE424/0xB1B5C`, istisna thunk'u `0xB5F76`, büyük iç işlev `0xA2C50`) yeniden okunup düzeltildi, geri kalanı gerçekten STL/VCL şablon kodu çıktı.
 - `0xA2C50` vtable üzerinden çağrılan, dış çağrısı olmayan büyük iç işlev ('UPGRADE' dizesi); tam adı çözülmedi.
-- Salvatore/Stephan'ın çözülmüş içeriği hâlâ yok (sunucu oturum anahtarı gerektirir).
 - Ek dosyalar: skill ID kodlaması (`damon_skill_id_kodlamasi_20270101.md`), tüm dosya/bağlantı haritası (`FarmexBot_dosya_baglanti_haritasi_20270101.md`). Richard = Damon (aynı PE). Settings.ini tüm bölümleri ve PathHistory haritalandı.
 
 ## Yeniden üretme

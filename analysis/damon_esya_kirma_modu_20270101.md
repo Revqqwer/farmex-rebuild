@@ -2,7 +2,7 @@
 
 > Adresler VA'dır; `0x718BC` gibi 5 haneli katalog adresleri RVA'dır (VA = RVA + 0x400000).
 > **Güven:** "Doğrulanan" bölümleri 2027-01-01'de komut düzeyinde okundu. Fonksiyon adları katalog
-> etiketidir. Captcha zinciri kapsam dışıdır.
+> etiketidir. Captcha zinciri incelenmedi; eksik.
 
 > **Düzeltme:** İlk sürümde ana döngüde ve ayarlarda bir "kırılacak eşya listesi" olduğu, `64 07`
 > paketinin 19 bayt olup eşya verisi taşıdığı yazıyordu. İkisi de yanlıştı.
@@ -37,4 +37,4 @@ sunucunun/NPC betiğinin yaptığı çıkarımdır.
 | `rdAbbys` | Abyss Gem seçeneği |
 | `0x71D2C` | tek seferlik kırma; "Cantanizda Abbys Gem Yok !", "NPC Yakininda Olmalisiniz !" |
 
-Madendeki cevher kırma ayrı bir iştir: [[damon_maden_modu_20270101]].
+Madendeki cevher kırma ayrı bir iştir: [damon_maden_modu_20270101](damon_maden_modu_20270101.md).

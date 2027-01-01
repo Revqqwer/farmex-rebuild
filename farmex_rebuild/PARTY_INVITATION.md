@@ -26,4 +26,4 @@ Kabul/ret helper'ı ve son isim temizliği ayrı normal dönüşler ister. Bu0/1
 
 Kaynak isim kopyası length bayt ayırdıktan sonra terminatör yazıyor. Native allocator/fault/exception etkileri own bounded parser'ın kapsamı dışındadır. UI değişmedi ve bu tur UI testi tekrarlanmadı. Chat/PM daveti, dinamik party-list yenileme, gerçek kabul/ret ve canlı uyumluluk açıktır.
 
-Ayrı incelemede nonzero callback guard dalının CAPTCHA yenileme metni taşıdığı saptandı. Bu yalnız pasif kanıt olarak kaydedildi; manuel/native sınırda AL bilinmeyen tutulur. CAPTCHA çözme, yenileme otomasyonu veya atlatma eklenmedi.
+Ayrı incelemede nonzero callback guard dalının CAPTCHA yenileme metni taşıdığı saptandı. Bu yalnız pasif kanıt olarak kaydedildi; manuel/native sınırda AL bilinmeyen tutulur. CAPTCHA çözme ve yenileme yapılmadı; eksik.

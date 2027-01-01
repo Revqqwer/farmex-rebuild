@@ -4,7 +4,7 @@
 > bulamıyor) **çözüldü**. §4'teki "ata zinciri/grandparent izinli" yorumu
 > **düzeltildi** (yalnızca doğrudan ebeveyn izinli). Tüm düzeltmeler, yeni
 > koruma ölçümleri ve canlı uçtan uca doğrulama için
-> `analysis/FarmexBot_kopru_cozum_20261223.md` belgesini oku.
+> `analysis/arsiv/FarmexBot_kopru_cozum_20261223.md` belgesini oku.
 
 Bu belge, projeyi **sıfırdan okuyup devam edebilecek** bir model/kişi için
 tüm bulguları, kanıtları, çalışan/çalışmayan yolları ve net sonraki
@@ -212,11 +212,11 @@ gerektiriyor); onaylanırsa test edilebilir ✓.
 
 ## 11. BELGELER
 
-- `analysis/FarmexBot_devir_20261222.md` — bu belge.
-- `analysis/FarmexBot_damon_statik_20261221.md` — Damon statik raporu
+- `analysis/arsiv/FarmexBot_devir_20261222.md` — bu belge.
+- `analysis/arsiv/FarmexBot_damon_statik_20261221.md` — Damon statik raporu
   (§1–16; §13 koruma, §15 mimari, §16 global yazıcıları).
-- `analysis/FarmexBot_yol_haritasi_20261221.md` — faz planı.
-- `analysis/FarmexBot_canli_dogrulama_20261221.md` — lisans doğrulama.
+- `analysis/arsiv/FarmexBot_yol_haritasi_20261221.md` — faz planı.
+- `analysis/arsiv/FarmexBot_canli_dogrulama_20261221.md` — lisans doğrulama.
 - `farmex_rebuild/CURRENT_STATUS.md` — güncel durum özeti.
 
 ## 12. KANIT DOSYALARI (bilgisayar dışında kalabilir)

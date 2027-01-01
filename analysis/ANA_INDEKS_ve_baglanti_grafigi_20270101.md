@@ -1,89 +1,79 @@
-# FarmexBot — Ana İndeks ve Bağlantı Grafiği
+# FarmexBot — Ana indeks ve bağlantı grafiği
 
-Statik analiz (ikili hiç çalıştırılmadı). Dört bileşenin tümü çözüldü ve her yönüyle belgelendi.
-Bu belge tüm analiz belgelerini ve aralarındaki kontrol/veri bağlantılarını tek yerde toplar.
-Captcha algılama/çözme zinciri kalıcı olarak kapsam dışıdır.
+Statik analiz belgelerinin girişi. İkili dosyalar bu analizlerde çalıştırılmadı. Captcha zinciri incelenmedi; eksik.
 
-## 1. Dosyalar ve bileşenler
+## 1. Bileşenler
 
 | Dosya | Tür | Rol | Belge |
 |---|---|---|---|
-| `FarmexUS_ST_Loader.exe` | C++Builder EXE | login (tip 7) + Stephan'ı çöz + kendi içine map | [[FarmexBot_loader_cozumlemeler_20270101]] |
-| `Data/Stephan.slv` | AES-GCM | → Stephan (Delphi): güncelleyici + Salvatore çöz (tip 8) | [[FarmexBot_slv_cozme_formati_20270101]] |
-| `Data/Salvatore.slv` | AES-GCM | → Salvatore (C++Builder/BPL): injector (tip 9/10) | [[FarmexBot_salvatore_injector_20270101]] |
-| `Data/Damon.slv` | AES-GCM | → Damon: oyun içine enjekte edilen **bot motoru** | [[damon_cekirdek_motor_20270101]] |
-| `Data/Richard.slv` | AES-GCM | → Richard: Damon ile **birebir aynı** PE (yedek) | [[FarmexBot_salvatore_injector_20270101]] |
-| `Settings.ini` | config | tüm modüllerin ayarları (şifreli alanlar dahil) | [[FarmexBot_dosya_baglanti_haritasi_20270101]] |
-| `PathHistory.txt` | config | istemci yolları | [[FarmexBot_dosya_baglanti_haritasi_20270101]] |
+| `FarmexUS_ST_Loader.exe` | C++Builder EXE | lisans girişi (tip 7), Stephan'ı çözüp kendi sürecine yükleme | [loader](FarmexBot_loader_cozumlemeler_20270101.md) |
+| `Data/Stephan.slv` | Delphi | güncelleyici, Salvatore'yi çözme (tip 8) | [.slv formatı ve Stephan](FarmexBot_slv_cozme_formati_20270101.md) |
+| `Data/Salvatore.slv` | C++Builder, BPL | Damon/Richard'ı çözüp oyun sürecine yükleme (tip 9/10) | [Salvatore](FarmexBot_salvatore_injector_20270101.md) |
+| `Data/Damon.slv` | C++Builder DLL | oyun içindeki bot motoru | [çekirdek motor](damon_cekirdek_motor_20270101.md) |
+| `Data/Richard.slv` | aynı PE | Damon ile aynı içerik | [REA analizi](FarmexBot_REA_statik_20270101.md) |
+| `Settings.ini`, `PathHistory.txt` | yapılandırma | ayarlar ve istemci yolları | [dosya haritası](FarmexBot_dosya_baglanti_haritasi_20270101.md) |
 
-## 2. Aşamalı başlatma + çözme zinciri
+## 2. Başlatma zinciri
 
 ```
-Loader.exe ──login tip7 (AAD FARMEX-LOADER-1)──► Stephan.slv çöz ──► Stephan'ı KENDİ içine map
-   Stephan ──login tip8 (AAD FARMEX-SALVAT-1)──► Salvatore.slv çöz ; tüm .slv'leri günceller
-      Salvatore ──login tip9/10 (AAD FARMEX-DAMON-1 / FARMEX-RICHARD-1)──► Damon/Richard.slv çöz
-         Salvatore ──VirtualAllocEx+WriteProcessMemory+CreateRemoteThread──► Damon'ı OYUN sürecine map
-            Damon ──kare-başı hook──► bot motoru çalışır
+Loader ──tip 7, AAD FARMEX-LOADER-1──► Stephan.slv çöz ──► kendi sürecine yükle
+  Stephan ──tip 8, AAD FARMEX-SALVAT-1──► modülleri güncelle, Salvatore.slv çöz
+    Salvatore ──tip 9/10, AAD FARMEX-DAMON-1 / FARMEX-RICHARD-1──► Damon/Richard.slv çöz
+      Salvatore ──VirtualAllocEx + WriteProcessMemory + CreateRemoteThread──► oyun süreci
+        Damon ──vtable kancaları──► bot motoru
 ```
 
-- **Ortak kripto:** tüm `.slv` = `FMX1`+nonce(12)+tag(16)+ct, AES-256-GCM; anahtar her aşamanın
-  sunucu `session_key`'i (gömülü değil). Detay: [[FarmexBot_slv_cozme_formati_20270101]].
-- **Ortak sunucu:** `185.106.209.68:19000` (loader, Stephan, Salvatore, Damon hepsinde).
-- **Paylaşılan RSA:** Loader ve Damon aynı 2048-bit RSA açık anahtarını taşır (oturum anahtarı sarma).
+- `.slv` = `FMX1` + nonce (12) + GCM etiketi (16) + AES-256-GCM içerik. Anahtar, o aşamanın sunucudan gelen `session_key`'idir.
+- Kontrol sunucusu `185.106.209.68:19000`. Loader ve Damon aynı RSA açık anahtarını taşır.
 
-## 3. Damon bot motoru — iç mimari
+## 3. Damon
 
-Kare-başı hook (`0x470118`) → koruma/bakım fazları → **5 moddan birine dağıtım**:
+| Konu | Belge |
+|---|---|
+| Ana döngü, hedef seçimi, mod dağıtımı | [çekirdek motor](damon_cekirdek_motor_20270101.md) |
+| Legal kol ve paket kolu | [legal / paket](damon_legal_paket_mekanigi_20270101.md) |
+| Maden, mod 2 (`0x47c36c`) | [maden](damon_maden_modu_20270101.md) |
+| Upgrade, mod 3 (`0x4fee20`) | [upgrade](damon_upgrade_modu_20270101.md) |
+| Pazar, mod 4 (`0x46fdb0`) | [pazar](damon_pazar_modu_20270101.md) |
+| Eşya kırma, mod 5 (`0x471e7c`) | [eşya kırma](damon_esya_kirma_modu_20270101.md) |
+| Koruma, bağlantı kopması, yeniden giriş | [koruma](damon_koruma_ve_yeniden_baglanma_20270101.md) |
+| Gelen paketler (`0x4DDEA4`) ve sohbet | [gelen paketler](damon_gelen_paket_isleyici_20270101.md) |
+| Giden paketler | [opcode haritası](damon_paket_opcode_haritasi_20270101.md) |
+| Rotalar ve formlar | [rota ve formlar](damon_rota_ve_formlar_20270101.md) |
+| Oyun belleğine erişim | [bellek](damon_oyun_bellek_haritasi_20270101.md) |
+| Skill kimlikleri ve koşulları | [kodlama](damon_skill_id_kodlamasi_20270101.md), [skill tablosu](damon_skill_tablosu.md) |
+| 591 ayar alanı | [ayar haritası](damon_ayar_haritasi.md) |
+| Konu konu çözümlemeler (loot, NPC, depo, FT, hook'lar) | [çözümlemeler](FarmexBot_damon_cozumlemeler_20270101.md) |
+| 3.373 fonksiyonun etiketi | [katalog](damon_fonksiyon_katalogu_20270101.md), [dizin (CSV)](damon_fonksiyon_dizini.csv) |
 
-| Mod | Fonksiyon | Belge |
-|---|---|---|
-| Normal saldırı | `0x46fa0c` | [[damon_cekirdek_motor_20270101]] + [[damon_legal_paket_mekanigi_20270101]] |
-| Maden | `0x47c36c` | [[damon_maden_modu_20270101]] |
-| Upgrade / çanta doldurma | `0x4fee20` | [[damon_upgrade_modu_20270101]] |
-| Pazar | `0x46fdb0` | [[damon_pazar_modu_20270101]] |
-| Eşya kırma | `0x471e7c` | [[damon_esya_kirma_modu_20270101]] |
+Adres kuralı: VA = RVA + `0x400000`. Katalog ve CSV RVA kullanır; diğer belgeler başlarında belirtir.
 
-Mod-dışı omurga: koruma + yeniden bağlanma → [[damon_koruma_ve_yeniden_baglanma_20270101]];
-gelen paketler (`0x4DDEA4`) ve sohbet → [[damon_gelen_paket_isleyici_20270101]].
+## 4. Bağlantılar
 
-### Çekirdek kavramlar (modlar arası ortak)
-- **Legal vs paket yolu:** `rdUseLegalSkill` → oyun fonksiyonu mu, ham paket mi
-  ([[damon_legal_paket_mekanigi_20270101]]).
-- **Oyun bellek erişimi:** süreç içi doğrudan okuma (45eb30/45eac8/45eca4), cast fonksiyonunun
-  işaretçiyle çağrılması ([[damon_oyun_bellek_haritasi_20270101]]). İstemci düzeni/sürümü çıkarılamadı.
-- **SkillID:** `class×1000 + offset` ([[damon_skill_id_kodlamasi_20270101]]).
-- **Opcode'lar:** `31 03` skill, `86 01/03` kazı, `68` market, `5B 02 01` upgrade, `64 07` kırma,
-  `20 01` NPC, `21 01` alım, `12 01` respawn, `48 00` Town, `97` Genie ...
-  ([[damon_paket_opcode_haritasi_20270101]]).
-- **Gönderim:** tüm paketler gecikmeli kuyruk (`0xC7620`) + GetTickCount kapıları + rastgele
-  gecikme havuzu (insan benzeri ritim).
-- **Rota & formlar:** [[damon_rota_ve_formlar_20270101]]; tüm fonksiyon kataloğu:
-  [[damon_fonksiyon_katalogu_20270101]] (3.373 fonksiyon).
+- **Ayarlar → motor:** arayüz toplayıcıları (`0xA3B4`, `0x58228`, maden `0x76E6C` …) ayarları globallere yazar; motor oradan okur.
+- **Profil → oyun adresleri:** denetim sunucusundan gelen profil `0x55e5a4` yapısını doldurur; okuma ve cast bu adreslerle çalışır.
+- **Gönderim:** `0xC7620` kuyruğu → ana döngüde `0xC78B0` → `0x65694` → oyunun gönderme fonksiyonu.
+- **Kopma:** ayara göre alarm, bilgisayarı kapatma, oyunu kapatma ya da aynı süreçte yeniden giriş.
+- **Denetim bağlantısı uzun süre sessizse** ana döngü kancası geçiş fonksiyonuyla değiştirilir ve bot durur.
+- **Ortam:** `0xD2D9B` pil sorgusu kancası, `0xE851C` `xxd-0.xem` süreç denetimi.
 
-## 4. Çapraz bağlantılar (kontrol/veri akışı)
+## 5. Güven düzeyi
 
-- **Settings.ini → motor:** her mod ayarlarını arayüz/INI'den okur (maden `0x76E6C`, pazar
-  SellMerchant formları, upgrade ListView, kırma `chAutoCrashItems`, koruma `0x59AD4`).
-- **Kopma davranışı:** Damon bağlantı kopunca (`0x45a4ac`) alarm verir, ayara göre `shutdown -s`
-  çalıştırır ve süreci sonlandırır. Loader'ı yeniden başlattığı **gösterilemedi** (düzeltme).
-- **Çoklu-istemci:** Damon `46e52c/46e998` ile birden çok KO sürecini yönetir.
-- **Sunucu:** login akışı (loader) → session_key → `.slv` çözme → bot motoru; hepsi tek sunucuya bağlı.
-- **Anti-detection:** `0xD2D9B` NtPowerInformation hook (VM gizleme), `0xE851C` `xxd-0.xem` süreç
-  denetimi, WH/skill-cooldown hack'leri, saatli kapatma ([[FarmexBot_REA_statik_20270101]]).
+- **Komut düzeyinde okundu:** çekirdek motor, legal/paket, koruma, bellek, giden ve gelen paketler, maden, pazar,
+  upgrade, eşya kırma (belgelerde ayrıca işaretlenen yerler hariç), rota adımları, Salvatore yükleyicisi.
+- **Tek tek yeniden doğrulanmadı:** fonksiyon kataloğu ve CSV etiketlerinin çoğu, form işlevleri, çözümlemeler
+  belgesinin decompile çıktısına dayanan maddeleri.
+- Paketler canlı trafikle karşılaştırılmadı.
 
-## 5. Statik sınırlar (dürüst)
+## 6. Eksikler
 
-- `.slv` içerikleri anahtarsız çözülemez; çözülmüş kopyalar sağlandığında analiz edildi.
-- Oyun bellek taban/ofset globalleri (`0x55e5e4`, `0x55e79x`) BSS'te, enjeksiyon sonrası çözülür;
-  tam sayısal ofset tablosu statik ikilide yok.
-- **Captcha** algılama/çözme/cevap zinciri (`frmCaptcha`, `0x425F20`, ~54 fonksiyon) kalıcı kapsam
-  dışı — analiz edilmedi, belgelenmedi.
+- Captcha zinciri (`frmCaptcha`, `0x425F20`, 54 fonksiyon) incelenmedi.
+- Profil alanlarının sayısal değerleri statik dosyada yok; her oturumda sunucudan gelir.
+- İkinci kurulumdaki `Damon.slv` ve `Richard.slv` çözülmedi.
+- `0xE9394` içindeki dört gönderimin koşulları, `0x56F706` bayrağını kuran kod ve `0x5631f4`'ü okuyan kod bulunmadı.
+- Sunucunun paketlere uyguladığı kurallar statik analizle görülemez.
 
-## 6. Durum ve güven düzeyi
+## 7. Diğer klasörler
 
-- **Komut düzeyinde doğrulandı (2027-01-01):** gelen paket belgesi ile maden, pazar, upgrade ve eşya
-  kırma belgelerinin "doğrulanan" bölümleri.
-- **Kısmen doğrulandı:** bellek haritası, legal/paket, çekirdek motor, koruma/yeniden bağlanma.
-- **Yeniden sınanmadı:** diğer belgeler ve fonksiyon kataloğunun etiketleri. "68 27 pazar
-  kapatma" etiketli yedi fonksiyonun altısı aslında başka paket gönderiyordu (`5F`, `B7`, `6A`, `2F`,
-  `75`); düzeltildi. Başka yanlış etiketler de olabilir.
+- [arsiv/](arsiv/README.md): Ekim–Aralık 2026 çalışma kayıtları ve devir belgeleri.
+- [kanit/](kanit/README.md): JSON kanıt dosyaları.

@@ -57,8 +57,8 @@
    `[BOT] PW` alanına geri yazılır (`0x40B010`).
 
 **Özet:** Kullanıcının girdiği şifre form alanından `0x40DA70`'e, oradan AES-GCM ile
-şifrelenip RSA ile sarılarak yalnızca `185.106.209.68:19000`'e gider. Başka hiçbir
-hedefe gönderilmez.
+şifrelenip RSA ile sarılarak `185.106.209.68:19000`'e gider. Loader'ın kendi kodunda
+başka bir hedef bulunmadı.
 
 ## 4. SLV çözme — `0x40A424`
 
@@ -78,7 +78,7 @@ hedefe gönderilmez.
    tag = buf+0x10, ciphertext = buf+0x20, **AAD = `FARMEX-LOADER-1\0` (16 bayt)**.
 3. GCM doğrulaması geçerse çözülmüş PE `0x40BB34`'e verilir.
 
-Yani `.slv` dosyaları meşru sunucu oturum anahtarı olmadan açılamaz; anahtar yalnızca
+Yani `.slv` dosyaları sunucu oturum anahtarı olmadan açılamaz; anahtar yalnızca
 başarılı giriş cevabında gelir. (Bu, daha önceki "28/32 bayt fazlalık" tahminini kesinleştirir:
 fazlalık = 12 nonce + 16 tag + 4 imza.)
 
@@ -90,8 +90,8 @@ fazlalık = 12 nonce + 16 tag + 4 imza.)
 - İkinci bir `VirtualAllocEx` bloğuna küçük bir gömülü stub (`0x40B97C`–`0x40BB2C`) ve
   `LoadLibraryA`/`GetProcAddress` adresleri yazılır; `CreateRemoteThread` bu stub'ı çalıştırır.
 - Stub (`0x40B970` gövdesi) yeniden konumlandırmaları (base relocation) uygular ve import
-  tablosunu çözer. Yani Stephan modülü loader sürecinde çalışan bot motorudur (önceki
-  bağlantı zinciri bulgularıyla uyumlu).
+  tablosunu çözer. Stephan loader sürecinde çalışır; görevi modülleri güncellemek ve
+  Salvatore'yi çözmektir. Bot motoru Stephan değil, oyuna enjekte edilen Damon'dır.
 
 ## 6. Ayarlar, yeniden başlatma, lisans süresi
 
@@ -115,8 +115,7 @@ vclimg260.bpl, vclx260.bpl
 ```
 
 Loader bunları başlangıçta `%LOCALAPPDATA%\FBTemp\rtl`'e açıp `SetDllDirectoryA` ile oradan
-yükler. Yani kaynak gizli/kötü amaçlı kod değil, tek başına dağıtım için gömülmüş Embarcadero
-çalışma kitaplıklarıdır. (`PLATFORMTARGETS` kaynağı da bir PK başlığı taşır.)
+yükler. Kaynak, tek başına dağıtım için gömülmüş Embarcadero çalışma kitaplıklarıdır. (`PLATFORMTARGETS` kaynağı da bir PK başlığı taşır.)
 
 ## 8. İçe aktarılan ağ/süreç API'leri (yalnız loader'ın kendi kodu)
 
@@ -138,5 +137,5 @@ Form (ID+PW) → 0x40DA70 → AES-GCM+RSA → 185.106.209.68:19000 (tip 7 lisans
    → cevap durum 12 + 32 baytlık SLV anahtarı
    → 0x40A424: Data\Stephan.slv (FMX1|nonce|tag|ct, AAD=FARMEX-LOADER-1) AES-GCM çöz
    → 0x40BB34: çözülen PE'yi loader sürecine manuel eşle + CreateRemoteThread stub
-   → Stephan bot motoru loader içinde çalışır
+   → Stephan loader içinde çalışır (güncelleme + Salvatore.slv çözme)
 ```

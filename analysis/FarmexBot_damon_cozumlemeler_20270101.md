@@ -10,7 +10,7 @@
 - `0x25064` saldırı döngüsü değil, kurulum thread'i. Oyun içi döngü `0x70118` (Bölüm 6).
 - `0x666A4` saldırı hedefi seçmiyor; onu quest ve NPC kodları çağırıyor (Bölüm 6).
 
-**Kapsam dışı:** Captcha çözme ve cevap gönderme akışı incelenmedi ve buraya yazılmadı.
+**Eksik:** Captcha çözme ve cevap gönderme akışı incelenmedi.
 
 ## 1. Başlatma ve hook kurulumu
 
@@ -581,7 +581,7 @@ Kaynak: gömülü formlar (DFM), RTTI, Capstone ve Ghidra. Adresler RVA, `0x56�
 | Doğrudan (olay adı, ayar, dize veya paket) | 1.069 |
 | Dolaylı (etiketli bir fonksiyonun komşusu) | 938 |
 | Ayar, metin veya paket bağlantısı yok (türleri aşağıda) | 1.312 |
-| Kapsam dışı (captcha) | 54 |
+| İncelenmedi (captcha) | 54 |
 
 Bağlantısı olmayan 1.313 fonksiyonun (`0x60138` dahil) otomatik tür ayrımı (dizinde `tur` sütunu):
 
@@ -686,7 +686,7 @@ Ban notice'taki "yalnızca listeden biri banlanırsa" kutusu da etkisiz: kutu `0
 | ağ/lisans | 7 |
 | hook/pil | 5 |
 | bot mantığı | 4 |
-| kapsam dışı | 1 |
+| incelenmedi (captcha) | 1 |
 
 ### Öne çıkanlar
 
@@ -696,7 +696,7 @@ Ban notice'taki "yalnızca listeden biri banlanırsa" kutusu da etkisiz: kutu `0
 - **Loot:** `0x14938` kutudaki item'ın hangi gözde (1-8) olduğunu buluyor.
 - **Skill listesi:** `0xFCBAC` sınıf kodu × 1000 + 0-1000 aralığını tarayıp var olan skilleri topluyor.
 
-`0x60138` yalnızca captcha zincirinden çağrılıyor; işlevi incelenmedi ve kapsam dışı sayısı 54 oldu.
+`0x60138` yalnızca captcha zincirinden çağrılıyor; işlevi incelenmedi; incelenmeyen captcha fonksiyonu sayısı 54 oldu.
 
 ## 11. Upgrade, depo, maden ve pazar kolları
 
@@ -788,9 +788,9 @@ Adresler RVA. Bu bölümde işlev sütunu boş kalan 2.917 fonksiyon etiketlendi
 | olay bağı | 110 | arayüz olayı; etiket olay adı ve çağırdığı fonksiyondan geliyor |
 | kalıp | 1.530 | C++/VCL şablonu, paket alanı okuma-yazma veya import köprüsü kalıbı |
 | kütüphane sınıfı | 229 | yalnızca hangi kütüphaneye ait olduğu belli |
-| kapsam dışı | 54 | captcha zinciri; incelenmedi |
+| incelenmedi | 54 | captcha zinciri |
 
-Kapsam dışı 54 fonksiyon hariç hepsinin bir etiketi var. Bu, her satırın tek tek çözüldüğü anlamına gelmez.
+İncelenmeyen 54 fonksiyon hariç hepsinin bir etiketi var. Bu, her satırın tek tek çözüldüğü anlamına gelmez.
 
 ### Loot (`0x17344`)
 
@@ -863,9 +863,9 @@ NPC grup ID'leri: Sundries 255000, Armor 202001, Weapon 201001, Potion 253000, A
 
 - Trafik AES-GCM ile şifreli (`0xC63EC`, `0xC62E4`). Oturum anahtarı DLL'e gömülü RSA açık anahtarıyla şifreleniyor (`0xC6260`).
 - `0x100CE0` karakter adı, bölge, seviye, sınıf, coin, konum ve bot durumunu bildiriyor.
-- **OTP seed sunucuya gidiyor.** `0x133C4`, `Settings.ini` içindeki `[OTP] SEED` değerini `0x5132DC`'ye okuyor. Giriş ekranında kod istenince `0x1014D0` bu seed'i sunucuya gönderiyor. Cevap (`0x82`, en çok 15 karakter) `0x101484` ile saklanıp `0x127EC` ile OTP alanına yazılıyor. Kod yerelde üretilmiyor; seed'i alan sunucu sonradan da geçerli kod üretebilir.
+- **OTP seed sunucuya gidiyor.** `0x133C4`, `Settings.ini` içindeki `[OTP] SEED` değerini `0x5132DC`'ye okuyor. Giriş ekranında kod istenince `0x1014D0` bu seed'i sunucuya gönderiyor. Cevap (`0x82`, en çok 15 karakter) `0x101484` ile saklanıp `0x127EC` ile OTP alanına yazılıyor. Kod yerelde üretilmiyor.
 - Bu yol yalnızca OTP ayarı açık, seed dolu ve istemci türü 1 ise çalışıyor.
-- Kullanıcı adı ve şifre tamponlarını (`0x55E3C8`, `0x55E3CC`) doğrudan okuyan tek yer oyunun giriş ekranını dolduran `0x128A4`. Bu modülde sunucuya gönderildiklerini gösteren bir yol bulunmadı; loader incelenmedi.
+- Kullanıcı adı ve şifre tamponlarını (`0x55E3C8`, `0x55E3CC`) doğrudan okuyan tek yer oyunun giriş ekranını dolduran `0x128A4`. Bu modülde sunucuya gönderildiklerini gösteren bir yol bulunmadı. Loader'ın lisans girişi ayrı belgededir: [loader çözümlemeleri](FarmexBot_loader_cozumlemeler_20270101.md).
 
 ### Ortam doğrulamaları (`0xE8E1C`)
 
@@ -890,4 +890,4 @@ Hata ayıklayıcı araması değil, botun beklenen oyun ortamında çalışıp �
 - Sunucu tarafının davranışı ve lisans kararı.
 - Oyun içi yapıların adresleri: loader veya sunucu çalışma anında dolduruyor.
 - "kütüphane sınıfı" etiketli 229 fonksiyonun tek tek işlevi.
-- Captcha zinciri bilinçli olarak kapsam dışı.
+- Captcha zinciri incelenmedi; eksik.

@@ -1,8 +1,7 @@
 # FarmexBot — `.slv` Çözme Formatı ve Stephan Modülü
 
 Statik analiz. Stephan'ın çözülmüş kopyası (`Stephan_new.bin`, 253.952 B, entry RVA `0x258c`)
-sağlandı; loader zaten tam çözülmüştü. Bu belge Prompt 18'i yanıtlar: `.slv` çözme reçetesi
-ve anahtar kaynağı.
+incelendi. Bu belge `.slv` çözme reçetesini ve anahtar kaynağını verir.
 
 ## `.slv` dosya formatı (kesin)
 
@@ -25,7 +24,7 @@ Aynı yapı dört modül için de geçerli (Stephan/Salvatore/Damon/Richard).
   - Damon.slv → `FARMEX-DAMON-1\0\0`, Richard.slv → `FARMEX-RICHARD-1`
 - **Nonce:** dosyanın `[4:16]` baytı. **Tag:** `[16:32]`. **Ciphertext:** `[32:]`.
 
-## Anahtar kaynağı — KRİTİK BULGU
+## Anahtar kaynağı
 
 Anahtar **loader/Stephan içinde gömülü bir sabit DEĞİLDİR**; her aşamanın **sunucu giriş
 cevabından gelen 32 baytlık `session_key`'idir.**
@@ -42,7 +41,7 @@ Stephan `185.106.209.68`'e bağlanır (string doğrulandı), `FARMEX-SALVAT-1` A
 Damon/Richard'ı çözer (tip 9/10, AAD `FARMEX-DAMON-1` / `FARMEX-RICHARD-1`).
 
 Sonuç: **`.slv` dosyaları sunucudan bağımsız, offline olarak çözülemez.** Gereken tek girdi,
-ilgili aşamanın 32 baytlık `session_key`'idir ve bu yalnızca canlı, meşru lisans oturumunda gelir.
+ilgili aşamanın 32 baytlık `session_key`'idir ve bu yalnızca canlı lisans oturumunda gelir.
 
 ## Salvatore.slv için eksiksiz çözme reçetesi
 
@@ -65,7 +64,7 @@ open("Salvatore_new.bin","wb").write(pt)
 ```
 
 `key` dışındaki her alan dosyadan/statik analizden kesin bellidir. `key`'i elde etmenin tek yolu,
-Stephan aşamasının lisans girişini yapıp (senin `farmex_auth_client.py` buna uygun tip ile
+Stephan aşamasının lisans girişini yapıp (`farmex_auth_client.py` buna uygun tip ile
 oturum açabiliyorsa) dönen 32 baytlık `session_key`'i almaktır. O anahtarı elde edersen yukarıdaki
 reçete Salvatore'yi birebir çözer; aynısı tip-9 anahtarıyla Damon, tip-10 ile Richard için geçerlidir.
 

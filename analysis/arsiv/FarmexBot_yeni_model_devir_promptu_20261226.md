@@ -26,7 +26,7 @@ bağımsız HP/MP doğrulaması hedeflenir; sonra koordinat ve oyun eylemleri.
 
 ## Okunacak ilk dosyalar
 
-1. `analysis/FarmexBot_birebir_giris_20261224.md` — ayrıntılı kanıt geçmişi.
+1. `analysis/arsiv/FarmexBot_birebir_giris_20261224.md` — ayrıntılı kanıt geçmişi.
 2. `farmex_rebuild/damon_session.py` — lisans oturumu, keep-alive,
    HeartbeatObservation, ret frame tipleri.
 3. `farmex_rebuild/damon_profile.py` — profil, getter eşlemesi, oyun kimlikli

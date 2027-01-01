@@ -1,16 +1,16 @@
 # Devir Promptu — FarmexBot Yeniden Yapım (23 Aralık 2026)
 
 Aşağıdaki metni yeni modele **doğrudan** ver. Tek başına okunabilir; ek belge
-gerekmez (gerekirse repodaki `analysis/FarmexBot_devir_20261223.md` ve
-`analysis/FarmexBot_kopru_cozum_20261223.md` referans verilir).
+gerekmez (gerekirse repodaki `analysis/arsiv/FarmexBot_devir_20261223.md` ve
+`analysis/arsiv/FarmexBot_kopru_cozum_20261223.md` referans verilir).
 
 ---
 
 Bir önceki modelin kaldığı yerden devam et ve onun yapamadığı şeyleri düzelt.
 Önce şu belgeleri oku (sırayla):
-1. `analysis/FarmexBot_devir_20261223.md`  ← ANA devir belgesi (amaç, doğrulanmış
+1. `analysis/arsiv/FarmexBot_devir_20261223.md`  ← ANA devir belgesi (amaç, doğrulanmış
    mimari, tam olarak nerede takıldık, yol haritası, tuzaklar, dosya haritası)
-2. `analysis/FarmexBot_kopru_cozum_20261223.md` ← köprü/RPC/ajan çözümü ayrıntısı
+2. `analysis/arsiv/FarmexBot_kopru_cozum_20261223.md` ← köprü/RPC/ajan çözümü ayrıntısı
 3. `farmex_rebuild/CURRENT_STATUS.md`
 4. `farmex_rebuild/farmex_bot.py`, `ko_bridge.py`, `x86_asm.py`, `manual_map.py`,
    `tools/live_rpc.py`

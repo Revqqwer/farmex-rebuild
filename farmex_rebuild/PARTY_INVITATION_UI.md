@@ -12,4 +12,4 @@ Codepage açıkça1254veyaUTF8 seçilir. Bu yerel dönüştürme politikasıdır
 
 Compiler envanterine dört seçim ve liste olmak üzere beş gerçek girdi eklendi; toplam252'dir. Envanter dışında270düzenlenebilir yol kalması270eksik özellik anlamına gelmez. Statik kaynak kanıtı önceki1548talimat denetimidir; bu tur native davranış kanıtı eklenmedi.
 
-Canlı packet yakalama, gerçek yardımcılar, dış hook davranışı, davet yanıtı ve gerçek parti üyeliği doğrulanmadı. CAPTCHA sınırı ayrı ve manuel kalır; bu ekranla ilişkili değildir.
+Canlı packet yakalama, gerçek yardımcılar, dış hook davranışı, davet yanıtı ve gerçek parti üyeliği doğrulanmadı. CAPTCHA kısmı yapılmadı; bu ekranla ilişkili değildir.

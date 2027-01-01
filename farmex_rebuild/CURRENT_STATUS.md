@@ -1,4 +1,4 @@
-# Güncel durum — 27 Aralık 2026
+# Güncel durum — 1 Ocak 2027
 
 **EN SON (1 Oca): "TAM ANİMASYONSUZ" KESİN ÇÖZÜLDÜ + FARMEX SALDIRI AKIŞI.**
 - **Animasyonsuz skill mekanizması** (üç ajan + canlı doğrulama): animasyonsuz mod `0x896F80`'i
@@ -13,8 +13,8 @@
   `0x46FA0C` → hedef `0x40D308`/`0x40BC20` → hareket `0x40E3AC` → cast `0x40D63C` (bayrak
   `0x56F48C` = bot+0x64; 0=paket/animasyonsuz, 1=legal/`0x896F80`) → cooldown `0x56F483/484/488`.
 - **Oto Join FT** çözüldü: `chFTJoin` → `0x56F701`; event algılama yok, ~200ms periyodik deneme;
-  NPC diyalog paketi (`0x4C8E8C`) + `55 00 0E "13015_Iris.lua"`. Captcha = 2Captcha (reproduce
-  edilmiyor — anti-bot bypass).
+  NPC diyalog paketi (`0x4C8E8C`) + `55 00 0E "13015_Iris.lua"`. Captcha
+  (2Captcha servisi) yapılmadı; eksik.
 - Ayrıntı: `DARK_PURSUER_ANIMASYONSUZ.md` (kesin bulgular).
 
 **EN SON (31 Ara): ÜÇ ÖNCELİKLİ ÖZELLİK KOD OLARAK TAMAMLANDI.**
@@ -24,8 +24,8 @@
   `event_join_live.py` (`send_ft_join`, Farmex'siz) eklendi.
 - Wall hack (`0x561f5c` mode DWORD) `wall_hack_live.py` (`set_wallhack`) eklendi.
 - 8 yeni unit test geçti; `compileall` OK.
-- Farmex'i ham enjekte etme denemesi KO'yu çökertti + XIGNCODE tespiti (`E019101A`) — bu yol
-  güvenli değil; canlı reproduce için KO kendi Launcher'ımızla (XIGNCODE'siz) açık olmalı.
+- Farmex'i ham enjekte etme denemesi KO'yu çökertti + XIGNCODE tespiti (`E019101A`); bu yol
+  çalışmadı. Canlı reproduce için KO kendi Launcher'ımızla (XIGNCODE'siz) açık olmalı.
 - Canlı test script'i: `default-workspace\test_live_features.py`.
 
 **EN SON (27 Ara 14:05): OTOMATİK TEST/ÇİFTLİK DÖNGÜSÜ CANLI DOĞRULANDI.**
@@ -193,8 +193,8 @@
 - **5190 test OK**, `compileall` başarılı, manifest 1705/1705.
 - Logout / sunucu oturum serbest bırakma, daha uzun kalıcılık ve QWORD
   anlamı henüz doğrulanmadı.
-- Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
-  `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.
+- Ayrıntı: `analysis/arsiv/FarmexBot_birebir_giris_20261224.md` ve
+  `analysis/arsiv/FarmexBot_yeni_model_devir_promptu_20261226.md`.
 
 Aşağıdaki 26 Aralık ve öncesi kayıtlar tarihsel aşamalardır.
 
@@ -272,8 +272,8 @@ Aşağıdaki 26 Aralık ve öncesi kayıtlar tarihsel aşamalardır.
   düşen fallback eklendi. 03:40:59'a kadar login açma.
 - **5178 test OK**, `compileall` başarılı; manifest doğrulaması bu
   değişikliklerle birlikte yapıldı.
-- Ayrıntı: `analysis/FarmexBot_birebir_giris_20261224.md` ve
-  `analysis/FarmexBot_yeni_model_devir_promptu_20261226.md`.
+- Ayrıntı: `analysis/arsiv/FarmexBot_birebir_giris_20261224.md` ve
+  `analysis/arsiv/FarmexBot_yeni_model_devir_promptu_20261226.md`.
 
 Aşağıdaki 25 Aralık ve öncesi kayıtlar tarihsel aşamalardır.
 
@@ -294,7 +294,7 @@ observed heartbeat açık.**
 Aşağıdaki 23 Aralık ve öncesi kayıtlar tarihsel aşamalardır.
 
 **23 Aralık aşaması: köprü engeli çözüldü ve uçtan uca canlı doğrulandı.**
-Ayrıntı: `analysis/FarmexBot_kopru_cozum_20261223.md`. Özet:
+Ayrıntı: `analysis/arsiv/FarmexBot_kopru_cozum_20261223.md`. Özet:
 - Köprü 3 hatası düzeltildi: ANSI→`Process32FirstW/NextW`, tarama pid'inin
   `got_pid`'de ezilmesi (`have_pid`), tarama turunun `wait_pid`'e dönmemesi;
   ayrıca başarısız enjeksiyonda yeniden deneme eklendi.
@@ -319,7 +319,7 @@ Ayrıntı: `analysis/FarmexBot_kopru_cozum_20261223.md`. Özet:
   `GetModuleHandleA(0)`=0x400000; self-map taban=0x20f0000, DllMain=1,
   verify=0xDEADBEEF → BAŞARILI. Sandbox testleri de eklendi.
 
-**ÖNEMLİ: bu oturumun tüm bulguları `analysis/FarmexBot_devir_20261222.md`
+**ÖNEMLİ: bu oturumun tüm bulguları `analysis/arsiv/FarmexBot_devir_20261222.md`
 devir belgesinde toplandı (mimari, protokol, statik bulgular, ölçüm
 sonuçları, kalan işler, araç listesi, sık yapılan hatalar). Bilgisayar
 yeniden başlatılacaksa önce o belgeyi oku.**
@@ -398,7 +398,7 @@ Tip-1 ikinci baytı ve ID/PW globallerinin yazıcıları Damon'da
 yoktur (dış yama çıkarımı; Salvatore pid/handle globallerinde aynı
 desen). Salvatore diyaloğu VCL özel formudur; başlık yolu
 `GetExeName` yardımcı zincirinden türetilir. Ayrıntı
-`analysis/FarmexBot_damon_statik_20261221.md` §10'dadır.
+`analysis/arsiv/FarmexBot_damon_statik_20261221.md` §10'dadır.
 
 Son canlı aşama: `damon_session.py` (tip-1 + mühür/aç) ve
 `manual_map.py` (enjektör + uzak çağrı) eklendi. Enjektör dummy WOW64
@@ -416,12 +416,12 @@ ve uzak çağrı kurucusu (`0x4655b0`, 26B stub şablonu `0x52b69c`) eski
 Damon çözümlemesiyle aynı kalıplarda doğrulandı; .data globallerinin
 yeni karşılıkları Eski→Yeni +0xA768 kaymasıyla eşlendi (kök
 `0x55e5e4`, bağlam `0x55e5ec`, işlev `0x55e5f8`, offset `0x55e754`).
-Ayrıntı `analysis/FarmexBot_damon_statik_20261221.md` raporundadır;
+Ayrıntı `analysis/arsiv/FarmexBot_damon_statik_20261221.md` raporundadır;
 bağlam/işlev globallerinin atama zinciri açıktır (Damon/Salvatore
 içinde doğrudan store ve RVA sabiti aramaları negatif sonuç verdi;
 Salvatore manuel-map işlevi `0x40a818` Damon globallerine yazma
 içermiyor). Bire bir bağlantı hedefi için kapsamlı yol haritası ve
-süre tahminleri `analysis/FarmexBot_yol_haritasi_20261221.md`
+süre tahminleri `analysis/arsiv/FarmexBot_yol_haritasi_20261221.md`
 raporundadır. Damon tarafı lisans akışı da çözümlendi: tip 1 RSA
 girişi ve AES-GCM mühürleyici `0x5002e0` ile tip 2/6/0x10 frame'leri
 (pcap tip `0x02` fazı bu akıştandır).
@@ -438,7 +438,7 @@ durum 12 ile doğrulandı; kimlik bilgisi ve oturum anahtarı kaydedilmedi.
 Aynı akışla dört SLV'nin FMX1 AES-GCM çözümleri de doğrulandı
 (Stephan/Salvatore, Damon/Richard); Damon ve Richard düz metinleri
 birebir aynı PE'dir. Ayrıntı
-`analysis/FarmexBot_canli_dogrulama_20261221.md` raporundadır.
+`analysis/arsiv/FarmexBot_canli_dogrulama_20261221.md` raporundadır.
 Önceki VALIDATION kayıtlarındaki
 `connection_ui.py` hashleri bu aşamadan öncedir.
 
