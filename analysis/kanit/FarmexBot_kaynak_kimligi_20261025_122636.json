@@ -4,7 +4,7 @@
   "verification_scope": "Installed bot bytes and decoded analysis pins; game profile reported separately",
   "source_files": [
     {
-      "path": "C:\\Users\\90546\\Desktop\\FarmexBot\\FarmexUS_ST_Loader.exe",
+      "path": "%USERPROFILE%\\Desktop\\FarmexBot\\FarmexUS_ST_Loader.exe",
       "size": 4850688,
       "sha256": "97d946ddec5df814e0042384b78b711c029f136aa6c43701910fd21cef5a0775",
       "last_write_utc": "2026-10-13T06:14:10.575178+00:00",
@@ -12,7 +12,7 @@
       "matches_analysis_pin": true
     },
     {
-      "path": "C:\\Users\\90546\\Desktop\\FarmexBot\\Data\\Damon.slv",
+      "path": "%USERPROFILE%\\Desktop\\FarmexBot\\Data\\Damon.slv",
       "size": 2024448,
       "sha256": "ffbe8ad8f8aa06728d6059443eb76b3bc88badbc1e29ffa201549ad50efd26ad",
       "last_write_utc": "2026-10-18T03:44:50.049747+00:00",
@@ -24,7 +24,7 @@
       "aligned_marker_replacements": 19903
     },
     {
-      "path": "C:\\Users\\90546\\Desktop\\FarmexBot\\Data\\Richard.slv",
+      "path": "%USERPROFILE%\\Desktop\\FarmexBot\\Data\\Richard.slv",
       "size": 2024448,
       "sha256": "ffbe8ad8f8aa06728d6059443eb76b3bc88badbc1e29ffa201549ad50efd26ad",
       "last_write_utc": "2026-10-18T03:44:50.329362+00:00",
@@ -36,7 +36,7 @@
       "aligned_marker_replacements": 19903
     },
     {
-      "path": "C:\\Users\\90546\\Desktop\\FarmexBot\\Data\\Stephan.slv",
+      "path": "%USERPROFILE%\\Desktop\\FarmexBot\\Data\\Stephan.slv",
       "size": 4870144,
       "sha256": "f2864fc683a5517b6f1fee6a68138fdcb4337a3fa4780339039e577468161944",
       "last_write_utc": "2026-10-18T03:44:49.768929+00:00",

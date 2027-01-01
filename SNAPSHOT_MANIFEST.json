@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "analysis/ANA_INDEKS_ve_baglanti_grafigi_20270101.md",
-      "size": 5516,
-      "sha256": "ff4cd4fa6a025d0e579b41850875a2924935ee976efe1c66f4f80b76642d3cc2"
+      "size": 5628,
+      "sha256": "8304da54e8465d497189227f9428bcef87fc38e19b101e36c4875009a2079529"
     },
     {
       "path": "analysis/arsiv/FarmexBot_baglanti_zinciri_20261220.md",
@@ -103,8 +103,8 @@
     },
     {
       "path": "analysis/damon_ayar_haritasi.md",
-      "size": 63472,
-      "sha256": "1fc5c55f6d076a6cf77fa5b60ba60ee13fca4e5c80b747eeb5e8df8d482c2804"
+      "size": 63661,
+      "sha256": "a4618f30e1cfd70e0933869d3738412fb8254005927cb6ba3bf21829825194b2"
     },
     {
       "path": "analysis/damon_cekirdek_motor_20270101.md",
@@ -118,13 +118,13 @@
     },
     {
       "path": "analysis/damon_fonksiyon_dizini.csv",
-      "size": 342835,
-      "sha256": "465b12359e16dccd0a559c29832a8364da0e1d47c614200465fd439afe4af99b"
+      "size": 342880,
+      "sha256": "0673ab45ce277354d7dc5698e6232436e051256b794cb54eeffc28563f97d704"
     },
     {
       "path": "analysis/damon_fonksiyon_katalogu_20270101.md",
-      "size": 194005,
-      "sha256": "b551e0dfd725c2a8a1caf869b3fa404eb01c4bf7c8daedb0eb0dc900a4c4aca1"
+      "size": 194050,
+      "sha256": "58c1a43c55129b25209471793eeb265e4be81ef9a832cc3807b1a075a0dd59db"
     },
     {
       "path": "analysis/damon_gelen_paket_isleyici_20270101.md",
@@ -313,8 +313,8 @@
     },
     {
       "path": "analysis/kanit/FarmexBot_kaynak_kimligi_20261025_122636.json",
-      "size": 3675,
-      "sha256": "7b4cf93dec14775a0a68764ae51881d5adf06b8b773a966ad1a81fc54a93901b"
+      "size": 3663,
+      "sha256": "c945608bfba79096e035153fcaddd057e697ea04240f8d01abb8453703e23f9c"
     },
     {
       "path": "analysis/kanit/FarmexBot_koordinata_git_normal_kod_kaniti.json",
@@ -1113,8 +1113,8 @@
     },
     {
       "path": "farmex_rebuild/CURRENT_SOURCE_IDENTITY.json",
-      "size": 3438,
-      "sha256": "25b692a0f8294f18b5b43d19cc2abc2340d561842883a09eddceefcad5aefe85"
+      "size": 3426,
+      "sha256": "2781157cfc5ded190e8e9472793c63447039d72ebc44ad08cd201d1fec09de65"
     },
     {
       "path": "farmex_rebuild/CURRENT_SOURCE_IDENTITY.md",
@@ -4068,8 +4068,8 @@
     },
     {
       "path": "farmex_rebuild/QUEST_ACTION_WORKER_VALIDATION.json",
-      "size": 1207,
-      "sha256": "5ee1f7e73d278e2d6d72c7397f9b7caf918156d6b30ba521c2978ae01df96357"
+      "size": 1204,
+      "sha256": "3e4037551e9edb869e35365b386db2309a4772051e8612b2004554fc2b978d68"
     },
     {
       "path": "farmex_rebuild/QUEST_CANDIDATE.md",
@@ -5339,7 +5339,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 28665,
-      "sha256": "5c5b65a43072391b7c96cbca35b240f5519c31b16d0a3759782d8897c0d7a998"
+      "sha256": "64667076e5b1a3f1fe65063a2afa50060f7a62b9b704c5634c93d39abd9e5a5d"
     },
     {
       "path": "farmex_rebuild/source_bank_item.py",
@@ -8738,8 +8738,8 @@
     },
     {
       "path": "verification/vitals_getter_full_tests_20261025.log",
-      "size": 17529,
-      "sha256": "28846f06f85d36a2b7a3e8fbf4ebbda814b11271efefb7bfc14a8546ad786de8"
+      "size": 17440,
+      "sha256": "059dad2c0ab20d1551ebf0befc32456e8e8c57ce8e89b48582e47ad1d00c08ac"
     },
     {
       "path": "verification/vitals_getter_full_tests_workspace_temp_20261025.log",

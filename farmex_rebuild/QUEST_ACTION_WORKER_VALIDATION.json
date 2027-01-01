@@ -5,7 +5,7 @@
   "tests": 4908,
   "new_targeted_tests": 11,
   "test_process_exit_code": 0,
-  "test_log": "C:\\Users\\90546\\Documents\\Codex\\2026-10-13\\rea-reverse-engineer-anything\\work\\quest_action_worker_full_tests_20261025.log",
+  "test_log": "%USERPROFILE%\\Documents\\Codex\\2026-10-13\\rea-reverse-engineer-anything\\work\\quest_action_worker_full_tests_20261025.log",
   "test_log_sha256": "a6dbb18eb842736f888869b7030e723d9f5be66ee11ebec1e0ec86c17fff7d29",
   "sources": {
     "quest_action_worker.py": "1699349175a8b164ce1ce983db02f9fd3300258360d0648cc2b2d2b1bd0d1660",

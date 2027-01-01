@@ -110,7 +110,7 @@
 0x8244,489,dogrudan,,,Uyari !,,2,Bot,,,"çalışma modunu değiştirme (saldırı, maden, upgrade, pazar, kırma); yapım aşamasındaki modlarda uyarı",gövde okundu
 0x8A6C,13,dolayli,,,,,1,,,,oturum istatistiklerini sıfırlama,gövde okundu
 0x8AA4,101,dolayli,,,,,1,,,,HP/MP çubuklarını güncelleme,gövde okundu
-0x8BF8,381,dogrudan,,,Hesaplanýyor..,,1,,,,"ana penceredeki istatistikleri 200 ms'de bir güncelleme (kazanılan para, EXP, süre)",gövde okundu
+0x8BF8,381,dogrudan,,,Hesaplanıyor..,,1,,,,"ana penceredeki istatistikleri 200 ms'de bir güncelleme (kazanılan para, EXP, süre)",gövde okundu
 0x9160,21,dogrudan,,,%lli,,8,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
 0x91A4,417,dolayli,,,,,12,Pot,,,POT ayarlarını arayüzden okuma,gövde okundu
 0x9838,341,dolayli,,,,,3,Bot,,,HP/MP/EXP/hedef metnini oluşturup arayüze yazma,gövde okundu
@@ -126,7 +126,7 @@
 0xA2F4,56,dolayli,,,,,3,Bot,,,merkez koordinatını kaydetme ve arayüze yazma,gövde okundu
 0xA3B4,547,dogrudan,,rdUseLegalSkill,,,48,Bot,,,genel saldırı ayarlarını arayüzden okuma,gövde okundu
 0xAB70,56,dogrudan,,chLManuelAtackSpeed; chNManuelAtackSpeed; txtLAtackDistance; txtLMobSelectDistance; txtLMobSelectSpeed; txtLiManuelAtackSpeed; txtNAtackDistance; txtNMobSelectDistance; txtNMobSelectSpeed; txtNiManuelAtackSpeed,,,2,Bot,,,legal/normal moda göre etkin hız ve mesafe değerlerini seçme,gövde okundu
-0xAC30,146,dogrudan,,,Bot Durdur [ F11 ] / success / Bot Baslatildi ! / Bot Baþlat [ F11 ],,2,Bot,,,"bot başlatma öncesi durumu sıfırlama, düğme yazısını değiştirme",gövde okundu
+0xAC30,146,dogrudan,,,Bot Durdur [ F11 ] / success / Bot Baslatildi ! / Bot Başlat [ F11 ],,2,Bot,,,"bot başlatma öncesi durumu sıfırlama, düğme yazısını değiştirme",gövde okundu
 0xAE2C,308,dogrudan,,,,,26,Bot,,,botu başlatma/durdurma,gövde okundu
 0xB2B4,166,dolayli,,,,,2,Bot,,,seçili mob listesi uzunluğunu ve hedef kimliğini hazırlama,gövde okundu
 0xB4BC,21,yok,,,,,2,,C++ şablon kodu,0xD308,iterator kurucusu,önceki bölümler
@@ -392,10 +392,10 @@
 0x1E5FC,168,dolayli,,,,,1,SellMerchant,,,alış pazarı listesini arayüzden okuma,gövde okundu
 0x1E808,45,dolayli,,,,,1,SellMerchant,,,"satış listesinde eşya kimliğini arama, yoksa -1",gövde okundu
 0x1E87C,45,dolayli,,,,,1,SellMerchant,,,"alış listesinde eşya kimliğini arama, yoksa -1",gövde okundu
-0x1E8F0,481,dogrudan,,,Hata ! / Item Ekleme Baþarýsýz ! Fiyat Kontrol Ediniz !,,2,SellMerchant,,,"satış listesine eşya ekleme: kimlik, fiyat, adet denetimi",gövde okundu
-0x1EEEC,481,dogrudan,,,Hata ! / Item Ekleme Baþarýsýz ! Fiyat Kontrol Ediniz !,,2,SellMerchant,,,"alış listesine eşya ekleme: kimlik, fiyat, adet denetimi",gövde okundu
-0x1F4E8,350,dogrudan,,,"Hata ! / Item Ekleme Baþarýsýz ! Fiyat Kontrol Ediniz ! / Item ID Hatasý / ID , Fiyat , Adet Guncellenecek Itemi Listeden Seçiniz !",,1,SellMerchant,,,satış listesindeki satırı güncelleme,gövde okundu
-0x1F958,350,dogrudan,,,"Hata ! / Item Ekleme Baþarýsýz ! Fiyat Kontrol Ediniz ! / Item ID Hatasý / ID , Fiyat , Adet Guncellenecek Itemi Listeden Seçiniz !",,1,SellMerchant,,,alış listesindeki satırı güncelleme,gövde okundu
+0x1E8F0,481,dogrudan,,,Hata ! / Item Ekleme Başarısız ! Fiyat Kontrol Ediniz !,,2,SellMerchant,,,"satış listesine eşya ekleme: kimlik, fiyat, adet denetimi",gövde okundu
+0x1EEEC,481,dogrudan,,,Hata ! / Item Ekleme Başarısız ! Fiyat Kontrol Ediniz !,,2,SellMerchant,,,"alış listesine eşya ekleme: kimlik, fiyat, adet denetimi",gövde okundu
+0x1F4E8,350,dogrudan,,,"Hata ! / Item Ekleme Başarısız ! Fiyat Kontrol Ediniz ! / Item ID Hatası / ID , Fiyat , Adet Guncellenecek Itemi Listeden Seçiniz !",,1,SellMerchant,,,satış listesindeki satırı güncelleme,gövde okundu
+0x1F958,350,dogrudan,,,"Hata ! / Item Ekleme Başarısız ! Fiyat Kontrol Ediniz ! / Item ID Hatası / ID , Fiyat , Adet Guncellenecek Itemi Listeden Seçiniz !",,1,SellMerchant,,,alış listesindeki satırı güncelleme,gövde okundu
 0x1FDC8,145,dolayli,,,,,1,SellMerchant,,,pazar listesinde toplu fiyat değiştirme,gövde okundu
 0x1FFCC,145,dolayli,,,,,1,SellMerchant,,,pazar listesinde toplu fiyat değiştirme,aynı gövde
 0x201D0,145,dolayli,,,,,1,SellMerchant,,,pazar listesinde toplu fiyat değiştirme,aynı gövde
@@ -406,8 +406,8 @@
 0x20E40,22,dolayli,,,,,3,SellMerchant,,,boş çanta gözü sayısı,önceki bölümler
 0x20E74,95,dogrudan,,txtBuyMInvFullLimit,,,1,SellMerchant,,,alım ön kontrolü,önceki bölümler
 0x20FA0,175,dogrudan,,,,evet,1,SellMerchant,,,68 21 + 68 22 alım listesi,önceki bölümler
-0x211E0,154,dogrudan,,chStartSellMBot,ýÿÿ,evet,1,SellMerchant,,,68 03 item ekleme (liste sırası),önceki bölümler
-0x213DC,181,dogrudan,,,ýÿÿ,evet,1,SellMerchant,,,68 03 item ekleme (çanta sırası),önceki bölümler
+0x211E0,154,dogrudan,,chStartSellMBot,ıÿÿ,evet,1,SellMerchant,,,68 03 item ekleme (liste sırası),önceki bölümler
+0x213DC,181,dogrudan,,,ıÿÿ,evet,1,SellMerchant,,,68 03 item ekleme (çanta sırası),önceki bölümler
 0x21630,1169,dogrudan,,chSellMAnyItemAlarm; chSellMBotChangeCoinAlarm; chSellMBotInvSort; chSellMBotReMerchant; rdSellMAnyItemStop; txtSellMBotExtraWait; txtSellMBotReMerchantTime; txtSellMLastCoin,"Default / Hata ! / Pazar Kuruluyor... / Pazar Kurulamadi , Item Kalmadi !",evet,1,SellMerchant,,,satış pazarı,önceki bölümler
 0x227FC,1091,dogrudan,,chBuyMAnyItemAlarm; chBuyMBotReMerchant; rdBuyMAnyItemStop; txtBuyMBotExtraWait; txtBuyMBotReMerchantTime; txtBuyMInvFullLimit,Hata ! / Pazar Kuruluyor... / Pazar Kurulamadi ! / Default,evet,1,SellMerchant,,,alım pazarı,önceki bölümler
 0x2380C,34,dogrudan,,chStartSellMBot,,,1,SellMerchant,,,pazar modu seçimi,önceki bölümler
@@ -597,7 +597,7 @@
 0x59AD4,732,dogrudan,,chCoinControl; chDevilItemAlarm; chGameCloseClock; chHelpChatAC; chHelpChatBuff; chHelpChatCure; chHelpChatSW; chLevelKontrol; chNPControl; chNoLootedItemAlarm; chPartyCountAlarm; chPartyCountBotStop,Default / Priest / Teeth of Devil / Claw of Devil,,1,Genel,,,"koruma denetimleri: NP, para, seviye, saat, parti, yardım sohbeti, ganimetsizlik, devil eşyası",gövde okundu
 0x5A4AC,443,dogrudan,,chDCControl; chDCControlProc; chdchkapatlist; chdckapat; cmbDCControlProcIndex; dcDCControlAlarm; txtDCAutoLoginWaitSeconds, Saniye Sonra Relog Atilacak.. / shutdown -s,,1,Genel,,,"bağlantı kopunca yapılacaklar: alarm, kapatma, geri sayım, yeniden giriş",gövde okundu
 0x5AAEC,48,dogrudan,,chRelogAfterSendChat; chRelogAfterSendPM; cmbRelogAfterSendChat,,,2,Genel,,,yeniden girişten sonra PM ve sohbet mesajı gönderme,gövde okundu
-0x5AB98,623,dogrudan,,chAutoGenieCoupon; chGenieWithBot; chNoRemainGenieTimeAlarm; chNoRemainGenieTimeTown; chanticr; chanticrgenienobotatack; chanticropengenie; chanticrwaitclosegenie; chbnk; chbnkingenienobotatack; rdAntiCRDisconnect; rdbnkdc,Default /  saniye sonra genie ve atack baslatýlacaktýr. / Genie Usage /  saniye sonra genie acilabilir.,,1,Genel,,,Genie süresi denetimi ve otomatik Genie açma/kapama,gövde okundu
+0x5AB98,623,dogrudan,,chAutoGenieCoupon; chGenieWithBot; chNoRemainGenieTimeAlarm; chNoRemainGenieTimeTown; chanticr; chanticrgenienobotatack; chanticropengenie; chanticrwaitclosegenie; chbnk; chbnkingenienobotatack; rdAntiCRDisconnect; rdbnkdc,Default /  saniye sonra genie ve atack baslatılacaktır. / Genie Usage /  saniye sonra genie acilabilir.,,1,Genel,,,Genie süresi denetimi ve otomatik Genie açma/kapama; AntiCR ve Ban Notice sonrası Genie kapatma,gövde okundu
 0x5B44C,178,dogrudan,,chBDWJoin; chChaosJoin; chFTJoin; chJRJoin; chKnightRoyaleJoin; chUTCJoin,,evet,1,Genel,,,"etkinliklere otomatik katılma (Chaos, BDW, Knight Royale, FT, UTC, JR)",gövde okundu
 0x5B69C,17,yok,,,,,2,,C++ şablon kodu,0x58228,iterator kurucusu,önceki bölümler
 0x5B6C8,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
@@ -1206,9 +1206,9 @@
 0xA6184,43,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: vector kurucusu,gövde okundu
 0xA61F0,13,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
 0xA620C,14,dogrudan,,,ÀôS,,1,,,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0xA6230,46,dogrudan,,,ÐôS,,1,Genel,,,C++ şablon kodu: vector kurucusu,gövde okundu
+0xA6230,46,dogrudan,,,ĞôS,,1,Genel,,,C++ şablon kodu: vector kurucusu,gövde okundu
 0xA629C,14,dogrudan,,,àôS,,1,,,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0xA62C0,55,dogrudan,,,ðôS,,1,,,,C++ şablon kodu: vector kurucusu,gövde okundu
+0xA62C0,55,dogrudan,,,ğôS,,1,,,,C++ şablon kodu: vector kurucusu,gövde okundu
 0xA6334,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
 0xA6358,53,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: vector kurucusu,gövde okundu
 0xA63C8,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
@@ -1277,9 +1277,9 @@
 0xA73AC,41,yok,,,,,1,,kapsayıcı/bellek,,C++ şablon kodu: vector: elemanları silip belleği bırakma,kalıp
 0xA7414,41,yok,,,,,1,,kapsayıcı/bellek,,C++ şablon kodu: vector: elemanları silip belleği bırakma,kalıp
 0xA747C,19,dogrudan,,,ÀõS,,1,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
-0xA74B4,19,dogrudan,,,ÐõS,,1,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
+0xA74B4,19,dogrudan,,,ĞõS,,1,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
 0xA74EC,19,dogrudan,,,àõS,,1,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
-0xA7524,19,dogrudan,,,ðõS,,1,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
+0xA7524,19,dogrudan,,,ğõS,,1,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
 0xA755C,19,dolayli,,,,,1,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
 0xA7594,20,yok,,,,,2,,C++ şablon kodu,0xDD074,eleman aralığını yok etme döngüsü,önceki bölümler
 0xA75C0,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
@@ -1344,11 +1344,11 @@
 0xA8C45,67,yok,,,,,0,,bot durumu (global),,pencerenin yeniden giriş bayraklarını sıfırlama,gövde okundu
 0xA8D58,39,yok,,,,,0,,VCL,,form sınıfı kurucusu (TCustomForm),önceki bölümler
 0xA8DC8,84,dogrudan,FormCreate,,,,0,,,,"olay: pencere ilk açılışı, görev çubuğu biçimi",gövde okundu
-0xA8EFC,25,dogrudan,btnCloseGameClick,,Emin misiniz / Oyun Kapatýlsýn mý ?,,0,,,,olay: onay isteyip oyunu kapatma,gövde okundu
+0xA8EFC,25,dogrudan,btnCloseGameClick,,Emin misiniz / Oyun Kapatılsın mı ?,,0,,,,olay: onay isteyip oyunu kapatma,gövde okundu
 0xA8F40,19,dogrudan,chSaveCpuClick,,,,0,,,,olay: CPU tasarrufunu açma ve süresini okuma,gövde okundu
 0xA8F7C,58,dogrudan,sbSaveCPUChange,,,,0,,,,olay: CPU tasarruf süresini değiştirme,gövde okundu
 0xA9040,73,dogrudan,btnGoKordNormalClick,,,,0,,,,olay: yazılan koordinata yürüme,gövde okundu
-0xA9128,104,dogrudan,btnSettingsHideClick,,Ayarlarý Gizle << / Ayarlarý Göster >>,,0,,,,olay: ayar bölümünü gizleme/gösterme,gövde okundu
+0xA9128,104,dogrudan,btnSettingsHideClick,,Ayarları Gizle << / Ayarları Göster >>,,0,,,,olay: ayar bölümünü gizleme/gösterme,gövde okundu
 0xA9280,240,dogrudan,FormCloseQuery,,Farmex Burada !,,0,,,,olay: kapatma yerine simge durumuna küçültme,gövde okundu
 0xA9558,14,dogrudan,chAutoLootClick,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
 0xA957C,14,dogrudan,rdAllAutoLootClick,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
@@ -1357,11 +1357,11 @@
 0xA95E8,14,dogrudan,chLootBeforeWaitClick,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
 0xA960C,14,dogrudan,txtLootBeforeWaitChange,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
 0xA9630,34,dogrudan,txtLootBeforeWaitExit,txtLootBeforeWait,,,0,,,,olay: ganimet bekleme süresini düzeltme,gövde okundu
-0xA969C,98,dogrudan,txtLootItemSearchChange,,Bulmak istediginiz item adýný giriniz...,,0,,,,olay: ganimet listesinde arama,gövde okundu
-0xA97C4,76,dogrudan,txtLootItemSearchEnter,,Bulmak istediginiz item adýný giriniz...,,0,,,,olay: arama kutusundaki ipucu metnini silme,gövde okundu
-0xA98B4,77,dogrudan,txtLootItemSearchExit,,Bulmak istediginiz item adýný giriniz...,,0,,,,olay: arama kutusuna ipucu metnini geri koyma,gövde okundu
-0xA99A8,44,dogrudan,rdLootListItemsAllClick,,Bulmak istediginiz item adýný giriniz...,,0,,,,olay: ganimet tablosunda tüm eşyaları gösterme,gövde okundu
-0xA9A44,44,dogrudan,rdLootListItemsInvClick,,Bulmak istediginiz item adýný giriniz...,,0,,,,olay: ganimet tablosunda çantadakileri gösterme,gövde okundu
+0xA969C,98,dogrudan,txtLootItemSearchChange,,Bulmak istediginiz item adını giriniz...,,0,,,,olay: ganimet listesinde arama,gövde okundu
+0xA97C4,76,dogrudan,txtLootItemSearchEnter,,Bulmak istediginiz item adını giriniz...,,0,,,,olay: arama kutusundaki ipucu metnini silme,gövde okundu
+0xA98B4,77,dogrudan,txtLootItemSearchExit,,Bulmak istediginiz item adını giriniz...,,0,,,,olay: arama kutusuna ipucu metnini geri koyma,gövde okundu
+0xA99A8,44,dogrudan,rdLootListItemsAllClick,,Bulmak istediginiz item adını giriniz...,,0,,,,olay: ganimet tablosunda tüm eşyaları gösterme,gövde okundu
+0xA9A44,44,dogrudan,rdLootListItemsInvClick,,Bulmak istediginiz item adını giriniz...,,0,,,,olay: ganimet tablosunda çantadakileri gösterme,gövde okundu
 0xA9AE0,23,dogrudan,btnSetAllLootClick,,,,0,,,,olay: toplama sütununu topluca değiştirme,gövde okundu
 0xA9B28,23,dogrudan,btnSetAllSellClick,,,,0,,,,olay: satış sütununu topluca değiştirme,gövde okundu
 0xA9B70,23,dogrudan,btnSetAllBankClick,,,,0,,,,olay: banka sütununu topluca değiştirme,gövde okundu
@@ -1421,7 +1421,7 @@
 0xAAC58,18,dogrudan,btnAddMobClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAAC84,18,dogrudan,Button6Click,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAACB0,18,dogrudan,Button2Click,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAACDC,60,dogrudan,bBotAktifClick,,Bot Baþlat [ F11 ],,0,,,,olay: botu başlat/durdur düğmesi,gövde okundu
+0xAACDC,60,dogrudan,bBotAktifClick,,Bot Başlat [ F11 ],,0,,,,olay: botu başlat/durdur düğmesi,gövde okundu
 0xAAD90,14,dogrudan,LwRogueArcheryClick,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
 0xAADB4,14,dogrudan,lwRogueAssasinClick,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
 0xAADD8,14,dogrudan,LwRogueSupportClick,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
@@ -1490,7 +1490,7 @@
 0xABEDC,99,dogrudan,btnRouteAddWaitClick,,Bekle,,0,,,,olay: rotaya Bekle adımı ekleme,gövde okundu
 0xAC008,101,dogrudan,btnRouteAddSHCommandClick,,Change Speed Hack,,0,,,,olay: rotaya hız değiştirme adımı ekleme,gövde okundu
 0xAC150,165,dogrudan,btnRouteAddChangeCampClick,,Randomize / Change Camp,,0,,,,olay: rotaya kamp değiştirme adımı ekleme,gövde okundu
-0xAC358,988,dogrudan,btnRouteAddNPCClick,,User Trade / Royal National / Ýþlem Kodunu Giriniz / NPC,,0,,,,olay: seçili NPC'yi türünü sorarak rotaya ekleme,gövde okundu
+0xAC358,988,dogrudan,btnRouteAddNPCClick,,User Trade / Royal National / İşlem Kodunu Giriniz / NPC,,0,,,,olay: seçili NPC'yi türünü sorarak rotaya ekleme,gövde okundu
 0xAD254,16,dogrudan,Button122Click,,,,0,,,,olay: rota düzenleyici listesini temizleme,gövde okundu
 0xAD278,16,dogrudan,Button48Click,,,,0,,,,olay: rota düzenleyicide seçili satırı silme,gövde okundu
 0xAD29C,13,dogrudan,Button27Click,,,,0,,,,olay: rotayı dosyaya kaydetme,olay bağı
@@ -1609,7 +1609,7 @@
 0xAE6CC,13,dogrudan,btnResetStaticsClick,,,,0,,,,olay: oturum istatistiklerini sıfırlama,olay bağı
 0xAE6E8,21,dogrudan,chwhClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAE724,30,dogrudan,btnSaveSettingsClick,,Default,,0,,,,olay: ayarları Default adıyla kaydetme,gövde okundu
-0xAE784,135,dogrudan,btnSaveAsSettingsClick,,MonsterStone / Ayarlarý Farklý Kaydet,,0,,,,olay: ayarları yeni adla kaydetme,gövde okundu
+0xAE784,135,dogrudan,btnSaveAsSettingsClick,,MonsterStone / Ayarları Farklı Kaydet,,0,,,,olay: ayarları yeni adla kaydetme,gövde okundu
 0xAE938,125,dogrudan,btnGameHideShowClick,,Oyunu Gizle / Oyunu Göster,,0,,,,olay: oyun penceresini gizleme/gösterme,gövde okundu
 0xAEAC4,115,dogrudan,cmbLoadSettingsChange,, isimli ayar yuklensin mi ? / Emin misiniz,,0,,,,olay: onay alıp seçilen ayarı yükleme,gövde okundu
 0xAEC34,13,dogrudan,cmbLoadSettingsDropDown,,,,0,,,,olay: kayıtlı ayar dosyalarını listeye doldurma,olay bağı
@@ -1831,8 +1831,8 @@
 0xB2238,14,dogrudan,cmbMerchantScanGosterChange,,,,0,,,,olay: tarama sonuçlarını süzgece göre listeleme,olay bağı
 0xB225C,14,dogrudan,cmbScanMerchantItemTurChange,,,,0,,,,olay: tarama sonuçlarını süzgece göre listeleme,olay bağı
 0xB2280,14,dogrudan,txtMerchantScanSearchItemNameChange,,,,0,,,,olay: tarama sonuçlarını süzgece göre listeleme,olay bağı
-0xB22A4,75,dogrudan,txtMerchantScanSearchItemNameEnter,,Aranan item ismini yazýnýz...,,0,,,,olay: arama kutusundaki ipucu metnini silme,gövde okundu
-0xB2388,76,dogrudan,txtMerchantScanSearchItemNameExit,,Aranan item ismini yazýnýz...,,0,,,,olay: arama kutusuna ipucu metnini geri koyma,gövde okundu
+0xB22A4,75,dogrudan,txtMerchantScanSearchItemNameEnter,,Aranan item ismini yazınız...,,0,,,,olay: arama kutusundaki ipucu metnini silme,gövde okundu
+0xB2388,76,dogrudan,txtMerchantScanSearchItemNameExit,,Aranan item ismini yazınız...,,0,,,,olay: arama kutusuna ipucu metnini geri koyma,gövde okundu
 0xB2478,13,dogrudan,LwMerchantScanClick,,,,0,,,,olay: pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme,olay bağı
 0xB2494,16,dogrudan,LwMerchantScanColumnClick,,,,0,,,,olay: tabloda sıralama sütununu seçme,olay bağı
 0xB24BC,18,dogrudan,LwMerchantScanCompare,,,,0,,,,olay: pazar tablosunda satır karşılaştırma (sıralama),olay bağı
@@ -1908,7 +1908,7 @@
 0xB3C2C,53,dogrudan,TrayDblClick,,,,0,,,,olay: simgeye çift tıklayınca oyun penceresini öne getirme,gövde okundu
 0xB3CD4,17,dogrudan,btnReLoadSellListClick,,,,0,,,,olay: tabloyu dosyadan yükleme,olay bağı
 0xB3D00,17,dogrudan,btnReLoadBuyListClick,,,,0,,,,olay: tabloyu dosyadan yükleme,olay bağı
-0xB3D2C,67,dogrudan,FormKeyDown,,Bot Baþlat [ F11 ],,0,,,,olay: F11 ile botu başlatma/durdurma,gövde okundu
+0xB3D2C,67,dogrudan,FormKeyDown,,Bot Başlat [ F11 ],,0,,,,olay: F11 ile botu başlatma/durdurma,gövde okundu
 0xB3DF8,14,dogrudan,chAnyPMAlarmClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xB3E1C,92,dogrudan,LwAutoBuyMerchantClick,,,,0,,,,olay: alış listesinde tıklanan satırı forma alma,gövde okundu
 0xB3F48,14,dogrudan,cmbRelogAfterSendChatChange,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
@@ -2017,7 +2017,7 @@
 0xB9DC4,17,dolayli,,,,,3,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xB9DE8,24,yok,,,,,2,,C++ şablon kodu,0xB2738,iterator çifti döndürme (begin/end),önceki bölümler
 0xB9E28,7,yok,,,,,2,,küçük yardımcı,,metin uzunluğu,kalıp
-0xB9E34,182,dogrudan,,,GÝT,,2,,,,pazar tarama tablosuna sonuç satırı ekleme,gövde okundu
+0xB9E34,182,dogrudan,,,GİT,,2,,,,pazar tarama tablosuna sonuç satırı ekleme,gövde okundu
 0xBA04C,14,dolayli,,,,,1,,,,tabloda sıralama sütununu seçme,gövde okundu
 0xBA074,243,dolayli,,,,,1,,,,pazar tablosunda satır karşılaştırma (sıralama),gövde okundu
 0xBA324,174,dolayli,,,,,1,,,,pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme,gövde okundu
@@ -2037,7 +2037,7 @@
 0xBF130,34,dolayli,,,,,2,,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0xBF18C,17,dolayli,,,,,3,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xBF1B0,76,dolayli,,,,,2,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
-0xBF27C,324,dogrudan,,,Taraniyor... / Tarama Tamamlandi ! / Hazýr,,3,,,,pazar taramasını başlatma/durdurma,gövde okundu
+0xBF27C,324,dogrudan,,,Taraniyor... / Tarama Tamamlandi ! / Hazır,,3,,,,pazar taramasını başlatma/durdurma,gövde okundu
 0xBF6C8,17,dolayli,,,,,2,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xBF6EC,17,dolayli,,,,,2,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xBF710,63,dolayli,,,,,1,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
@@ -2190,7 +2190,7 @@
 0xC66FC,293,yok,,,,,1,,oyun belleği okuyucu,,Monster Stone: en yakın hedefi seçme (50 birim),gövde okundu
 0xC6A94,31,dolayli,,,,,1,,,,Monster Stone: hedef yenileme,gövde okundu
 0xC6AF4,122,dolayli,,,,,1,,,,Monster Stone: hedefe veya bölge merkezine yürüme,gövde okundu
-0xC6CA8,152,dogrudan,,,"Monster Stone / Monster Stone Kalmadý , Bot Durduruldu ! / Tamamlandi ! / Default",,1,,,,"Monster Stone: taşı kullanıp bölgeye girme, taş bitince durma",gövde okundu
+0xC6CA8,152,dogrudan,,,"Monster Stone / Monster Stone Kalmadı , Bot Durduruldu ! / Tamamlandi ! / Default",,1,,,,"Monster Stone: taşı kullanıp bölgeye girme, taş bitince durma",gövde okundu
 0xC6EC0,44,yok,,,,,0,,VCL,,form sınıfı kurucusu (TCustomForm),önceki bölümler
 0xC6F3C,103,dogrudan,Button83Click,,Listeye eklemek icin hedef seciniz ! / Secili Hedef Bulunamadi !,,0,,,,olay: seçili hedefi Ban Notice listesine ekleme,gövde okundu
 0xC7094,122,dogrudan,Button79Click,,,,0,,,,olay: yazılan adı Ban Notice listesine ekleme,gövde okundu
@@ -2464,10 +2464,10 @@
 0xD956C,383,dogrudan,,,ENABLED / PROXY / IPADRESS / PORT,,1,,,,vekil sunucu (proxy) ayarlarını okuma,gövde okundu
 0xD9A50,29,dolayli,,,,,1,,,,connect çağrısını proxy fonksiyonuna yönlendirme,gövde okundu
 0xD9AA0,64,dolayli,,,,,2,,,,zaman aşımlı veri alma (10 sn),gövde okundu
-0xD9B6C,131,dogrudan,,,Proxy-Authorization: Basic  / Proxy sunucusu yanýt vermiyor ! / Proxy Hatasý !,,2,,,,HTTP CONNECT ile proxy bağlantısı,gövde okundu
-0xD9D34,414,dogrudan,,,Proxy Hatasý ! / Proxy Yonlendirme Hatasý ! / Proxy sunucusu yanýt vermiyor !,,2,,,,SOCKS5 ile proxy bağlantısı,gövde okundu
-0xDA2CC,117,dogrudan,,,Proxy Hatasý !,,0,,,,connect yerine geçen fonksiyon (1. oyun türü),gövde okundu
-0xDA464,213,dogrudan,,,Proxy Hatasý !,,0,,,,connect yerine geçen fonksiyon (2. oyun türü),gövde okundu
+0xD9B6C,131,dogrudan,,,Proxy-Authorization: Basic  / Proxy sunucusu yanıt vermiyor ! / Proxy Hatası !,,2,,,,HTTP CONNECT ile proxy bağlantısı,gövde okundu
+0xD9D34,414,dogrudan,,,Proxy Hatası ! / Proxy Yonlendirme Hatası ! / Proxy sunucusu yanıt vermiyor !,,2,,,,SOCKS5 ile proxy bağlantısı,gövde okundu
+0xDA2CC,117,dogrudan,,,Proxy Hatası !,,0,,,,connect yerine geçen fonksiyon (1. oyun türü),gövde okundu
+0xDA464,213,dogrudan,,,Proxy Hatası !,,0,,,,connect yerine geçen fonksiyon (2. oyun türü),gövde okundu
 0xDA744,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
 0xDA757,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
 0xDA76D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
@@ -2537,7 +2537,7 @@
 0xDDE1C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
 0xDDE3E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
 0xDDE60,30,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
-0xDDEA4,1160,dogrudan,,chAutoLoot; chClanBlock; chCombatBlock; chFreeGenie; chHideUsers; chZoneChangeBotStop; chcounteratak; chdchkapatlist; chhapiskapat; chtpkontrol; rdtpkontrolstop,Karakter öldü ! / danger / Karakter GM Tarafýndan TP Edildi !,,0,,,,"oyuna gelen paketleri işleme: saldırı, sohbet, ölüm, ganimet, pazar, bölge",gövde okundu
+0xDDEA4,1160,dogrudan,,chAutoLoot; chClanBlock; chCombatBlock; chFreeGenie; chHideUsers; chZoneChangeBotStop; chcounteratak; chdchkapatlist; chhapiskapat; chtpkontrol; rdtpkontrolstop,Karakter öldü ! / danger / Karakter GM Tarafından TP Edildi !,,0,,,,"oyuna gelen paketleri işleme: saldırı, sohbet, ölüm, ganimet, pazar, bölge",gövde okundu
 0xDEEB0,33,yok,,,,,1,,kapsayıcı/bellek,,gelen paket kancasını kurma (oyun sunucusu),gövde okundu
 0xDEF10,58,yok,,,,,0,,kapsayıcı/bellek,,gelen paketleri işleme (giriş ekranı),gövde okundu
 0xDEFAC,33,yok,,,,,1,,kapsayıcı/bellek,,gelen paket kancasını kurma (giriş ekranı),gövde okundu
@@ -2669,7 +2669,7 @@
 0xEFED8,208,dolayli,,,,,1,Tedarik,,,klasördeki rota dosyalarını listeleme,gövde okundu
 0xF01D4,136,dogrudan,,,Rota Seciniz !,,15,Tedarik,,,rota seçim kutusunu doldurma,gövde okundu
 0xF0370,539,dogrudan,,,Value / Count / ISLEM / ROUTE,,1,Tedarik,,,rotayı dosyadan düzenleyiciye yükleme,gövde okundu
-0xF0B38,746,dogrudan,,,Rotayi kaydetmek icin bir isim giriniz ! / Hata ! /  klasoru bulunamadý! / Value,,1,Tedarik,,,rotayı dosyaya kaydetme,gövde okundu
+0xF0B38,746,dogrudan,,,Rotayi kaydetmek icin bir isim giriniz ! / Hata ! /  klasoru bulunamadı! / Value,,1,Tedarik,,,rotayı dosyaya kaydetme,gövde okundu
 0xF1624,56,dogrudan,,,NPC,,2,Tedarik,,,rotadaki son NPC adımını bulma,gövde okundu
 0xF16CC,142,dogrudan,,,Koordinat,,2,Tedarik,,,rotadaki önceki koordinat adımını bulma,gövde okundu
 0xF1888,102,dolayli,,,,,2,Tedarik,,,rota durumunu sıfırlayıp yürütmeyi başlatma,gövde okundu

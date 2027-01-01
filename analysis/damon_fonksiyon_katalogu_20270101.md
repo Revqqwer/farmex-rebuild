@@ -2463,7 +2463,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x59AD4` — koruma denetimleri: NP, para, seviye, saat, parti, yardım sohbeti, ganimetsizlik, devil eşyası _(gövde okundu)_
 - `0x5A4AC` — bağlantı kopunca yapılacaklar: alarm, kapatma, geri sayım, yeniden giriş _(gövde okundu)_
 - `0x5AAEC` — yeniden girişten sonra PM ve sohbet mesajı gönderme _(gövde okundu)_
-- `0x5AB98` — Genie süresi denetimi ve otomatik Genie açma/kapama _(gövde okundu)_
+- `0x5AB98` — Genie süresi denetimi ve otomatik Genie açma/kapama; AntiCR ve Ban Notice sonrası Genie kapatma _(gövde okundu)_
 - `0x5B44C` — etkinliklere otomatik katılma (Chaos, BDW, Knight Royale, FT, UTC, JR) _(gövde okundu)_
 - `0xA6230` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
 

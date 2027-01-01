@@ -4,12 +4,14 @@ Form kaynakları (DFM), RTTI ve toplayıcı fonksiyonlardan otomatik çıkarıld
 
 "Okuyan kod yok": fonksiyonların komutları tarandı, bu alanı okuyan bir yer bulunamadı.
 
+`+0x0` satırlarında alanın adresi nesnenin adresiyle aynıdır; yalnızca değeri okuyanlar yazıldı, nesneyi parametre alanlar yazılmadı.
+
 | Alan (VA) | Nesne | Kontrol | Ad | Sekme | Okuyan |
 |---|---|---|---|---|---|
 | `0x56F415` | SpeedHack `+0x1` | `chsh` | Aktif | Genel > Speed Hack ( Tek Client Modunda Kullanilamaz !) | `0xAEDA8`, `0xE9394` |
 | `0x56F418` | SpeedHack `+0x4` | `rdswift` | Swift | Genel > Speed Hack ( Tek Client Modunda Kullanilamaz !) | belirsiz |
 | `0x56F41C` | SpeedHack `+0x8` | `sbSpeedHack` |  | Genel > Speed Hack ( Tek Client Modunda Kullanilamaz !) | belirsiz |
-| `0x56F458` | Bot `+0x30` | `rdmanuelsec` | Manuel Seçim | Bot > Hedef Seçimi | `0xBC20`, `0xD308`, `0x7254C`, `0x72620`, `0x9C498`, `0x9C640` |
+| `0x56F458` | Bot `+0x30` | `rdmanuelsec` | Manuel Seçim | Bot > Hedef Seçimi | `0xBC20`, `0xD308`, `0x7254C`, `0x72620`, `0x9C498`, `0x9C640`, `0xD765C`, `0xD7800`, `0xE2198`, `0xE4098`, `0x109268`, `0x1094C0` |
 | `0x56F4D0` | Bot `+0xA8` | `chratak` | R Atack | Bot > Saldırı Hareketleri | `0xDB4C`, `0x72E54`, `0x9BE88`, `0xD8520`, `0xE1CF4`, `0x10A350` |
 | `0x56F4DC` | Bot `+0xB4` | `chcounteratak` | Bana Saldırana Saldır | Bot > Hedef Seçimi | `0xDDEA4` |
 | `0x56F500` | Bot `+0xD8` | `chrunmob` | Hedefe Kos | Bot > Saldırı Hareketleri | `0xBA68`, `0xBC20`, `0xE3AC`, `0xE14B8` |
@@ -19,8 +21,8 @@ Form kaynakları (DFM), RTTI ve toplayıcı fonksiyonlardan otomatik çıkarıld
 | `0x56F50D` | Bot `+0xE5` | `chrandommerkezmob` | Slot Merkezini Rasgele Degistir Yarıçap : | Bot > Slot Merkezi (Bot Baslatınca Güncellenir) | okuyan kod yok |
 | `0x56F510` | Bot `+0xE8` | `txtrandommerkezmob` |  | Bot > Slot Merkezi (Bot Baslatınca Güncellenir) | okuyan kod yok |
 | `0x56F514` | Bot `+0xEC` | `rdUseLegalSkill` | Skilleri Legal Kullan | Bot > Saldırı Ayarları | `0x6DF34` |
-| `0x56F515` | Bot `+0xED` | `chUseWCombo` | W Combo | Bot > Saldırı Hareketleri | `0x72E54`, `0x9BE88`, `0xD8520`, `0xE0DEC`, `0xE14B8`, `0xE1CF4` |
-| `0x56F516` | Bot `+0xEE` | `chUseSCombo` | S Combo | Bot > Saldırı Hareketleri | `0x72E54`, `0x9BE88`, `0xD8520`, `0xE0DEC`, `0xE14B8`, `0xE1CF4` |
+| `0x56F515` | Bot `+0xED` | `chUseWCombo` | W Combo | Bot > Saldırı Hareketleri | `0x72E54`, `0x9BE88`, `0xD8520`, `0xE0DEC`, `0xE14B8`, `0xE1CF4`, `0x10A350` |
+| `0x56F516` | Bot `+0xEE` | `chUseSCombo` | S Combo | Bot > Saldırı Hareketleri | `0x72E54`, `0x9BE88`, `0xD8520`, `0xE0DEC`, `0xE14B8`, `0xE1CF4`, `0x10A350` |
 | `0x56F518` | Bot `+0xF0` | `txtNMobSelectSpeed` |  | Bot > Saldırı Ayarları >     | `0xAB70`, `0xAA7F0` |
 | `0x56F51C` | Bot `+0xF4` | `txtNMobSelectDistance` |  | Bot > Saldırı Ayarları >     | `0xAB70`, `0xAA91C` |
 | `0x56F520` | Bot `+0xF8` | `chNManuelAtackSpeed` | Manuel Saldırı Hızı | Bot > Saldırı Ayarları >     | `0xAB70` |
@@ -539,7 +541,7 @@ Form kaynakları (DFM), RTTI ve toplayıcı fonksiyonlardan otomatik çıkarıld
 | `0x576731` | Chat `+0xD` | `chkmtgeniebaslat` | Genie Başlat | Diğer > Chat Komutlarına Göre İslem Yap | `0x569FC` |
 | `0x576732` | Chat `+0xE` | `chkmtgeniedurdur` | Genie Dur. | Diğer > Chat Komutlarına Göre İslem Yap | `0x569FC` |
 | `0x576733` | Chat `+0xF` | `chkmtkalk` | Kalk | Diğer > Chat Komutlarına Göre İslem Yap | `0x569FC` |
-| `0x576734` | Chat `+0x10` | `chkmttown` | Town At | Diğer > Chat Komutlarına Göre İslem Yap | `0x3878`, `0x4520`, `0x453C`, `0x458C`, `0x47D8`, `0x48F4` |
+| `0x576734` | Chat `+0x10` | `chkmttown` | Town At | Diğer > Chat Komutlarına Göre İslem Yap | `0x569FC` |
 | `0x576735` | Chat `+0x11` | `chinvitechat` | Chat veya PM'den Yazanı Party'e Al : | Diğer > Party Davet Ayarları | `0x569FC` |
 | `0x576736` | Chat `+0x12` | `chPartyChatInviteListControl` | Sadece Listedeki Isimleri Party'e Al | Diğer > Party Davet Ayarları | `0x569FC` |
 | `0x5768B0` | Chat `+0x18C` | `chChatTP` | Party Chat yada PM'den yazılırsa TP | Job > Otomatik TP | `0x569FC` |

@@ -63,6 +63,7 @@ Adres kuralı: VA = RVA + `0x400000`. Katalog ve CSV RVA kullanır; diğer belge
   upgrade, eşya kırma (belgelerde ayrıca işaretlenen yerler hariç), rota adımları, Salvatore yükleyicisi.
 - **Katalog denetimi:** bütün etiketler aynı gövde, eleman boyu, sonek ve okuma boyu kurallarıyla tarandı; botun 984 kendi
   fonksiyonunun etiketi dizeleri ve çağrılarıyla karşılaştırıldı, 61 etiket düzeltildi. Her gövde satır satır çözülmedi.
+- **Ayar haritası denetimi:** 591 alanın okuyucuları komutlarla karşılaştırıldı; 4 satır düzeltildi.
 - **Tek tek yeniden doğrulanmadı:** form işlevleri, çözümlemeler
   belgesinin decompile çıktısına dayanan maddeleri.
 - Paketler canlı trafikle karşılaştırılmadı.
