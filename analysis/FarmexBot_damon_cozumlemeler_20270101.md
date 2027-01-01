@@ -675,7 +675,7 @@ Ban notice'taki "yalnızca listeden biri banlanırsa" kutusu da etkisiz: kutu `0
 
 ## 10. Belirsiz kalan 345 fonksiyon
 
-9. bölümde işlevi belirsiz kalan 345 fonksiyon 109 farklı gövdeye iniyor. Her gövdenin decompile çıktısı okundu, aynı gövdeli üyelerin çağırdığı yardımcılar karşılaştırıldı. Sonuçlar [damon_fonksiyon_dizini.csv](damon_fonksiyon_dizini.csv) dosyasının `islev` sütununda. C++ şablon adları (vector, map) davranıştan çıkarımdır; binary'de sembol yok.
+9. bölümde işlevi belirsiz kalan 345 fonksiyon 109 farklı gövdeye iniyor. Gövdelerin decompile çıktısı okundu (uzun olanların bir kısmında yalnızca baş tarafı), aynı gövdeli üyelerin çağırdığı yardımcılar karşılaştırıldı. Sonuçlar [damon_fonksiyon_dizini.csv](damon_fonksiyon_dizini.csv) dosyasının `islev` sütununda. C++ şablon adları (vector, map) davranıştan çıkarımdır; binary'de sembol yok.
 
 | Tür | Fonksiyon |
 |---|---|
@@ -697,3 +697,76 @@ Ban notice'taki "yalnızca listeden biri banlanırsa" kutusu da etkisiz: kutu `0
 - **Skill listesi:** `0xFCBAC` sınıf kodu × 1000 + 0-1000 aralığını tarayıp var olan skilleri topluyor.
 
 `0x60138` yalnızca captcha zincirinden çağrılıyor; işlevi incelenmedi ve kapsam dışı sayısı 54 oldu.
+
+## 11. Upgrade, depo, maden ve pazar kolları
+
+Adresler RVA. Paketler gönderilen ham baytlar; `..` değişken alan.
+
+### Upgrade (mod 3, `0xFEE20`)
+
+Nesnenin `+0x10` alanı alt modu seçiyor.
+
+- **1, upgrade:** işaretli çanta gözlerini listeye alıyor (`0xFE630`). Ayardaki aralıkla her turda bir item için `5B 02 01` gönderiyor (`0xFDCA0`, 57 bayt: NPC ID'si olduğu tahmin edilen 4 baytlık alan, item ID ve gözü, scroll ID ve gözü) ve item'ı listeden çıkarıyor.
+- Upgrade sonucuna bu kolda bakılmıyor; her item bir tur boyunca bir kez deneniyor. Scroll kalmazsa "Upgrade Scroll Bulunamadi !", liste biterse "Upgrade Islemi Tamamlandi." deyip duruyor.
+- **2, çantayı doldurma:** NPC 10 birimden yakınsa 200 ms'de bir `21 01` (20 bayt, `0xFDD64`) ile satın alıyor. Çanta dolunca veya 43 denemede duruyor.
+
+### Depo
+
+Bot banka ve VIP depo için item taşıma paketi kurmuyor. Oyunun kendi pencere fonksiyonlarını çağırıyor, miktarı yazıp onaylıyor (`0x660EC`, `0x66078`). İki ayrı depo var:
+
+| Depo | Fonksiyon | Göz |
+|---|---|---|
+| Normal banka | `0x7168C` | 192 (8 sayfa × 24) |
+| VIP depo | `0x10701C` | 48 |
+
+Normal banka: önce 28 çanta gözündekiler yatırılıyor (`0x7117C`), sonra eksik supply veya pazar item'ları çekiliyor (`0x70D1C`).
+
+VIP depo durumları (`0x5765C0`):
+
+| Durum | İş | Başlatan |
+|---|---|---|
+| 1 | banka veya satış işaretli loot'u çantadan VIP'ye koy | çanta dolunca, `0xF3EA0` |
+| 2 | VIP'den çantaya geri al: satıcıda satış, bankada banka işaretliler | `0xF7CBC` |
+| 3 | eksik supply item'ını VIP'den al | supply eksik olunca, `0xF3EA0` |
+| 4 | Mysterious Ore / gold mine'ı VIP'ye koy | maden, çanta dolunca |
+| 5 | Mysterious Ore / gold mine'ı kırmak için geri al | `0x7A8E0` |
+| 6 | kırma ürünlerinden banka veya satış işaretlileri VIP'ye koy | 4 ve 5 bitince |
+
+Yani VIP depo ek çanta gibi kullanılıyor. Satıcı veya bankada VIP boşalana kadar geri alma ve işlem tekrarlanıyor.
+
+Loot tablosunda her satırın sütunları: `+5` sat, `+6` bankaya koy, `+7` sil. Silme `3F 02` paketiyle (`0x65C70`).
+
+### Maden (mod 2, `0x7C36C`)
+
+1. Öldüyse ayardaki süre + 3 sn sonra `12 01`.
+2. `0x7B18C` her turda sırayla bakıyor: kırık kazmayı değiştir, Magic Hammer (4 sn arayla; yoksa istenirse bot dursun), dolu çanta, RPR rotası, kazı noktasına dönüş (1,5 birimden uzaksa; 50 birimden yakınsa yürüyor, değilse rota).
+3. Dolu çantada: VIP depo açıksa durum 4, yoksa alarm ve durma ya da kırma kolu.
+4. Kazma sağlam, çanta boş ve yerindeyse 5 sn'de bir `86 01`; durdurmak için `86 03`.
+
+"MP Rice Cake" satırındaki sil kutusu işaretliyse ve item varsa 2 sn'de bir kullanılıyor (`31 03` + `31 06`).
+
+**Kırma kolu `0x7A8E0`:** isteğe bağlı bekleme → Moradon, EMC veya Luferson'da sabit koordinata gidip `[Miner]` adlı NPC'yi bulma → 8 birimden yakınsa kırma → ürünleri ayıklama → VIP'de cevher varsa tekrar → rotaya dönüş. Kırma iki paketten oluşuyor (`0xC7FF4`): `64 07 54 4E ..` ve `55 00 10 "31511_Pitman.lua"`. Mysterious gold mine için ikincisi `55 01` oluyor.
+
+Dönüş rotasını `0x78744` seçiyor: satış ve banka, yalnızca satış, yalnızca banka ya da doğrudan maden.
+
+### Pazar (mod 4, `0x6FDB0`)
+
+**Satış `0x21630`:**
+
+| Adım | İş |
+|---|---|
+| 0-1 | açık pazar varsa kapat (`68 02`, alım pazarıysa `68 27`), en fazla 10 sn bekle |
+| 2 | son kapanıştan sonra 61 sn + ek bekleme; coin + satış toplamı 2.099.999.999'u aşıyorsa dur |
+| 3 | `68 01` ile aç, sonra her item için `68 03` (item ID, adet, fiyat, çanta gözü, pazar gözü); en çok 12 item |
+| 4-5 | oyunun kendi onay fonksiyonuyla pazarı kur, `68 07` yanıtını bekle |
+| 6 | istenirse N dakika sonra yeniden kur |
+
+Her eklemede sunucu yanıtı bekleniyor, 10 sn gelmezse bot duruyor. Satılacak item kalmayınca dur, DC veya "SMerchant" banka rotası; bankadan dönüp yine item yoksa duruyor. Arayüzdeki net tutar için %3 kesinti hesaplanıyor.
+
+**Alım `0x227FC`:** benzer akış, `68 21` ile açıp 1 sn sonra `68 22` ile listeyi (item ID, adet, fiyat) gönderiyor; coin'in yettiği en çok 12 satır. Boş yer sınırın altına inince dur, DC veya "BMerchant" banka rotası.
+
+**Pazar tarayıcı `0xC057C`:** rota noktalarında durup 9,5 birim içindeki pazarları 50 ms arayla açıyor (`68 11` satış, `68 51` alım), içeriği okuyup (`0xBD1F0`) `68 27` ile kapatıyor. Tarama açıkken gelen `68` yanıtları oyuna iletilmiyor, yani ekranda pazar penceresi açılmıyor.
+
+### Açık kalanlar
+
+- Sunucunun bu paketlere uyguladığı kurallar (upgrade başarısı, pazar bekleme süresi).

@@ -323,7 +323,7 @@
 0x1A7B8,214,dolayli,,,,,16,Loot,,,
 0x1AA98,66,dogrudan,,,EVET / HAYIR,,4,,,,
 0x1AB68,140,yok,,,,,3,Loot,VCL/RTL sarmalayıcı,,
-0x1AD00,125,dolayli,,,,,10,Loot,,,
+0x1AD00,125,dolayli,,,,,10,Loot,,,loot tablosunda item arama
 0x1AE6C,10,dolayli,,,,,10,,,,
 0x1AE7C,372,dolayli,,,,,1,Loot,,,
 0x1B394,76,dolayli,,,,,10,,,,
@@ -378,7 +378,7 @@
 0x1DBC4,15,dolayli,,,,,1,,,,
 0x1DBE6,15,yok,,,,,0,,kapsayıcı/bellek,,
 0x1DC08,30,yok,,,,,0,,kapsayıcı/bellek,,
-0x1DC4C,35,dolayli,,,,,1,SellMerchant,,,
+0x1DC4C,35,dolayli,,,,,1,SellMerchant,,,pazar kurma onayı (oyun fonksiyonu)
 0x1DCB4,364,dogrudan,,,NULL / Hata !,,1,SellMerchant,,,
 0x1E13C,20,dolayli,,,,,14,,,,
 0x1E17C,168,dolayli,,,,,1,SellMerchant,,,
@@ -401,16 +401,16 @@
 0x201D0,145,dolayli,,,,,1,SellMerchant,,,
 0x203D4,145,dolayli,,,,,1,SellMerchant,,,
 0x205D8,380,dolayli,,,,,33,SellMerchant,,,
-0x20B18,170,dogrudan,,chSellMBotInvSort,,,1,SellMerchant,,,
-0x20D40,78,dogrudan,,,Dikkat !,,1,SellMerchant,,,
-0x20E40,22,dolayli,,,,,3,SellMerchant,,,
-0x20E74,95,dogrudan,,txtBuyMInvFullLimit,,,1,SellMerchant,,,
-0x20FA0,175,dogrudan,,,,evet,1,SellMerchant,,,
-0x211E0,154,dogrudan,,chStartSellMBot,ýÿÿ,evet,1,SellMerchant,,,
-0x213DC,181,dogrudan,,,ýÿÿ,evet,1,SellMerchant,,,
-0x21630,1169,dogrudan,,chSellMAnyItemAlarm; chSellMBotChangeCoinAlarm; chSellMBotInvSort; chSellMBotReMerchant; rdSellMAnyItemStop; txtSellMBotExtraWait; txtSellMBotReMerchantTime; txtSellMLastCoin,"Default / Hata ! / Pazar Kuruluyor... / Pazar Kurulamadi , Item Kalmadi !",evet,1,SellMerchant,,,
-0x227FC,1091,dogrudan,,chBuyMAnyItemAlarm; chBuyMBotReMerchant; rdBuyMAnyItemStop; txtBuyMBotExtraWait; txtBuyMBotReMerchantTime; txtBuyMInvFullLimit,Hata ! / Pazar Kuruluyor... / Pazar Kurulamadi ! / Default,evet,1,SellMerchant,,,
-0x2380C,34,dogrudan,,chStartSellMBot,,,1,SellMerchant,,,
+0x20B18,170,dogrudan,,chSellMBotInvSort,,,1,SellMerchant,,,satış toplamı hesabı
+0x20D40,78,dogrudan,,,Dikkat !,,1,SellMerchant,,,satış ön kontrolü ve coin sınırı
+0x20E40,22,dolayli,,,,,3,SellMerchant,,,boş çanta gözü sayısı
+0x20E74,95,dogrudan,,txtBuyMInvFullLimit,,,1,SellMerchant,,,alım ön kontrolü
+0x20FA0,175,dogrudan,,,,evet,1,SellMerchant,,,68 21 + 68 22 alım listesi
+0x211E0,154,dogrudan,,chStartSellMBot,ýÿÿ,evet,1,SellMerchant,,,68 03 item ekleme (liste sırası)
+0x213DC,181,dogrudan,,,ýÿÿ,evet,1,SellMerchant,,,68 03 item ekleme (çanta sırası)
+0x21630,1169,dogrudan,,chSellMAnyItemAlarm; chSellMBotChangeCoinAlarm; chSellMBotInvSort; chSellMBotReMerchant; rdSellMAnyItemStop; txtSellMBotExtraWait; txtSellMBotReMerchantTime; txtSellMLastCoin,"Default / Hata ! / Pazar Kuruluyor... / Pazar Kurulamadi , Item Kalmadi !",evet,1,SellMerchant,,,satış pazarı
+0x227FC,1091,dogrudan,,chBuyMAnyItemAlarm; chBuyMBotReMerchant; rdBuyMAnyItemStop; txtBuyMBotExtraWait; txtBuyMBotReMerchantTime; txtBuyMInvFullLimit,Hata ! / Pazar Kuruluyor... / Pazar Kurulamadi ! / Default,evet,1,SellMerchant,,,alım pazarı
+0x2380C,34,dogrudan,,chStartSellMBot,,,1,SellMerchant,,,pazar modu seçimi
 0x23870,17,yok,,,,,2,,C++ şablon kodu,0x20D40,iterator kurucusu
 0x2389C,11,yok,,,,,1,,küçük yardımcı,,
 0x238B4,26,yok,,,,,1,,C++ şablon kodu,0x20D40,84 baytlık elemanları kopyalama
@@ -817,14 +817,14 @@
 0x659B0,51,dolayli,,,,,5,,,,
 0x65A38,38,yok,,,,,1,,oyun belleği okuyucu,,
 0x65A94,162,dolayli,,,,,29,,,,
-0x65C70,67,dogrudan,,,,evet,1,,,,
+0x65C70,67,dogrudan,,,,evet,1,,,,3F 02 item silme paketi
 0x65D3C,71,dolayli,,,,,1,,,,
 0x65E1C,45,dolayli,,,,,1,,,,
 0x65EA0,35,yok,,,,,1,,oyun belleği okuyucu,,
 0x65F00,56,dolayli,,,,,2,,,,
 0x65FB0,64,dolayli,,,,,2,,,,
-0x66078,41,dolayli,,,,,6,,,,
-0x660EC,111,dolayli,,,,,6,,,,
+0x66078,41,dolayli,,,,,6,,,,miktar onayı
+0x660EC,111,dolayli,,,,,6,,,,miktar yazma
 0x66258,40,dolayli,,,,,15,,,,
 0x662C4,41,dolayli,,,,,12,,,,
 0x6632C,30,dogrudan,,,,,25,,,,
@@ -986,26 +986,26 @@
 0x6F958,23,dolayli,,,,,1,,,,
 0x6F9A8,31,dolayli,,,,,1,,,,
 0x6FA0C,252,dogrudan,,chGenieWithBot; chSpawnAfterReturn,Return,,1,,,,
-0x6FDB0,21,dolayli,,,,,1,,,,
+0x6FDB0,21,dolayli,,,,,1,,,,pazar modu ana döngüsü
 0x6FDEC,60,dogrudan,,,invalid vector<T> subscript,,1,,,,
 0x6FE9C,24,dolayli,,,,,2,,,,
 0x6FEDC,7,dolayli,,,,,1,,,,
 0x6FEE8,29,yok,,,,,1,Bot,C++ şablon kodu,,eleman aralığını yok etme sarmalayıcısı
 0x6FF34,123,kapsam disi,,,,,,,,,
 0x70118,393,dogrudan,,chDCControlStartBot; chRelogAfterReturnSlot; chwh,Relog,,0,,,,
-0x70730,71,dolayli,,,,,7,,,,
+0x70730,71,dolayli,,,,,7,,,,NPC seçip tıklama
 0x70804,38,dolayli,,,,,1,,,,
 0x70870,51,dolayli,,,,,1,,,,
 0x708FC,51,dolayli,,,,,1,,,,
 0x70988,35,dolayli,,,,,1,,,,
-0x709F0,54,dolayli,,,,,1,,,,
+0x709F0,54,dolayli,,,,,1,,,,banka sayfası değiştirme
 0x70A88,29,dogrudan,,,,,19,,,,
 0x70AD0,56,yok,,,,,1,,oyun belleği okuyucu,,
 0x70B64,22,dolayli,,,,,2,,,,
 0x70B9C,131,dolayli,,,,,1,,,,
-0x70D1C,364,dogrudan,,,SMerchant,,1,,,,
-0x7117C,411,dogrudan,,chLootUpgradeBank; txtLootUpgradeBank,BMerchant,,1,,,,
-0x7168C,162,dogrudan,,chvipstorageat,,,1,,,,
+0x70D1C,364,dogrudan,,,SMerchant,,1,,,,bankadan çantaya alma
+0x7117C,411,dogrudan,,chLootUpgradeBank; txtLootUpgradeBank,BMerchant,,1,,,,çantadan bankaya koyma
+0x7168C,162,dogrudan,,chvipstorageat,,,1,,,,normal banka ana döngüsü
 0x718BC,67,dogrudan,,chAutoCrashItems,,,6,ItemKir,,,
 0x71990,154,dogrudan,,rdAbbys,Moira,,2,ItemKir,,,
 0x71B64,112,dogrudan,,rdAbbys,"Inventory Doldu , Bot Durduruldu ! / Bilgi / Abyss Gem / Abyss Gem Bitti , Bot Durduruldu !",,1,ItemKir,,,
@@ -1051,23 +1051,23 @@
 0x76CF8,17,dolayli,,,,,1,,,,
 0x76D1C,135,dolayli,,,,,1,,,,
 0x76E6C,302,dolayli,,,,,31,Maden,,,
-0x772EC,79,dolayli,,,,,7,Maden,,,
+0x772EC,79,dolayli,,,,,7,Maden,,,maden tablosunda item arama
 0x773D0,198,dolayli,,,,,1,,,,
 0x7763C,140,dolayli,,,,,5,Maden,,,
-0x777EC,62,dogrudan,,chMiningVipStorage,,,1,Maden,,,
-0x778B4,62,dogrudan,,chMiningVipStorage,,,1,Maden,,,
+0x777EC,62,dogrudan,,chMiningVipStorage,,,1,Maden,,,satılacak maden ürünü var mı
+0x778B4,62,dogrudan,,chMiningVipStorage,,,1,Maden,,,bankaya konacak maden ürünü var mı
 0x7797C,504,dogrudan,,,EVET / HAYIR,,1,Maden,,,
-0x780B4,184,dogrudan,,,Mattock / Golden Mattock,,1,Maden,,,
-0x782E0,103,dogrudan,,,Mysterious gold mine / Mysterious Ore,,2,Maden,,,
+0x780B4,184,dogrudan,,,Mattock / Golden Mattock,,1,Maden,,,yedek kazma arama
+0x782E0,103,dogrudan,,,Mysterious gold mine / Mysterious Ore,,2,Maden,,,çantadaki cevher sayısı
 0x7840C,101,dolayli,,,,,1,Maden,,,
-0x7854C,155,dogrudan,,chMattockExtract,Mattock / Golden Mattock,,1,Maden,,,
-0x78744,1839,dogrudan,,chMiningAutoBank; chMiningAutoSell; rdMiningStartKord,Mine / EMC / Luferson / Moradon,,3,Maden,,,
-0x7A208,226,dogrudan,,chOreCrashWS; txtOreCrashSpeed,Mysterious gold mine / Mysterious Ore,,1,Maden,,,
-0x7A4F8,296,dogrudan,,,Moradon / [Miner] / Luferson / EMC,,1,Maden,,,
-0x7A8E0,597,dogrudan,,chGoCrashWait; chMiningVipStorage; chPitmanFollow; txtGoCrashWait,Moradon / EMC / Luferson / [Miner],,1,Maden,,,
-0x7B18C,977,dogrudan,,chGoCrash; chMiningChangeMattock; chMiningGoRPR; chMiningMHBotStop; chMiningUseMagicHammer; chMiningVipStorage; chOreFullAlarm; rdMiningStartKord,Mattock / Golden Mattock / Magic Hammer / Bilgi !,,1,Maden,,,
-0x7BEF4,318,dogrudan,,rdUseSprint,Rogue / Warrior,,1,Maden,,,
-0x7C36C,188,dogrudan,,chMiningAutoRespawn; chUseSpeedSkill; txtMiningAutoRespawn,MP Rice Cake,,1,Maden,,,
+0x7854C,155,dogrudan,,chMattockExtract,Mattock / Golden Mattock,,1,Maden,,,kırma kolunu başlatma
+0x78744,1839,dogrudan,,chMiningAutoBank; chMiningAutoSell; rdMiningStartKord,Mine / EMC / Luferson / Moradon,,3,Maden,,,maden dönüş rotası seçimi
+0x7A208,226,dogrudan,,chOreCrashWS; txtOreCrashSpeed,Mysterious gold mine / Mysterious Ore,,1,Maden,,,tek cevher kırma
+0x7A4F8,296,dogrudan,,,Moradon / [Miner] / Luferson / EMC,,1,Maden,,,Miner NPC bulma
+0x7A8E0,597,dogrudan,,chGoCrashWait; chMiningVipStorage; chPitmanFollow; txtGoCrashWait,Moradon / EMC / Luferson / [Miner],,1,Maden,,,cevher kırma kolu
+0x7B18C,977,dogrudan,,chGoCrash; chMiningChangeMattock; chMiningGoRPR; chMiningMHBotStop; chMiningUseMagicHammer; chMiningVipStorage; chOreFullAlarm; rdMiningStartKord,Mattock / Golden Mattock / Magic Hammer / Bilgi !,,1,Maden,,,maden kontrolleri
+0x7BEF4,318,dogrudan,,rdUseSprint,Rogue / Warrior,,1,Maden,,,yürürken hız skilli
+0x7C36C,188,dogrudan,,chMiningAutoRespawn; chUseSpeedSkill; txtMiningAutoRespawn,MP Rice Cake,,1,Maden,,,maden ana döngüsü
 0x7C614,625,dogrudan,,rdMiningStartKord,Moradon / Luferson / EMC / Bilgi !,,1,Maden,,,
 0x7CE38,14,yok,,,,,1,,küçük yardımcı,,
 0x7CE5C,19,dolayli,,,,,2,,,,
@@ -2032,7 +2032,7 @@
 0xBD108,25,dolayli,,,,,1,,,,
 0xBD148,7,dolayli,,,,,1,,,,
 0xBD154,53,dolayli,,,,,2,,,,
-0xBD1F0,2069,dogrudan,,, (Reverse) / Selling Merchant / Buying Merchant / Magic Item,,1,,,,
+0xBD1F0,2069,dogrudan,,, (Reverse) / Selling Merchant / Buying Merchant / Magic Item,,1,,,,pazar içeriğini okuma
 0xBF108,18,dolayli,,,,,2,,,,
 0xBF130,34,dolayli,,,,,2,,,,
 0xBF18C,17,dolayli,,,,,3,,,,
@@ -2051,7 +2051,7 @@
 0xBFAE4,60,dogrudan,,,invalid vector<T> subscript,,1,,,,
 0xBFB94,25,yok,,,,,1,,C++ şablon kodu,,iterator çifti döndürme (begin/end)
 0xBFBD4,7,yok,,,,,1,,küçük yardımcı,,
-0xBFBE0,202,yok,,,,,1,,oyun belleği okuyucu,,
+0xBFBE0,202,yok,,,,,1,,oyun belleği okuyucu,,yakındaki pazarları bulma
 0xBFE48,18,dolayli,,,,,2,,,,
 0xBFE70,18,yok,,,,,1,,C++ şablon kodu,0x70118,vector: eleman sayısı veya kapasite (büyük yapılar)
 0xBFE98,39,yok,,,,,1,,C++ şablon kodu,0x70118,vector: n eleman ekleyip yeni sonu döndürme
@@ -2059,15 +2059,15 @@
 0xBFFC8,19,yok,,,,,1,,C++ şablon kodu,0x70118,vector: eleman sayısı veya kapasite (2 bayt)
 0xBFFF0,38,yok,,,,,1,,C++ şablon kodu,0x70118,vector: n eleman ekleyip yeni sonu döndürme
 0xC0050,77,dolayli,,,,,1,,,,
-0xC011C,27,dogrudan,,,,evet,1,,,,
-0xC0170,204,dogrudan,,,,evet,1,,,,
+0xC011C,27,dogrudan,,,,evet,1,,,,68 27 pazar kapatma
+0xC0170,204,dogrudan,,,,evet,1,,,,68 11/51 pazar açma
 0xC03E8,60,dogrudan,,,invalid vector<T> subscript,,1,,,,
 0xC0498,26,dolayli,,,,,1,,,,
 0xC04DC,7,dolayli,,,,,1,,,,
 0xC04E8,21,dolayli,,,,,2,,,,
 0xC051C,19,dolayli,,,,,1,,,,
 0xC054C,23,dolayli,,,,,2,,,,
-0xC057C,206,dolayli,,,,,1,,,,
+0xC057C,206,dolayli,,,,,1,,,,pazar tarayıcı
 0xC07FC,2001,dogrudan,,, (Reverse),,1,,,,
 0xC25BC,3,yok,,,,,2,,küçük yardımcı,,
 0xC25C2,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n)
@@ -2233,8 +2233,8 @@
 0xC7DF8,21,dogrudan,,,,evet,1,,,,
 0xC7E3C,67,dogrudan,,,,evet,1,,,,
 0xC7EF4,47,dogrudan,,,,evet,1,,,,
-0xC7F7C,41,dogrudan,,,,evet,3,,,,
-0xC7FF4,143,dogrudan,,,Mysterious gold mine / Mysterious Ore,evet,1,,,,
+0xC7F7C,41,dogrudan,,,,evet,3,,,,86 01/03 kazı paketi
+0xC7FF4,143,dogrudan,,,Mysterious gold mine / Mysterious Ore,evet,1,,,,64 07 + 55 kırma paketleri
 0xC81A0,88,dogrudan,,,,evet,1,,,,
 0xC8298,49,dogrudan,,,,evet,2,,,,
 0xC831C,50,dogrudan,,,,evet,1,,,,
@@ -2657,8 +2657,8 @@
 0xEDFE0,13,dolayli,,,,,1,Tedarik,,,
 0xEE004,114,yok,,,,,3,Tedarik,VCL/RTL sarmalayıcı,,
 0xEE168,385,dolayli,,,,,37,Tedarik,,,
-0xEE704,49,dolayli,,,,,5,Tedarik,,,
-0xEE77C,65,dolayli,,,,,5,Tedarik,,,
+0xEE704,49,dolayli,,,,,5,Tedarik,,,supply listesinde arama
+0xEE77C,65,dolayli,,,,,5,Tedarik,,,korunan item listesinde arama
 0xEE82C,863,dogrudan,,,Rogue / Mage / Priest / Warrior,,2,Tedarik,,,
 0xEF40C,114,dolayli,,,,,1,Tedarik,,,
 0xEF570,107,dolayli,,,,,1,Tedarik,,,
@@ -2681,7 +2681,7 @@
 0xF3EA0,591,dogrudan,,chMStoEXP; chSupplyTownAlarm; chTedarikVipAl; chTedarikWeight; chinvfull; chitemal; chnomh; chrprgit; chvipstorageat; chweaponchange; txtTedarikWeightLimit,Monster Stone / Default / Supply,,1,Tedarik,,,
 0xF475C,266,dogrudan,,chMattockExtract; chMiningChangeMattock; chweaponchange,Mattock / Golden Mattock,,1,Tedarik,,,
 0xF4A50,401,dogrudan,,chMattockExtract; chMiningChangeMattock; chweaponchange,Mattock / Golden Mattock,,1,Tedarik,,,
-0xF50B0,469,dogrudan,,chLootUpgradeBank; txtLootUpgradeBank,,,1,Tedarik,,,
+0xF50B0,469,dogrudan,,chLootUpgradeBank; txtLootUpgradeBank,,,1,Tedarik,,,işaretli itemları silme
 0xF5710,880,dogrudan,,chLootUpgradeBank; txtLootUpgradeBank,,,1,Tedarik,,,
 0xF6328,17,dolayli,,,,,1,,,,
 0xF634C,17,dolayli,,,,,1,,,,
@@ -2795,14 +2795,14 @@
 0xFDABC,19,dolayli,,,,,1,,,,
 0xFDAEC,3,yok,,,,,1,,küçük yardımcı,,
 0xFDAF2,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy)
-0xFDB94,88,dolayli,,,,,2,,,,
-0xFDCA0,74,dogrudan,,,,evet,1,,,,
-0xFDD64,242,dogrudan,,,Sundries / Armor / Weapon / Potion,evet,1,,,,
+0xFDB94,88,dolayli,,,,,2,,,,çantada adı eşleşen scroll gözünü bulma
+0xFDCA0,74,dogrudan,,,,evet,1,,,,5B 02 01 upgrade paketi
+0xFDD64,242,dogrudan,,,Sundries / Armor / Weapon / Potion,evet,1,,,,21 01 satın alma paketi
 0xFE02C,123,dolayli,,,,,1,,,,
 0xFE158,96,dolayli,,,,,3,,,,
 0xFE284,28,dolayli,,,,,1,,,,
 0xFE2D8,280,dolayli,,,,,2,,,,
-0xFE630,164,dolayli,,,,,3,,,,
+0xFE630,164,dolayli,,,,,3,,,,upgrade başlatma: işaretli gözleri listeye alma
 0xFE858,17,dolayli,,,,,2,,,,
 0xFE87C,17,yok,,,,,1,,küçük yardımcı,,
 0xFE8A0,63,yok,,,,,1,,C++ şablon kodu,0xB1FB0,vector: aralık silme (erase)
@@ -2811,7 +2811,7 @@
 0xFE99C,37,yok,,,,,1,,C++ şablon kodu,0xB1FB0,vector: n eleman ekleyip yeni sonu döndürme
 0xFE9FC,75,dolayli,,,,,1,,,,
 0xFEAC8,248,dogrudan,,,Armor Merchant / Armor NPC Yakininda Olmalisiniz ! / Hata ! / Alinacak Armor Item Seciniz !,,1,,,,
-0xFEE20,431,dogrudan,,,Upgrade Scroll Bulunamadi ! / Hata ! / Upgrade Islemi Tamamlandi. / Tamamlandi !,,1,,,,
+0xFEE20,431,dogrudan,,,Upgrade Scroll Bulunamadi ! / Hata ! / Upgrade Islemi Tamamlandi. / Tamamlandi !,,1,,,,upgrade/çanta doldurma ana döngüsü
 0xFF3C0,60,dogrudan,,,invalid vector<T> subscript,,1,,,,
 0xFF470,24,dolayli,,,,,1,,,,
 0xFF4B0,7,dolayli,,,,,1,,,,
@@ -2888,16 +2888,16 @@
 0x105978,47,dolayli,,,,,3,,,,
 0x105A00,47,dolayli,,,,,3,,,,
 0x105A88,28,dogrudan,,,,,19,,,,
-0x105AC8,34,yok,,,,,2,,oyun belleği okuyucu,,
-0x105B24,49,yok,,,,,1,,oyun belleği okuyucu,,
+0x105AC8,34,yok,,,,,2,,oyun belleği okuyucu,,VIP deposu dolu mu
+0x105B24,49,yok,,,,,1,,oyun belleği okuyucu,,VIP penceresinde çanta dolu mu
 0x105BA4,106,yok,,,,,1,,oyun belleği okuyucu,,
-0x105CDC,207,dogrudan,,,Mysterious gold mine / Mysterious Ore,,1,,,,
-0x105F2C,207,dogrudan,,,Mysterious gold mine / Mysterious Ore,,1,,,,
-0x10617C,255,yok,,,,,1,,oyun belleği okuyucu,,
-0x10647C,257,yok,,,,,1,,oyun belleği okuyucu,,
-0x106778,443,dogrudan,,chLootUpgradeBank; txtLootUpgradeBank,,,1,,,,
-0x106D04,263,yok,,,,,1,,oyun belleği okuyucu,,
-0x10701C,249,dolayli,,,,,1,,,,
+0x105CDC,207,dogrudan,,,Mysterious gold mine / Mysterious Ore,,1,,,,VIP 4: cevher koyma
+0x105F2C,207,dogrudan,,,Mysterious gold mine / Mysterious Ore,,1,,,,VIP 5: cevher alma
+0x10617C,255,yok,,,,,1,,oyun belleği okuyucu,,VIP 6: kırma ürünlerini koyma
+0x10647C,257,yok,,,,,1,,oyun belleği okuyucu,,VIP 3: supply alma
+0x106778,443,dogrudan,,chLootUpgradeBank; txtLootUpgradeBank,,,1,,,,VIP 2: satış/banka için geri alma
+0x106D04,263,yok,,,,,1,,oyun belleği okuyucu,,VIP 1: loot koyma
+0x10701C,249,dolayli,,,,,1,,,,VIP depo ana döngüsü
 0x107330,622,dolayli,,,,,15,Warrior,,,
 0x107DE8,545,dogrudan,,Battle Cry (83); Berserker (70); Blaze Killer (30); Defence; Frenzy (Hate) (55); Gain (5); HP Booster (80); Outrage (20); Regeneration (50); Restoration (30); Return to Life (40); Rise (10),,,1,Warrior,,,
 0x108594,912,dogrudan,,Berserk Echo (75); Blade of Hate (25); Blade of Hate (35); Blade of Hell (60); Blaze (43); Blooding (75); Carving (25); Cleave (45); Crash; Cry Echo (83); Cutting (18); Echo (60),,,1,Warrior,,,
