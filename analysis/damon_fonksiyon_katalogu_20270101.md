@@ -1,0 +1,2674 @@
+# FarmexBot Damon — Tam Fonksiyon Kataloğu (3.373)
+
+`FarmexUS_ST_Damon` çözülmüş DLL'i, `0x401000–0x50FFFF`. Adresler RVA (VA = RVA + `0x400000`).
+Hiçbir şey çalıştırılmadı; statik. Bu katalog `damon_fonksiyon_dizini.csv`'nin okunur özetidir —
+her satırın ayrıntısı (kanıt, çağıran sayısı, okuduğu ayar, paket alanı, nesne) CSV'dedir.
+
+## Özet
+
+| Kategori | Adet |
+|---|---|
+| Botun kendi kodu (anlamlı) | 2425 |
+| C++Builder RTL/VCL/STL kütüphanesi | 894 |
+| Kapsam dışı / çok kısa | 54 |
+| **Toplam** | **3373** |
+
+Çözüm kaynağı dağılımı: kalıp 1525, gövde okundu 887, önceki bölümler 402, kütüphane sınıfı 229, çağrı bağı 141, olay bağı 110, kapsam dışı 54, aynı gövde 25.
+
+## Botun kendi fonksiyonları (2425) — tek tek
+
+Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
+
+### diğer (1176)
+
+- `0x26D1` — thread verisi ayırma _(önceki bölümler)_
+- `0x274F` — thread verisi bırakma _(önceki bölümler)_
+- `0x279C` — thread verisini hazırlama _(önceki bölümler)_
+- `0x3418` — gecikmeli yüklenen DLL boşaltma _(önceki bölümler)_
+- `0x3528` — gecikmeli yüklenen DLL importlarını topluca çözme _(önceki bölümler)_
+- `0x36F0` — çalışma zamanı: gecikmeli yükleme adres hesabı _(kalıp)_
+- `0x3700` — çalışma zamanı: gecikmeli yükleme adres hesabı _(kalıp)_
+- `0x3710` — çalışma zamanı: gecikmeli yükleme adres hesabı _(kalıp)_
+- `0x3720` — çalışma zamanı: gecikmeli yükleme adres hesabı _(kalıp)_
+- `0x3730` — çalışma zamanı: gecikmeli yükleme adres hesabı _(kalıp)_
+- `0x3754` — bellek karşılaştırma _(önceki bölümler)_
+- `0x379C` — bellek kopyalama _(önceki bölümler)_
+- `0x37C4` — gecikmeli yüklenen DLL listesinden düğüm çıkarma _(önceki bölümler)_
+- `0x37E8` — çalışma zamanı: gecikmeli yükleme adres hesabı _(kalıp)_
+- `0x37F8` — çalışma zamanı: gecikmeli yükleme adres hesabı _(kalıp)_
+- `0x3C74` — VCL: alarm oynatıcı penceresi nesnesini sıfırlayıp kurma _(gövde okundu)_
+- `0x3D9C` — çalışma zamanı: AnsiString'i UnicodeString'e çevirme _(gövde okundu)_
+- `0x3E2C` — alarm adına göre ses dosyasını seçme (Default, DC, Devil...) ve çalma; dosya yoksa DefaultAlarm.mp3 _(gövde okundu)_
+- `0x4110` — çalışma zamanı: AnsiString yıkıcısı _(gövde okundu)_
+- `0x4190` — çalışma zamanı: iki AnsiString'i birleştirme _(gövde okundu)_
+- `0x4930` — C++ metin: sabit 0 döndürme _(gövde okundu)_
+- `0x4950` — C++ metin: başka metinden atama _(gövde okundu)_
+- `0x4A0C` — VCL: pencere denetimi kurucusu _(gövde okundu)_
+- `0x4A64` — dört alanlı yapı kurucusu _(önceki bölümler)_
+- `0x4D9C` — C++ metin: parçayı silme _(gövde okundu)_
+- `0x4FC0` — C++ şablon kodu: 9 metin alanlı yapının yıkıcısı _(gövde okundu)_
+- `0x56ED` — global metinleri çıkışta silme _(önceki bölümler)_
+- `0x8A6C` — oturum istatistiklerini sıfırlama _(gövde okundu)_
+- `0x8AA4` — HP/MP çubuklarını güncelleme _(gövde okundu)_
+- `0x8BF8` — ana penceredeki istatistikleri 200 ms'de bir güncelleme (kazanılan para, EXP, süre) _(gövde okundu)_
+- `0x9E8C` — C++ şablon kodu: vector başlangıç/bitiş erişimi _(gövde okundu)_
+- `0x9ED4` — vector: aralık silme (erase) _(önceki bölümler)_
+- `0xB4BC` — iterator kurucusu _(önceki bölümler)_
+- `0xB4F0` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xB58C` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xB714` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0xB73C` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0xB764` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
+- `0xB7C4` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xB998` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xD2F4` — çalışma zamanı: metin karşılaştırma sarmalayıcısı _(gövde okundu)_
+- `0xDF04` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xDF28` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xDF4C` — vector: aralık silme (erase) _(önceki bölümler)_
+- `0xDFFC` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0xE024` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0xE04C` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
+- `0xE290` — kendi koordinatı hazır mı (sıfırdan farklı) _(gövde okundu)_
+- `0xFF8C` — iterator kurucusu _(önceki bölümler)_
+- `0xFFD0` — eleman aralığını kopyalama _(önceki bölümler)_
+- `0x10024` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0x10054` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x1007E` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0x10118` — iterator kurucusu _(önceki bölümler)_
+- `0x10168` — C++ şablon kodu: vector büyütme ve ekleme (en büyük boy denetimli) _(gövde okundu)_
+- `0x10808` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x10870` — sarmalayıcı: n kez aynı değeri yazma (fill_n) _(çağrı bağı)_
+- `0x10888` — iterator kurucusu _(önceki bölümler)_
+- `0x10EDC` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x10F68` — iterator kurucusu _(önceki bölümler)_
+- `0x10FAC` — 8 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0x10FF8` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0x11028` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x11052` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0x110EC` — iterator kurucusu _(önceki bölümler)_
+- `0x1175C` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x117A0` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0x117CC` — metin elemanını yerinde kurma _(önceki bölümler)_
+- `0x1182C` — tek elemanı yok etme _(önceki bölümler)_
+- `0x11874` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0x118AC` — C++ şablon kodu: hata nesnesi yıkıcısı _(gövde okundu)_
+- `0x119D0` — C++ metin: C metninden kurucu _(gövde okundu)_
+- `0x11A48` — C++ şablon kodu: hata nesnesi kopyalama _(gövde okundu)_
+- `0x11AC4` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0x11AF8` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0x11B2C` — C++ şablon kodu: 4 baytlık elemanlara aynı değeri atama _(gövde okundu)_
+- `0x11B5C` — C++ şablon kodu: 4 baytlık elemanları sondan başa atama _(gövde okundu)_
+- `0x11B9C` — n kez aynı değeri yazma (fill_n) _(önceki bölümler)_
+- `0x11BC0` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0x11C64` — sarmalayıcı: n kez aynı değeri yazma (fill_n) _(çağrı bağı)_
+- `0x11CC8` — C++ şablon kodu: 4 baytlık elemanları kaydırma _(gövde okundu)_
+- `0x11D04` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0x11D30` — 8 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0x11D68` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0x11DB4` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0x11DE8` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0x11E78` — C++ şablon kodu: yerinde kurucu, adresi aynen döndürür _(gövde okundu)_
+- `0x11E9C` — C++ şablon kodu: hata nesnesi yıkıcısı _(gövde okundu)_
+- `0x11F34` — C++ şablon kodu: hata sınıfı tablosunu geri yazma _(gövde okundu)_
+- `0x11F60` — C++ metin: kopya kurucusu _(gövde okundu)_
+- `0x12064` — C++ metin: C metninden atama _(gövde okundu)_
+- `0x1226A` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0x12312` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0x12741` — temizlik parçası _(önceki bölümler)_
+- `0x1277B` — temizlik parçası _(önceki bölümler)_
+- `0x127AC` — oyun giriş penceresinin sanal fonksiyonunu çağırma _(gövde okundu)_
+- `0x1286C` — oyunun pencere fonksiyonunu çağırma _(kalıp)_
+- `0x128A4` — giriş ekranı: INI'deki kullanıcı adı ve şifreyi oyunun giriş fonksiyonuna verme _(gövde okundu)_
+- `0x12B00` — giriş ekranı: sanal fonksiyon çağrısı _(gövde okundu)_
+- `0x12B3C` — oyunun pencere fonksiyonunu çağırma _(kalıp)_
+- `0x12B74` — giriş ekranı: sunucu satırını seçme _(gövde okundu)_
+- `0x12BE4` — oyun fonksiyonu çağrı köprüsü _(gövde okundu)_
+- `0x12C0C` — oyunun pencere fonksiyonunu çağırma _(kalıp)_
+- `0x12C70` — oyunun pencere fonksiyonunu çağırma _(kalıp)_
+- `0x12CA0` — oyun fonksiyonu çağrı köprüsü: karakter seçim ekranı _(gövde okundu)_
+- `0x12CBC` — karakter seçim ekranı kancası: yeniden girişte karakter seçme _(gövde okundu)_
+- `0x12EE8` — giriş ekranı kancası: otomatik giriş adımları ve denetim bağlantısı döngüsü _(gövde okundu)_
+- `0x1334C` — yeniden giriş için karakter sırası ve sunucu bilgisini saklama _(gövde okundu)_
+- `0x13378` — yeniden giriş düğmesi işi: oyuna bağlıysa bağlantıyı kesme _(gövde okundu)_
+- `0x14138` — çalışma zamanı: AnsiString başlık adresi (veri - 12) _(gövde okundu)_
+- `0x14460` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0x14494` — yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv _(çağrı bağı)_
+- `0x144DC` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0x14500` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0x1479C` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0x147C4` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0x147EC` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
+- `0x14848` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x1780C` — sarmalayıcı: 84 baytlık elemanları kopyalama _(çağrı bağı)_
+- `0x1783C` — eleman aralığını yok etme sarmalayıcısı _(kalıp)_
+- `0x18D20` — C++ şablon kodu: adresi aynen döndürme _(gövde okundu)_
+- `0x18D7C` — çalışma zamanı: tutulan nesneyi yok etme _(gövde okundu)_
+- `0x1A73C` — JSON nesnesini biçimli metne çevirme _(gövde okundu)_
+- `0x1AA98` — doğru/yanlış değerini EVET/HAYIR yazma _(gövde okundu)_
+- `0x1B394` — C++ metin: metin içinde arama _(gövde okundu)_
+- `0x1C630` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0x1C654` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0x1C6A2` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0x1C758` — iterator kurucusu _(önceki bölümler)_
+- `0x1C7A0` — C++ şablon kodu: vector büyütme ve ekleme _(gövde okundu)_
+- `0x1CDA4` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x1CDC8` — 84 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0x1CE00` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0x1CE50` — 84 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0x1CE90` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0x1CEC4` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0x1CEF8` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0x1CF96` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0x1D18C` — sanal yıkıcıyı çağırma _(önceki bölümler)_
+- `0x1D5E0` — çalışma zamanı: bellek akışı nesnesinin yıkıcısı _(gövde okundu)_
+- `0x1D730` — çalışma zamanı: dinamik dizi tutucusunun yıkıcısı _(gövde okundu)_
+- `0x1D75C` — çalışma zamanı: dinamik dizi sayacını azaltma _(gövde okundu)_
+- `0x1D784` — çalışma zamanı: dinamik dizi belleğini bırakma _(gövde okundu)_
+- `0x1D7DC` — UnicodeString uzunluğu _(önceki bölümler)_
+- `0x1E388` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x1E3AC` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x1E3D0` — vector: aralık silme (erase) _(önceki bölümler)_
+- `0x1E480` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0x1E4A8` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0x1E4D0` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
+- `0x23870` — iterator kurucusu _(önceki bölümler)_
+- `0x238B4` — 84 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0x23908` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0x23938` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x23962` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0x239FC` — iterator kurucusu _(önceki bölümler)_
+- `0x23A4C` — C++ şablon kodu: vector büyütme ve ekleme _(gövde okundu)_
+- `0x24068` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x240AC` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0x240D8` — 84 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0x24118` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0x24164` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0x24198` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0x2423A` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0x242DC` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
+- `0x24334` — VCL: form kurucusu (görev çubuğu biçimi değişir) _(gövde okundu)_
+- `0x24740` — olay: yazılan adı beyaz listeye ekleme _(gövde okundu)_
+- `0x248B4` — olay: yazılan adı kara listeye ekleme _(gövde okundu)_
+- `0x24A28` — olay: pencereyi kapatma _(olay bağı)_
+- `0x24B40` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0x24B8C` — VCL: form kurucusu _(gövde okundu)_
+- `0x24BEC` — VCL: form yıkıcısı _(gövde okundu)_
+- `0x24EF4` — yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv _(çağrı bağı)_
+- `0x24F20` — sarmalayıcı: UnicodeString uzunluğu _(çağrı bağı)_
+- `0x24F48` — sarmalayıcı: UnicodeString uzunluğu _(çağrı bağı)_
+- `0x24FA0` — UnicodeString uzunluğu _(önceki bölümler)_
+- `0x24FBC` — oyun sürecini kapatma _(gövde okundu)_
+- `0x24FD0` — sarmalayıcı: oyun belleğine yazma _(çağrı bağı)_
+- `0x24FF0` — GetForegroundWindow üzerine kanca kurma _(gövde okundu)_
+- `0x25020` — oyun penceresi bu sürece mi ait _(gövde okundu)_
+- `0x25064` — başlatma iş parçacığı: pencereyi bekler, kancaları kurar, ana döngüyü bağlar _(gövde okundu)_
+- `0x385E0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x44298` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x5492C` — C++ şablon kodu: hata nesnesi yıkıcısı _(gövde okundu)_
+- `0x54A50` — C++ şablon kodu: sınır dışı hata nesnesi kurucusu _(gövde okundu)_
+- `0x54AE4` — iterator kurucusu _(önceki bölümler)_
+- `0x54B10` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x54B4C` — 8 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0x54B98` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0x54BCE` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0x54C68` — iterator kurucusu _(önceki bölümler)_
+- `0x552D8` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x5533C` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0x55368` — 8 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0x553A0` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0x553EC` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0x55420` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0x554B6` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0x57EC4` — C++ metin: küçük/büyük harf duyarlı karşılaştırma _(gövde okundu)_
+- `0x58188` — C++ metin: sözcükle karşılaştırma _(gövde okundu)_
+- `0x594DC` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x59500` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x59854` — iterator kurucusu _(önceki bölümler)_
+- `0x59888` — sarmalayıcı: 8 baytlık elemanları kopyalama _(çağrı bağı)_
+- `0x59904` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x5B69C` — iterator kurucusu _(önceki bölümler)_
+- `0x5B6E0` — 12 baytlık (metin + 2 sayı) elemanları kopyalama _(önceki bölümler)_
+- `0x5B74C` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0x5B77C` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x5B7A6` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0x5B840` — iterator kurucusu _(önceki bölümler)_
+- `0x5B890` — C++ şablon kodu: vector büyütme ve ekleme _(gövde okundu)_
+- `0x5BFB0` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x5BFF8` — 8 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0x5C028` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0x5C070` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0x5C09C` — 12 baytlık (metin + 2 sayı) elemanı yerinde kurma _(önceki bölümler)_
+- `0x5C118` — tek elemanı yok etme _(önceki bölümler)_
+- `0x5C164` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0x5C1B4` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0x5C1E8` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0x5C254` — C++ şablon kodu: 12 baytlık elemanlara aynı değeri atama _(gövde okundu)_
+- `0x5C29C` — C++ şablon kodu: 12 baytlık elemanları sondan başa atama _(gövde okundu)_
+- `0x5C322` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0x5C3C4` — yıkıcı: çalışma zamanı: AnsiString yıkıcısı _(çağrı bağı)_
+- `0x5C408` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
+- `0x5C688` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0x5C6D4` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
+- `0x5C748` — bir oyun penceresinin süreç ve karakter bilgisini listeye ekleme _(gövde okundu)_
+- `0x5CA20` — açık oyun süreçlerini tarayıp DC listesine doldurma _(gövde okundu)_
+- `0x5CEFC` — sarmalayıcı: açık oyun süreçlerini tarayıp DC listesine doldurma _(çağrı bağı)_
+- `0x5CF14` — olay: açık oyun süreçlerini tarayıp DC listesine doldurma _(olay bağı)_
+- `0x5CFDC` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0x5D028` — form sınıfı kurucusu (TCustomForm) _(kalıp)_
+- `0x5D11C` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0x5D168` — flood kanal adını koda çevirme _(gövde okundu)_
+- `0x5D68C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x5D6B0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x5D6D4` — vector: aralık silme (erase) _(önceki bölümler)_
+- `0x5D784` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0x5D7AC` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0x5D7D4` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
+- `0x5D960` — sarmalayıcı: flood kanal adını koda çevirme _(çağrı bağı)_
+- `0x5D990` — flood listesine satır ekleme _(gövde okundu)_
+- `0x5DB1C` — otomatik flood başlatma/durdurma _(gövde okundu)_
+- `0x5DC58` — flood döngüsü: süresi gelen mesajı sırayla gönderme _(gövde okundu)_
+- `0x5DD3C` — iterator kurucusu _(önceki bölümler)_
+- `0x5DD80` — 12 baytlık (2 metin + sayı) elemanları kopyalama _(önceki bölümler)_
+- `0x5DDF8` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0x5DE28` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x5DE52` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0x5DEEC` — iterator kurucusu _(önceki bölümler)_
+- `0x5DF3C` — C++ şablon kodu: vector büyütme ve ekleme _(gövde okundu)_
+- `0x5E69C` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x5E6E4` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0x5E710` — 12 baytlık (2 metin + sayı) elemanı yerinde kurma _(önceki bölümler)_
+- `0x5E798` — tek elemanı yok etme _(önceki bölümler)_
+- `0x5E7F8` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0x5E848` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0x5E87C` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0x5E8B0` — C++ şablon kodu: 12 baytlık elemanlara aynı değeri atama _(gövde okundu)_
+- `0x5E904` — C++ şablon kodu: 12 baytlık elemanları sondan başa atama _(gövde okundu)_
+- `0x5E98A` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0x5EA88` — başka süreçten 4 bayt okuma _(gövde okundu)_
+- `0x5EAA8` — başka süreçten 1 bayt okuma _(gövde okundu)_
+- `0x5EAC8` — oyun belleğinden 1 bayt okuma _(gövde okundu)_
+- `0x5EAF8` — oyun belleğinden 8 bayt okuma _(gövde okundu)_
+- `0x5EB30` — oyun belleğinden 4 bayt okuma _(gövde okundu)_
+- `0x5EB60` — oyun belleğinden 2 bayt okuma _(gövde okundu)_
+- `0x5EB94` — oyun belleğinden metin okuma _(gövde okundu)_
+- `0x5ECA4` — oyun belleğinden ondalık sayı okuma _(gövde okundu)_
+- `0x5ECE0` — oyun belleğine yazma _(kalıp)_
+- `0x5ED0C` — oyun belleğine yazma _(kalıp)_
+- `0x5ED38` — oyun belleğine yazma _(kalıp)_
+- `0x5ED64` — çalıştırılabilir dosyanın sürüm bilgisini okuma _(gövde okundu)_
+- `0x5F0E0` — ada göre süreç kimliği bulma _(gövde okundu)_
+- `0x5F24C` — C++ metin: karakter dizisiyle karşılaştırma _(gövde okundu)_
+- `0x5F2E4` — adı verilen süreci kapatma _(gövde okundu)_
+- `0x5F3B8` — C++ metin: alt parça alma _(gövde okundu)_
+- `0x5F4CC` — klasör var mı _(gövde okundu)_
+- `0x5F4F4` — dosya var mı (açmayı deneyerek) _(gövde okundu)_
+- `0x5F524` — metni tek karakterlik ayraçla bölüp istenen parçayı döndürme _(gövde okundu)_
+- `0x5F8C0` — metni ayraçla parçalara bölme _(gövde okundu)_
+- `0x5FA2C` — metin birleştirme yardımcısı _(önceki bölümler)_
+- `0x5FAE4` — metin sayıya çevrilebilir mi _(gövde okundu)_
+- `0x5FB9C` — metin yalnızca rakam ve noktadan mı oluşuyor _(önceki bölümler)_
+- `0x5FD20` — metni 64 bit sayıya çevirme, hata olursa varsayılan _(gövde okundu)_
+- `0x5FDB0` — metni sayıya çevirip alt/üst sınıra sıkıştırma _(gövde okundu)_
+- `0x5FEB4` — INI dosyasına metin yazma _(gövde okundu)_
+- `0x5FFC8` — INI dosyasından metin okuma _(gövde okundu)_
+- `0x602A8` — INI dosyasından doğru/yanlış okuma _(gövde okundu)_
+- `0x60394` — INI dosyasından sayı okuma _(gövde okundu)_
+- `0x60474` — sabit bayrak değerini döndürme _(gövde okundu)_
+- `0x60480` — tabloda hücre metnini değiştirme _(gövde okundu)_
+- `0x6051C` — tabloda hücre metnini yazma _(gövde okundu)_
+- `0x60594` — tablodan hücre metnini okuma _(gövde okundu)_
+- `0x6061C` — tabloyu dosyaya kaydetme _(gövde okundu)_
+- `0x60BF0` — tabloyu dosyadan yükleme _(gövde okundu)_
+- `0x6119C` — listeyi dosyadan yükleme _(gövde okundu)_
+- `0x61274` — başka süreçten metin okuma _(gövde okundu)_
+- `0x612C4` — iki varlık arasındaki uzaklığı ölçme _(gövde okundu)_
+- `0x61348` — iki nokta arası uzaklık (tam sayı koordinat) _(gövde okundu)_
+- `0x613B8` — sayıyı binlik ayraçlı metne çevirme _(gövde okundu)_
+- `0x61D20` — ayraçlı metni sayıya çevirme _(gövde okundu)_
+- `0x61F1C` — HP _(gövde okundu)_
+- `0x61F3C` — en yüksek HP _(gövde okundu)_
+- `0x61F5C` — MP _(gövde okundu)_
+- `0x61F7C` — en yüksek MP _(gövde okundu)_
+- `0x61F9C` — taşınan ağırlık _(gövde okundu)_
+- `0x61FBC` — en yüksek ağırlık _(gövde okundu)_
+- `0x61FDC` — taşınan ağırlığın yüzdesi _(gövde okundu)_
+- `0x62004` — sunucu adresini/adını oyun belleğinden okuma _(gövde okundu)_
+- `0x620A4` — sunucu adını düzeltme (numara ekini ayırma) _(gövde okundu)_
+- `0x62734` — sunucu alt numarasını bulma _(gövde okundu)_
+- `0x628A0` — sunucu adını sıra numarasına çevirme _(gövde okundu)_
+- `0x62E18` — bulunulan bölge numarası _(gövde okundu)_
+- `0x62E38` — bölge numarasını ada çevirme (Moradon, Luferson, EMC...) _(gövde okundu)_
+- `0x632E8` — sınıf kodu _(gövde okundu)_
+- `0x63308` — para _(gövde okundu)_
+- `0x63328` — kendi X koordinatı _(gövde okundu)_
+- `0x63354` — kendi Y koordinatı _(gövde okundu)_
+- `0x63380` — kendi konumunun üçüncü bileşeni (yükseklik) _(gövde okundu)_
+- `0x633CC` — kendi karakter kimliği _(gövde okundu)_
+- `0x633EC` — seviye _(gövde okundu)_
+- `0x6340C` — ırk _(gövde okundu)_
+- `0x6342C` — düşman ırkın numarası _(gövde okundu)_
+- `0x63454` — kendi karakterinden 2 baytlık alan okuma _(kalıp)_
+- `0x63474` — kendi karakterinden 2 baytlık alan okuma _(kalıp)_
+- `0x63494` — karakter bilgisinden 4 baytlık alan okuma _(gövde okundu)_
+- `0x634B4` — oyun sunucusuna bağlı mı _(gövde okundu)_
+- `0x634E4` — kendi sınıf kodunu sınıf adına çevirme _(gövde okundu)_
+- `0x63808` — verilen sınıf kodunu sınıf adına çevirme _(gövde okundu)_
+- `0x63C34` — karakter bilgisinden 4 baytlık alan okuma _(gövde okundu)_
+- `0x63C54` — stat değerini ada göre okuma (STR, DEX, INT...) _(gövde okundu)_
+- `0x63F24` — kazma durumu _(gövde okundu)_
+- `0x63F44` — Genie etkin mi _(gövde okundu)_
+- `0x63F64` — Genie kalan süresi _(gövde okundu)_
+- `0x63F84` — kendi karakterinden 2 baytlık alan okuma _(kalıp)_
+- `0x63FA4` — pet tokluk yüzdesi _(gövde okundu)_
+- `0x64000` — pet davranış kipi _(gövde okundu)_
+- `0x64030` — kendi karakter adını okuma _(gövde okundu)_
+- `0x64220` — yuvadaki eşyanın kimliği _(gövde okundu)_
+- `0x642B4` — yuvadaki eşyanın 2 baytlık alanı (adet, dayanıklılık) _(gövde okundu)_
+- `0x64308` — yuvadaki eşyanın dayanıklılığı _(gövde okundu)_
+- `0x6435C` — yuvadaki eşyanın en yüksek dayanıklılığı _(gövde okundu)_
+- `0x643EC` — yuvadaki eşyanın adı _(gövde okundu)_
+- `0x64554` — yuvadaki eşya tür ve kimlik süzgecinden geçiyor mu _(gövde okundu)_
+- `0x646A0` — çantada eşya kimliği var mı _(gövde okundu)_
+- `0x646CC` — çantada adı verilen eşya var mı _(gövde okundu)_
+- `0x647D4` — çantada eşyanın yuva sırası _(gövde okundu)_
+- `0x64808` — çantadaki ilk boş yuva _(gövde okundu)_
+- `0x6483C` — çanta dolu mu _(gövde okundu)_
+- `0x6487C` — eşya kimliğinden ad ve derece metni _(gövde okundu)_
+- `0x64D40` — eldeki silah türü (okçu/hançer ayrımı) _(gövde okundu)_
+- `0x65174` — üzerinde zararlı etki var mı (1 bayt bayrak) _(gövde okundu)_
+- `0x651C0` — hastalık etkisi var mı _(gövde okundu)_
+- `0x653CC` — oyun fonksiyonuna köprü (yürütme/hareket nesnesi) _(gövde okundu)_
+- `0x653F4` — duvarlardan geçme (WH) bayrağını açma/kapama _(gövde okundu)_
+- `0x65430` — koordinata yürüme isteğini oyuna yazma _(gövde okundu)_
+- `0x65490` — yürümeyi durdurma _(gövde okundu)_
+- `0x654BC` — bu süreçte kod parçasını iş parçacığıyla çalıştırma _(gövde okundu)_
+- `0x65534` — başka süreçte kod parçasını iş parçacığıyla çalıştırma _(gövde okundu)_
+- `0x655B0` — başka oyun sürecinde küçük kod parçası çalıştırma _(gövde okundu)_
+- `0x65694` — oyunun bağlantı kesme fonksiyonuna köprü _(gövde okundu)_
+- `0x65760` — oyunun varlık arama fonksiyonuna köprü _(gövde okundu)_
+- `0x6578C` — sarmalayıcı: oyunun varlık arama fonksiyonuna köprü _(çağrı bağı)_
+- `0x6579C` — en yakın NPC'yi seçme (gövdesi koruyucu kod içeriyor, yalnız çağrı yeri görüldü) _(gövde okundu)_
+- `0x658B0` — oyunun en yakın düşmanı seçme fonksiyonuna köprü _(gövde okundu)_
+- `0x65A38` — oyunun mesaj kutusu kapatma fonksiyonuna köprü _(gövde okundu)_
+- `0x65A94` — oyun içinde bilgi kutusu gösterme _(gövde okundu)_
+- `0x65D3C` — pete eşya yedirme _(gövde okundu)_
+- `0x65E1C` — stat artırma düğmesini oyuna uygulama _(gövde okundu)_
+- `0x65EA0` — yuvadaki eşyayı oyunun kendi fonksiyonuyla kullanma _(gövde okundu)_
+- `0x65F00` — eşyayı giyme/değiştirme _(gövde okundu)_
+- `0x65FB0` — eşyayı yuvalar arasında taşıma _(gövde okundu)_
+- `0x66078` — miktar onayı _(önceki bölümler)_
+- `0x660EC` — miktar yazma _(önceki bölümler)_
+- `0x66258` — oyunun eşya tablosu arama fonksiyonuna köprü _(gövde okundu)_
+- `0x662C4` — oyunun eşya ek tablosu arama fonksiyonuna köprü _(gövde okundu)_
+- `0x6632C` — oyunun kendi cast fonksiyonunu çağırma (sınıf+sonek) _(gövde okundu)_
+- `0x663BC` — /Town komutu veya benzeri tek adımlı sarmalayıcı _(gövde okundu)_
+- `0x66410` — ada göre oyuncu kimliği arama _(gövde okundu)_
+- `0x666A4` — ada göre NPC/mob kimliği arama (80 birim içinde) _(gövde okundu)_
+- `0x669E8` — oyun sohbet satırına komut verme _(gövde okundu)_
+- `0x66B24` — /Sit/Stand ile oturma _(gövde okundu)_
+- `0x66B94` — /Sit/Stand ile kalkma _(gövde okundu)_
+- `0x66C74` — oyunun yürüme fonksiyonuna köprü _(gövde okundu)_
+- `0x66C9C` — elde kullanılacak normal menzil değerini seçme _(gövde okundu)_
+- `0x66D60` — listede ad var mı _(gövde okundu)_
+- `0x66E88` — kimliği verilen oyuncunun adını okuma _(gövde okundu)_
+- `0x670C0` — milisaniyeyi gün/saat/dakika metnine çevirme _(gövde okundu)_
+- `0x676D0` — sürecin bütün threadlerini devam ettirme (ResumeThread) _(önceki bölümler)_
+- `0x6773C` — Base64 kodlama _(gövde okundu)_
+- `0x678EC` — Genie aç/kapat düğmesini oyuna uygulama _(gövde okundu)_
+- `0x67978` — oyun bayrağını açma/kapama _(gövde okundu)_
+- `0x679B8` — oyun bayrağını açma/kapama _(gövde okundu)_
+- `0x679EC` — tarih-saat metni oluşturma _(gövde okundu)_
+- `0x68010` — saat metni oluşturma _(gövde okundu)_
+- `0x68418` — oyun fonksiyonuna köprü: kazma durumu _(gövde okundu)_
+- `0x68530` — eşya adını derece ve ekiyle oluşturma _(gövde okundu)_
+- `0x688EC` — aralıktan rastgele sayı _(gövde okundu)_
+- `0x6891C` — metin birleştirme yardımcısı _(önceki bölümler)_
+- `0x68AE0` — oyunun para mesajı fonksiyonuna köprü _(gövde okundu)_
+- `0x68B04` — oyunun para mesajı fonksiyonuna köprü _(gövde okundu)_
+- `0x68B38` — onarım sonucunu yuvadaki dayanıklılığa yazma _(gövde okundu)_
+- `0x69704` — metin birleştirme yardımcısı _(önceki bölümler)_
+- `0x6977C` — metin birleştirme yardımcısı _(önceki bölümler)_
+- `0x698B8` — iostream: streambuf işaretçilerini sıfırlama _(önceki bölümler)_
+- `0x69944` — iostream: dosya tamponunu başlatma _(önceki bölümler)_
+- `0x69B30` — sistem kilidi alma _(önceki bölümler)_
+- `0x6A10C` — iostream: akış kilidi (sentry) kurucusu _(önceki bölümler)_
+- `0x6A968` — iterator kurucusu _(önceki bölümler)_
+- `0x6BF4C` — iostream: setbuf _(önceki bölümler)_
+- `0x6C524` — oyunun fonksiyon tablosunda bir girdiyi değiştirme, eskisini saklama (kanca kurma) _(gövde okundu)_
+- `0x6D6CC` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x6D6F0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x6D714` — vector: aralık silme (erase) _(önceki bölümler)_
+- `0x6D7C4` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0x6D7EC` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0x6D814` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
+- `0x6EB4C` — iterator kurucusu _(önceki bölümler)_
+- `0x6EB90` — eleman aralığını kopyalama _(önceki bölümler)_
+- `0x6EBE4` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0x6EC14` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x6EC3E` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0x6ECD8` — iterator kurucusu _(önceki bölümler)_
+- `0x6ED28` — C++ şablon kodu: vector büyütme ve ekleme _(gövde okundu)_
+- `0x6F4A8` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x6F4F0` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0x6F51C` — C++ şablon kodu: metin elemanını yerinde kurma _(gövde okundu)_
+- `0x6F5AC` — C++ şablon kodu: metin elemanını yok etme _(gövde okundu)_
+- `0x6F5E4` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0x6F634` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0x6F668` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0x6F69C` — sarmalayıcı: C++ metin: başka metinden atama _(çağrı bağı)_
+- `0x6F6CC` — sarmalayıcı: C++ metin: başka metinden atama _(çağrı bağı)_
+- `0x6F712` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0x6F7B4` — ortam doğrulama bayraklarından biri eksik mi _(gövde okundu)_
+- `0x6F7F8` — denetim bağlantısının durumu uygun mu _(gövde okundu)_
+- `0x6F8A0` — kanca: ana döngünün yerine geçen kısa geçiş fonksiyonu _(gövde okundu)_
+- `0x6F8C4` — bot penceresini ilk kez oluşturma ve doldurma _(gövde okundu)_
+- `0x6F958` — CPU tasarrufu beklemesi ve bütünlük denetimi _(gövde okundu)_
+- `0x6F9A8` — denetim bağlantısı hazır mı; ilk seferde karşılama yazısı _(gövde okundu)_
+- `0x70118` — oyunun her karesinde çalışan ana döngü: yeniden giriş, NPC işleri, moda yönlendirme _(gövde okundu)_
+- `0x70730` — NPC seçip tıklama _(önceki bölümler)_
+- `0x70804` — oyun penceresi sanal fonksiyonunu çağırma (banka) _(gövde okundu)_
+- `0x70870` — banka yuvasındaki eşya alanını okuma _(gövde okundu)_
+- `0x709F0` — banka sayfası değiştirme _(önceki bölümler)_
+- `0x70A88` — banka penceresi açık mı _(gövde okundu)_
+- `0x70AD0` — banka yuvasındaki eşyanın kimliği _(gövde okundu)_
+- `0x70B64` — bankadaki boş yuva sayısı _(gövde okundu)_
+- `0x70B9C` — bankadaki eşya adını oluşturma _(gövde okundu)_
+- `0x70D1C` — bankadan çantaya alma _(önceki bölümler)_
+- `0x7117C` — çantadan bankaya koyma _(önceki bölümler)_
+- `0x7168C` — normal banka ana döngüsü _(önceki bölümler)_
+- `0x73918` — loader'ın yeni kopyası varsa eski süreci kapatıp üzerine kopyalama _(gövde okundu)_
+- `0x73E89` — temizlik parçası _(önceki bölümler)_
+- `0x73ECB` — temizlik parçası _(önceki bölümler)_
+- `0x73F10` — rastgele MAC adresi üretme (CoCreateGuid) _(gövde okundu)_
+- `0x745E4` — GetAdaptersInfo ile ağ kartı listesini alma _(gövde okundu)_
+- `0x7472C` — MAC değerini INI'den okuma veya üretip kaydetme _(gövde okundu)_
+- `0x75144` — GetAdaptersInfo girişine atlama kodu yazma _(gövde okundu)_
+- `0x75228` — MAC değiştirme açıksa GetAdaptersInfo kancasını kurma _(gövde okundu)_
+- `0x76A88` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0x76CF8` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0x7CE38` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0x7CE5C` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0x7CEA8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0x7CF3A` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0x7CFF0` — iterator kurucusu _(önceki bölümler)_
+- `0x7D01C` — iterator kurucusu _(önceki bölümler)_
+- `0x7D7B4` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x7D7D8` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0x7D81C` — 16 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0x7D8BC` — tek elemanı yok etme _(önceki bölümler)_
+- `0x7D908` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0x7D93C` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0x7D970` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0x7D9A0` — C++ şablon kodu: 16 baytlık elemanlara aynı değeri atama _(gövde okundu)_
+- `0x7DA0C` — C++ şablon kodu: 16 baytlık elemanları sondan başa atama _(gövde okundu)_
+- `0x7DAA6` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0x7DB48` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0x7DCF0` — çalışma zamanı: nesne yıkıcısı _(gövde okundu)_
+- `0x7EE7C` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA0E34` — modül genel yıkıcısı _(gövde okundu)_
+- `0xA1A00` — VCL uygulamasını başlatıp pencereleri oluşturma _(gövde okundu)_
+- `0xA1B90` — DLL giriş noktası: denetim ve ana iş parçacığını açma _(gövde okundu)_
+- `0xA1BEC` — program klasörünü bulma _(gövde okundu)_
+- `0xA1D10` — geçici klasörde Settings.ini yolunu oluşturma _(gövde okundu)_
+- `0xA1DF4` — INI değerini okuma _(gövde okundu)_
+- `0xA2014` — kullanıcı klasörünü bulma (SHGetFolderPath) _(gövde okundu)_
+- `0xA20B0` — INI dosyasında anahtar var mı _(gövde okundu)_
+- `0xA237C` — oyun türünü bulma: steam_api.dll var mı _(gövde okundu)_
+- `0xA25F0` — nesne alanlarına başlangıç değeri verme _(gövde okundu)_
+- `0xA2618` — Genel nesnesinin kurucusu, varsayılan hız ve mesafeler _(gövde okundu)_
+- `0xA27C0` — C++ şablon kodu: vector kurucu/temizleme _(gövde okundu)_
+- `0xA2A60` — C++ metin: boş metin kurucusu _(gövde okundu)_
+- `0xA2C50` — büyük iç işlev: 'Genel' struct üzerinde float hesap, 'UPGRADE' dizesi; dış çağrı yok, vtable üzerinden çağrılıyor — tam ad çözülmedi _(gövde okundu)_
+- `0xA3F80` — yıkıcı: C++ şablon kodu: vector: elemanları silip belleği bırakma _(çağrı bağı)_
+- `0xA4048` — çalışma zamanı: nesne yıkıcısı _(gövde okundu)_
+- `0xA48D8` — çalışma zamanı: nesne yıkıcısı _(gövde okundu)_
+- `0xA5344` — çalışma zamanı: nesne yıkıcısı _(gövde okundu)_
+- `0xA59F4` — denetim bağlantısı nesnesinin yıkıcısı _(gövde okundu)_
+- `0xA5BC0` — geçici klasörü bulma (LOCALAPPDATA\FBTemp) _(gövde okundu)_
+- `0xA5E88` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xA5EC8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xA5EEC` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+- `0xA5F78` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xA60D4` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xA60F8` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+- `0xA6160` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xA6184` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+- `0xA620C` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xA629C` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xA62C0` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+- `0xA6334` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xA6358` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+- `0xA63C8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xA63EC` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+- `0xA6454` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xA6478` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+- `0xA64E4` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xA6508` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+- `0xA6574` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xA6598` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+- `0xA65F0` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xA6614` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+- `0xA6688` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA66E4` — eleman aralığını yok etme sarmalayıcısı _(kalıp)_
+- `0xA6740` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA679C` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA67F8` — eleman aralığını yok etme sarmalayıcısı _(kalıp)_
+- `0xA6854` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA68B0` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA690C` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA6968` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA69C4` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA6A20` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA6A7C` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA6AD8` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA6B34` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA6B90` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA6C0C` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA6C68` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0xA747C` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xA74B4` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xA74EC` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xA7524` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xA755C` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xA7594` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0xA7600` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0xA766C` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0xA76B4` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0xA76FC` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0xA7744` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0xA778C` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0xA77D4` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0xA781C` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
+- `0xA7864` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0xA78AC` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0xA78F4` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0xA7924` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0xA7954` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0xA7984` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0xA79B4` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0xA79E4` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0xA7A14` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0xA7A44` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
+- `0xA7A74` — üç metinli elemanı yok etme _(önceki bölümler)_
+- `0xA7AEC` — tek elemanı yok etme _(önceki bölümler)_
+- `0xA7B5C` — tek elemanı yok etme _(önceki bölümler)_
+- `0xA7BA8` — tek elemanı yok etme _(önceki bölümler)_
+- `0xA7BF4` — tek elemanı yok etme _(önceki bölümler)_
+- `0xA88E8` — yıkıcı: çalışma zamanı: AnsiString yıkıcısı _(çağrı bağı)_
+- `0xA892C` — yıkıcı: çalışma zamanı: AnsiString yıkıcısı _(çağrı bağı)_
+- `0xA8970` — yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv _(çağrı bağı)_
+- `0xA8C45` — pencerenin yeniden giriş bayraklarını sıfırlama _(gövde okundu)_
+- `0xA8D58` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
+- `0xA8DC8` — olay: pencere ilk açılışı, görev çubuğu biçimi _(gövde okundu)_
+- `0xA8EFC` — olay: onay isteyip oyunu kapatma _(gövde okundu)_
+- `0xA8F40` — olay: CPU tasarrufunu açma ve süresini okuma _(gövde okundu)_
+- `0xA8F7C` — olay: CPU tasarruf süresini değiştirme _(gövde okundu)_
+- `0xA9040` — olay: yazılan koordinata yürüme _(gövde okundu)_
+- `0xA9280` — olay: kapatma yerine simge durumuna küçültme _(gövde okundu)_
+- `0xA9630` — olay: ganimet bekleme süresini düzeltme _(gövde okundu)_
+- `0xA969C` — olay: ganimet listesinde arama _(gövde okundu)_
+- `0xA97C4` — olay: arama kutusundaki ipucu metnini silme _(gövde okundu)_
+- `0xA98B4` — olay: arama kutusuna ipucu metnini geri koyma _(gövde okundu)_
+- `0xA99A8` — olay: ganimet tablosunda tüm eşyaları gösterme _(gövde okundu)_
+- `0xA9A44` — olay: ganimet tablosunda çantadakileri gösterme _(gövde okundu)_
+- `0xA9AE0` — olay: toplama sütununu topluca değiştirme _(gövde okundu)_
+- `0xA9B70` — olay: banka sütununu topluca değiştirme _(gövde okundu)_
+- `0xA9BB8` — olay: ganimet tablosunda tıklanan hücreyi EVET/HAYIR değiştirme _(olay bağı)_
+- `0xAA214` — olay: yalnız oyuncu seçeneği, yalnız mob seçeneğini kapatır _(gövde okundu)_
+- `0xAA288` — olay: yalnız mob seçeneği, yalnız oyuncu seçeneğini kapatır _(gövde okundu)_
+- `0xAA3C0` — olay: merkez olarak başlangıç noktasını seçme _(gövde okundu)_
+- `0xAA420` — olay: merkezi elle girme _(gövde okundu)_
+- `0xAA480` — olay: bulunulan yeri merkez yapma _(gövde okundu)_
+- `0xAA7F0` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
+- `0xAA898` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
+- `0xAA91C` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
+- `0xAA9A0` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
+- `0xAAA48` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
+- `0xAAAF0` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
+- `0xAAB74` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
+- `0xAABF8` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
+- `0xAACDC` — olay: botu başlat/durdur düğmesi _(gövde okundu)_
+- `0xAAFD0` — olay: ok yağmuru uyarısını gösterme _(gövde okundu)_
+- `0xAB138` — olay: 3lü/5li ok bilgisini gösterme _(gövde okundu)_
+- `0xAB534` — olay: alışveriş listesine eşya ekleme _(olay bağı)_
+- `0xAD2B8` — olay: alışveriş listesinden satır silme _(olay bağı)_
+- `0xADA64` — olay: BlackList penceresini açma _(olay bağı)_
+- `0xADA80` — olay: PMList penceresini açma _(olay bağı)_
+- `0xADAE4` — olay: NoticeNickList penceresini açma _(olay bağı)_
+- `0xADB00` — olay: çantadaki yedek silahları listeleme _(olay bağı)_
+- `0xADB1C` — olay: yedek silah listesini sıralama _(gövde okundu)_
+- `0xADBE0` — olay: yedek silah seçimini kaydetme _(olay bağı)_
+- `0xAE518` — olay: pencereyi üstte tutma _(gövde okundu)_
+- `0xAE5E8` — olay: çalışma modunu seçilen değere değiştirme _(gövde okundu)_
+- `0xAE6CC` — olay: oturum istatistiklerini sıfırlama _(olay bağı)_
+- `0xAE938` — olay: oyun penceresini gizleme/gösterme _(gövde okundu)_
+- `0xAED70` — olay: DCWindow penceresini açma _(olay bağı)_
+- `0xAED8C` — olay: SupplyRoutes penceresini açma _(olay bağı)_
+- `0xAEDA8` — olay: karakter sabitleme, oyun belleğindeki değeri değiştirir _(gövde okundu)_
+- `0xAF3C8` — olay: yeniden giriş düğmesi işi: oyuna bağlıysa bağlantıyı kesme _(olay bağı)_
+- `0xAF5AC` — olay: ReturnRoutes penceresini açma _(olay bağı)_
+- `0xAF6D8` — olay: bilgi kutusu gösterme _(gövde okundu)_
+- `0xAF9CC` — olay: yazılan fiyatı binlik ayraçla biçimleme _(gövde okundu)_
+- `0xAFE20` — olay: yazılan fiyatı binlik ayraçla biçimleme _(gövde okundu)_
+- `0xB0F00` — olay: bütün Monster Stone başarımlarının ödülünü isteme _(gövde okundu)_
+- `0xB0FC8` — olay: Monster Stone modunu açma/kapama _(gövde okundu)_
+- `0xB1E90` — olay: çantadaki geliştirilebilir eşyaları listeleme _(olay bağı)_
+- `0xB1EB4` — olay: upgrade listesinde tümünü seçme _(olay bağı)_
+- `0xB1FB0` — olay: upgrade başlatma: işaretli gözleri listeye alma _(olay bağı)_
+- `0xB1FD8` — olay: upgrade başlatma: işaretli gözleri listeye alma _(olay bağı)_
+- `0xB2000` — olay: upgrade için NPC'den armor alma (10 birim içinde) _(olay bağı)_
+- `0xB2094` — olay: flood listesinde seçili satırı forma alma _(gövde okundu)_
+- `0xB20D8` — olay: flood listesine mesaj ekleme _(gövde okundu)_
+- `0xB221C` — olay: otomatik flood başlatma/durdurma _(olay bağı)_
+- `0xB2238` — olay: tarama sonuçlarını süzgece göre listeleme _(olay bağı)_
+- `0xB225C` — olay: tarama sonuçlarını süzgece göre listeleme _(olay bağı)_
+- `0xB2280` — olay: tarama sonuçlarını süzgece göre listeleme _(olay bağı)_
+- `0xB22A4` — olay: arama kutusundaki ipucu metnini silme _(gövde okundu)_
+- `0xB2388` — olay: arama kutusuna ipucu metnini geri koyma _(gövde okundu)_
+- `0xB2494` — olay: tabloda sıralama sütununu seçme _(olay bağı)_
+- `0xB25E0` — olay: tarama sonuçlarını metin dosyasına kaydetme _(olay bağı)_
+- `0xB2E10` — olay: ilk yuvadaki eşyayı alış formuna alma _(gövde okundu)_
+- `0xB2EB4` — olay: yazılan fiyatı binlik ayraçla biçimleme _(gövde okundu)_
+- `0xB37D8` — olay: yazılan fiyatı binlik ayraçla biçimleme _(gövde okundu)_
+- `0xB3C2C` — olay: simgeye çift tıklayınca oyun penceresini öne getirme _(gövde okundu)_
+- `0xB3CD4` — olay: tabloyu dosyadan yükleme _(olay bağı)_
+- `0xB3D00` — olay: tabloyu dosyadan yükleme _(olay bağı)_
+- `0xB3D2C` — olay: F11 ile botu başlatma/durdurma _(gövde okundu)_
+- `0xB3E1C` — olay: alış listesinde tıklanan satırı forma alma _(gövde okundu)_
+- `0xB415C` — olay: Delete tuşuyla alış listesinden silme _(gövde okundu)_
+- `0xB4440` — olay: CoordList penceresini açma _(olay bağı)_
+- `0xB445C` — olay: PUS'tan alınan kask kostümünü giydirme _(gövde okundu)_
+- `0xB4608` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xB46F8` — olay: PUS'tan alınan zırh kostümünü giydirme _(gövde okundu)_
+- `0xB47F4` — olay: PUS pathos yuvası 1 eşyasını giydirme _(gövde okundu)_
+- `0xB4978` — olay: PUS pathos yuvası 2 eşyasını giydirme _(gövde okundu)_
+- `0xB4AFC` — olay: PUS kanat eşyasını giydirme _(gövde okundu)_
+- `0xB5318` — olay: MiningRoutes penceresini açma _(olay bağı)_
+- `0xB5334` — olay: bilgi günlüğünü temizleme _(gövde okundu)_
+- `0xB537C` — olay: bölgedeki görevleri tarayıp listeleme _(olay bağı)_
+- `0xB53C8` — olay: seçili görevin ayrıntısını gösterme _(olay bağı)_
+- `0xB53F8` — olay: görevleri seçili NPC'ye göre listeleme _(olay bağı)_
+- `0xB5428` — olay: listedeki bütün görevleri alma _(olay bağı)_
+- `0xB5474` — olay: listedeki bütün görevleri bırakma _(olay bağı)_
+- `0xB54C0` — olay: görev listesini sıralama _(gövde okundu)_
+- `0xB5708` — olay: boş (yalnızca döner) _(gövde okundu)_
+- `0xB5718` — olay: boş (yalnızca döner) _(gövde okundu)_
+- `0xB572E` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0xB57C8` — iterator kurucusu _(önceki bölümler)_
+- `0xB5E30` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xB5E68` — 8 baytlık elemanı yerinde kurma _(kalıp)_
+- `0xB5EAC` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0xB5EE0` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0xB5F76` — istisna temizleme/yeniden fırlatma sarmalayıcısı (komşu dize kullanılmıyor) _(gövde okundu)_
+- `0xB6098` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xB9320` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xB9540` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xB9564` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xB96A0` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xB9800` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xB995C` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xB9980` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xB9DC4` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xB9DE8` — iterator çifti döndürme (begin/end) _(önceki bölümler)_
+- `0xBA04C` — tabloda sıralama sütununu seçme _(gövde okundu)_
+- `0xBA598` — tarama sonuçlarını metin dosyasına kaydetme _(gövde okundu)_
+- `0xBB504` — C++ iostream: bayrak birleştirme _(gövde okundu)_
+- `0xBB8BC` — tarama sonuçlarını süzgece göre listeleme _(gövde okundu)_
+- `0xBD0E4` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xBD154` — sunucu adını büyük harfe çevirme _(gövde okundu)_
+- `0xBF18C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xBF6C8` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xBF6EC` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xBF7BC` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xBF7E0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xBFA14` — C++ şablon kodu: küme arama, yoksa ekleme _(gövde okundu)_
+- `0xBFABC` — vector: eleman sayısı veya kapasite (2 bayt) _(önceki bölümler)_
+- `0xBFB94` — iterator çifti döndürme (begin/end) _(önceki bölümler)_
+- `0xBFE70` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0xBFE98` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
+- `0xBFFC8` — vector: eleman sayısı veya kapasite (2 bayt) _(önceki bölümler)_
+- `0xBFFF0` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
+- `0xC0050` — C++ şablon kodu: 2 baytlık vector'e ekleme _(gövde okundu)_
+- `0xC051C` — sarmalayıcı: 12 baytlık elemanları kopyalama _(çağrı bağı)_
+- `0xC25C2` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0xC265C` — iterator kurucusu _(önceki bölümler)_
+- `0xC2688` — iterator kurucusu _(önceki bölümler)_
+- `0xC2CF8` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xC2D1C` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xC2D60` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xC2D84` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xC2DD0` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xC2DF4` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xC2E44` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xC2E68` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xC2EB4` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xC2ED8` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xC306C` — iostream: akış kilidi (sentry) kurucusu _(önceki bölümler)_
+- `0xC3134` — iostream: tamponda kalan yer _(önceki bölümler)_
+- `0xC3154` — iostream: yazma işaretçisini ilerletme _(önceki bölümler)_
+- `0xC3214` — C++ iostream: akış yıkıcısı _(gövde okundu)_
+- `0xC32D0` — iterator kurucusu _(önceki bölümler)_
+- `0xC32FC` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xC3326` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0xC33C0` — iterator kurucusu _(önceki bölümler)_
+- `0xC3410` — C++ şablon kodu: vector büyütme ve ekleme _(gövde okundu)_
+- `0xC3C7C` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xC3CC0` — iterator kurucusu _(önceki bölümler)_
+- `0xC3D04` — C++ şablon kodu: 2 baytlık elemanları kopyalama _(gövde okundu)_
+- `0xC3D38` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xC3D5C` — iterator kurucusu _(önceki bölümler)_
+- `0xC3DA0` — 12 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0xC3DD8` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xC3E14` — 8 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0xC3E5C` — 44 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0xC3F32` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0xC3FE8` — C++ şablon kodu: vector büyütme ve ekleme _(gövde okundu)_
+- `0xC4650` — sarmalayıcı: n kez aynı değeri yazma (fill_n) _(çağrı bağı)_
+- `0xC4668` — iterator kurucusu _(önceki bölümler)_
+- `0xC469C` — C++ şablon kodu: 2 baytlık eleman sayısı _(gövde okundu)_
+- `0xC46B4` — C++ şablon kodu: vector büyütme ve ekleme _(gövde okundu)_
+- `0xC4CA0` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xC4CE4` — 8 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0xC4D14` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0xC4D48` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0xC4DFC` — 44 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0xC4EF4` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0xC4F28` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0xC4F5C` — C++ şablon kodu: 44 baytlık elemanlara aynı değeri atama _(gövde okundu)_
+- `0xC5024` — C++ şablon kodu: 44 baytlık elemanları sondan başa atama _(gövde okundu)_
+- `0xC50FC` — 12 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0xC5134` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0xC5168` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0xC519C` — C++ şablon kodu: 12 baytlık elemanlara aynı değeri atama _(gövde okundu)_
+- `0xC51CC` — C++ şablon kodu: 12 baytlık elemanları sondan başa atama _(gövde okundu)_
+- `0xC5204` — n kez aynı değeri yazma (fill_n) _(kalıp)_
+- `0xC527C` — sarmalayıcı: n kez aynı değeri yazma (fill_n) _(çağrı bağı)_
+- `0xC52E0` — C++ şablon kodu: 2 baytlık elemanları kaydırma _(gövde okundu)_
+- `0xC531E` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0xC53C6` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0xC546E` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0xC5610` — C++ iostream: dosya akışı yıkıcısı _(gövde okundu)_
+- `0xC5708` — form sınıfı kurucusu (TCustomForm) _(kalıp)_
+- `0xC5780` — VCL: pencereyi kapatma _(gövde okundu)_
+- `0xC5A50` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xC5D2D` — bcrypt.dll fonksiyon adreslerini alma _(gövde okundu)_
+- `0xC5E88` — bcrypt hazırlığı: gömülü RSA açık anahtarı ve AES-GCM _(gövde okundu)_
+- `0xC6254` — şifreleme hazır mı _(gövde okundu)_
+- `0xC6260` — oturum anahtarını gömülü RSA açık anahtarıyla şifreleme _(gövde okundu)_
+- `0xC62E4` — AES-GCM ile çözme (BCryptDecrypt) _(gövde okundu)_
+- `0xC63EC` — AES-GCM ile şifreleme (BCryptEncrypt) _(gövde okundu)_
+- `0xC64F4` — rastgele bayt üretme _(gövde okundu)_
+- `0xC6CA8` — Monster Stone: taşı kullanıp bölgeye girme, taş bitince durma _(gövde okundu)_
+- `0xC6EC0` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
+- `0xC7094` — olay: yazılan adı ban denetim listesine ekleme _(gövde okundu)_
+- `0xC728C` — olay: pencereyi kapatma _(olay bağı)_
+- `0xC7340` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xC770C` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0xC7734` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0xC775C` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
+- `0xC77C0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xC7BFC` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xC7C20` — iterator çifti döndürme (begin/end) _(önceki bölümler)_
+- `0xC7C70` — iterator kurucusu _(önceki bölümler)_
+- `0xC7CA4` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xC7CEC` — sarmalayıcı: 84 baytlık elemanları kopyalama _(çağrı bağı)_
+- `0xC85A8` — ana bölgelerde kamp değiştirme _(gövde okundu)_
+- `0xC89A8` — rastgele kamp seçip değiştirme _(gövde okundu)_
+- `0xCA268` — verilen ada PM gönderme _(gövde okundu)_
+- `0xCA962` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0xCA9FC` — iterator kurucusu _(önceki bölümler)_
+- `0xCB080` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xCB0A4` — 84 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0xCB0DC` — 84 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0xCB12C` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0xCB160` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0xCB202` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0xCC174` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
+- `0xCC1E8` — olay: hazır GM adlarını duyuru listesine ekleme _(gövde okundu)_
+- `0xCD148` — olay: yazılan adı PM listesine ekleme _(gövde okundu)_
+- `0xCD340` — olay: pencereyi kapatma _(olay bağı)_
+- `0xCD3DC` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xCD720` — bağlantı nesnesi kurucusu (map ve kritik bölge) _(önceki bölümler)_
+- `0xCD7C4` — map kurucusu _(önceki bölümler)_
+- `0xCDF74` — map: anahtar arama (lower_bound) _(önceki bölümler)_
+- `0xCDFA0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xCE020` — yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv _(çağrı bağı)_
+- `0xCE068` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xCE78C` — sarmalayıcı: C++ şablon kodu: map düğümü alanına erişim _(çağrı bağı)_
+- `0xCE7A0` — map kopya kurucusu _(önceki bölümler)_
+- `0xCEA48` — iki değeri takas etme (swap) _(önceki bölümler)_
+- `0xCEA88` — iki değeri takas etme (swap) _(önceki bölümler)_
+- `0xCEAB4` — iki değeri takas etme (swap) _(önceki bölümler)_
+- `0xCEAE0` — map atama _(önceki bölümler)_
+- `0xCEC10` — iterator kurucusu _(önceki bölümler)_
+- `0xCEC44` — sarmalayıcı: map: sonraki düğüm _(çağrı bağı)_
+- `0xCF324` — map düğümü oluşturma yardımcısı _(önceki bölümler)_
+- `0xCF394` — map baş düğümünü oluşturma _(önceki bölümler)_
+- `0xCF684` — map begin() _(önceki bölümler)_
+- `0xCF6E8` — map lower_bound araması _(önceki bölümler)_
+- `0xD0034` — metin sıralama karşılaştırması _(önceki bölümler)_
+- `0xD0070` — sarmalayıcı: map: önceki düğüm _(çağrı bağı)_
+- `0xD0274` — map ağacını özyinelemeli kopyalama _(önceki bölümler)_
+- `0xD039C` — map: sonraki düğüm _(önceki bölümler)_
+- `0xD0418` — tek elemanı yok etme _(kalıp)_
+- `0xD0468` — yapı kurucusu _(önceki bölümler)_
+- `0xD04F8` — işaretçiyi yerinde kurma _(önceki bölümler)_
+- `0xD12AC` — sarmalayıcı: map: sonraki düğüm _(çağrı bağı)_
+- `0xD13E4` — map: önceki düğüm _(önceki bölümler)_
+- `0xD1520` — C++ map kütüphanesi: düğüm ekleme _(gövde okundu)_
+- `0xD1930` — C++ map kütüphanesi: düğüm silme _(gövde okundu)_
+- `0xD2109` — metni XOR 0x5A ile çözme _(önceki bölümler)_
+- `0xD2146` — belleği sıfırlama _(önceki bölümler)_
+- `0xD2171` — x86 ModRM uzunluğu _(önceki bölümler)_
+- `0xD2201` — x86 önek baytı mı _(önceki bölümler)_
+- `0xD2285` — kanca için komut uzunluğu çözümleme _(gövde okundu)_
+- `0xD296E` — fonksiyon kancası kurma (atlama kodu ve köprü) _(gövde okundu)_
+- `0xD2D14` — fonksiyon kancasını kaldırma _(gövde okundu)_
+- `0xD2D9B` — NtPowerInformation hook işlevi: pil yoksa pil varmış gibi yanıt verir _(önceki bölümler)_
+- `0xD2E54` — sarmalayıcı: fonksiyon kancasını kaldırma _(çağrı bağı)_
+- `0xD2E64` — NtPowerInformation kancasını kurma (pil bilgisi) _(gövde okundu)_
+- `0xD94C1` — sarmalayıcı: çalışma zamanı: boş AnsiString kurucusu _(çağrı bağı)_
+- `0xD9512` — sarmalayıcı: çalışma zamanı: AnsiString yıkıcısı _(çağrı bağı)_
+- `0xD9A50` — connect çağrısını proxy fonksiyonuna yönlendirme _(gövde okundu)_
+- `0xD9AA0` — zaman aşımlı veri alma (10 sn) _(gövde okundu)_
+- `0xD9B6C` — HTTP CONNECT ile proxy bağlantısı _(gövde okundu)_
+- `0xD9D34` — SOCKS5 ile proxy bağlantısı _(gövde okundu)_
+- `0xDA2CC` — connect yerine geçen fonksiyon (1. oyun türü) _(gövde okundu)_
+- `0xDA464` — connect yerine geçen fonksiyon (2. oyun türü) _(gövde okundu)_
+- `0xDA9D8` — görevin sınıf koşulu kendi sınıfına uyuyor mu _(gövde okundu)_
+- `0xDAC3C` — oyunun görev tablosu fonksiyonuna köprü _(gövde okundu)_
+- `0xDAC68` — oyunun tablo arama fonksiyonuna köprü _(gövde okundu)_
+- `0xDACE4` — oyunun tablo arama fonksiyonuna köprü _(gövde okundu)_
+- `0xDAD38` — görev adını okuma _(gövde okundu)_
+- `0xDAE84` — görev tablosuna satır ekleme _(gövde okundu)_
+- `0xDAFB4` — görevleri seçili NPC'ye göre listeleme _(gövde okundu)_
+- `0xDB1B0` — seçili görevin ayrıntısını gösterme _(gövde okundu)_
+- `0xDBA54` — listedeki bütün görevleri alma _(gövde okundu)_
+- `0xDBBC4` — listedeki bütün görevleri bırakma _(gövde okundu)_
+- `0xDBFF0` — görev aralığında uygun görevi arama _(gövde okundu)_
+- `0xDC268` — bölgedeki görevleri tarayıp listeleme _(gövde okundu)_
+- `0xDCC0C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xDCC30` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xDCE7C` — iterator kurucusu _(önceki bölümler)_
+- `0xDCEC0` — 28 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0xDCF60` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xDCF8A` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0xDD024` — iterator kurucusu _(önceki bölümler)_
+- `0xDD074` — C++ şablon kodu: vector büyütme ve ekleme _(gövde okundu)_
+- `0xDD894` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xDD8D8` — 28 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0xDD9B8` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0xDD9EC` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0xDDA20` — C++ şablon kodu: 28 baytlık elemanlara aynı değeri atama _(gövde okundu)_
+- `0xDDABC` — C++ şablon kodu: 28 baytlık elemanları sondan başa atama _(gövde okundu)_
+- `0xDDB6E` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0xDF00C` — form sınıfı kurucusu (TCustomForm) _(kalıp)_
+- `0xDF354` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xE7694` — ortam doğrulaması 1: ilk satırda bayrağı 1 yapıp çıkar, kalanı çalışmaz _(gövde okundu)_
+- `0xE7B18` — çalışma zamanı: metni tekil kopyaya çevirme _(gövde okundu)_
+- `0xE7B28` — ortam doğrulaması 3: ilk satırda bayrağı 1 yapıp çıkar, kalanı çalışmaz _(gövde okundu)_
+- `0xE851C` — ortam doğrulaması 2: xxd-0.xem süreci çalışıyor mu _(gövde okundu)_
+- `0xE8930` — ortam doğrulaması 4: ilk satırda bayrağı 1 yapıp çıkar, kalanı çalışmaz _(gövde okundu)_
+- `0xE8BF0` — ortam doğrulaması 5: 14 karakterlik metnin sabit konumları beklenen değerde mi _(gövde okundu)_
+- `0xE8CDC` — ortam doğrulama kodunu çalışmadan önce açma, sonra yeniden karıştırma _(gövde okundu)_
+- `0xE8E1C` — ortam doğrulamalarını iki grup halinde sırayla çalıştırma _(gövde okundu)_
+- `0xEA4EC` — denetim sunucusu soketini hazırlama _(gövde okundu)_
+- `0xEA60C` — denetim bağlantısı nesnesinin kurucusu _(gövde okundu)_
+- `0xEA718` — denetim bağlantısını kapatma _(gövde okundu)_
+- `0xEA790` — sokete yazma _(gövde okundu)_
+- `0xEA7A8` — soketten okuma _(gövde okundu)_
+- `0xEA7C0` — denetim sunucusuna bağlanma _(gövde okundu)_
+- `0xEA894` — soketi kapatma ve bağlantı durumunu sıfırlama _(önceki bölümler)_
+- `0xEA91C` — oyun adreslerini loader/sunucu verisinden doldurma (2. oyun türü) _(gövde okundu)_
+- `0xEB9C4` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
+- `0xEBC5C` — olay: pencereyi kapatma _(olay bağı)_
+- `0xEBD0C` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xEC1B8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xEC1DC` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xEC318` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xEC33C` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xEC478` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xEC49C` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xEC5D8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xEC5FC` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xEDD84` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xF6328` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xF634C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xF6C00` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xF6C24` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xFA584` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xFA5A8` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xFA5F8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xFA61C` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xFA640` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xFA690` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
+- `0xFA6B4` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
+- `0xFA70A` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0xFA7A4` — iterator kurucusu _(önceki bölümler)_
+- `0xFA7D0` — iterator kurucusu _(önceki bölümler)_
+- `0xFA820` — C++ şablon kodu: vector büyütme ve ekleme _(gövde okundu)_
+- `0xFB010` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xFB034` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xFB07C` — iterator kurucusu _(önceki bölümler)_
+- `0xFB0C0` — 12 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0xFB11C` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xFB146` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0xFB1E0` — iterator kurucusu _(önceki bölümler)_
+- `0xFB96C` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xFB9B4` — iterator kurucusu _(önceki bölümler)_
+- `0xFB9F8` — 20 baytlık elemanları kopyalama _(önceki bölümler)_
+- `0xFBA78` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xFBAA2` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0xFBB3C` — iterator kurucusu _(önceki bölümler)_
+- `0xFC338` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xFC380` — karma elemanı yerinde kurma _(önceki bölümler)_
+- `0xFC444` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0xFC478` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0xFC4AC` — C++ şablon kodu: 36 baytlık elemanlara aynı değeri atama _(gövde okundu)_
+- `0xFC540` — C++ şablon kodu: 36 baytlık elemanları sondan başa atama _(gövde okundu)_
+- `0xFC5E8` — 12 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0xFC670` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0xFC6A4` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0xFC6D8` — C++ şablon kodu: 12 baytlık elemanlara aynı değeri atama _(gövde okundu)_
+- `0xFC730` — C++ şablon kodu: 12 baytlık elemanları sondan başa atama _(gövde okundu)_
+- `0xFC798` — 20 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0xFC844` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0xFC878` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0xFC8AC` — C++ şablon kodu: 20 baytlık elemanlara aynı değeri atama _(gövde okundu)_
+- `0xFC928` — C++ şablon kodu: 20 baytlık elemanları sondan başa atama _(gövde okundu)_
+- `0xFC9BA` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0xFCA62` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0xFCB0A` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0xFCCAC` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0xFCCD4` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0xFCCFC` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
+- `0xFCD5C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xFCFE4` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xFD008` — iterator çifti döndürme (begin/end) _(önceki bölümler)_
+- `0xFD246` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
+- `0xFD2E0` — iterator kurucusu _(önceki bölümler)_
+- `0xFD30C` — iterator kurucusu _(önceki bölümler)_
+- `0xFD97C` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xFD9A0` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xFD9E4` — 8 baytlık elemanı yerinde kurma _(önceki bölümler)_
+- `0xFDA28` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
+- `0xFDA5C` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
+- `0xFDAF2` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
+- `0xFDB94` — çantada adı eşleşen scroll gözünü bulma _(önceki bölümler)_
+- `0xFE02C` — armor sırasını eşya kimliğine çevirme _(gövde okundu)_
+- `0xFE284` — upgrade listesinde tümünü seçme _(gövde okundu)_
+- `0xFE2D8` — çantadaki geliştirilebilir eşyaları listeleme _(gövde okundu)_
+- `0xFE630` — upgrade başlatma: işaretli gözleri listeye alma _(önceki bölümler)_
+- `0xFE858` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xFE87C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
+- `0xFE8A0` — vector: aralık silme (erase) _(önceki bölümler)_
+- `0xFE974` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0xFE99C` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
+- `0xFEAC8` — upgrade için NPC'den armor alma (10 birim içinde) _(gövde okundu)_
+- `0xFEE20` — upgrade/çanta doldurma ana döngüsü _(önceki bölümler)_
+- `0xFF578` — iterator kurucusu _(önceki bölümler)_
+- `0xFF5F4` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
+- `0xFF618` — sarmalayıcı: n kez aynı değeri yazma (fill_n) _(çağrı bağı)_
+- `0xFFC6C` — n kez aynı değeri yazma (fill_n) _(önceki bölümler)_
+- `0xFFCFC` — sarmalayıcı: n kez aynı değeri yazma (fill_n) _(çağrı bağı)_
+- `0x1002E0` — mesajı AES-GCM ile şifreleyip gönderme tamponuna koyma _(gövde okundu)_
+- `0x1004F4` — belleği sıfırlama _(gövde okundu)_
+- `0x10051C` — gelen mesajı AES-GCM ile çözme _(gövde okundu)_
+- `0x100CE0` — denetim sunucusuna karakter ve bot durumunu bildirme _(gövde okundu)_
+- `0x1013E4` — QueryPerformanceCounter ile geçen süre _(önceki bölümler)_
+- `0x101484` — sunucudan gelen kısa kodu (en çok 15 karakter) giriş ekranı için saklama _(gövde okundu)_
+- `0x1016A0` — denetim sunucusundan gelen komutları işleme _(gövde okundu)_
+- `0x101F74` — kalan süre değeri tutarlı mı _(gövde okundu)_
+- `0x101FE4` — oturum bitince ana döngünün yerine konan fonksiyon _(gövde okundu)_
+- `0x102014` — sistem saatini Unix zamanına çevirme (KUSER_SHARED_DATA) _(önceki bölümler)_
+- `0x102321` — deneme sırasına göre bekleme süresi: 1, 2, sonra 5 dakika _(önceki bölümler)_
+- `0x102352` — bayrak sıfırlama _(gövde okundu)_
+- `0x102394` — denetim bağlantısı nesnesinin kurucusu _(gövde okundu)_
+- `0x102D7C` — geçersiz oturumda botu durdurup şifreli uyarı metnini gösterme _(gövde okundu)_
+- `0x1035BC` — karşılama ve kalan süre mesajı (kodlanmış metinler) _(önceki bölümler)_
+- `0x103CAC` — bağlantıyı kapatma ve 30 dakikalık süre kontrolü _(önceki bölümler)_
+- `0x103CF8` — denetim bağlantısı durum makinesi: bağlan, al, gönder, yeniden dene _(gövde okundu)_
+- `0x104744` — oyun adreslerini loader/sunucu verisinden doldurma (1. oyun türü) _(gövde okundu)_
+- `0x1058C8` — oyunun pencere fonksiyonunu çağırma _(kalıp)_
+- `0x105920` — oyunun pencere fonksiyonunu çağırma _(kalıp)_
+- `0x105978` — VIP depo yuvasındaki eşya alanını okuma _(gövde okundu)_
+- `0x105A88` — VIP depo penceresi açık mı _(gövde okundu)_
+- `0x105AC8` — VIP deposu dolu mu _(önceki bölümler)_
+- `0x105B24` — VIP penceresinde çanta dolu mu _(önceki bölümler)_
+- `0x105BA4` — VIP depodaki eşya adını oluşturma _(gövde okundu)_
+- `0x105CDC` — VIP 4: cevher koyma _(önceki bölümler)_
+- `0x105F2C` — VIP 5: cevher alma _(önceki bölümler)_
+- `0x10617C` — VIP 6: kırma ürünlerini koyma _(önceki bölümler)_
+- `0x10647C` — VIP 3: supply alma _(önceki bölümler)_
+- `0x10701C` — VIP depo ana döngüsü _(önceki bölümler)_
+- `0x10B519` — içe aktarılan fonksiyon: _strstr _(kalıp)_
+- `0x10BB00` — gecikmeli yüklenen DLL boşaltma _(önceki bölümler)_
+- `0x10BC38` — bellek karşılaştırma _(önceki bölümler)_
+- `0x10BC80` — bellek kopyalama _(önceki bölümler)_
+- `0x10BCA8` — gecikmeli yüklenen DLL listesinden düğüm çıkarma _(önceki bölümler)_
+- `0x10C050` — her zaman -1 döndüren sarmalayıcı _(önceki bölümler)_
+- `0x10C360` — AnsiString uzunluğu _(önceki bölümler)_
+- `0x10C408` — istisna nesnesi kurucusu _(önceki bölümler)_
+- `0x10C734` — sayıdan metin nesnesi kurma _(önceki bölümler)_
+- `0x10C894` — biçimli metin üretme (vsnprintf) _(önceki bölümler)_
+- `0x10CB74` — istisna nesnesi kurucusu _(önceki bölümler)_
+- `0x10CC64` — istisna nesnesi kurucusu _(önceki bölümler)_
+- `0x10CDB0` — istisna nesnesi kurucusu _(önceki bölümler)_
+- `0x10CE3C` — istisna nesnesi kurucusu _(önceki bölümler)_
+- `0x10CEC4` — istisna nesnesi kurucusu _(önceki bölümler)_
+- `0x10D02C` — istisna nesnesi yıkıcısı _(önceki bölümler)_
+- `0x10D250` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0x10D714` — içe aktarılan fonksiyon: _System__LStrFromUStr_qqrr27System__AnsiStringT_us_i0__x20Sy _(kalıp)_
+- `0x10D8F0` — içe aktarılan fonksiyon: _System_TObject_Free_qqrv _(kalıp)_
+- `0x10D926` — içe aktarılan fonksiyon: _System__FillChar_qqrpvic _(kalıp)_
+- `0x10DFF4` — içe aktarılan fonksiyon: _Vcl_Controls_TWinControl__bctr_qqrp6HWND__ _(kalıp)_
+- `0x10E030` — içe aktarılan fonksiyon: _Vcl_Controls_TControl_SetVisible_qqro _(kalıp)_
+- `0x10E2AE` — içe aktarılan fonksiyon: _Vcl_Comctrls_TListColumn_SetCaption_qqrx20System_UnicodeStr _(kalıp)_
+- `0x10E2DE` — içe aktarılan fonksiyon: _Vcl_Comctrls_TCustomUpDown_GetPosition_qqrv _(kalıp)_
+- `0x10E3D6` — içe aktarılan fonksiyon: _Vcl_Dialogs_InputQuery_qqrx20System_UnicodeStringt1r20Syste _(kalıp)_
+- `0x10E4AA` — içe aktarılan fonksiyon: _Vcl_Forms_TApplication_ProcessMessages_qqrv _(kalıp)_
+- `0x10E4EC` — içe aktarılan fonksiyon: _Vcl_Forms_TCustomForm_Close_qqrv _(kalıp)_
+- `0x10E52E` — içe aktarılan fonksiyon: _Vcl_Forms_TCustomForm_SetFormStyle_qqr20Vcl_Forms_TFormStyl _(kalıp)_
+- `0x10E558` — içe aktarılan fonksiyon: _Vcl_Forms_TCustomForm_SetClientWidth_qqri _(kalıp)_
+- `0x10E582` — içe aktarılan fonksiyon: _Vcl_Forms_TCustomForm_GetLeft_qqrv _(kalıp)_
+- `0x10E6A6` — içe aktarılan fonksiyon: _Vcl_Mplayer_TMediaPlayer_Open_qqrv _(kalıp)_
+- `0x10E888` — içe aktarılan fonksiyon: _Idmultipartformdata_TIdMultiPartFormDataStream_AddFormField _(kalıp)_
+- `0x10E894` — içe aktarılan fonksiyon: _Idmultipartformdata_TIdMultiPartFormDataStream__bctr_qqrv _(kalıp)_
+- `0x10E8AC` — içe aktarılan fonksiyon: _Idhttp_TIdCustomHTTP_Post_qqr20System_UnicodeStringp46Idmul _(kalıp)_
+- `0x10EB1C` — içe aktarılan fonksiyon: GetAllocMemCount _(kalıp)_
+- `0x10EB38` — içe aktarılan fonksiyon: CloseHandle _(kalıp)_
+- `0x10EB3E` — içe aktarılan fonksiyon: CopyFileA _(kalıp)_
+- `0x10EB44` — içe aktarılan fonksiyon: CreateDirectoryA _(kalıp)_
+- `0x10EB4A` — içe aktarılan fonksiyon: CreateFileA _(kalıp)_
+- `0x10EB50` — içe aktarılan fonksiyon: CreateRemoteThread _(kalıp)_
+- `0x10EB56` — içe aktarılan fonksiyon: CreateThread _(kalıp)_
+- `0x10EB62` — içe aktarılan fonksiyon: DeleteCriticalSection _(kalıp)_
+- `0x10EB68` — içe aktarılan fonksiyon: DisableThreadLibraryCalls _(kalıp)_
+- `0x10EB6E` — içe aktarılan fonksiyon: EnterCriticalSection _(kalıp)_
+- `0x10EB74` — içe aktarılan fonksiyon: FindClose _(kalıp)_
+- `0x10EB7A` — içe aktarılan fonksiyon: FindFirstFileA _(kalıp)_
+- `0x10EB80` — içe aktarılan fonksiyon: FindNextFileA _(kalıp)_
+- `0x10EB86` — içe aktarılan fonksiyon: FlushInstructionCache _(kalıp)_
+- `0x10EB8C` — içe aktarılan fonksiyon: FreeLibrary _(kalıp)_
+- `0x10EB92` — içe aktarılan fonksiyon: GetCommandLineW _(kalıp)_
+- `0x10EB98` — içe aktarılan fonksiyon: GetComputerNameA _(kalıp)_
+- `0x10EB9E` — içe aktarılan fonksiyon: GetCurrentProcess _(kalıp)_
+- `0x10EBA4` — içe aktarılan fonksiyon: GetCurrentProcessId _(kalıp)_
+- `0x10EBAA` — içe aktarılan fonksiyon: GetFileAttributesA _(kalıp)_
+- `0x10EBB0` — içe aktarılan fonksiyon: GetLastError _(kalıp)_
+- `0x10EBB6` — içe aktarılan fonksiyon: GetModuleHandleA _(kalıp)_
+- `0x10EBBC` — içe aktarılan fonksiyon: GetPrivateProfileIntA _(kalıp)_
+- `0x10EBC2` — içe aktarılan fonksiyon: GetPrivateProfileStringA _(kalıp)_
+- `0x10EBC8` — içe aktarılan fonksiyon: GetProcAddress _(kalıp)_
+- `0x10EBCE` — içe aktarılan fonksiyon: GetProcessHeap _(kalıp)_
+- `0x10EBD4` — içe aktarılan fonksiyon: GetSystemDirectoryA _(kalıp)_
+- `0x10EBDA` — içe aktarılan fonksiyon: GetTempPathA _(kalıp)_
+- `0x10EBE6` — içe aktarılan fonksiyon: GetVersion _(kalıp)_
+- `0x10EBF2` — içe aktarılan fonksiyon: HeapAlloc _(kalıp)_
+- `0x10EBF8` — içe aktarılan fonksiyon: HeapFree _(kalıp)_
+- `0x10EBFE` — içe aktarılan fonksiyon: InitializeCriticalSection _(kalıp)_
+- `0x10EC04` — içe aktarılan fonksiyon: InterlockedExchange _(kalıp)_
+- `0x10EC0A` — içe aktarılan fonksiyon: IsBadReadPtr _(kalıp)_
+- `0x10EC10` — içe aktarılan fonksiyon: LeaveCriticalSection _(kalıp)_
+- `0x10EC16` — içe aktarılan fonksiyon: LoadLibraryA _(kalıp)_
+- `0x10EC1C` — içe aktarılan fonksiyon: LocalAlloc _(kalıp)_
+- `0x10EC22` — içe aktarılan fonksiyon: LocalFree _(kalıp)_
+- `0x10EC28` — içe aktarılan fonksiyon: OpenProcess _(kalıp)_
+- `0x10EC2E` — içe aktarılan fonksiyon: OpenThread _(kalıp)_
+- `0x10EC40` — içe aktarılan fonksiyon: QueryPerformanceCounter _(kalıp)_
+- `0x10EC46` — içe aktarılan fonksiyon: QueryPerformanceFrequency _(kalıp)_
+- `0x10EC4C` — içe aktarılan fonksiyon: RaiseException _(kalıp)_
+- `0x10EC52` — içe aktarılan fonksiyon: ReadProcessMemory _(kalıp)_
+- `0x10EC58` — içe aktarılan fonksiyon: ResumeThread _(kalıp)_
+- `0x10EC5E` — içe aktarılan fonksiyon: SleepEx _(kalıp)_
+- `0x10EC64` — içe aktarılan fonksiyon: TerminateProcess _(kalıp)_
+- `0x10EC76` — içe aktarılan fonksiyon: VirtualAlloc _(kalıp)_
+- `0x10EC7C` — içe aktarılan fonksiyon: VirtualAllocEx _(kalıp)_
+- `0x10EC82` — içe aktarılan fonksiyon: VirtualFree _(kalıp)_
+- `0x10EC88` — içe aktarılan fonksiyon: VirtualFreeEx _(kalıp)_
+- `0x10EC8E` — içe aktarılan fonksiyon: VirtualProtect _(kalıp)_
+- `0x10EC94` — içe aktarılan fonksiyon: WaitForSingleObject _(kalıp)_
+- `0x10EC9A` — içe aktarılan fonksiyon: WinExec _(kalıp)_
+- `0x10ECA0` — içe aktarılan fonksiyon: WriteFile _(kalıp)_
+- `0x10ECA6` — içe aktarılan fonksiyon: WritePrivateProfileStringA _(kalıp)_
+- `0x10ECAC` — içe aktarılan fonksiyon: WriteProcessMemory _(kalıp)_
+- `0x10ECB4` — içe aktarılan fonksiyon: GetFileVersionInfoA _(kalıp)_
+- `0x10ECBA` — içe aktarılan fonksiyon: GetFileVersionInfoSizeA _(kalıp)_
+- `0x10ECC0` — içe aktarılan fonksiyon: VerQueryValueA _(kalıp)_
+- `0x10ECD0` — içe aktarılan fonksiyon: FindWindowA _(kalıp)_
+- `0x10ECD6` — içe aktarılan fonksiyon: GetCursorPos _(kalıp)_
+- `0x10ECDC` — içe aktarılan fonksiyon: GetWindowLongA _(kalıp)_
+- `0x10ECE2` — içe aktarılan fonksiyon: GetWindowThreadProcessId _(kalıp)_
+- `0x10ECE8` — içe aktarılan fonksiyon: MessageBoxA _(kalıp)_
+- `0x10ECEE` — içe aktarılan fonksiyon: SetWindowLongA _(kalıp)_
+- `0x10ECF4` — içe aktarılan fonksiyon: ShowWindow _(kalıp)_
+- `0x10ECFC` — içe aktarılan fonksiyon: CoCreateGuid _(kalıp)_
+- `0x10ED0A` — içe aktarılan fonksiyon: WSAGetLastError _(kalıp)_
+- `0x10ED10` — içe aktarılan fonksiyon: WSAStartup _(kalıp)_
+- `0x10ED16` — içe aktarılan fonksiyon: __WSAFDIsSet _(kalıp)_
+- `0x10ED1C` — içe aktarılan fonksiyon: closesocket _(kalıp)_
+- `0x10ED22` — içe aktarılan fonksiyon: connect _(kalıp)_
+- `0x10ED28` — içe aktarılan fonksiyon: gethostbyname _(kalıp)_
+- `0x10ED2E` — içe aktarılan fonksiyon: gethostname _(kalıp)_
+- `0x10ED34` — içe aktarılan fonksiyon: htons _(kalıp)_
+- `0x10ED3A` — içe aktarılan fonksiyon: inet_addr _(kalıp)_
+- `0x10ED40` — içe aktarılan fonksiyon: inet_ntoa _(kalıp)_
+- `0x10ED46` — içe aktarılan fonksiyon: ioctlsocket _(kalıp)_
+- `0x10ED4C` — içe aktarılan fonksiyon: ntohs _(kalıp)_
+- `0x10ED52` — içe aktarılan fonksiyon: recv _(kalıp)_
+- `0x10ED58` — içe aktarılan fonksiyon: select _(kalıp)_
+- `0x10ED5E` — içe aktarılan fonksiyon: send _(kalıp)_
+- `0x10ED64` — içe aktarılan fonksiyon: setsockopt _(kalıp)_
+- `0x10ED6A` — içe aktarılan fonksiyon: shutdown _(kalıp)_
+- `0x10ED70` — içe aktarılan fonksiyon: socket _(kalıp)_
+- `0x10EE76` — içe aktarılan fonksiyon: _std_codecvt_base_always_noconv_xqv _(kalıp)_
+- `0x10EFAE` — içe aktarılan fonksiyon: __ftol _(kalıp)_
+- `0x10EFD8` — içe aktarılan fonksiyon: _abort _(kalıp)_
+- `0x10EFDE` — içe aktarılan fonksiyon: closedir _(kalıp)_
+- `0x10EFE4` — içe aktarılan fonksiyon: _fabs _(kalıp)_
+- `0x10EFEA` — içe aktarılan fonksiyon: _fclose _(kalıp)_
+- `0x10EFF0` — içe aktarılan fonksiyon: _fflush _(kalıp)_
+- `0x10EFF6` — içe aktarılan fonksiyon: _fgetc _(kalıp)_
+- `0x10EFFC` — içe aktarılan fonksiyon: _fgetpos _(kalıp)_
+- `0x10F002` — içe aktarılan fonksiyon: _fopen _(kalıp)_
+- `0x10F008` — içe aktarılan fonksiyon: _fputc _(kalıp)_
+- `0x10F00E` — içe aktarılan fonksiyon: _free _(kalıp)_
+- `0x10F014` — içe aktarılan fonksiyon: _fseek _(kalıp)_
+- `0x10F01A` — içe aktarılan fonksiyon: _fsetpos _(kalıp)_
+- `0x10F020` — içe aktarılan fonksiyon: _fwrite _(kalıp)_
+- `0x10F026` — içe aktarılan fonksiyon: _getenv _(kalıp)_
+- `0x10F02C` — içe aktarılan fonksiyon: _localtime _(kalıp)_
+- `0x10F032` — içe aktarılan fonksiyon: _malloc _(kalıp)_
+- `0x10F038` — içe aktarılan fonksiyon: _memcpy _(kalıp)_
+- `0x10F03E` — içe aktarılan fonksiyon: _memmove _(kalıp)_
+- `0x10F044` — içe aktarılan fonksiyon: _memset _(kalıp)_
+- `0x10F04A` — içe aktarılan fonksiyon: opendir _(kalıp)_
+- `0x10F050` — içe aktarılan fonksiyon: _rand _(kalıp)_
+- `0x10F056` — içe aktarılan fonksiyon: readdir _(kalıp)_
+- `0x10F05C` — içe aktarılan fonksiyon: _remove _(kalıp)_
+- `0x10F062` — içe aktarılan fonksiyon: _setvbuf _(kalıp)_
+- `0x10F068` — içe aktarılan fonksiyon: _sprintf _(kalıp)_
+- `0x10F06E` — içe aktarılan fonksiyon: _sqrt _(kalıp)_
+- `0x10F074` — içe aktarılan fonksiyon: _srand _(kalıp)_
+- `0x10F07A` — içe aktarılan fonksiyon: _strcat _(kalıp)_
+- `0x10F080` — içe aktarılan fonksiyon: _strcpy _(kalıp)_
+- `0x10F086` — içe aktarılan fonksiyon: _strlen _(kalıp)_
+- `0x10F08C` — içe aktarılan fonksiyon: _strstr _(kalıp)_
+- `0x10F092` — içe aktarılan fonksiyon: _time _(kalıp)_
+- `0x10F098` — içe aktarılan fonksiyon: _ungetc _(kalıp)_
+- `0x10F09E` — içe aktarılan fonksiyon: _vsnprintf _(kalıp)_
+
+### ayar (384)
+
+- `0x4278` — alarm çalma: ayar adına göre ses, çalan varsa yeniden başlatmaz _(gövde okundu)_
+- `0x243E0` — listeyi temizleyip ilgili ayarı yeniden okuma _(gövde okundu)_
+- `0x2A8A8` — kayıtlı ayar dosyalarını listeye doldurma _(gövde okundu)_
+- `0x2AB30` — ayar listesinde ada göre seçim yapma _(gövde okundu)_
+- `0x529C8` — pazar ayarlarını INI dosyasına yazma/okuma _(gövde okundu)_
+- `0x545EC` — bütün ayar nesnelerini arayüzden yeniden okuma _(gövde okundu)_
+- `0x5C494` — arayüz olayı: Bot ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0x5C564` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0x5C59C` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0x5C5D4` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0x5CF2C` — ayarı okuyup pencereyi kapatma _(gövde okundu)_
+- `0x6A620` — iostream: yazma alanını ayarlama _(önceki bölümler)_
+- `0x6A664` — iostream: okuma alanını ayarlama _(önceki bölümler)_
+- `0x9FBD1` — modül genel kurucusu: yollar, ayarlar ve bütün bot nesneleri _(gövde okundu)_
+- `0xA26CC` — pet ayarlarının kurucusu _(gövde okundu)_
+- `0xA4B44` — sohbet ayar nesnesinin yıkıcısı _(gövde okundu)_
+- `0xA9128` — olay: ayar bölümünü gizleme/gösterme _(gövde okundu)_
+- `0xAA13C` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA160` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA184` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA1A8` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA1CC` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA1F0` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA2FC` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA328` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA374` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA3A0` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA5A0` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA5C4` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA5E8` — arayüz olayı: Bot ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xAA674` — arayüz olayı: Bot ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xAA6F4` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA718` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA73C` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA760` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA784` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA7A8` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA7CC` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA850` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA874` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA8F8` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA97C` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAAA00` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAAA24` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAAAA8` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAAACC` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAAB50` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAABD4` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAAC58` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAAC84` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAACB0` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAAD90` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAADB4` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAADD8` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAADFC` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAAE20` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAAE44` — arayüz olayı: ayarları yeniden okur _(gövde okundu)_
+- `0xAAE68` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAAE8C` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAAEB0` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAAED4` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAAEF8` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAAF1C` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAAF40` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAAF64` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAAF88` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAAFAC` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xAB3CC` — arayüz olayı: Pot ayarlarını yeniden okur _(kalıp)_
+- `0xAB3F0` — arayüz olayı: Pot ayarlarını yeniden okur _(kalıp)_
+- `0xAB414` — arayüz olayı: Pot ayarlarını yeniden okur _(kalıp)_
+- `0xAB438` — arayüz olayı: Pot ayarlarını yeniden okur _(kalıp)_
+- `0xAB45C` — arayüz olayı: Pot ayarlarını yeniden okur _(kalıp)_
+- `0xAB480` — arayüz olayı: Pot ayarlarını yeniden okur _(kalıp)_
+- `0xAB4A4` — arayüz olayı: Pot ayarlarını yeniden okur _(kalıp)_
+- `0xAB4C8` — arayüz olayı: Pot ayarlarını yeniden okur _(kalıp)_
+- `0xAB4EC` — arayüz olayı: Pot ayarlarını yeniden okur _(kalıp)_
+- `0xAB510` — arayüz olayı: Pot ayarlarını yeniden okur _(kalıp)_
+- `0xAB550` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB574` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB598` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB5BC` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB5E0` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB604` — sarmalayıcı: tedarik ayarlarını arayüzden okuma _(çağrı bağı)_
+- `0xAB628` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB64C` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB670` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB694` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB6B8` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB6DC` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB700` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB724` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB748` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB76C` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB790` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB7B4` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB7D8` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB7FC` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB820` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB844` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB868` — sarmalayıcı: tedarik ayarlarını arayüzden okuma _(çağrı bağı)_
+- `0xAB88C` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB8B0` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB8D4` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB8F8` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB91C` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAB940` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAD3EC` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAD410` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD434` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD458` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD47C` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD4A0` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD4C4` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD4E8` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD50C` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD530` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD554` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD578` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD59C` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD5C0` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD5E4` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD608` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD62C` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD650` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD674` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD698` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD6BC` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD6E0` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD704` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD728` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD74C` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD770` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD794` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD7B8` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD7DC` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD800` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD824` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD848` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD86C` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD890` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD8B4` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD8D8` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD8FC` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD920` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD944` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD968` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD98C` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD9B0` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD9D4` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAD9F8` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xADA1C` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xADA40` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAE2E0` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAE304` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAE328` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAE34C` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAE370` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAE394` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAE3B8` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAE3DC` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAE400` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAE558` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAE57C` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAE5A0` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAE5C4` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAE6E8` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAE724` — olay: ayarları Default adıyla kaydetme _(gövde okundu)_
+- `0xAE784` — olay: ayarları yeni adla kaydetme _(gövde okundu)_
+- `0xAEAC4` — olay: onay alıp seçilen ayarı yükleme _(gövde okundu)_
+- `0xAEC34` — olay: kayıtlı ayar dosyalarını listeye doldurma _(olay bağı)_
+- `0xAEC50` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAEC74` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAEC98` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAECBC` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAECE0` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAED04` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAED28` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAED4C` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
+- `0xAEE24` — arayüz olayı: SpeedHack ayarlarını yeniden okur _(kalıp)_
+- `0xAEE48` — arayüz olayı: SpeedHack ayarlarını yeniden okur _(kalıp)_
+- `0xAEE6C` — arayüz olayı: SpeedHack ayarlarını yeniden okur _(kalıp)_
+- `0xAEE90` — arayüz olayı: SpeedHack ayarlarını yeniden okur _(kalıp)_
+- `0xAEEB4` — arayüz olayı: SpeedHack ayarlarını yeniden okur _(kalıp)_
+- `0xAEF00` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAEF24` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAEF48` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAEF6C` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAEF90` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAEFB4` — sarmalayıcı: koruma ayarlarını arayüzden okuma _(çağrı bağı)_
+- `0xAEFD8` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAEFFC` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF020` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF044` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF068` — sarmalayıcı: koruma ayarlarını arayüzden okuma _(çağrı bağı)_
+- `0xAF08C` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF0B0` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF0D4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF0F8` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF11C` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF140` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF164` — sarmalayıcı: koruma ayarlarını arayüzden okuma _(çağrı bağı)_
+- `0xAF188` — sarmalayıcı: koruma ayarlarını arayüzden okuma _(çağrı bağı)_
+- `0xAF1AC` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF1D0` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF1F4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF218` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF23C` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF260` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF284` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF2A8` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF2CC` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF2F0` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF314` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF338` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF35C` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF380` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF3A4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF3E0` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAF404` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAF428` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAF44C` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAF470` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAF494` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAF4D4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF4F8` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF51C` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF540` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF564` — arayüz olayı: Pot ayarlarını yeniden okur _(kalıp)_
+- `0xAF588` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xAF750` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF774` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF798` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF7BC` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF7E0` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF804` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF828` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF84C` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
+- `0xB0274` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB0358` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB0450` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB04D0` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB07BC` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB0808` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB0854` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB0878` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB089C` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB08C0` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB08E4` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB0908` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB09C0` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB09E4` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB0E4C` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB0E70` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB0E94` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB0EB8` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB0EDC` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB1024` — olay: Monster Stone ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB1048` — olay: Monster Stone ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB106C` — olay: Monster Stone ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB1090` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB10B4` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB10D8` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB10FC` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1120` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1144` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1168` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB118C` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB11B0` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB11D4` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB11F8` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB121C` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1240` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1264` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1288` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB12AC` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB12D0` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB12F4` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1318` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB133C` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1360` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1384` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB13A8` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB13CC` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB13F0` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1414` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1438` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB145C` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB1480` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB14A4` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB14C8` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB16DC` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB1700` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB1724` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB1748` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB176C` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB1790` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB17B4` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB17D8` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB17FC` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB1820` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB1844` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB1868` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB188C` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB18B0` — arayüz olayı: Warrior ayarlarını yeniden okur _(kalıp)_
+- `0xB18D4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB18F8` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB191C` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1940` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1964` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1988` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB19AC` — arayüz olayı: Mage ayarlarını yeniden okur _(kalıp)_
+- `0xB19D0` — arayüz olayı: Mage ayarlarını yeniden okur _(kalıp)_
+- `0xB19F4` — arayüz olayı: Mage ayarlarını yeniden okur _(kalıp)_
+- `0xB1A18` — arayüz olayı: Mage ayarlarını yeniden okur _(kalıp)_
+- `0xB1A3C` — arayüz olayı: Mage ayarlarını yeniden okur _(kalıp)_
+- `0xB1A60` — arayüz olayı: Mage ayarlarını yeniden okur _(kalıp)_
+- `0xB1ACC` — arayüz olayı: Mage ayarlarını yeniden okur _(kalıp)_
+- `0xB1AF0` — arayüz olayı: Mage ayarlarını yeniden okur _(kalıp)_
+- `0xB1B14` — arayüz olayı: Mage ayarlarını yeniden okur _(kalıp)_
+- `0xB1B38` — arayüz olayı: Mage ayarlarını yeniden okur _(kalıp)_
+- `0xB1C50` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xB1C74` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
+- `0xB1D28` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1D4C` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1D70` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1D94` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1DB8` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1DDC` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1E00` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1E24` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1E48` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB1ED8` — olay: upgrade ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB1EFC` — olay: upgrade ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB1F20` — olay: upgrade ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB24EC` — olay: pazar tarama ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB2510` — olay: pazar tarama ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB2534` — olay: pazar tarama ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB2558` — olay: pazar tarama ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB2C6C` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB2D20` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xB3308` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB332C` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB3350` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB3374` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB3398` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB33BC` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB33E0` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB3404` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB3428` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB34FC` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB35E0` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB36D8` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB3758` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB3DF8` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB3F48` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB434C` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
+- `0xB4370` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
+- `0xB4394` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
+- `0xB43B8` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
+- `0xB43DC` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
+- `0xB4400` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
+- `0xB4E18` — arayüz olayı: Genel ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB5048` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB5074` — arayüz olayı: Genel ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB52A4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB52D0` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB52F4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB557C` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
+- `0xB55A0` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB55C4` — arayüz olayı: Kurian ayarlarını yeniden okur _(kalıp)_
+- `0xB55E8` — arayüz olayı: Kurian ayarlarını yeniden okur _(kalıp)_
+- `0xB560C` — arayüz olayı: Kurian ayarlarını yeniden okur _(kalıp)_
+- `0xB5630` — arayüz olayı: Kurian ayarlarını yeniden okur _(kalıp)_
+- `0xB5654` — arayüz olayı: Kurian ayarlarını yeniden okur _(kalıp)_
+- `0xB5678` — arayüz olayı: Kurian ayarlarını yeniden okur _(kalıp)_
+- `0xB569C` — arayüz olayı: Kurian ayarlarını yeniden okur _(kalıp)_
+- `0xB56C0` — arayüz olayı: Kurian ayarlarını yeniden okur _(kalıp)_
+- `0xB9ACC` — pazar tarama ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xC6528` — Monster Stone ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xD956C` — vekil sunucu (proxy) ayarlarını okuma _(gövde okundu)_
+- `0xFE158` — upgrade ayarlarını arayüzden okuma _(gövde okundu)_
+- `0x10002D` — bilgisayarın yerel IP adresini okuma _(gövde okundu)_
+- `0x1001D8` — bilgisayar adını okuma _(gövde okundu)_
+- `0x1014D0` — [OTP] SEED ayarını denetim sunucusuna gönderme _(gövde okundu)_
+
+### paket (320)
+
+- `0x546F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x5485` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x549B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x54B1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x54C7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x54DD` — paketten metin okuma _(kalıp)_
+- `0x5603` — pakete alan ekleme _(kalıp)_
+- `0x5624` — pakete alan ekleme _(kalıp)_
+- `0x5646` — pakete alan ekleme _(kalıp)_
+- `0x5668` — pakete alan ekleme _(kalıp)_
+- `0x568A` — pakete alan ekleme _(kalıp)_
+- `0x56AC` — pakete metin ekleme _(kalıp)_
+- `0x124B0` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x124C3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x124D9` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x124EF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x12505` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1251B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x12531` — paketten metin okuma _(kalıp)_
+- `0x12657` — pakete alan ekleme _(kalıp)_
+- `0x12678` — pakete alan ekleme _(kalıp)_
+- `0x1269A` — pakete alan ekleme _(kalıp)_
+- `0x126BC` — pakete alan ekleme _(kalıp)_
+- `0x126DE` — pakete alan ekleme _(kalıp)_
+- `0x12700` — pakete metin ekleme _(kalıp)_
+- `0x14148` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1415B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x14171` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x14187` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1419D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x141B3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x141C9` — paketten metin okuma _(kalıp)_
+- `0x142EF` — pakete alan ekleme _(kalıp)_
+- `0x14310` — pakete alan ekleme _(kalıp)_
+- `0x14332` — pakete alan ekleme _(kalıp)_
+- `0x14354` — pakete alan ekleme _(kalıp)_
+- `0x14376` — pakete alan ekleme _(kalıp)_
+- `0x14398` — pakete metin ekleme _(kalıp)_
+- `0x1D9B8` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1D9CB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1D9E1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1D9F7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1DA0D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1DA23` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1DA39` — paketten metin okuma _(kalıp)_
+- `0x1DB5F` — pakete alan ekleme _(kalıp)_
+- `0x1DB80` — pakete alan ekleme _(kalıp)_
+- `0x1DBA2` — pakete alan ekleme _(kalıp)_
+- `0x1DBC4` — pakete alan ekleme _(kalıp)_
+- `0x1DBE6` — pakete alan ekleme _(kalıp)_
+- `0x1DC08` — pakete metin ekleme _(kalıp)_
+- `0x25164` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x25177` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x2518D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x251A3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x251B9` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x251CF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x251E5` — paketten metin okuma _(kalıp)_
+- `0x55558` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x5556B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x55581` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x55597` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x555AD` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x555C3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x555D9` — paketten metin okuma _(kalıp)_
+- `0x556FF` — pakete alan ekleme _(kalıp)_
+- `0x55720` — pakete alan ekleme _(kalıp)_
+- `0x55742` — pakete alan ekleme _(kalıp)_
+- `0x55764` — pakete alan ekleme _(kalıp)_
+- `0x55786` — pakete alan ekleme _(kalıp)_
+- `0x557A8` — pakete metin ekleme _(kalıp)_
+- `0x65C70` — 3F 02 item silme paketi _(önceki bölümler)_
+- `0x73BF8` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x73C0B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x73C21` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x73C37` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x73C4D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x73C63` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x73C79` — paketten metin okuma _(kalıp)_
+- `0x73D9F` — pakete alan ekleme _(kalıp)_
+- `0x73DC0` — pakete alan ekleme _(kalıp)_
+- `0x73DE2` — pakete alan ekleme _(kalıp)_
+- `0x73E04` — pakete alan ekleme _(kalıp)_
+- `0x73E26` — pakete alan ekleme _(kalıp)_
+- `0x73E48` — pakete metin ekleme _(kalıp)_
+- `0x9F940` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x9F953` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x9F969` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x9F97F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x9F995` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x9F9AB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x9F9C1` — paketten metin okuma _(kalıp)_
+- `0x9FAE7` — pakete alan ekleme _(kalıp)_
+- `0x9FB08` — pakete alan ekleme _(kalıp)_
+- `0x9FB2A` — pakete alan ekleme _(kalıp)_
+- `0x9FB4C` — pakete alan ekleme _(kalıp)_
+- `0x9FB6E` — pakete alan ekleme _(kalıp)_
+- `0x9FB90` — pakete metin ekleme _(kalıp)_
+- `0xA89B4` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xA89C7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xA89DD` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xA89F3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xA8A09` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xA8A1F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xA8A35` — paketten metin okuma _(kalıp)_
+- `0xA8B5B` — pakete alan ekleme _(kalıp)_
+- `0xA8B7C` — pakete alan ekleme _(kalıp)_
+- `0xA8B9E` — pakete alan ekleme _(kalıp)_
+- `0xA8BC0` — pakete alan ekleme _(kalıp)_
+- `0xA8BE2` — pakete alan ekleme _(kalıp)_
+- `0xA8C04` — pakete metin ekleme _(kalıp)_
+- `0xAF4B8` — olay: Button42 düğmesinin sabit skill paketleri (31 01 ve 31 03, skill 500117) _(olay bağı)_
+- `0xB4424` — olay: bir kez kırma paketi gönderme _(olay bağı)_
+- `0xB5398` — olay: görev alma paketleri _(olay bağı)_
+- `0xB5444` — olay: seçili görevi bırakma paketi _(olay bağı)_
+- `0xB5490` — olay: görev teslim etme paketleri _(olay bağı)_
+- `0xB60E4` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xB60F7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xB610D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xB6123` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xB6139` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xB614F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xB6165` — paketten metin okuma _(kalıp)_
+- `0xB628B` — pakete alan ekleme _(kalıp)_
+- `0xB62AC` — pakete alan ekleme _(kalıp)_
+- `0xB62CE` — pakete alan ekleme _(kalıp)_
+- `0xB62F0` — pakete alan ekleme _(kalıp)_
+- `0xB6312` — pakete alan ekleme _(kalıp)_
+- `0xB6334` — pakete metin ekleme _(kalıp)_
+- `0xC5A9C` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC5AAF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC5AC5` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC5ADB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC5AF1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC5B07` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC5B1D` — paketten metin okuma _(kalıp)_
+- `0xC5C43` — pakete alan ekleme _(kalıp)_
+- `0xC5C64` — pakete alan ekleme _(kalıp)_
+- `0xC5C86` — pakete alan ekleme _(kalıp)_
+- `0xC5CA8` — pakete alan ekleme _(kalıp)_
+- `0xC5CCA` — pakete alan ekleme _(kalıp)_
+- `0xC5CEC` — pakete metin ekleme _(kalıp)_
+- `0xC738C` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC739F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC73B5` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC73CB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC73E1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC73F7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC740D` — paketten metin okuma _(kalıp)_
+- `0xC7533` — pakete alan ekleme _(kalıp)_
+- `0xC7554` — pakete alan ekleme _(kalıp)_
+- `0xC7576` — pakete alan ekleme _(kalıp)_
+- `0xC7598` — pakete alan ekleme _(kalıp)_
+- `0xC75BA` — pakete alan ekleme _(kalıp)_
+- `0xC75DC` — pakete metin ekleme _(kalıp)_
+- `0xC7620` — paketi gecikmeli gönderme kuyruğuna ekleme _(gövde okundu)_
+- `0xC78B0` — kuyrukta süresi gelen paketleri gönderme _(gövde okundu)_
+- `0xC7D1C` — bağlantıyı kesme paketi (00, 1 bayt) _(gövde okundu)_
+- `0xC7D94` — BDW etkinliğine kayıt paketi (ırka göre 5F 08 02/01) _(gövde okundu)_
+- `0xC7E3C` — Button42 düğmesinin sabit skill paketleri (31 01 ve 31 03, skill 500117) _(gövde okundu)_
+- `0xC7EF4` — pet davranış kipi paketi (76 01 05) _(gövde okundu)_
+- `0xC7F7C` — 86 01/03 kazı paketi _(önceki bölümler)_
+- `0xC7FF4` — 64 07 + 55 kırma paketleri _(önceki bölümler)_
+- `0xC81A0` — maden modunda skill kullanma (31 03, skill 500010) ve iptal (31 06) paketi _(gövde okundu)_
+- `0xC8298` — etkin skilli iptal paketi (31 06) _(gövde okundu)_
+- `0xC831C` — dönüşüm döngüsündeki sabit skill paketi (31 03, skill 472001) _(gövde okundu)_
+- `0xC83F4` — kendine skill paketi (31 03) _(gövde okundu)_
+- `0xC847C` — sınıf+001 skill paketi, hedefe (31 03) _(gövde okundu)_
+- `0xC8514` — /Town paketi (48 00) _(gövde okundu)_
+- `0xC8550` — kamp/bölge değiştirme paketi (27 04) _(gövde okundu)_
+- `0xC8C58` — yeniden doğma paketi (12 01) _(gövde okundu)_
+- `0xC8E8C` — NPC ile konuşma paketi (20 01) _(gövde okundu)_
+- `0xC8EEC` — üzerindeki eşyayı onarma paketi (3B 01) _(gövde okundu)_
+- `0xC8F88` — çantadaki eşyayı onarma paketi (3B 02) _(gövde okundu)_
+- `0xC9068` — NPC'ye satış paketi kurma _(gövde okundu)_
+- `0xC94B4` — NPC'den alış paketi kurma: ağırlık, para ve adet denetimi _(gövde okundu)_
+- `0xC9A84` — sohbet paketi kurma, kanal türüne göre _(gövde okundu)_
+- `0xCA130` — PM hedefi seçme paketi _(gövde okundu)_
+- `0xCA3D4` — Genie açma/kapama paketi (97 01 01 / 97 01 00) _(gövde okundu)_
+- `0xCA498` — çantadaki Spirit of Genie eşyasını kullanma paketi _(gövde okundu)_
+- `0xCA5A4` — sohbetten istenince partiye davet paketi (iki paket) _(gövde okundu)_
+- `0xCA708` — klan davetine yanıt paketi (3C 11) _(gövde okundu)_
+- `0xCA7B8` — Monster Stone'u EXP'ye çevirme paketi (5F 0B) _(gövde okundu)_
+- `0xCA810` — Monster Stone kullanma paketi (5F 06) _(gövde okundu)_
+- `0xCA868` — başarım ödülü alma paketi (99 02) _(gövde okundu)_
+- `0xCA8C0` — eşya kırma paketleri (64 07, sonra NPC iletişim kutusu) _(gövde okundu)_
+- `0xCB2A4` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCB2B7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCB2CD` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCB2E3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCB2F9` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCB30F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCB325` — paketten metin okuma _(kalıp)_
+- `0xCB44B` — pakete alan ekleme _(kalıp)_
+- `0xCB46C` — pakete alan ekleme _(kalıp)_
+- `0xCB48E` — pakete alan ekleme _(kalıp)_
+- `0xCB4B0` — pakete alan ekleme _(kalıp)_
+- `0xCB4D2` — pakete alan ekleme _(kalıp)_
+- `0xCB4F4` — pakete metin ekleme _(kalıp)_
+- `0xCD428` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCD43B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCD451` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCD467` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCD47D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCD493` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCD4A9` — paketten metin okuma _(kalıp)_
+- `0xCD5CF` — pakete alan ekleme _(kalıp)_
+- `0xCD5F0` — pakete alan ekleme _(kalıp)_
+- `0xCD612` — pakete alan ekleme _(kalıp)_
+- `0xCD634` — pakete alan ekleme _(kalıp)_
+- `0xCD656` — pakete alan ekleme _(kalıp)_
+- `0xCD678` — pakete metin ekleme _(kalıp)_
+- `0xD1E8B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD1EA1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD1EB7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD1ECD` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD1EE3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD1EF9` — paketten metin okuma _(kalıp)_
+- `0xD201F` — pakete alan ekleme _(kalıp)_
+- `0xD2040` — pakete alan ekleme _(kalıp)_
+- `0xD2062` — pakete alan ekleme _(kalıp)_
+- `0xD2084` — pakete alan ekleme _(kalıp)_
+- `0xD20A6` — pakete alan ekleme _(kalıp)_
+- `0xD20C8` — pakete metin ekleme _(kalıp)_
+- `0xD9230` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD9243` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD9259` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD926F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD9285` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD929B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD92B1` — paketten metin okuma _(kalıp)_
+- `0xD93D7` — pakete alan ekleme _(kalıp)_
+- `0xD93F8` — pakete alan ekleme _(kalıp)_
+- `0xD941A` — pakete alan ekleme _(kalıp)_
+- `0xD943C` — pakete alan ekleme _(kalıp)_
+- `0xD945E` — pakete alan ekleme _(kalıp)_
+- `0xD9480` — pakete metin ekleme _(kalıp)_
+- `0xDA744` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDA757` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDA76D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDA783` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDA799` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDA7AF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDA7C5` — paketten metin okuma _(kalıp)_
+- `0xDA8EB` — pakete alan ekleme _(kalıp)_
+- `0xDA90C` — pakete alan ekleme _(kalıp)_
+- `0xDA92E` — pakete alan ekleme _(kalıp)_
+- `0xDA950` — pakete alan ekleme _(kalıp)_
+- `0xDA972` — pakete alan ekleme _(kalıp)_
+- `0xDA994` — pakete metin ekleme _(kalıp)_
+- `0xDB504` — görev alma paketleri _(gövde okundu)_
+- `0xDB92C` — görev bırakma paketi _(gövde okundu)_
+- `0xDBA94` — seçili görevi bırakma paketi _(gövde okundu)_
+- `0xDBC04` — görev teslim etme paketleri _(gövde okundu)_
+- `0xDDC10` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDDC23` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDDC39` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDDC4F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDDC65` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDDC7B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDDC91` — paketten metin okuma _(kalıp)_
+- `0xDDDB7` — pakete alan ekleme _(kalıp)_
+- `0xDDDD8` — pakete alan ekleme _(kalıp)_
+- `0xDDDFA` — pakete alan ekleme _(kalıp)_
+- `0xDDE1C` — pakete alan ekleme _(kalıp)_
+- `0xDDE3E` — pakete alan ekleme _(kalıp)_
+- `0xDDE60` — pakete metin ekleme _(kalıp)_
+- `0xDDEA4` — oyuna gelen paketleri işleme: saldırı, sohbet, ölüm, ganimet, pazar, bölge _(gövde okundu)_
+- `0xDEEB0` — gelen paket kancasını kurma (oyun sunucusu) _(gövde okundu)_
+- `0xDEF10` — gelen paketleri işleme (giriş ekranı) _(gövde okundu)_
+- `0xDEFAC` — gelen paket kancasını kurma (giriş ekranı) _(gövde okundu)_
+- `0xE8F4C` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xE8F5F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xE8F75` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xE8F8B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xE8FA1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xE8FB7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xE8FCD` — paketten metin okuma _(kalıp)_
+- `0xE90F3` — pakete alan ekleme _(kalıp)_
+- `0xE9114` — pakete alan ekleme _(kalıp)_
+- `0xE9136` — pakete alan ekleme _(kalıp)_
+- `0xE9158` — pakete alan ekleme _(kalıp)_
+- `0xE917A` — pakete alan ekleme _(kalıp)_
+- `0xE919C` — pakete metin ekleme _(kalıp)_
+- `0xE91E0` — giden paket kancası (1. oyun türü) _(gövde okundu)_
+- `0xE9264` — giden paket kancası (2. oyun türü) _(gövde okundu)_
+- `0xE9318` — giden paket kancasını kurma _(gövde okundu)_
+- `0xE9394` — giden paketleri inceleme: hareket, bölge geçişi, rota kaydı, Genie _(gövde okundu)_
+- `0xFDCA0` — 5B 02 01 upgrade paketi _(önceki bölümler)_
+- `0xFDD64` — 21 01 satın alma paketi _(önceki bölümler)_
+- `0xFFD9C` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xFFDAF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xFFDC5` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xFFDDB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xFFDF1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xFFE07` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xFFE1D` — paketten metin okuma _(kalıp)_
+- `0xFFF43` — pakete alan ekleme _(kalıp)_
+- `0xFFF64` — pakete alan ekleme _(kalıp)_
+- `0xFFF86` — pakete alan ekleme _(kalıp)_
+- `0xFFFA8` — pakete alan ekleme _(kalıp)_
+- `0xFFFCA` — pakete alan ekleme _(kalıp)_
+- `0xFFFEC` — pakete metin ekleme _(kalıp)_
+- `0x100684` — denetim sunucusuna ilk tanıtım paketi _(gövde okundu)_
+- `0x101384` — denetim bağlantısını canlı tutma paketi _(gövde okundu)_
+- `0x101CA0` — denetim paketi zaman sırası kontrolü _(gövde okundu)_
+- `0x101DD0` — denetim paketi tekrar kontrolü _(gövde okundu)_
+- `0x102090` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1020A3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1020B9` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1020CF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1020E5` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1020FB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x102111` — paketten metin okuma _(kalıp)_
+- `0x102237` — pakete alan ekleme _(kalıp)_
+- `0x102258` — pakete alan ekleme _(kalıp)_
+- `0x10227A` — pakete alan ekleme _(kalıp)_
+- `0x10229C` — pakete alan ekleme _(kalıp)_
+- `0x1022BE` — pakete alan ekleme _(kalıp)_
+- `0x1022E0` — pakete metin ekleme _(kalıp)_
+
+### rota (50)
+
+- `0x773D0` — rastgele seçenek açıksa sıradaki maden rotasını seçme _(gövde okundu)_
+- `0xA4E90` — rota/tedarik nesnesinin yıkıcısı _(gövde okundu)_
+- `0xAB964` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
+- `0xAB9EC` — olay: rota düzenleyiciyi kapatma _(gövde okundu)_
+- `0xABA20` — olay: rotaya Town adımı ekleme _(gövde okundu)_
+- `0xABC00` — olay: rotaya bulunulan koordinatı ekleme _(gövde okundu)_
+- `0xABCFC` — olay: rotaya Otur adımı ekleme _(gövde okundu)_
+- `0xABDEC` — olay: rotaya Kalk adımı ekleme _(gövde okundu)_
+- `0xABEDC` — olay: rotaya Bekle adımı ekleme _(gövde okundu)_
+- `0xAC008` — olay: rotaya hız değiştirme adımı ekleme _(gövde okundu)_
+- `0xAC150` — olay: rotaya kamp değiştirme adımı ekleme _(gövde okundu)_
+- `0xAC358` — olay: seçili NPC'yi türünü sorarak rotaya ekleme _(gövde okundu)_
+- `0xAD254` — olay: rota düzenleyici listesini temizleme _(gövde okundu)_
+- `0xAD278` — olay: rota düzenleyicide seçili satırı silme _(gövde okundu)_
+- `0xAD29C` — olay: rotayı dosyaya kaydetme _(olay bağı)_
+- `0xAD2D4` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xAD2FC` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xAD324` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xAD34C` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xAD374` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xAD39C` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xAD3C4` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xAEED8` — olay: rota kaydında kapıları da kaydetme seçeneği _(gövde okundu)_
+- `0xAF5C8` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
+- `0xAF650` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
+- `0xAF870` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xAF898` — olay: seçilen rotayı düzenleyiciye yükleme _(gövde okundu)_
+- `0xB2BBC` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xB2BE4` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
+- `0xB2D44` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
+- `0xB2DCC` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xB344C` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xB3474` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
+- `0xC5798` — olay: seçili satırı silme, ardından rastgele rota listesini arayüzden okuma _(olay bağı)_
+- `0xC57C4` — olay: listeyi temizleme, ardından rastgele rota listesini arayüzden okuma _(olay bağı)_
+- `0xC57F0` — olay: seçili satırı silme, ardından rastgele rota listesini arayüzden okuma _(olay bağı)_
+- `0xC581C` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xC5844` — olay: yazılan rotayı rastgele maden listesine ekleme _(gövde okundu)_
+- `0xDF084` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xDF0C4` — olay: seçilen rotayı rastgele dönüş listesine ekleme _(gövde okundu)_
+- `0xDF238` — olay: listeyi temizleme, ardından rastgele dönüş rotası listesini okuma _(olay bağı)_
+- `0xDF264` — olay: seçili satırı silme, ardından rastgele dönüş rotası listesini okuma _(olay bağı)_
+- `0xDF290` — olay: seçili satırı silme, ardından rastgele dönüş rotası listesini okuma _(olay bağı)_
+- `0xEBA3C` — olay: seçilen rotayı rastgele tedarik listesine ekleme _(gövde okundu)_
+- `0xEBBB0` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xEBBD8` — olay: listeyi temizleme, ardından rastgele tedarik rotası listesini okuma _(olay bağı)_
+- `0xEBC04` — olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma _(olay bağı)_
+- `0xEBC30` — olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma _(olay bağı)_
+- `0xEFA08` — rastgele seçenek açıksa sıradaki tedarik rotasını seçme _(gövde okundu)_
+- `0xEFC70` — rastgele seçenek açıksa sıradaki dönüş rotasını seçme _(gövde okundu)_
+
+### Tedarik (39)
+
+- `0x633AC` — seçili hedefin kimliği _(gövde okundu)_
+- `0xEBD58` — rota/tedarik nesnesinin kurucusu _(gövde okundu)_
+- `0xEC750` — tedarik için NPC eşya tablosunu kurma _(gövde okundu)_
+- `0xEDE74` — alışveriş listesine eşya ekleme _(gövde okundu)_
+- `0xEDFE0` — alışveriş listesinden satır silme _(gövde okundu)_
+- `0xEE004` — alışveriş listesini arayüze yazma _(gövde okundu)_
+- `0xEE168` — tedarik ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xEE704` — supply listesinde arama _(önceki bölümler)_
+- `0xEE77C` — korunan item listesinde arama _(önceki bölümler)_
+- `0xEE82C` — çantadaki yedek silahları listeleme _(gövde okundu)_
+- `0xEF40C` — yedek silah seçimini kaydetme _(gövde okundu)_
+- `0xEF570` — çantada sağlam yedek silah arama _(gövde okundu)_
+- `0xEF6B0` — rastgele tedarik rotası listesini okuma _(gövde okundu)_
+- `0xEF85C` — rastgele dönüş rotası listesini okuma _(gövde okundu)_
+- `0xEFED8` — klasördeki rota dosyalarını listeleme _(gövde okundu)_
+- `0xF01D4` — rota seçim kutusunu doldurma _(gövde okundu)_
+- `0xF0370` — rotayı dosyadan düzenleyiciye yükleme _(gövde okundu)_
+- `0xF0B38` — rotayı dosyaya kaydetme _(gövde okundu)_
+- `0xF1624` — rotadaki son NPC adımını bulma _(gövde okundu)_
+- `0xF16CC` — rotadaki önceki koordinat adımını bulma _(gövde okundu)_
+- `0xF1888` — rota durumunu sıfırlayıp yürütmeyi başlatma _(gövde okundu)_
+- `0xF1A94` — tedarik sırasında PM/sohbet mesajı gönderme _(gövde okundu)_
+- `0xF1C54` — ölünce bekleme ve yeniden doğma _(gövde okundu)_
+- `0xF1DC4` — rota yürütme: kaçış, tedarik mesajı, slota dönüş _(gövde okundu)_
+- `0xF2510` — rotayı adım dizilerine aktarma _(gövde okundu)_
+- `0xF27BC` — ada göre rota yükleyip başlatma _(gövde okundu)_
+- `0xF3EA0` — tedarik gerekli mi: çanta, ağırlık, onarım, eksik eşya _(gövde okundu)_
+- `0xF475C` — onarılacak eşya var mı _(gövde okundu)_
+- `0xF4A50` — NPC'de eşyaları sırayla onarma _(gövde okundu)_
+- `0xF50B0` — işaretli itemları silme _(önceki bölümler)_
+- `0xF5710` — NPC'ye eşya satma _(gövde okundu)_
+- `0xF65A0` — NPC'den alışveriş listesini alma _(gövde okundu)_
+- `0xF6E78` — bölgeye göre anvil/kapı NPC iletişim kutusu paketleri _(gövde okundu)_
+- `0xF7CBC` — NPC ziyareti: bulma, onarım, satış, VIP depo, alış, banka, anvil _(gövde okundu)_
+- `0xF926C` — rota yorumlayıcısı: her rota adımını yürütme _(gövde okundu)_
+- `0xFA324` — onarım gerekli mi (silah ve zırh dayanıklılığı) _(gövde okundu)_
+- `0xFA3F0` — eldeki silah kırıldı mı _(gövde okundu)_
+- `0xFA430` — alışveriş listesinde eksilen eşya var mı _(gövde okundu)_
+- `0x10EBE0` — geçen süre (GetTickCount) _(gövde okundu)_
+
+### chat (39)
+
+- `0xADC04` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADC28` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADC4C` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADC70` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADC94` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADCB8` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADCDC` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADD00` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADD24` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADD48` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADD6C` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADD90` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADDB4` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADDD8` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADDFC` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADE20` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADE44` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADE68` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xADE8C` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB14EC` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1510` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1534` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1558` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB157C` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB15A0` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB15C4` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB15E8` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB160C` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1630` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1654` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1678` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1A84` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1AA8` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1C98` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1CBC` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1CE0` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1D04` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB1E6C` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+- `0xB5358` — arayüz olayı: Chat ayarlarını yeniden okur _(kalıp)_
+
+### Rogue (38)
+
+- `0xDF3A0` — Rogue skill ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xDFEB0` — Rogue: HP sınırın altındaysa Minor Healing _(gövde okundu)_
+- `0xDFF28` — Rogue: zehir/hastalık giderme _(gövde okundu)_
+- `0xE01BC` — Rogue: sohbetten istenen Swift / Light Feet _(gövde okundu)_
+- `0xE03D8` — Rogue destek skilleri, legal yol _(gövde okundu)_
+- `0xE0DEC` — okçu skilli seçimi, legal yol _(gövde okundu)_
+- `0xE14B8` — okçu saldırı döngüsü, legal yol _(gövde okundu)_
+- `0xE19A4` — hançer skilli seçimi, legal yol _(gövde okundu)_
+- `0xE1CF4` — hançer komboları, legal yol (R/W/S) _(gövde okundu)_
+- `0xE2198` — Rogue ana döngüsü, legal yol _(gövde okundu)_
+- `0xE2474` — Rogue destek skilleri, paket yolu _(gövde okundu)_
+- `0xE2F34` — Rogue: HP emme skilleri _(gövde okundu)_
+- `0xE33D4` — hançer skilli seçimi, paket yolu _(gövde okundu)_
+- `0xE3938` — okçu skilli seçimi, paket yolu _(gövde okundu)_
+- `0xE3E78` — okçu saldırısı, paket yolu (ok yağmuru, 3lü/5li) _(gövde okundu)_
+- `0xE4098` — Rogue ana döngüsü, paket yolu _(gövde okundu)_
+- `0xE4318` — okçu 3lü ok paketi (sınıf+515): hazırlık ve 3 vuruş _(gövde okundu)_
+- `0xE4714` — okçu 3lü ok paketi, başka hedefe _(gövde okundu)_
+- `0xE4A10` — okçu 5li ok paketi (sınıf+555): hazırlık ve 5 vuruş _(gövde okundu)_
+- `0xE4F4C` — okçu 5li ok paketi, başka hedefe _(gövde okundu)_
+- `0xE5348` — hançer skill paketi _(gövde okundu)_
+- `0xE5690` — okçu tek ok paketi _(gövde okundu)_
+- `0xE59D4` — okçu özel ok paketleri _(gövde okundu)_
+- `0xE5E88` — ok yağmuru: çevredeki hedeflere sırayla atış _(gövde okundu)_
+- `0xE6A70` — Rogue sınıf+002 skill paketi _(gövde okundu)_
+- `0xE6B08` — Swift paketi (sınıf+010, 1,5 sn) _(gövde okundu)_
+- `0xE6C08` — Rogue sınıf+725 skill paketi _(gövde okundu)_
+- `0xE6CA4` — Rogue sınıf+710 skill paketi _(gövde okundu)_
+- `0xE6D40` — Rogue sınıf+730 skill paketi _(gövde okundu)_
+- `0xE6DDC` — Rogue sınıf+760 skill paketi _(gövde okundu)_
+- `0xE6E78` — Rogue sınıf+715 skill paketi (1,5 sn) _(gövde okundu)_
+- `0xE6F70` — Rogue sınıf+735 skill paketi (2 sn) _(gövde okundu)_
+- `0xE7068` — Rogue sınıf+700 skill paketi (1,5 sn) _(gövde okundu)_
+- `0xE716C` — Rogue sınıf+645 skill paketi (3 sn) _(gövde okundu)_
+- `0xE7264` — Light Feet paketi (sınıf+030, 1,7 sn) _(gövde okundu)_
+- `0xE73CC` — Minor Healing paketi (sınıf+705) _(gövde okundu)_
+- `0xE7468` — zehir/hastalık giderme paketi (1,2 sn) _(gövde okundu)_
+- `0xE7588` — Rogue sınıf+802 skill paketi (1 sn) _(gövde okundu)_
+
+### maden (34)
+
+- `0x4F84C` — maden ayarlarını INI dosyasına yazma/okuma _(gövde okundu)_
+- `0xA4D8C` — maden nesnesinin yıkıcısı _(gövde okundu)_
+- `0xB2754` — olay: maden tablosunda hücreyi EVET/HAYIR değiştirme _(olay bağı)_
+- `0xB2778` — sarmalayıcı: maden ayarlarını arayüzden okuma _(çağrı bağı)_
+- `0xB279C` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB27C0` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB27E4` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2808` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB282C` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2850` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2874` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2898` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB28BC` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB28E0` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2904` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2928` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB294C` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2970` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2994` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB29B8` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB29DC` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2A00` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2A24` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2A48` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2A6C` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2A90` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2AB4` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2AD8` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2AFC` — olay: maden için bulunulan koordinatı alma _(gövde okundu)_
+- `0xB2B98` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2C90` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2CB4` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2CD8` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+- `0xB2CFC` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
+
+### Bot (33)
+
+- `0x5750` — bilgi günlüğüne saatli ve renkli satır ekleme (success/warning/danger) _(gövde okundu)_
+- `0x5A70` — ana pencerenin ilk doldurulması: karakter adı, seviye, ırk, resim, bölge ve ayarlar _(gövde okundu)_
+- `0x73F4` — karakter resmini sınıf ve ırka göre seçme _(gövde okundu)_
+- `0x7F38` — etkin mod resmini yükleme _(gövde okundu)_
+- `0x8244` — çalışma modunu değiştirme (saldırı, maden, upgrade, pazar, kırma); yapım aşamasındaki modlarda uyarı _(gövde okundu)_
+- `0x9838` — HP/MP/EXP/hedef metnini oluşturup arayüze yazma _(gövde okundu)_
+- `0x9C70` — saldırılacak mob listesini arayüzden okuma _(gövde okundu)_
+- `0xA100` — metin alanını sayıya çevirip okuma, boşsa varsayılan değer _(gövde okundu)_
+- `0xA2F4` — merkez koordinatını kaydetme ve arayüze yazma _(gövde okundu)_
+- `0xA3B4` — genel saldırı ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xAB70` — legal/normal moda göre etkin hız ve mesafe değerlerini seçme _(gövde okundu)_
+- `0xAC30` — bot başlatma öncesi durumu sıfırlama, düğme yazısını değiştirme _(gövde okundu)_
+- `0xAE2C` — botu başlatma/durdurma _(gövde okundu)_
+- `0xB2B4` — seçili mob listesi uzunluğunu ve hedef kimliğini hazırlama _(gövde okundu)_
+- `0xB5D8` — hedef adı mob listesinde var mı _(gövde okundu)_
+- `0xB8B4` — mob listesi boşsa her hedefi kabul, doluysa ada göre eleme _(gövde okundu)_
+- `0xBA68` — mevcut hedef bırakılsın mı: ölüm, görünmezlik, kutu bekleme, mesafe _(gövde okundu)_
+- `0xBC20` — en yakın uygun mobu arama (sandık, tutsak ve korumaları ayrı eler) _(gövde okundu)_
+- `0xD308` — hedef bulma: elle, en yakın, parti liderinin hedefi kipleri _(gövde okundu)_
+- `0xD63C` — sınıfa göre saldırı fonksiyonuna yönlendirme _(gövde okundu)_
+- `0xDB4C` — mesafe ve süre uygunsa temel vuruş (R) paketi gönderme _(gövde okundu)_
+- `0xDD74` — gezinti koordinat listesini arayüzden okuma _(gövde okundu)_
+- `0xE178` — koordinat listesinde sıradaki noktaya yürüme _(gövde okundu)_
+- `0xE2EC` — merkez koordinatına dönüş yürüyüşü _(gövde okundu)_
+- `0xE3AC` — hareket: koordinat dolaşma, moba koşma, merkeze dönüş, takip _(gövde okundu)_
+- `0xE898` — POT/HP/MP/çekiç kullanımı döngüsü _(gövde okundu)_
+- `0xF2F0` — NPC işi yokken POT döngüsünü çağırma _(gövde okundu)_
+- `0xF360` — dönüşüm skillini süre dolunca kullanma _(gövde okundu)_
+- `0xF548` — DC Flash / EXP Flash kartını kullanma (en az 2 sn arayla) _(gövde okundu)_
+- `0xF62C` — otomatik scroll ve iksir kullanma (2 sn arayla, etkisi açık değilse) _(gövde okundu)_
+- `0xFD0C` — pet çağırma, pet kipi ayarlama ve besleme _(gövde okundu)_
+- `0x6FEE8` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0x7CECC` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+
+### pazar (32)
+
+- `0x6FDB0` — pazar modu ana döngüsü _(önceki bölümler)_
+- `0x70988` — pazar kurma onayı (oyun fonksiyonu) _(kalıp)_
+- `0xA5690` — pazar tarama nesnesinin yıkıcısı _(gövde okundu)_
+- `0xB2478` — olay: pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme _(olay bağı)_
+- `0xB24BC` — olay: pazar tablosunda satır karşılaştırma (sıralama) _(olay bağı)_
+- `0xB257C` — olay: pazar taramasını başlatma/durdurma _(olay bağı)_
+- `0xB25A0` — olay: pazar taramasını başlatma/durdurma _(olay bağı)_
+- `0xB25C4` — olay: çevredeki pazarları tek seferde tarama _(olay bağı)_
+- `0xB25FC` — olay: pazar tarama koordinatını silme _(gövde okundu)_
+- `0xB2620` — olay: pazar tarama koordinatlarını temizleme _(gövde okundu)_
+- `0xB2644` — olay: pazar tarama listesine bulunulan koordinatı ekleme _(gövde okundu)_
+- `0xB2738` — olay: pazar tarama için hazır koordinatları yükleme _(olay bağı)_
+- `0xB2DF4` — olay: oyundaki alış pazarının eşyalarını bot listesine aktarma _(olay bağı)_
+- `0xB6378` — pazar eşya adı listesini kurma _(gövde okundu)_
+- `0xB9410` — pazar tarama nesnesinin kurucusu _(gövde okundu)_
+- `0xB9B70` — pazar tarama için hazır koordinatları yükleme _(gövde okundu)_
+- `0xB9E34` — pazar tarama tablosuna sonuç satırı ekleme _(gövde okundu)_
+- `0xBA074` — pazar tablosunda satır karşılaştırma (sıralama) _(gövde okundu)_
+- `0xBA324` — pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme _(gövde okundu)_
+- `0xBD1F0` — pazar içeriğini okuma _(önceki bölümler)_
+- `0xBF27C` — pazar taramasını başlatma/durdurma _(gövde okundu)_
+- `0xBFBE0` — yakındaki pazarları bulma _(önceki bölümler)_
+- `0xC011C` — 68 27 pazar kapatma _(önceki bölümler)_
+- `0xC0170` — 68 11/51 pazar açma _(önceki bölümler)_
+- `0xC057C` — pazar tarayıcı _(önceki bölümler)_
+- `0xC07FC` — çevredeki pazarları tek seferde tarama _(gövde okundu)_
+- `0xC7D58` — 68 27 pazar kapatma _(kalıp)_
+- `0xC7DF8` — 68 27 pazar kapatma _(kalıp)_
+- `0xC902C` — 68 27 pazar kapatma _(kalıp)_
+- `0xCA680` — 68 27 pazar kapatma _(kalıp)_
+- `0xCA6C4` — 68 27 pazar kapatma _(kalıp)_
+- `0xCA77C` — 68 27 pazar kapatma _(kalıp)_
+
+### skill (30)
+
+- `0x44504` — Rogue skill ayarlarını INI dosyasına yazma/okuma _(gövde okundu)_
+- `0x467BC` — Priest skill ayarlarını INI dosyasına yazma/okuma _(gövde okundu)_
+- `0x4B2E4` — Warrior skill ayarlarını INI dosyasına yazma/okuma _(gövde okundu)_
+- `0x4CDA4` — Mage skill ayarlarını INI dosyasına yazma/okuma _(gövde okundu)_
+- `0x4E4EC` — Kurian skill ayarlarını INI dosyasına yazma/okuma _(gövde okundu)_
+- `0x63A9C` — skill dalındaki puanı okuma _(gövde okundu)_
+- `0x63B58` — skill dalı 1 puanı _(gövde okundu)_
+- `0x63B84` — skill dalı 2 puanı _(gövde okundu)_
+- `0x63BB0` — skill dalı 3 puanı _(gövde okundu)_
+- `0x63BDC` — usta skill dalı puanı _(gövde okundu)_
+- `0x63C08` — dağıtılmamış skill puanı _(gövde okundu)_
+- `0x63FF0` — sarmalayıcı: verilen skill etkin mi _(çağrı bağı)_
+- `0x64E14` — etkin skill listesi uzunluğu _(gövde okundu)_
+- `0x64EBC` — etkin skill listesinden kimlik okuma _(gövde okundu)_
+- `0x64FE4` — verilen skill etkin mi _(gövde okundu)_
+- `0x65018` — verilen skill etkin mi (ikinci biçim) _(gövde okundu)_
+- `0x6504C` — buff skilllerinden hiçbiri etkin değil mi _(gövde okundu)_
+- `0x650E0` — AC skilllerinden hiçbiri etkin değil mi _(gövde okundu)_
+- `0x6520C` — skill bekleme süresinde mi _(gövde okundu)_
+- `0x65280` — skill bekleme süresinde mi (ikinci biçim) _(gövde okundu)_
+- `0x652E0` — 36 skilllik listeden etkin olan ilkini bulma _(gövde okundu)_
+- `0x6570C` — oyunun skill tablosu arama fonksiyonuna köprü _(gövde okundu)_
+- `0x66384` — oyunun kendi cast fonksiyonunu çağırma (tam skill kimliği) _(gövde okundu)_
+- `0x66C08` — oyunun skill puanı verme fonksiyonuna köprü _(gövde okundu)_
+- `0xABB10` — olay: rotaya Gate Skill adımı ekleme _(gövde okundu)_
+- `0xC83A8` — etkin skilli iptal etme (kimlik veya kimlik+2000) _(gövde okundu)_
+- `0xC8C94` — rotadaki Gate Skill: Mage/Priest sınıf+700, 1,5 sn _(gövde okundu)_
+- `0xFCBAC` — sınıfın 0-1000 arası skill soneklerini tarayıp var olanları listeye ekleme _(önceki bölümler)_
+- `0xFCE4C` — skill beklemesi kaldırma kaydını bir kez uygulama _(gövde okundu)_
+- `0xFD054` — skill tablosundaki +0xA8 alanını 100 yapma veya geri alma _(gövde okundu)_
+
+### Loot (25)
+
+- `0x143DC` — sarmalayıcı: C++ şablon kodu: ayırıcı kurucusu _(çağrı bağı)_
+- `0x1464C` — yere düşen kutuyu (paket 0x23) ganimet listesine ekleme _(gövde okundu)_
+- `0x14938` — loot kutusunda item ID arama; bulunan gözün sırasını (1-8) döndürür _(önceki bölümler)_
+- `0x14A28` — kutu içeriğini (paket 0x24) ganimet listesine yazma, 8 yuva _(gövde okundu)_
+- `0x14E7C` — alınan eşyanın (paket 0x26) yuvasını alındı diye işaretleme _(gövde okundu)_
+- `0x1506C` — kutu açma paketi _(gövde okundu)_
+- `0x150B8` — kutudan eşya alma paketi (26, 11 bayt) _(gövde okundu)_
+- `0x15148` — kutudaki 8 eşyayı kullanıcı ganimet listesiyle ada göre karşılaştırma _(gövde okundu)_
+- `0x158CC` — kutudan hangi eşyaların alınacağına karar verme _(gövde okundu)_
+- `0x17344` — otomatik toplama döngüsü: kutuyu açma, içeriği alma, eskiyeni silme _(gövde okundu)_
+- `0x17888` — JSON değerini okuma yardımcısı _(gövde okundu)_
+- `0x179C4` — JSON değerini okuma yardımcısı _(gövde okundu)_
+- `0x17B00` — ganimet listesini JSON dosyasından yükleme _(gövde okundu)_
+- `0x18E8C` — ganimet ayarlarını ve listesini JSON dosyasına yazma _(gövde okundu)_
+- `0x1A7B8` — ganimet ayarlarını arayüzden okuma _(gövde okundu)_
+- `0x1AB68` — ganimet tablosuna satır ekleme _(gövde okundu)_
+- `0x1AD00` — loot tablosunda item arama _(önceki bölümler)_
+- `0x1AE7C` — ganimet arama: ada uyan satırları listeleme _(gövde okundu)_
+- `0x1B464` — ganimet tablosunu tüm eşyalarla doldurma _(gövde okundu)_
+- `0x1B64C` — ganimet tablosunu çantadaki eşyalarla doldurma _(gövde okundu)_
+- `0x1B8A8` — eşya ganimet tablosunda var mı _(gövde okundu)_
+- `0x1B9A4` — ganimet tablosunda toplama sütununu topluca EVET/HAYIR yapma _(gövde okundu)_
+- `0x1BBB8` — ganimet tablosunda satış sütununu topluca EVET/HAYIR yapma _(gövde okundu)_
+- `0x1BDCC` — ganimet tablosunda banka sütununu topluca EVET/HAYIR yapma _(gövde okundu)_
+- `0x1BFE0` — ganimet tablosunda tıklanan hücreyi EVET/HAYIR değiştirme _(gövde okundu)_
+
+### Priest (25)
+
+- `0xD2F90` — Priest skill ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xD3FD4` — Priest: eksik HP'ye göre tekli iyileştirme seçimi _(gövde okundu)_
+- `0xD4194` — Priest: seviye ve MP'ye göre buff seçimi _(gövde okundu)_
+- `0xD42B8` — Priest: seviye ve MP'ye göre AC seçimi _(gövde okundu)_
+- `0xD43B4` — Priest: skill için MP yeterli mi _(gövde okundu)_
+- `0xD4738` — Priest: partide HP'si en düşük üyeyi bulma _(gövde okundu)_
+- `0xD4890` — Priest: sohbetten istenen buff/AC/STR/heal'i yapma _(gövde okundu)_
+- `0xD5330` — Priest: kendine ve partiye iyileştirme _(gövde okundu)_
+- `0xD56EC` — Priest: kendine ve partiye buff/AC _(gövde okundu)_
+- `0xD5EAC` — Priest debuff skilli seçimi (Malice, Parasite...) _(gövde okundu)_
+- `0xD6690` — Priest: kendinden zararlı etkileri kaldırma _(gövde okundu)_
+- `0xD6928` — Priest destek skilleri, paket yolu _(gövde okundu)_
+- `0xD710C` — Priest saldırı skilli seçimi, paket yolu _(gövde okundu)_
+- `0xD765C` — Priest saldırı döngüsü, paket yolu _(gövde okundu)_
+- `0xD7800` — Priest saldırı döngüsü, legal yol _(gövde okundu)_
+- `0xD7B28` — Priest destek skilleri, legal yol _(gövde okundu)_
+- `0xD815C` — Priest saldırı skilli seçimi, legal yol _(gövde okundu)_
+- `0xD8520` — Priest yakın dövüş komboları (R/W/S), legal yol _(gövde okundu)_
+- `0xD8960` — Priest skill paketi: tek adım (31 03) _(gövde okundu)_
+- `0xD8A24` — Priest skill paketi: hazırlık ve vuruş _(gövde okundu)_
+- `0xD8DE4` — Priest hazırlıklı skill paketi, partiye veya kişiye _(gövde okundu)_
+- `0xD8FE0` — Priest hazırlıklı skill paketi (1,5 sn) _(gövde okundu)_
+- `0xD90EC` — sarmalayıcı: Priest hazırlıklı skill paketi (1,5 sn) _(çağrı bağı)_
+- `0xD9108` — sarmalayıcı: Priest hazırlıklı skill paketi (1,5 sn) _(çağrı bağı)_
+- `0xD9124` — Priest sınıf+004 skill paketi (1,5 sn) _(gövde okundu)_
+
+### SellMerchant (22)
+
+- `0x1DC4C` — pazar kurma onayı (oyun fonksiyonu) _(önceki bölümler)_
+- `0x1DCB4` — oyundaki alış pazarının eşyalarını bot listesine aktarma _(gövde okundu)_
+- `0x1E17C` — satış pazarı listesini arayüzden okuma _(gövde okundu)_
+- `0x1E5FC` — alış pazarı listesini arayüzden okuma _(gövde okundu)_
+- `0x1E808` — satış listesinde eşya kimliğini arama, yoksa -1 _(gövde okundu)_
+- `0x1E87C` — alış listesinde eşya kimliğini arama, yoksa -1 _(gövde okundu)_
+- `0x1E8F0` — satış listesine eşya ekleme: kimlik, fiyat, adet denetimi _(gövde okundu)_
+- `0x1EEEC` — alış listesine eşya ekleme: kimlik, fiyat, adet denetimi _(gövde okundu)_
+- `0x1F4E8` — satış listesindeki satırı güncelleme _(gövde okundu)_
+- `0x1F958` — alış listesindeki satırı güncelleme _(gövde okundu)_
+- `0x1FDC8` — pazar listesinde toplu fiyat değiştirme _(gövde okundu)_
+- `0x205D8` — pazar modu ayarlarını arayüzden okuma _(gövde okundu)_
+- `0x20B18` — satış toplamı hesabı _(önceki bölümler)_
+- `0x20D40` — satış ön kontrolü ve coin sınırı _(önceki bölümler)_
+- `0x20E40` — boş çanta gözü sayısı _(önceki bölümler)_
+- `0x20E74` — alım ön kontrolü _(önceki bölümler)_
+- `0x20FA0` — 68 21 + 68 22 alım listesi _(önceki bölümler)_
+- `0x211E0` — 68 03 item ekleme (liste sırası) _(önceki bölümler)_
+- `0x213DC` — 68 03 item ekleme (çanta sırası) _(önceki bölümler)_
+- `0x21630` — satış pazarı _(önceki bölümler)_
+- `0x227FC` — alım pazarı _(önceki bölümler)_
+- `0x2380C` — pazar modu seçimi _(önceki bölümler)_
+
+### Maden (21)
+
+- `0x75338` — maden eşya tablosunu kurma _(gövde okundu)_
+- `0x76E6C` — maden ayarlarını arayüzden okuma _(gövde okundu)_
+- `0x772EC` — maden tablosunda item arama _(önceki bölümler)_
+- `0x7763C` — rastgele rota listesini arayüzden okuma _(gövde okundu)_
+- `0x777EC` — satılacak maden ürünü var mı _(önceki bölümler)_
+- `0x778B4` — bankaya konacak maden ürünü var mı _(önceki bölümler)_
+- `0x7797C` — maden tablosunda hücreyi EVET/HAYIR değiştirme _(gövde okundu)_
+- `0x780B4` — yedek kazma arama _(önceki bölümler)_
+- `0x782E0` — çantadaki cevher sayısı _(önceki bölümler)_
+- `0x7840C` — eldeki kazmayı çantaya çıkarma _(gövde okundu)_
+- `0x7854C` — kırma kolunu başlatma _(önceki bölümler)_
+- `0x78744` — maden dönüş rotası seçimi _(önceki bölümler)_
+- `0x7A208` — tek cevher kırma _(önceki bölümler)_
+- `0x7A4F8` — Miner NPC bulma _(önceki bölümler)_
+- `0x7A8E0` — cevher kırma kolu _(önceki bölümler)_
+- `0x7B18C` — maden kontrolleri _(önceki bölümler)_
+- `0x7BEF4` — yürürken hız skilli _(önceki bölümler)_
+- `0x7C36C` — maden ana döngüsü _(önceki bölümler)_
+- `0x7C614` — maden modunu başlatma/durdurma _(gövde okundu)_
+- `0x7DC0C` — çalışma zamanı: üç metin dizisini yok etme _(gövde okundu)_
+- `0x7EED8` — gömülü hazır rotaları belleğe doldurma (EMCMiningRoute1 vb.) _(gövde okundu)_
+
+### Mage (20)
+
+- `0x98C44` — Mage skill ayarlarını arayüzden okuma _(gövde okundu)_
+- `0x99EC8` — Mage TP: HP'si düşük ve 20 birimden uzak üyeyi bulma _(gövde okundu)_
+- `0x9A02C` — Mage: sohbetten istenen TP'yi yapma _(gövde okundu)_
+- `0x9A190` — Mage: HP'ye göre veya sürekli otomatik TP _(gövde okundu)_
+- `0x9A6F8` — Mage destek skilleri: direnç, zırh ve kalkanlar _(gövde okundu)_
+- `0x9B0D4` — Mage yakın dövüş (staff) skilli seçimi _(gövde okundu)_
+- `0x9BE88` — Mage yakın dövüş komboları (R/W/S), legal yol _(gövde okundu)_
+- `0x9C498` — Mage saldırı döngüsü, legal yol _(gövde okundu)_
+- `0x9C640` — Mage saldırı döngüsü, paket yolu _(gövde okundu)_
+- `0x9C80C` — Mage büyü skilli seçimi _(gövde okundu)_
+- `0x9E30C` — Mage skill paketi: tek hedef, tek adım (31 03) _(gövde okundu)_
+- `0x9E414` — Mage skill paketi: hazırlık ve vuruş, uçan büyü biçimi _(gövde okundu)_
+- `0x9E804` — Mage skill paketi: hazırlık ve vuruş _(gövde okundu)_
+- `0x9EC38` — Mage skill paketi: hazırlık ve vuruş, alan büyüsü biçimi _(gövde okundu)_
+- `0x9EF74` — Mage skill paketi: hazırlık ve vuruş _(gövde okundu)_
+- `0x9F1A0` — Mage skill paketi: hazırlık ve vuruş _(gövde okundu)_
+- `0x9F39C` — Mage kendine skill paketi (sınıf+802) _(gövde okundu)_
+- `0x9F438` — Mage: üye çekme (TP) skill paketi (sınıf+004, 1,5 sn) _(gövde okundu)_
+- `0x9F58C` — Mage skill kimliğine göre paket biçimini seçme _(gövde okundu)_
+- `0x10C85C` — iki metni karşılaştırma (-1/0/1) _(önceki bölümler)_
+
+### loot (16)
+
+- `0xA9558` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xA957C` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xA95A0` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xA95C4` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xA95E8` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xA960C` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xA9BD4` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xA9BF8` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xA9C1C` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xA9C40` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xA9C64` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xA9C88` — arayüz olayı: Loot ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xAA0F4` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xAA118` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0xB56E4` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
+- `0x106D04` — VIP 1: loot koyma _(önceki bölümler)_
+
+### hedef (14)
+
+- `0x24490` — olay: seçili hedefi beyaz listeye ekleme _(gövde okundu)_
+- `0x245E8` — olay: seçili hedefi kara listeye ekleme _(gövde okundu)_
+- `0x656B8` — hedef seçme _(gövde okundu)_
+- `0x66C3C` — hedefe doğru durma/dönme _(gövde okundu)_
+- `0xADFB4` — arayüz olayı: listeye hedef ekle butonu — hedef seçili değilse 'Seçili Hedef Bulunamadı!' uyarısı (Party) _(gövde okundu)_
+- `0xAE424` — arayüz olayı: listeye hedef ekle butonu — hedef seçili değilse 'Seçili Hedef Bulunamadı!' uyarısı (Bot) _(gövde okundu)_
+- `0xB1B5C` — arayüz olayı: listeye hedef ekle butonu — hedef seçili değilse 'Seçili Hedef Bulunamadı!' uyarısı (Mage) _(gövde okundu)_
+- `0xB1F44` — olay: seçili hedefi anvil olarak kaydetme _(gövde okundu)_
+- `0xC6590` — isim filtresi: listede eşleşen ad arama (0xC66FC hedef taraması için) _(önceki bölümler)_
+- `0xC66FC` — Monster Stone: en yakın hedefi seçme (50 birim) _(gövde okundu)_
+- `0xC6A94` — Monster Stone: hedef yenileme _(gövde okundu)_
+- `0xC6AF4` — Monster Stone: hedefe veya bölge merkezine yürüme _(gövde okundu)_
+- `0xC6F3C` — olay: seçili hedefi ban denetim listesine ekleme _(gövde okundu)_
+- `0xCCFF0` — olay: seçili hedefi PM listesine ekleme _(gövde okundu)_
+
+### Koruma (13)
+
+- `0x6C550` — koruma (AntiCR, enemy) ayarlarını arayüzden okuma _(gövde okundu)_
+- `0x6CDC8` — ad beyaz/kara listede var mı _(gövde okundu)_
+- `0x6CFE0` — AntiCR beyaz ve kara listesini arayüzden okuma _(gövde okundu)_
+- `0x6D2FC` — PM listesini arayüzden okuma _(gövde okundu)_
+- `0x6D4AC` — ban denetim ad listesini arayüzden okuma _(gövde okundu)_
+- `0x6D944` — ad duyuru listesinde var mı _(gövde okundu)_
+- `0x6DA2C` — duyuru ad listesini okuma _(gövde okundu)_
+- `0x6DBF4` — çevredeki 3000 kimliği tarayıp oyuncu, düşman ve kara liste denetimi _(gövde okundu)_
+- `0x6DF34` — yabancı/düşman oyuncu görüldüğünde tepki verme _(gövde okundu)_
+- `0x6E294` — hapis bölgesinde diğer oyun süreçlerini kapatma _(gövde okundu)_
+- `0x6E52C` — bağlantı kopunca diğer oyun süreçlerinde çıkış kodu çalıştırma _(gövde okundu)_
+- `0x6E884` — listedeki oyun süreçlerini kapatma _(gövde okundu)_
+- `0x6E998` — listedeki oyun süreçlerinde çıkış kodu çalıştırma _(gövde okundu)_
+
+### Chat (12)
+
+- `0x4520` — C++ metin: veri adresi (kısa metin içeride, uzun metin yığında) _(gövde okundu)_
+- `0x453C` — C++ metin: verilen adres kendi içinde mi _(gövde okundu)_
+- `0x458C` — C++ metin: alt parça atama _(gövde okundu)_
+- `0x47D8` — C++ metin: kapasite ayarlama _(gövde okundu)_
+- `0x48F4` — C++ metin: uzunluk yazıp sonlandırma _(gövde okundu)_
+- `0x4B14` — C++ metin: belleği büyütme _(gövde okundu)_
+- `0x4D30` — C++ metin: en büyük uzunluk _(gövde okundu)_
+- `0x4D58` — C++ metin: ayırıcının en büyük boyutu _(gövde okundu)_
+- `0x557EC` — sohbet komutu ve otomatik mesaj ayarlarını arayüzden okuma _(gövde okundu)_
+- `0x56948` — gelen sohbet türü kullanıcı süzgecinde kapalı mı _(gövde okundu)_
+- `0x569FC` — gelen sohbet mesajını işleme: günlük, uzaktan komutlar, buff istekleri, DK duyurusu _(gövde okundu)_
+- `0x57F74` — yasaklı oyuncu/GM bilgisi geldiğinde alarm, durdurma, rota veya çıkış _(gövde okundu)_
+
+### Warrior (12)
+
+- `0x107330` — Warrior skill ayarlarını arayüzden okuma _(gövde okundu)_
+- `0x107DE8` — Warrior destek skilleri, paket yolu _(gövde okundu)_
+- `0x108594` — Warrior saldırı skilli seçimi, paket yolu _(gövde okundu)_
+- `0x109268` — Warrior saldırı döngüsü, paket yolu _(gövde okundu)_
+- `0x1094C0` — Warrior saldırı döngüsü, legal yol _(gövde okundu)_
+- `0x109640` — Warrior saldırı skilli seçimi, legal yol _(gövde okundu)_
+- `0x109DA0` — Warrior destek skilleri, legal yol _(gövde okundu)_
+- `0x10A350` — Warrior yakın dövüş komboları (R/W/S), legal yol _(gövde okundu)_
+- `0x10A770` — Warrior Provoke kipi _(gövde okundu)_
+- `0x10AA20` — Warrior skill paketleri _(gövde okundu)_
+- `0x10AD3C` — Warrior tek adım skill paketi _(gövde okundu)_
+- `0x10AE90` — Warrior sınıf+645 skill paketi (0,5 sn) _(gövde okundu)_
+
+### arayüz (12)
+
+- `0x52FC` — çalışma zamanı: arayüz nesnesi tutucusunun yıkıcısı _(gövde okundu)_
+- `0x24438` — olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma _(olay bağı)_
+- `0x24464` — olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma _(olay bağı)_
+- `0x5D3F8` — flood mesaj listesini arayüzden okuma _(gövde okundu)_
+- `0xB2024` — olay: seçili satırı silme, ardından flood mesaj listesini arayüzden okuma _(olay bağı)_
+- `0xB205C` — olay: listeyi temizleme, ardından flood mesaj listesini arayüzden okuma _(olay bağı)_
+- `0xC7208` — olay: listeyi temizleme, ardından ban denetim ad listesini arayüzden okuma _(olay bağı)_
+- `0xC7234` — olay: seçili satırı silme, ardından ban denetim ad listesini arayüzden okuma _(olay bağı)_
+- `0xC7260` — olay: seçili satırı silme, ardından ban denetim ad listesini arayüzden okuma _(olay bağı)_
+- `0xCD2BC` — olay: listeyi temizleme, ardından PM listesini arayüzden okuma _(olay bağı)_
+- `0xCD2E8` — olay: seçili satırı silme, ardından PM listesini arayüzden okuma _(olay bağı)_
+- `0xCD314` — olay: seçili satırı silme, ardından PM listesini arayüzden okuma _(olay bağı)_
+
+### Genel (10)
+
+- `0x58228` — koruma ayarlarını arayüzden okuma _(gövde okundu)_
+- `0x597AC` — bekleyen eşya kullanma isteklerinden birini oyuna verme _(gövde okundu)_
+- `0x598B8` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
+- `0x59934` — otomatik stat ve skill puanı dağıtma (500 ms arayla) _(gövde okundu)_
+- `0x59AD4` — koruma denetimleri: NP, para, seviye, saat, parti, yardım sohbeti, ganimetsizlik, devil eşyası _(gövde okundu)_
+- `0x5A4AC` — bağlantı kopunca yapılacaklar: alarm, kapatma, geri sayım, yeniden giriş _(gövde okundu)_
+- `0x5AAEC` — yeniden girişten sonra PM ve sohbet mesajı gönderme _(gövde okundu)_
+- `0x5AB98` — Genie süresi denetimi ve otomatik Genie açma/kapama _(gövde okundu)_
+- `0x5B44C` — etkinliklere otomatik katılma (Chaos, BDW, Knight Royale, FT, UTC, JR) _(gövde okundu)_
+- `0xA6230` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
+
+### party (9)
+
+- `0xADEB0` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
+- `0xADEF8` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
+- `0xADF1C` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
+- `0xADF40` — arayüz olayı: Party ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xAE0CC` — arayüz olayı: Party ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xAE240` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
+- `0xAE26C` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
+- `0xAE290` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
+- `0xAE2B4` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
+
+### Kurian (7)
+
+- `0x71F58` — Kurian skill ayarlarını arayüzden okuma _(gövde okundu)_
+- `0x7254C` — Kurian saldırı döngüsü, paket kipi: yalnızca temel vuruş _(gövde okundu)_
+- `0x72620` — Kurian saldırı döngüsü, legal yol _(gövde okundu)_
+- `0x72830` — Kurian iyileştirme ve destek skilleri, legal yol _(gövde okundu)_
+- `0x72E54` — Kurian yakın dövüş komboları: temel vuruş ve skill sırası (R/W/S), legal yol _(gövde okundu)_
+- `0x73274` — Kurian saldırı skilli seçimi, legal yol _(gövde okundu)_
+- `0x73788` — Kurian Drakey skilleri, legal yol _(gövde okundu)_
+
+### Party (7)
+
+- `0xA2ABC` — çalışma zamanı: metin dizilerini kurma _(gövde okundu)_
+- `0xCB538` — parti ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xCB7A8` — kimliğe göre parti üyesini bulma _(gövde okundu)_
+- `0xCB7E0` — ada göre parti üyesini bulma _(gövde okundu)_
+- `0xCB8C4` — parti üyelerinin kimlik, sınıf, HP ve ad bilgisini okuma _(gövde okundu)_
+- `0xCBDDC` — ad parti izin listesinde var mı _(gövde okundu)_
+- `0xCBEBC` — gelen parti davetini kabul/ret etme _(gövde okundu)_
+
+### satış (7)
+
+- `0x68448` — eşyanın NPC satış fiyatını hesaplama _(gövde okundu)_
+- `0xA9B28` — olay: satış sütununu topluca değiştirme _(gövde okundu)_
+- `0xAF928` — olay: ilk yuvadaki eşyayı satış formuna alma _(gövde okundu)_
+- `0xB0550` — olay: satış listesinde tıklanan satırı forma alma _(gövde okundu)_
+- `0xB067C` — olay: satış listesinde seçilen satırı forma alma _(gövde okundu)_
+- `0xB3F6C` — olay: Delete tuşuyla satış listesinden silme _(gövde okundu)_
+- `0x106778` — VIP 2: satış/banka için geri alma _(önceki bölümler)_
+
+### ItemKir (6)
+
+- `0x718BC` — eşya kırma ayarlarını arayüzden okuma _(gövde okundu)_
+- `0x71990` — kırma NPC'sini (Moira) 10 birim içinde bulup seçme _(gövde okundu)_
+- `0x71B64` — kırma koşulları: çanta dolu veya Abyss Gem bitti ise durdurma _(gövde okundu)_
+- `0x71CCC` — ayarlı aralıkla kırma paketi gönderme _(gövde okundu)_
+- `0x71D2C` — bir kez kırma paketi gönderme _(gövde okundu)_
+- `0x71E7C` — eşya kırma modunun döngüsü _(gövde okundu)_
+
+### parti (4)
+
+- `0x65360` — partideki kişi sayısı _(gövde okundu)_
+- `0xADA9C` — parti bilgisini arayüze yazma _(gövde okundu)_
+- `0xADED4` — sarmalayıcı: parti ayarlarını arayüzden okuma _(çağrı bağı)_
+- `0xB169C` — olay: partideki herkese yeniden buff/AC verilmesini isteme _(gövde okundu)_
+
+### SpeedHack (2)
+
+- `0xEA230` — hız ayarını arayüzden okuma _(gövde okundu)_
+- `0xEA300` — giden hareket paketindeki hız alanını düzenleme _(gövde okundu)_
+
+### saldırı (2)
+
+- `0x659B0` — hedefe saldırılabilir mi _(gövde okundu)_
+- `0x6FA0C` — normal saldırı modunun ana döngüsü _(gövde okundu)_
+
+### OTP (1)
+
+- `0x127EC` — giriş ekranı: sunucudan gelen OTP kodunu oyunun alanına yazma _(gövde okundu)_
+
+### Pot (1)
+
+- `0x91A4` — POT ayarlarını arayüzden okuma _(gövde okundu)_
+
+### Tedarik Maden (1)
+
+- `0x4160` — çalışma zamanı: boş AnsiString kurucusu _(gövde okundu)_
+
+### koruma (1)
+
+- `0x613A0` — yüzde hesabı (sıfıra bölme korumalı) _(gövde okundu)_
+
+## Kütüphane kodu (894) — gruplu
+
+| İşlev | Adet |
+|---|---|
+| derleyici/çalışma zamanı kütüphanesi | 133 |
+| C++ iostream kütüphanesi | 62 |
+| C++ map kütüphanesi | 30 |
+| C++ şablon kodu: belleği bırakma | 24 |
+| C++ şablon kodu: bellek ayırma | 24 |
+| boş işlev | 22 |
+| C++ şablon kodu: iterator ilerletme | 22 |
+| C++ şablon kodu: iterator alma | 22 |
+| C++ şablon kodu: iki iterator arası eleman sayısı | 22 |
+| C++ şablon kodu: vector yıkıcısı | 22 |
+| C++ şablon kodu: vector: araya eleman ekleme (insert) | 21 |
+| C++ şablon kodu: vector: elemanları silip belleği bırakma | 21 |
+| C++ şablon kodu: n elemanı aynı değerle kurma | 19 |
+| C++ şablon kodu: aralığı yeni belleğe kopyalama | 19 |
+| metin uzunluğu | 17 |
+| C++ şablon kodu: iterator karşılaştırma | 17 |
+| C++ şablon kodu: metin nesnesi kurucusu | 15 |
+| vector: eleman sayısı veya kapasite (büyük yapılar) | 13 |
+| C++ şablon kodu: vector: kapasite ayırma (reserve) | 12 |
+| C++ şablon kodu: map düğümü alanına erişim | 12 |
+| vector: eleman sayısı veya kapasite | 11 |
+| vector: n eleman ekleyip yeni sonu döndürme | 11 |
+| C++ şablon kodu: boş vector kurucusu | 11 |
+| C++ şablon kodu: vector: aralık silme (erase) | 10 |
+| C++ şablon kodu: vector sınır dışı hatası | 9 |
+| C++ şablon kodu: vector: çoklu ekleme (insert_n) | 7 |
+| C++ şablon kodu: bellek bloğu kaydırma (memmove) | 6 |
+| C++ şablon kodu: değeri aynen döndürme | 5 |
+| C++ şablon kodu: 8 baytlık elemanları aynı değerle doldurma | 5 |
+| C++ şablon kodu: 8 baytlık elemanları sondan başa kopyalama | 5 |
+| iterator kurucusu | 5 |
+| C++ şablon kodu: yıkıcı | 5 |
+| iterator çifti döndürme (begin/end) | 5 |
+| her zaman sabit değer döndüren boş işlev | 5 |
+| C++ şablon kodu: küçük sarmalayıcı | 4 |
+| üç alanlı nesneyi (iterator) kopyalama | 4 |
+| C++ şablon kodu: aynı değeri yazma | 3 |
+| C++ şablon kodu: 84 baytlık elemanları aynı değerle doldurma | 3 |
+| C++ şablon kodu: 84 baytlık elemanları sondan başa kopyalama | 3 |
+| pazar listesinde toplu fiyat değiştirme | 3 |
+| C++ şablon kodu: vector büyütme ve ekleme | 3 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrAsg_qqrr27System__AnsiSt | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrCat_qqrr27System__AnsiSt | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrCat3_qqrr27System__AnsiS | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrClr_qqrpv | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrDelete_qqrr27System__Ans | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrFromPChar_qqrr27System__ | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrSetLength_qqrr27System__ | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrFromPWCharLen_qqrr27Syst | 2 |
+| içe aktarılan fonksiyon köprüsü: _System_Sysutils_Exception__bctr_qqrp | 2 |
+| çalışma zamanı: boş AnsiString kurucusu | 1 |
+| C++ şablon kodu: vector başlangıç/bitiş erişimi | 1 |
+| çalışma zamanı: AnsiString başlık adresi (veri - 12) | 1 |
+| listeyi temizleyip ilgili ayarı yeniden okuma | 1 |
+| çalışma zamanı: arayüz nesnesi tutucusunun yıkıcısı | 1 |
+| etkin skill listesi uzunluğu | 1 |
+| etkin skill listesinden kimlik okuma | 1 |
+| listede ad var mı | 1 |
+| C++ iostream: akış yıkıcısı | 1 |
+| ad beyaz/kara listede var mı | 1 |
+
+(+ 194 ek tür.) Bu fonksiyonlar Embarcadero RTL/VCL/Indy ve C++ STL şablon kodudur; botun davranışını taşımazlar.
+
+## Kapsam dışı / çok kısa (54)
+
+- `0x133C4` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x2530B` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x2532C` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x2534E` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x25370` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x25392` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x253B4` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x253F8` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x25494` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x254D4` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x25618` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x256DC` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x25788` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x258B4` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x25B5C` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x25B80` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x25BB0` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x25F20` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x26574` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x267DC` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x26830` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x272FC` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x27B4C` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x27BB8` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x2842C` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x284B4` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x28580` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x285F8` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x2866C` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x28AD0` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x28BA0` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x28C6C` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x28E74` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x28E9C` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x28F54` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x29014` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x29058` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x290CC` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x29104` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x291A4` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x291C0` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x29250` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x2926C` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x29318` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x29364` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x2ACA4` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x38650` — captcha zinciri; bilinçli olarak incelenmedi
+- `0x60138` — yalnızca captcha zincirinden çağrılıyor; incelenmedi
+- `0x6FF34` — captcha zinciri; bilinçli olarak incelenmedi
+- `0xAE618` — captcha zinciri; bilinçli olarak incelenmedi
+- `0xAE63C` — captcha zinciri; bilinçli olarak incelenmedi
+- `0xAE660` — captcha zinciri; bilinçli olarak incelenmedi
+- `0xAE684` — captcha zinciri; bilinçli olarak incelenmedi
+- `0xAE6A8` — captcha zinciri; bilinçli olarak incelenmedi

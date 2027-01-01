@@ -1164,7 +1164,7 @@
 0xA2B30,37,dolayli,,,,,1,,,,C++ şablon kodu: boş vector kurucusu,kalıp
 0xA2B90,37,dolayli,,,,,1,,,,C++ şablon kodu: boş vector kurucusu,kalıp
 0xA2BF0,37,dolayli,,,,,1,,,,C++ şablon kodu: boş vector kurucusu,kalıp
-0xA2C50,1170,dogrudan,,,ili Hedef Bulunamadi !,,1,,,,C++ şablon kodu: boş vector kurucusu,kalıp
+0xA2C50,1170,dogrudan,,,ili Hedef Bulunamadi !,,1,,,,"büyük iç işlev: 'Genel' struct üzerinde float hesap, 'UPGRADE' dizesi; dış çağrı yok, vtable üzerinden çağrılıyor — tam ad çözülmedi",gövde okundu
 0xA360C,49,yok,,,,,1,,kapsayıcı/bellek,,C++ şablon kodu: vector yıkıcısı,kalıp
 0xA368C,48,yok,,,,,1,,kapsayıcı/bellek,,C++ şablon kodu: vector yıkıcısı,kalıp
 0xA370C,49,yok,,,,,1,,kapsayıcı/bellek,,C++ şablon kodu: vector yıkıcısı,kalıp
@@ -1579,7 +1579,7 @@
 0xADEF8,14,dogrudan,chpartyredClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
 0xADF1C,14,dogrudan,chDisablePtBugClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
 0xADF40,36,dogrudan,btnAddPartyListClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur ve ek iş yapar,kalıp
-0xADFB4,85,dogrudan,btnAddPartyListUserClick,,Secili Hedef Bulunamadi ! / Listeye eklemek icin hedef seciniz !,,0,,,,arayüz olayı: Party ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xADFB4,85,dogrudan,btnAddPartyListUserClick,,Secili Hedef Bulunamadi ! / Listeye eklemek icin hedef seciniz !,,0,,,,arayüz olayı: listeye hedef ekle butonu — hedef seçili değilse 'Seçili Hedef Bulunamadı!' uyarısı (Party),gövde okundu
 0xAE0CC,122,dogrudan,btnAddTextPartyListClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur ve ek iş yapar,kalıp
 0xAE240,16,dogrudan,btnClearPartyListClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
 0xAE26C,14,dogrudan,rdAllPartyAcceptClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
@@ -1594,7 +1594,7 @@
 0xAE3B8,14,dogrudan,rdFollowPartyLeaderClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAE3DC,14,dogrudan,rdFollowManuelNickClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAE400,14,dogrudan,txtFollowNickChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAE424,72,dogrudan,btnAddFollowNickClick,,Secili Hedef Bulunamadi ! / Listeye eklemek icin hedef seciniz !,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xAE424,72,dogrudan,btnAddFollowNickClick,,Secili Hedef Bulunamadi ! / Listeye eklemek icin hedef seciniz !,,0,,,,arayüz olayı: listeye hedef ekle butonu — hedef seçili değilse 'Seçili Hedef Bulunamadı!' uyarısı (Bot),gövde okundu
 0xAE518,23,dogrudan,chStayOnTopClick,,,,0,,,,olay: pencereyi üstte tutma,gövde okundu
 0xAE558,14,dogrudan,chSpawnAfterReturnClick,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
 0xAE57C,14,dogrudan,chDeadAlarmClick,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
@@ -1797,7 +1797,7 @@
 0xB1AF0,14,dogrudan,txtMageHPTPChange,,,,0,,,,arayüz olayı: Mage ayarlarını yeniden okur,kalıp
 0xB1B14,14,dogrudan,chMageConTPClick,,,,0,,,,arayüz olayı: Mage ayarlarını yeniden okur,kalıp
 0xB1B38,14,dogrudan,txtMageTPNickChange,,,,0,,,,arayüz olayı: Mage ayarlarını yeniden okur,kalıp
-0xB1B5C,72,dogrudan,btnAddTPNickClick,,Secili Hedef Bulunamadi ! / Listeye eklemek icin hedef seciniz !,,0,,,,arayüz olayı: Mage ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xB1B5C,72,dogrudan,btnAddTPNickClick,,Secili Hedef Bulunamadi ! / Listeye eklemek icin hedef seciniz !,,0,,,,arayüz olayı: listeye hedef ekle butonu — hedef seçili değilse 'Seçili Hedef Bulunamadı!' uyarısı (Mage),gövde okundu
 0xB1C50,14,dogrudan,CheckBox17Click,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
 0xB1C74,14,dogrudan,Edit5Change,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
 0xB1C98,14,dogrudan,chChatSWClick,,,,0,,,,arayüz olayı: Chat ayarlarını yeniden okur,kalıp
@@ -1977,7 +1977,7 @@
 0xB5F14,20,dolayli,,,,,1,,,,C++ şablon kodu: 8 baytlık elemanları aynı değerle doldurma,kalıp
 0xB5F40,19,dolayli,,,,,1,,,,C++ şablon kodu: 8 baytlık elemanları sondan başa kopyalama,kalıp
 0xB5F70,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
-0xB5F76,108,dogrudan,,,ili Hedef Bulunamadi !,,0,,,,aralığı yeni belleğe kopyalama (uninitialized_copy),kalıp
+0xB5F76,108,dogrudan,,,ili Hedef Bulunamadi !,,0,,,,istisna temizleme/yeniden fırlatma sarmalayıcısı (komşu dize kullanılmıyor),gövde okundu
 0xB6098,24,dolayli,,,,,0,,,,VCL: form sınıfı yıkıcısı,kalıp
 0xB60E4,10,dolayli,,,,,1,,,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
 0xB60F7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp

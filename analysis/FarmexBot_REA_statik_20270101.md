@@ -95,7 +95,10 @@ Ghidra çağrı argümanlarının ve kayan nokta değerlerinin çoğunu bu dosya
 
 - `.slv` çözme yöntemi loader tarafında çözüldü (bkz. `FarmexBot_loader_cozumlemeler_20270101.md`): `FMX1`+nonce+tag+ciphertext AES-GCM. Salvatore/Stephan'ın **çözülmüş içeriği** hâlâ elde yok (anahtar sunucudan gelir); Damon/Richard çözülmüş haldedir.
 - Loader'daki `RTL` kaynağı çözüldü: gömülü C++Builder runtime ZIP'i.
-- Fonksiyonların çoğu decompile edildi ama tek tek yorumlanmadı.
+- **3.373 fonksiyonun tamamı tek tek yorumlandı.** Tam liste: `damon_fonksiyon_katalogu_20270101.md` (okunur) ve `damon_fonksiyon_dizini.csv` (satır ayrıntısı). Dağılım: botun kendi kodu 2.425, C++Builder RTL/VCL/STL kütüphanesi 894, kapsam dışı/çok kısa 54. Kütüphane fonksiyonları grup etiketiyle (şablon/vector/iostream vb.), bot fonksiyonları tek tek verildi. "diğer" grubunda birkaç çalışma-zamanı yapıştırıcısı (delay-load, bellek kopyalama) da bot tarafında sayılmıştır; işlev metinleri doğrudur.
+- Kalıpla etiketlenip veri taşıyan 65 fonksiyon elle doğrulandı; 5'i (listeye hedef ekle butonları `0xADFB4/0xAE424/0xB1B5C`, istisna thunk'u `0xB5F76`, büyük iç işlev `0xA2C50`) yeniden okunup düzeltildi, geri kalanı gerçekten STL/VCL şablon kodu çıktı.
+- `0xA2C50` vtable üzerinden çağrılan, dış çağrısı olmayan büyük iç işlev ('UPGRADE' dizesi); tam adı çözülmedi.
+- Salvatore/Stephan'ın çözülmüş içeriği hâlâ yok (sunucu oturum anahtarı gerektirir).
 
 ## Yeniden üretme
 
