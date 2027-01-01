@@ -24,10 +24,11 @@ REA 7.2.0 (`rea-agents`), Windows 11. Hiçbir dosya çalıştırılmadı; incele
 
 ## Loader
 
-- **Yapı:** C++Builder/Delphi VCL. İmza yok, hata ayıklama kaydı yok, ASLR ve DEP bayrakları kapalı.
-- **Kaynaklar:** En büyüğü `RTL` adlı RCDATA, 7.158.473 bayt. Dosyanın `3764224` ofsetinden sonraki 7.225.344 baytlık yüksek entropili bölge büyük ölçüde buna denk geliyor. İçeriği çözülmedi; gömülü çalışma kitaplıkları olabilir.
-- **Süreç işlemleri:** `CreateRemoteThread`, `VirtualAllocEx`, `WriteProcessMemory`, `SuspendThread`, `ResumeThread` import ediliyor. Bu, başka bir sürece kod yerleştirmeyle uyumlu; çağrı sırası bu raporda izlenmedi.
-- **Diğer:** `GetVolumeInformationW`, `IsDebuggerPresent`, `ShellExecuteExA`, 15 `WS2_32` fonksiyonu.
+- **Yapı:** C++Builder/Delphi VCL. İmza yok, hata ayıklama kaydı yok, ASLR ve DEP bayrakları kapalı. Loader'ın kendi mantığı yalnızca `0x402200`–`0x40F800` aralığında (~54 KB); geri kalanı RTL/VCL/Indy kitaplığıdır.
+- **Kaynaklar:** En büyüğü `RTL` adlı RCDATA, 7.158.473 bayt — **bir ZIP arşivi** (`PK\x03\x04`). İçinde C++Builder 26 runtime paketleri var: `borlndmm.dll`, `cc32260mt.dll`, `IndyCore/Protocols/System260.bpl`, `opengl32.dll`, `rtl260.bpl`, `vcl260.bpl`, `vclimg260.bpl`, `vclx260.bpl`. Başlangıçta `%LOCALAPPDATA%\FBTemp\rtl`'e açılıp `SetDllDirectoryA` ile oradan yüklenir.
+- **Giriş ve ağ:** Form `txtBotID`/`txtBotPW` → `0x40DA70` → AES-GCM + gömülü RSA ile şifrelenip yalnızca `185.106.209.68:19000`'e (tip 7 lisans girişi) gönderilir. RSA public anahtarı **Damon'unkiyle birebir aynıdır**. Ayrıntı: `FarmexBot_loader_cozumlemeler_20270101.md`.
+- **SLV çözme:** `Data\Stephan.slv` = `FMX1`(4) + nonce(12) + GCM tag(16) + ciphertext; AAD `FARMEX-LOADER-1\0`; anahtar sunucudan gelen giriş cevabının ilk 32 baytı (`0x40A424`).
+- **Süreç işlemleri:** Çözülen Stephan PE'si `0x40BB34`'te **loader'ın kendi sürecine** elle eşlenir (`VirtualAllocEx`/`WriteProcessMemory`/`CreateRemoteThread` + relocation/import stub). Başka sürece enjeksiyon yapan kod yok.
 - **Metinler:** `FARMEX-LOADER-1`, `Data\Stephan.slv`, `Settings.ini`. Diğer üç modülün adı düz metin olarak bulunmadı.
 
 ## Damon
@@ -92,8 +93,8 @@ Ghidra çağrı argümanlarının ve kayan nokta değerlerinin çoğunu bu dosya
 
 ## Açık kalanlar
 
-- `.slv` çözme yöntemi ve Salvatore ile Stephan'ın içeriği.
-- Loader'daki `RTL` kaynağının içeriği.
+- `.slv` çözme yöntemi loader tarafında çözüldü (bkz. `FarmexBot_loader_cozumlemeler_20270101.md`): `FMX1`+nonce+tag+ciphertext AES-GCM. Salvatore/Stephan'ın **çözülmüş içeriği** hâlâ elde yok (anahtar sunucudan gelir); Damon/Richard çözülmüş haldedir.
+- Loader'daki `RTL` kaynağı çözüldü: gömülü C++Builder runtime ZIP'i.
 - Fonksiyonların çoğu decompile edildi ama tek tek yorumlanmadı.
 
 ## Yeniden üretme
