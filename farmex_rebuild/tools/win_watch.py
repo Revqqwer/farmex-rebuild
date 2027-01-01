@@ -4,6 +4,7 @@ Amac: basarili akista ' AUTO UPGRADE' penceresini KIM olusturuyor
 (loader sureci mi, gomulu launcher in-process mi, ayri surec mi?)
 ve KO dogdugunda hangi pencereler beliriyor.
 """
+import os
 import ctypes
 import subprocess as sp
 import sys
@@ -11,7 +12,7 @@ import time
 from ctypes import wintypes
 
 DURATION = float(sys.argv[1]) if len(sys.argv) > 1 else 240.0
-LOG_PATH = r"C:\Users\hakan\AppData\Local\Temp\opencode\win_watch.log"
+LOG_PATH = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\win_watch.log")
 
 u = ctypes.WinDLL("user32", use_last_error=True)
 CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, ctypes.c_void_p)

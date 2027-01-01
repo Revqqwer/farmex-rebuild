@@ -4,13 +4,14 @@ Farmex loader -> Launcher.exe -> xldr_*(XIGNCODE) -> KnightOnLine.exe
 zincirinde, Launcher'in NASIL cagrildigini (komut satiri, yol, ust surec)
 kaydetmek icin.
 """
+import os
 import ctypes
 import subprocess as sp
 import time
 from ctypes import wintypes
 
 DURATION = float(__import__("sys").argv[1]) if len(__import__("sys").argv) > 1 else 300.0
-LOG_PATH = r"C:\Users\hakan\AppData\Local\Temp\opencode\spawn_chain.log"
+LOG_PATH = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\spawn_chain.log")
 WATCH = ("launcher.exe", "xldr_knightonline_na.exe", "xldr_knightonline_na_loader_win32.exe",
          "knightonline.exe", "farmexus_st_loader.exe")
 

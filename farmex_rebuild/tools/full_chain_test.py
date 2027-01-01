@@ -14,7 +14,7 @@ import sys
 import time
 from ctypes import wintypes
 
-LOG = r"C:\Users\hakan\AppData\Local\Temp\opencode\full_chain.log"
+LOG = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\full_chain.log")
 LAUNCHER = r"C:\NTTGame\KnightOnlineEn\Launcher.exe"
 GAME = r"C:\NTTGame\KnightOnlineEn"
 
@@ -52,7 +52,7 @@ def elevate():
 if elevate():
     raise SystemExit(0)
 
-sys.path.insert(0, r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import manual_map as mm
 
 k = mm._kernel()

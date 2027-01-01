@@ -4,7 +4,7 @@
   "game_process_accessed": false,
   "modules_executed": false,
   "loader": {
-    "path": "C:\\Users\\hakan\\Downloads\\FarmexBot\\FarmexUS_ST_Loader.exe",
+    "path": "%USERPROFILE%\\Downloads\\FarmexBot\\FarmexUS_ST_Loader.exe",
     "size": 11288064,
     "sha256": "b13d1a0eec7b825005e3c62db1616e2277b1c7ec4667d9bc2a7967748a859d93",
     "module_loaded_into_self": "Data\\Stephan.slv",
@@ -35,7 +35,7 @@
     "bcrypt_dll_string": "0x768956"
   },
   "old_decoded_damon": {
-    "path": "C:\\Users\\hakan\\OneDrive\\Masaüstü\\ChaosMakro\\Farmex-Static\\decoded.bin",
+    "path": "%USERPROFILE%\\OneDrive\\Masaüstü\\ChaosMakro\\Farmex-Static\\decoded.bin",
     "sha256": "79cf88f661dcfd6e797c6106cb2e91a4816f310cbcce2ae0b8832ce13dbba873",
     "base": "0x400000",
     "entry_rva": "0x2578",

@@ -8,7 +8,7 @@
 
 Bu belge, projeyi **sıfırdan okuyup devam edebilecek** bir model/kişi için
 tüm bulguları, kanıtları, çalışan/çalışmayan yolları ve net sonraki
-adımı içerir. Repo: `C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme`
+adımı içerir. Repo: `%USERPROFILE%\OneDrive\Masaüstü\farmex-rebuild-inceleme`
 (git main, push edildi).
 
 ---
@@ -99,7 +99,7 @@ bizim bot süreci (yönetici)  = ATA
 - `Launcher.exe` kendi `xldr_KnightOnline_NA_loader_win32.exe <KO yolu>`
   ile KO'yu **CREATE_SUSPENDED** başlatıyor ve hemen kapanıyor.
 - Loader'ın `.rsrc`'si (7 MB) Delphi runtime'ları içerir; SLV'ler
-  `C:\Users\hakan\AppData\Local\FBTemp\update\` altına indirilir
+  `%USERPROFILE%\AppData\Local\FBTemp\update\` altına indirilir
   (`Damon.slv`, `Richard.slv`, `Salvatore.slv`, `Stephan.slv`,
   `Control.ini`, `Settings.ini`).
 
@@ -225,6 +225,6 @@ gerektiriyor); onaylanırsa test edilebilir ✓.
 - `C:\Temp\farmex\carved\pe_0x7b3ebc1_base0x400000_5357568.bin`
   (resmi launcher bellek imajı → `Launcher.exe` geri yükleme)
 - `C:\Temp\official_launcher_backup.exe` (resmi Launcher.exe yedeği ✓)
-- `C:\Users\hakan\OneDrive\Masaüstü\farmex_login2.pcapng`
-- `C:\Users\hakan\AppData\Local\FBTemp\update\` (botun indirdiği SLV'ler)
-- `C:\Users\hakan\Downloads\FarmexBot\{Settings.ini, Data\*.slv}`
+- `%USERPROFILE%\OneDrive\Masaüstü\farmex_login2.pcapng`
+- `%USERPROFILE%\AppData\Local\FBTemp\update\` (botun indirdiği SLV'ler)
+- `%USERPROFILE%\Downloads\FarmexBot\{Settings.ini, Data\*.slv}`

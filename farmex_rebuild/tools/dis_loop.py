@@ -1,8 +1,9 @@
+import os
 import sys
 
-REPO = r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-sys.path.insert(0, r"C:\Users\hakan\AppData\Local\Temp\opencode")
+sys.path.insert(0, os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode"))
 import ko_bridge as kb
 import x86_asm
 from micro_test2 import code_next_loop, code_four_cmp  # noqa: F401

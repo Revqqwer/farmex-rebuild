@@ -1,6 +1,7 @@
+import os
 import sys
 
-REPO = r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 import ko_bridge as kb
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32

@@ -8,7 +8,7 @@ Akis:
    - KO'nun ust surec zincirini logla.
 3. Sonuclari yaz.
 
-Log: C:\\Users\\hakan\\AppData\\Local\\Temp\\opencode\\launcher_chain.log
+Log: %USERPROFILE%\\AppData\\Local\\Temp\\opencode\\launcher_chain.log
 """
 import ctypes
 import os
@@ -17,7 +17,7 @@ import sys
 import time
 from ctypes import wintypes
 
-LOG = r"C:\Users\hakan\AppData\Local\Temp\opencode\launcher_chain.log"
+LOG = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\launcher_chain.log")
 LAUNCHER = r"C:\NTTGame\KnightOnlineEn\Launcher.exe"
 GAME = r"C:\NTTGame\KnightOnlineEn"
 
@@ -44,7 +44,7 @@ def elevate():
 if elevate():
     raise SystemExit(0)
 
-sys.path.insert(0, r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import manual_map as mm
 
 k = mm._kernel()

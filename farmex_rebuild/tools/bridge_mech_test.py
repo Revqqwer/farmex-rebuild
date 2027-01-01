@@ -11,8 +11,8 @@ import subprocess as sp
 import sys
 import time
 
-REPO = r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild"
-GOPROBE = r"C:\Users\hakan\AppData\Local\Temp\opencode\goprobe"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GOPROBE = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\goprobe")
 sys.path.insert(0, REPO)
 
 import manual_map as mm

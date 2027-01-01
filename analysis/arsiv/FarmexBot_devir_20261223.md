@@ -12,7 +12,7 @@ içi çağrı yolu. Bağlantı sonrası bazı özellikler kapsam dışı.
 
 ## 1. REPO VE ORTAM
 
-- Repo: `C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme`
+- Repo: `%USERPROFILE%\OneDrive\Masaüstü\farmex-rebuild-inceleme`
   (git `main`, `origin https://github.com/Revqqwer/farmex-rebuild.git`).
   Son commit: `55ca413` + bu belgenin commit'i.
 - Oyun: `C:\NTTGame\KnightOnlineEn`
@@ -21,7 +21,7 @@ içi çağrı yolu. Bağlantı sonrası bazı özellikler kapsam dışı.
   - `XIGNCODE\xldr_KnightOnline_NA_loader_win32.exe` (22 MB).
   - `KnightOnLine.exe` (~7 MB).
 - Canlı test kopyası (ASCII yol şart): `C:\Temp\botrun`.
-- Kimlik: `C:\Users\hakan\Downloads\FarmexBot\Settings.ini` (`[BOT] ID/PW`).
+- Kimlik: `%USERPROFILE%\Downloads\FarmexBot\Settings.ini` (`[BOT] ID/PW`).
   **ID/PW ve oturum anahtarları asla loga/sohbete yazılmaz.**
 - Testler: `cd farmex_rebuild; python -m unittest discover`
   → **5137 test geçiyor**.

@@ -41,11 +41,11 @@ bağımsız HP/MP doğrulaması hedeflenir; sonra koordinat ve oyun eylemleri.
 
 Ortam:
 
-- Repo: `C:\Users\hakan\OneDrive\Belgeler\Varsayılan Proje\farmex-rebuild`
+- Repo: `%USERPROFILE%\OneDrive\Belgeler\Varsayılan Proje\farmex-rebuild`
 - ASCII canlı kopya: `C:\Temp\farmex_live_20261225`
 - Çözülmüş PE'ler: `C:\Temp\farmex_decrypted\Damon.bin` vb.
 - Oyun: `C:\NTTGame\KnightOnlineEn\KnightOnLine.exe`
-- Kimlik: `C:\Users\hakan\Downloads\FarmexBot\Settings.ini` (içeriğini loglama)
+- Kimlik: `%USERPROFILE%\Downloads\FarmexBot\Settings.ini` (içeriğini loglama)
 
 ## Kanıtlanmış ilerleme
 

@@ -15,9 +15,9 @@ sys.path.insert(0, REPO)
 import manual_map as mm
 import ko_bridge as kb
 
-GOPROBE = r"C:\Users\hakan\AppData\Local\Temp\opencode\goprobe"
+GOPROBE = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\goprobe")
 FAKE = os.path.join(GOPROBE, "KnightOnLine.exe")
-DUMP = r"C:\Users\hakan\AppData\Local\Temp\opencode\scan_diag_agent.bin"
+DUMP = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\scan_diag_agent.bin")
 k = mm._kernel()
 
 

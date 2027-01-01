@@ -3,6 +3,7 @@
 kolaunch.exe (Go, 32-bit) KO'yu normal baslatir; biz pencereleri 60 sn
 izleyip 'Please execute ... (NullParam)' diyalogunu arariz.
 """
+import os
 import ctypes
 import subprocess as sp
 import time
@@ -10,7 +11,7 @@ from ctypes import wintypes
 
 u = ctypes.WinDLL("user32", use_last_error=True)
 CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, ctypes.c_void_p)
-PROBE = r"C:\Users\hakan\AppData\Local\Temp\opencode\goprobe\kolaunch.exe"
+PROBE = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\goprobe\kolaunch.exe")
 
 
 def ko_pids():

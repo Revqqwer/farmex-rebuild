@@ -9,7 +9,7 @@ Ne yapar:
 4. Tum pencere/surec/TCP akisini tek log dosyasina yazar.
 
 Kullanim: tekrar calistirilir; UAC onayindan sonra Farmex Bot > Oyunu Baslat.
-Dosya: C:\\Users\\hakan\\AppData\\Local\\Temp\\opencode\\ko_full_probe.log
+Dosya: %USERPROFILE%\\AppData\\Local\\Temp\\opencode\\ko_full_probe.log
 """
 import ctypes
 import os
@@ -21,9 +21,9 @@ import time
 from ctypes import wintypes
 
 SELF = os.path.abspath(__file__)
-LOG = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_full_probe.log"
+LOG = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\ko_full_probe.log")
 DURATION = float(sys.argv[1]) if len(sys.argv) > 1 else 900.0
-REPO = r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SALVATORE = r"C:\Temp\farmex_decrypted\Salvatore.bin"
 
 
@@ -176,7 +176,7 @@ def main():
     deadline = time.time() + DURATION
     injected = set()
     last_state = {}
-    stop_flag = r"C:\Users\hakan\AppData\Local\Temp\opencode\probe_stop.flag"
+    stop_flag = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\probe_stop.flag")
     while time.time() < deadline:
         if os.path.exists(stop_flag):
             log("durdurma bayragi bulundu, cikiliyor")

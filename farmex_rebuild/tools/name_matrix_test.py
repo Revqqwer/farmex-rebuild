@@ -3,6 +3,7 @@
 Her aday icin: programi o adla kopyala, KO'yu baslat, 12 sn pencereleri
 izle, NullParam var mi diye bak. Resmi Launcher.exe yedekte (geri yuklenir).
 """
+import os
 import ctypes
 import pathlib
 import shutil
@@ -14,7 +15,7 @@ from ctypes import wintypes
 GAME = pathlib.Path(r"C:\NTTGame\KnightOnlineEn")
 TARGET = GAME / "Launcher.exe"
 BACKUP = pathlib.Path(r"C:\Temp\official_launcher_backup.exe")
-GOPROBE = pathlib.Path(r"C:\Users\hakan\AppData\Local\Temp\opencode\goprobe")
+GOPROBE = pathlib.Path(os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\goprobe"))
 
 u = ctypes.WinDLL("user32", use_last_error=True)
 CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, ctypes.c_void_p)

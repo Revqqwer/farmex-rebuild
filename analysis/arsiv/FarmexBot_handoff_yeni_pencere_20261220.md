@@ -7,13 +7,13 @@ Bu dosyayı yeni opencode penceresinde ilk mesaj olarak yapıştır.
 Aşağıdaki bağlamla devam et. Amaç: FarmexUS_ST_Loader → Stephan → oyun bağlantısı/enjeksiyon zincirini kendi lisanslı oturumda, statik+dump/pcap kanıtıyla çözmek (kimlik/ham lisans/pcap içeriği paylaşılmaz; yalnız yerel analiz).
 
 ## Önceki doğrulanmış bağlam (okundu)
-- `C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\analysis\FarmexBot_yerel_ajan_sonuclari_20261220.md`: rev `df4f7c7`, hedefli yerel testler 54/54 geçti (Heretic: snapshot_manifest 5, route_profile_choices 14, routes 12, name_codec 10, storage_profiles 10, configuration 3). 20.12.2026 11:23:10 güncel 4 SLV SHA-256 doğrulandı; Damon/Richard/Stephan hash’leri geçmişten farklı, Salvatore için eski kayıt yok. Kimlik farkı runtime uyumu kanıtlamaz.
+- `%USERPROFILE%\OneDrive\Masaüstü\farmex-rebuild-inceleme\analysis\FarmexBot_yerel_ajan_sonuclari_20261220.md`: rev `df4f7c7`, hedefli yerel testler 54/54 geçti (Heretic: snapshot_manifest 5, route_profile_choices 14, routes 12, name_codec 10, storage_profiles 10, configuration 3). 20.12.2026 11:23:10 güncel 4 SLV SHA-256 doğrulandı; Damon/Richard/Stephan hash’leri geçmişten farklı, Salvatore için eski kayıt yok. Kimlik farkı runtime uyumu kanıtlamaz.
 
 ## Yerel artefaktlar
-- Pcap: `C:\Users\hakan\OneDrive\Masaüstü\farmex_login2.pcapng` (185.106.209.68:19000). Özet: C->S 8×112B `aa55 3b6c 02 <seq> ... 55aa`, S->C 7×60B `aa55 3b38 c9 <seq> ... 55aa`, payload opak.
-- Dump (login, “Oyunu başlat” yok): `C:\Users\hakan\AppData\Local\Temp\farmex_dump\farmex_live.dmp` (127,999,229B).
+- Pcap: `%USERPROFILE%\OneDrive\Masaüstü\farmex_login2.pcapng` (185.106.209.68:19000). Özet: C->S 8×112B `aa55 3b6c 02 <seq> ... 55aa`, S->C 7×60B `aa55 3b38 c9 <seq> ... 55aa`, payload opak.
+- Dump (login, “Oyunu başlat” yok): `%USERPROFILE%\AppData\Local\Temp\farmex_dump\farmex_live.dmp` (127,999,229B).
 - Dump (“Oyunu başlat” sonrası): `C:\Temp\farmex\fx-1.dmp` (142,363,585B).
-- Loader carve: `C:\Users\hakan\AppData\Local\Temp\farmex_dump\carved\farmex_loader_dump_0x400000.bin` (base 0x400000, 0xAEC000, EP 0x2244, SHA256 `7cdc8f6b...`).
+- Loader carve: `%USERPROFILE%\AppData\Local\Temp\farmex_dump\carved\farmex_loader_dump_0x400000.bin` (base 0x400000, 0xAEC000, EP 0x2244, SHA256 `7cdc8f6b...`).
 - Manuel-map Stephan (fx-1 minidump VA bölgesi): `C:\Temp\farmex\carved\stephan_mapped_0x03c70000_raw.bin` (VA 0x03c70000, 0x3E000, fileoff 0x1bc8bc1). Stub ctx: `[0x3c70000,0x3c70200,0x3cab000,0x3c9b000,LoadLibraryA,GetProcAddress]`.
 
 ## Doğrulanan bulgular (loader, base 0x400000)

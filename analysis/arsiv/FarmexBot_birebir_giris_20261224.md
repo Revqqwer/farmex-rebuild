@@ -34,7 +34,7 @@ filtreler kaldırıldı.
 - Özgün istemci→sunucu frame'i: **tip 2**, toplam **108 B**, `ctLen=71`.
   SHA-256: `5016c9a94190a8fe6137c4fe262bac0179dee37a4cc3a75ae315f4edd837ac4b`.
 - Bu pencerede sunucu→istemci uygulama yükü yakalanmadı.
-- Yakalama: `C:\Users\hakan\AppData\Local\Temp\opencode\farmex_license_60s.pcapng`
+- Yakalama: `%USERPROFILE%\AppData\Local\Temp\opencode\farmex_license_60s.pcapng`
   (geçici kanıt; repoya eklenmedi).
 
 Tarihsel orijinal pcap (`farmex_login2.pcapng`) yeniden ayrıştırıldı. IP total
@@ -641,7 +641,7 @@ tek observed tip-2 adayı olmalıdır.
 
 02:25'te kullanıcı süre ekledikten sonra yapılan tek deneme de
 (`farmex_candidate_log9.txt`) **durum 104** döndürdü; oturum açılmadı ve
-heartbeat gönderilmedi. Yerel `C:\Users\hakan\Downloads\FarmexBot\Settings.ini`
+heartbeat gönderilmedi. Yerel `%USERPROFILE%\Downloads\FarmexBot\Settings.ini`
 dosyasının 00:27'de güncellendiği ve `ENDDATE` alanında
 `27 Aralık 2026 00:11` yazdığı görüldü; eklenen süre bu dosyaya/hesaba
 henüz yansımamış olabilir. Kullanıcının orijinal Farmex'te kalan süreyi

@@ -3,6 +3,7 @@
 Amaç: ' AUTO UPGRADE' penceresini KIM olusturuyor? (bot loader mi,
 resmi launcher mi?)
 """
+import os
 import ctypes
 import subprocess as sp
 import sys
@@ -10,7 +11,7 @@ import time
 from ctypes import wintypes
 
 TARGET = sys.argv[1]
-LOG_PATH = r"C:\Users\hakan\AppData\Local\Temp\opencode\win_probe.log"
+LOG_PATH = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\win_probe.log")
 
 u = ctypes.WinDLL("user32", use_last_error=True)
 CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, ctypes.c_void_p)

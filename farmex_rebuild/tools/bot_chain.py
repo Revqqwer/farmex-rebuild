@@ -7,7 +7,7 @@ Her yeni surec dogusunda:
 - komut satiri / yol / ust surec CIM ile okunur
 - sureclerin pencereleri (ozellikle ' AUTO UPGRADE') izlenir
 
-Log: C:\\Users\\hakan\\AppData\\Local\\Temp\\opencode\\bot_chain.log
+Log: %USERPROFILE%\\AppData\\Local\\Temp\\opencode\\bot_chain.log
 """
 import ctypes
 import os
@@ -16,9 +16,9 @@ import sys
 import time
 from ctypes import wintypes
 
-LOG = r"C:\Users\hakan\AppData\Local\Temp\opencode\bot_chain.log"
-STOP = r"C:\Users\hakan\AppData\Local\Temp\opencode\probe_stop.flag"
-REPO = r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild"
+LOG = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\bot_chain.log")
+STOP = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\probe_stop.flag")
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WATCH = ("launcher.exe", "xldr_knightonline_na.exe",
          "xldr_knightonline_na_loader_win32.exe", "knightonline.exe",
          "farmexus_st_loader.exe", "loader.exe")

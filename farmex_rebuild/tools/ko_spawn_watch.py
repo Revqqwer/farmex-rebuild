@@ -8,16 +8,17 @@ dogar dogmaz VirtualAllocEx + WriteProcessMemory denenir.
 Cikti: surec PID, surec durumu (suspended/resumed), tahsis/yazma sonucu,
 gecikmeler.
 """
+import os
 import ctypes
 import struct
 import sys
 import time
 from ctypes import wintypes
 
-sys.path.insert(0, r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import manual_map as mm
 
-LOG_PATH = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_spawn_watch.log"
+LOG_PATH = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\ko_spawn_watch.log")
 
 
 def log(msg):

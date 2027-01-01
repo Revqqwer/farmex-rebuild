@@ -6,13 +6,14 @@
    SendMessageW(btn, BM_CLICK).
 4. Butonun etkinlesmesini ve KO'nun dogmasini izle.
 """
+import os
 import ctypes
 import subprocess as sp
 import sys
 import time
 from ctypes import wintypes
 
-REPO = r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
 import manual_map as mm

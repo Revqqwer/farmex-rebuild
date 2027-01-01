@@ -3,9 +3,10 @@
 Kok alan (+0x40) profilde yok; degerler KO icindeki gercek adres/ofset
 olabilir. Degerler gosterilir (kimlik bilgisi degil, adres/ofset).
 """
+import os
 import sys
 
-REPO = r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
 import damon_profile

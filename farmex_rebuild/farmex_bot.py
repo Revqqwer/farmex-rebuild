@@ -31,12 +31,12 @@ KO_EXE = r"C:\NTTGame\KnightOnlineEn\KnightOnLine.exe"
 # Botun kendi launcher'i (2,4 MB) yedeklenirse buraya yol verilebilir:
 #   python3 farmex_bot.py --launcher C:\Temp\bot_launcher\Launcher.exe
 GAME_DIR = r"C:\NTTGame\KnightOnlineEn"
-DEFAULT_SETTINGS = r"C:\Users\hakan\Downloads\FarmexBot\Settings.ini"
-PROFILE_DUMP = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_scan.bin"
-PROFILE_SAMPLE = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_sample.bin"
-PROFILE_VITALS = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_profile_vitals.bin"
-BRIDGE_TRACE = r"C:\Users\hakan\AppData\Local\Temp\opencode\bridge_trace.bin"
-PROFILE_CACHE = r"C:\Users\hakan\AppData\Local\Temp\opencode\farmex_profile_cache.json"
+DEFAULT_SETTINGS = os.path.expandvars(r"%USERPROFILE%\Downloads\FarmexBot\Settings.ini")
+PROFILE_DUMP = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\ko_profile_scan.bin")
+PROFILE_SAMPLE = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\ko_profile_sample.bin")
+PROFILE_VITALS = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\ko_profile_vitals.bin")
+BRIDGE_TRACE = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\bridge_trace.bin")
+PROFILE_CACHE = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\farmex_profile_cache.json")
 
 u = ctypes.WinDLL("user32", use_last_error=True)
 CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, ctypes.c_void_p)
@@ -669,7 +669,7 @@ def launch_ko_direct(timeout=60.0):
 
 
 LAUNCHER_HELPER = r"C:\NTTGame\KnightOnlineEn\farmex_launcher.exe"
-PID_FILE = r"C:\Users\hakan\AppData\Local\Temp\opencode\ko_pid.txt"
+PID_FILE = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\ko_pid.txt")
 
 
 def launch_ko_via_helper(timeout=60.0):

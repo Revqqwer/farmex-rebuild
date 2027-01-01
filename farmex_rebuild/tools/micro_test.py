@@ -5,13 +5,13 @@ import subprocess as sp
 import sys
 import time
 
-REPO = r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 import manual_map as mm
 import ko_bridge as kb
 import x86_asm
 
-GOPROBE = r"C:\Users\hakan\AppData\Local\Temp\opencode\goprobe"
+GOPROBE = os.path.expandvars(r"%USERPROFILE%\AppData\Local\Temp\opencode\goprobe")
 k = mm._kernel()
 api = kb.kernel32_api_addresses(0x75910000)
 

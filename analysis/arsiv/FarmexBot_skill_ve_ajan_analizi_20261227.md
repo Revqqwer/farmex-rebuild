@@ -242,7 +242,7 @@ Canlı deneyler (hedefler `farm_runner` ile otomatik seçildi):
 
 ## 5. Yardımcı ajanlara verilen işler ve çıktıları
 
-Çıktı klasörü: `C:\Users\hakan\OneDrive\Belgeler\deepseek-harness\default-workspace\`.
+Çıktı klasörü: `%USERPROFILE%\OneDrive\Belgeler\deepseek-harness\default-workspace\`.
 
 1. **`DarkPursuer_Casting_Failed_Analizi.md`** (27 Ara 12:03, 13,3 KB)
    - 0x896F80 ABI, tip tablosu, tip 7 → 0x899959, 0x899FD0'in 0x896F80 içinden

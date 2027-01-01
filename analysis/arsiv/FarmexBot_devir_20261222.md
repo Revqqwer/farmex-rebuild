@@ -5,7 +5,7 @@ canlı ölçümlerini, mevcut kodunu ve kalan işlerini** tek yerde toplar.
 Bilgisayar yeniden başlatılsa bile proje bu belge + git deposu ile
 devam edebilir.
 
-Repo: `C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme` (git main,
+Repo: `%USERPROFILE%\OneDrive\Masaüstü\farmex-rebuild-inceleme` (git main,
 push edildi). Son commit: bu belgenin eklendiği commit.
 
 ---
@@ -288,6 +288,6 @@ atas (launcher) içine köprü yaz → pid yuvasına KO pid'ini yaz
 - `C:\Temp\farmex\carved\pe_0x7b3ebc1_base0x400000_5357568.bin`
   (resmi launcher'ın bellek imajı — `Launcher.exe` geri yükleme için)
 - `C:\Temp\farmex\fx-1.dmp`, `fx.dmp`, `C:\Temp\farmex_decrypted\`
-  (dump'lar), `C:\Users\hakan\AppData\Local\Temp\farmex_dump\`
-  (loader dump'ları), `C:\Users\hakan\OneDrive\Masaüstü\farmex_login2.pcapng`
-- `C:\Users\hakan\Downloads\FarmexBot\{Settings.ini, Data\*.slv}`
+  (dump'lar), `%USERPROFILE%\AppData\Local\Temp\farmex_dump\`
+  (loader dump'ları), `%USERPROFILE%\OneDrive\Masaüstü\farmex_login2.pcapng`
+- `%USERPROFILE%\Downloads\FarmexBot\{Settings.ini, Data\*.slv}`

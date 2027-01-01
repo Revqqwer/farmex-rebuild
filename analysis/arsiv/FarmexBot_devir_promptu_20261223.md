@@ -21,13 +21,13 @@ lisans protokolü, aynı enjeksiyon/ekleme zinciri, aynı oyun içi çağrı yol
 Bağlantı sonrası bazı özellikler kapsam dışı.
 
 ## ORTAM
-- Repo: `C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme`
+- Repo: `%USERPROFILE%\OneDrive\Masaüstü\farmex-rebuild-inceleme`
   (git `main`, `origin https://github.com/Revqqwer/farmex-rebuild.git`, son
   commit `3f95b9a`). **Commit/push yalnızca kullanıcı isterse.**
 - Oyun: `C:\NTTGame\KnightOnlineEn` (yeniden kuruldu; oyun dosyalarına ASLA
   dokunma — önceki model dosyaları bozmuştu).
 - Canlı test kopyası (ASCII yol şart): `C:\Temp\botrun`.
-- Kimlik: `C:\Users\hakan\Downloads\FarmexBot\Settings.ini` (`[BOT] ID/PW`).
+- Kimlik: `%USERPROFILE%\Downloads\FarmexBot\Settings.ini` (`[BOT] ID/PW`).
   **ID/PW ve oturum anahtarları asla sohbete/loga yazılmaz.**
 - Testler: `cd farmex_rebuild; python -m unittest discover` → **5137 geçiyor**.
 - Yönetici (UAC) gerekir. Kullanıcı oyundaysa süreçlere dokunma; onay almadan

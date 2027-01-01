@@ -7,6 +7,7 @@ Ek olarak ' AUTO UPGRADE' penceresi (sinif #32770) yaratiliyor
 
 Sonuc: KO olusuyor mu? Kurulduktan sonra KO'ya yazma yapabiliyor muyuz?
 """
+import os
 import ctypes
 import pathlib
 import struct
@@ -15,7 +16,7 @@ import sys
 import time
 from ctypes import wintypes
 
-REPO = r"C:\Users\hakan\OneDrive\Masaüstü\farmex-rebuild-inceleme\farmex_rebuild"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 import manual_map as mm
 
