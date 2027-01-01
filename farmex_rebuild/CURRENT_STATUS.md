@@ -15,15 +15,15 @@
 - **Oto Join FT** çözüldü: `chFTJoin` → `0x56F701`; event algılama yok, ~200ms periyodik deneme;
   NPC diyalog paketi (`0x4C8E8C`) + `55 00 0E "13015_Iris.lua"`. Captcha = 2Captcha (reproduce
   edilmiyor — anti-bot bypass).
-- Ayrıntı: `DARK_PURSUER_ANIMASYONSUZ.md` (kesin bulgular), `UC_OZELLIK_CANLI_DURUM.md`.
+- Ayrıntı: `DARK_PURSUER_ANIMASYONSUZ.md` (kesin bulgular).
 
 **EN SON (31 Ara): ÜÇ ÖNCELİKLİ ÖZELLİK KOD OLARAK TAMAMLANDI.**
-- Animasyonsuz skill mekanizması (Farmex `0x58C340` motoru vs normal `0x896F80`) kod seviyesinde
-  çözüldü; `animationless_skill.py` (`use_skill_animationless`) eklendi.
+- Animasyonsuz skill mekanizması — eski `0x58C340` "efekt motoru" yaklaşımı ÇÜRÜTÜLDÜ (bkz. 1 Oca
+  güncellemesi). Doğrusu: dört ham paket gönderimi (`animationless_cast.py`).
 - Oto join FT'nin gönderim zinciri (`0x708700` send, connection `0x1135af4`) çözüldü;
   `event_join_live.py` (`send_ft_join`, Farmex'siz) eklendi.
 - Wall hack (`0x561f5c` mode DWORD) `wall_hack_live.py` (`set_wallhack`) eklendi.
-- 8 yeni unit test geçti; `compileall` OK. Ayrıntılar `UC_OZELLIK_CANLI_DURUM.md`.
+- 8 yeni unit test geçti; `compileall` OK.
 - Farmex'i ham enjekte etme denemesi KO'yu çökertti + XIGNCODE tespiti (`E019101A`) — bu yol
   güvenli değil; canlı reproduce için KO kendi Launcher'ımızla (XIGNCODE'siz) açık olmalı.
 - Canlı test script'i: `default-workspace\test_live_features.py`.
