@@ -1,6 +1,6 @@
 import unittest
 from dataclasses import replace
-from npc_sell_filter import SellFilterObservation,select_sale_item
+from npc_sell_filter import SellFilterObservation,sale_slot_allowed,select_sale_item
 
 
 class SaleFilterTests(unittest.TestCase):
@@ -55,3 +55,19 @@ class SaleFilterTests(unittest.TestCase):
 
     def test_other_modes_follow_regular_branch(self):
         self.assertEqual(select_sale_item(self.observation(mode=1)).status,'selected')
+
+
+class SaleSlotGateTests(unittest.TestCase):
+    def test_types_and_kinds(self):
+        self.assertEqual([t for t in range(256) if not sale_slot_allowed(True,t,0,1,0)],[1,2,3,4,8])
+        self.assertEqual([k for k in range(256) if not sale_slot_allowed(True,0,k,1,0)],[12,20,50,70,73,74,76])
+
+    def test_id_limit_is_inclusive_after_dword_sum(self):
+        self.assertTrue(sale_slot_allowed(True,0,0,900000000,0))
+        self.assertFalse(sale_slot_allowed(True,0,0,900000000,1))
+        self.assertTrue(sale_slot_allowed(True,0,0,1000000000,5))
+        self.assertTrue(sale_slot_allowed(True,0,0,0xffffffff,900000001))
+
+    def test_empty_slot_and_missing_fields(self):
+        self.assertFalse(sale_slot_allowed(False))
+        with self.assertRaises(ValueError):sale_slot_allowed(True)

@@ -127,9 +127,9 @@ class ProvokeTests(unittest.TestCase):
         self.assertNotEqual(replay_warrior_provoke(replace(s,now_ms=499)).calls[0],AlternateCall('00464b2c'))
 
     def test_failed_attempt_falls_through_unknown_stops(self):
-        s=provoke();s.replies[(0x19d,'004655e8',779)]=False
+        s=provoke();s.replies[(0x19d,'004655e8',775)]=False
         self.assertEqual(replay_warrior_provoke(s).selected_flag,0x19c)
-        del s.replies[(0x19d,'004655e8',779)]
+        del s.replies[(0x19d,'004655e8',775)]
         d=replay_warrior_provoke(s);self.assertEqual(d.status,'needs_observation');self.assertFalse(any(d.state.used))
 
     def test_config_multiplication_is_DWORD_wrapped(self):

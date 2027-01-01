@@ -2,7 +2,8 @@ import unittest
 from dataclasses import replace
 
 from job_dispatcher import (JobSnapshot, JobState, HelperReply, dispatch_job,
-                            WarriorSkillSnapshot, WARRIOR_ROWS, select_warrior_skill)
+                            WarriorSkillSnapshot, WARRIOR_ROWS, select_warrior_skill,
+                            select_warrior_legal_skill)
 
 
 def observation(**changes):
@@ -286,6 +287,47 @@ class WarriorPriorityTests(unittest.TestCase):
             skill_snapshot(distance=float('nan'))
         with self.assertRaises(ValueError):
             skill_snapshot(last_ms_by_offset={0xf0: 100001})
+
+
+class WarriorLegalTests(unittest.TestCase):
+    def pick(self, enabled, cooling=None, cast=True, locked=False, **changes):
+        base = skill_snapshot()
+        flags = dict(base.flags)
+        flags.update({f: True for f in enabled})
+        return select_warrior_legal_skill(replace(base, flags=flags, **changes), locked,
+                                          cooling or {}, cast)
+
+    def test_exactly_the_timed_rows_ask_the_game_cooldown(self):
+        asked = []
+        for row in WARRIOR_ROWS:
+            r = self.pick([row.flag_offset], {n: False for n in range(900)})
+            self.assertEqual((r.status, r.row), ('cast_accepted', row))
+            asked.extend(r.checked)
+        self.assertEqual(asked, [775, 760, 735, 725, 820, 815, 575, 802, 752, 554, 745, 540,
+                                 733, 530, 520, 510, 500, 9, 5, 3])
+
+    def test_three_master_skills_read_tree3_here(self):
+        for flag, minimum in ((0x168, 2), (0x169, 15), (0x16a, 20)):
+            stats = dict(skill_snapshot().raw_stats)
+            stats.update({'00462e34': minimum, '00462e60': 0})
+            number = {0x168: 802, 0x169: 815, 0x16a: 820}[flag]
+            self.assertEqual(self.pick([flag], {number: False}, raw_stats=stats).skill_number, number)
+            stats.update({'00462e34': minimum - 1, '00462e60': 100})
+            self.assertEqual(self.pick([flag], {number: False}, raw_stats=stats).status, 'no_eligible_skill')
+
+    def test_cooling_row_falls_through_but_refused_cast_does_not(self):
+        r = self.pick([0xbd, 0xbc], {775: True, 760: False})
+        self.assertEqual((r.skill_number, r.checked), (760, (775, 760)))
+        r = self.pick([0xbd, 0xbc], {775: False, 760: False}, cast=False)
+        self.assertEqual((r.status, r.skill_number), ('cast_refused', 775))
+
+    def test_gates_and_unknowns(self):
+        self.assertEqual(self.pick([0], locked=True).status, 'locked')
+        self.assertEqual(self.pick([0], locked=None).status, 'needs_observation')
+        self.assertEqual(self.pick([0], distance=8.1).status, 'out_of_range')
+        self.assertEqual(self.pick([0xbd]).reason, 'cooldown:775')
+        self.assertEqual(self.pick([0], cast=None).status, 'needs_cast_result')
+        self.assertEqual(self.pick([0]).skill_number, 1)
 
 
 if __name__ == '__main__':

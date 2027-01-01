@@ -463,3 +463,73 @@ WarriorSkillRow(189, '00462e34', 75, 500, 240, 11200, 240, 775, '00503638'),
     WarriorSkillRow(57, '00462ddc', 5, 30, None, None, None, 505, '0050331c'),
     WarriorSkillRow(0, None, None, 2, None, None, None, None, '004c856c'),
 )
+
+# Current Damon 00509640 (legal mode) reads tree 3 for these three rows, while
+# the packet selector 00508594 reads the master tree.
+WARRIOR_LEGAL_STATS = {360: '00462e34', 361: '00462e34', 362: '00462e34'}
+
+
+@dataclass(frozen=True)
+class WarriorLegalDecision:
+    status: str
+    row: Optional[WarriorSkillRow] = None
+    skill_number: Optional[int] = None
+    checked: Tuple[int, ...] = ()
+    reason: str = ''
+
+
+def select_warrior_legal_skill(snapshot, locked, cooling, cast_result=None):
+    """Current Damon 00509640: same 39 rows, game cooldown instead of timers.
+
+    cooling maps skill number to the 0046520c result (True = still cooling).
+    Only the twenty rows that own a packet timer are checked. Exactly one cast
+    is made; a zero cast result does not fall through to a later row.
+    """
+    if not isinstance(snapshot, WarriorSkillSnapshot) or not isinstance(cooling, Mapping):
+        raise ValueError('WarriorSkillSnapshot and cooldown mapping required')
+    for value in (locked, cast_result, *cooling.values()):
+        if value is not None and type(value) is not bool:
+            raise ValueError('bool or unknown required')
+    s = snapshot
+    checked = []
+
+    def unknown(reason):
+        return WarriorLegalDecision('needs_observation', checked=tuple(checked), reason=reason)
+    if locked is None:
+        return unknown('busy byte')
+    if locked:
+        return WarriorLegalDecision('locked')
+    if s.distance is None or s.configured_range is None:
+        return unknown('distance/range')
+    if s.distance > min(8, s.configured_range):
+        return WarriorLegalDecision('out_of_range')
+    for row in WARRIOR_ROWS:
+        enabled = s.flags.get(row.flag_offset)
+        if enabled is None:
+            return unknown('flag:+%x' % row.flag_offset)
+        if not enabled:
+            continue
+        reader = WARRIOR_LEGAL_STATS.get(row.flag_offset, row.stat_reader)
+        if reader is not None:
+            stat = s.raw_stats.get(reader)
+            if stat is None:
+                return unknown('stat:' + reader)
+            if stat < row.stat_minimum:
+                continue
+        if s.mp is None:
+            return unknown('MP')
+        if s.mp < row.mp_minimum:
+            continue
+        number = 1 if row.skill_number is None else row.skill_number
+        if row.timer_read_offset is not None:
+            checked.append(number)
+            busy = cooling.get(number)
+            if busy is None:
+                return unknown('cooldown:%d' % number)
+            if busy:
+                continue
+        if cast_result is None:
+            return WarriorLegalDecision('needs_cast_result', row, number, tuple(checked))
+        return WarriorLegalDecision('cast_accepted' if cast_result else 'cast_refused',
+                                    row, number, tuple(checked))
+    return WarriorLegalDecision('no_eligible_skill', checked=tuple(checked))

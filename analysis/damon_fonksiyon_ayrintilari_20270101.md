@@ -95,7 +95,7 @@ birinin** dayanıklılığı 0 olunca çalışıyor. Magic Hammer seçiliyse ski
 
 ## Maden dönüş rotası (`0x78744`)
 
-1. Kazı alanı seçimi 3 ise "Mine" adlı kayıtlı rota yükleniyor; aşağıdakilere bakılmıyor.
+1. Kazı alanı seçimi 3 ise "Mine" adlı kayıtlı rota yükleniyor ve tablodaki rota seçimi atlanıyor. 2. adımdaki `/Town` yine veriliyor.
 2. EMC, Luferson ve Moradon'da kasaba noktasına 50 birimden uzaksa oyunun `/Town` komutu veriliyor.
 3. EMC ve Luferson'da iki kazı noktasından yakın olana göre rota takımı seçiliyor; Moradon'da tek takım var.
 4. Takım içindeki rota, çantadaki ürüne ve ayarlara göre seçiliyor:
@@ -112,7 +112,8 @@ birinin** dayanıklılığı 0 olunca çalışıyor. Magic Hammer seçiliyse ski
 | var | yok | kapalı | açık | **yok** |
 | en az biri var | | kapalı | kapalı | **yok** |
 
-**Hata:** son üç satırda fonksiyon hiçbir rota yüklemeden dönüyor; doğrudan maden rotası da seçilmiyor.
+**Hata:** son üç satırda hiçbir rota seçilmiyor, doğrudan maden rotası da. Kasaba noktasına 50 birimden uzaksa `/Town` bu
+durumda da veriliyor; bot kasabada rotasız kalıyor.
 
 ## Skill seçicileri
 

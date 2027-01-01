@@ -16,7 +16,7 @@ proje. Geliştirme sürümüdür.
 | Loot, NPC, maden, pazar, upgrade, eşya kırma | yerel modeller ve statik analiz var; canlı bağlantı eksik |
 | Captcha | yapılmadı; eksik |
 
-Python testleri: 5258, hepsi geçiyor. Test sayısı orijinal botla eşlik oranını göstermez.
+Python testleri: 5265, hepsi geçiyor. Test sayısı orijinal botla eşlik oranını göstermez.
 
 ## Belgeler
 

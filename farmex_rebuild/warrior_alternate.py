@@ -178,7 +178,8 @@ class ProvokeDecision:
     reason:str=''
 
 
-PROVOKE_ROWS=((0x19d,779,75,500,3),(0x19c,760,60,400,2),
+# Current Damon 0050a770 pushes 0x307 (775); earlier text of this table had 779.
+PROVOKE_ROWS=((0x19d,775,75,500,3),(0x19c,760,60,400,2),
               (0x19b,735,35,300,1),(0x19a,725,25,100,0))
 
 
