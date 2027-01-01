@@ -8,14 +8,14 @@ her satırın ayrıntısı (kanıt, çağıran sayısı, okuduğu ayar, paket al
 
 | Kategori | Adet |
 |---|---|
-| Botun kendi kodu (anlamlı) | 2425 |
-| C++Builder RTL/VCL/STL kütüphanesi | 894 |
-| Gövdesi incelenmedi | 54 |
+| Botun kendi kodu (anlamlı) | 2427 |
+| C++Builder RTL/VCL/STL kütüphanesi | 897 |
+| Gövdesi incelenmedi | 49 |
 | **Toplam** | **3373** |
 
-Çözüm kaynağı dağılımı: kalıp 1500, gövde okundu 928, önceki bölümler 394, kütüphane sınıfı 229, çağrı bağı 141, olay bağı 107, incelenmedi 49, aynı gövde 25.
+Çözüm kaynağı dağılımı: kalıp 1500, gövde okundu 933, önceki bölümler 394, kütüphane sınıfı 229, çağrı bağı 138, olay bağı 107, incelenmedi 47, aynı gövde 25.
 
-## Botun kendi fonksiyonları (2425) — tek tek
+## Botun kendi fonksiyonları (2427) — tek tek
 
 CSV'deki `komut` sayısı, gövdenin ardından gelen tür verisini de içerebilir.
 
@@ -1200,9 +1200,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x10F098` — içe aktarılan fonksiyon: _ungetc _(kalıp)_
 - `0x10F09E` — içe aktarılan fonksiyon: _vsnprintf _(kalıp)_
 
-### ayar (384)
+### ayar (386)
 
 - `0x4278` — alarm çalma: ayar adına göre ses, çalan varsa yeniden başlatmaz _(gövde okundu)_
+- `0x133C4` — giriş ayarlarını (USKO, STEAMLOGIN, OTP) INI dosyasından okuma; captcha anahtarları incelenmedi _(gövde okundu)_
 - `0x243E0` — listeyi temizleyip ilgili ayarı yeniden okuma _(gövde okundu)_
 - `0x2A8A8` — kayıtlı ayar dosyalarını listeye doldurma _(gövde okundu)_
 - `0x2AB30` — ayar listesinde ada göre seçim yapma _(gövde okundu)_
@@ -1213,6 +1214,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x5C59C` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0x5C5D4` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0x5CF2C` — olay: DC listesini okuyup pencereyi kapatma _(gövde okundu)_
+- `0x60138` — INI dosyasından metin okuma (en çok 100 bayt) _(gövde okundu)_
 - `0x6A620` — iostream: yazma alanını ayarlama _(önceki bölümler)_
 - `0x6A664` — iostream: okuma alanını ayarlama _(önceki bölümler)_
 - `0x9FBD1` — modül genel kurucusu: yollar, ayarlar ve bütün bot nesneleri _(gövde okundu)_
@@ -2551,7 +2553,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
 - `0x613A0` — yüzde hesabı (sıfıra bölme korumalı) _(gövde okundu)_
 
-## Kütüphane kodu (894) — gruplu
+## Kütüphane kodu (897) — gruplu
 
 | İşlev | Adet |
 |---|---|
@@ -2560,12 +2562,12 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | C++ map kütüphanesi | 30 |
 | C++ şablon kodu: belleği bırakma | 24 |
 | C++ şablon kodu: bellek ayırma | 24 |
-| boş işlev | 22 |
 | C++ şablon kodu: iterator ilerletme | 22 |
 | C++ şablon kodu: iterator alma | 22 |
 | C++ şablon kodu: iki iterator arası eleman sayısı | 22 |
 | C++ şablon kodu: vector yıkıcısı | 22 |
 | C++ şablon kodu: vector: araya eleman ekleme (insert) | 21 |
+| boş işlev | 21 |
 | C++ şablon kodu: vector: elemanları silip belleği bırakma | 21 |
 | C++ şablon kodu: n elemanı aynı değerle kurma | 19 |
 | C++ şablon kodu: aralığı yeni belleğe kopyalama | 19 |
@@ -2574,13 +2576,13 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | C++ şablon kodu: metin nesnesi kurucusu | 15 |
 | vector: eleman sayısı veya kapasite (büyük yapılar) | 13 |
 | C++ şablon kodu: vector: kapasite ayırma (reserve) | 12 |
-| C++ şablon kodu: map düğümü alanına erişim | 12 |
 | vector: eleman sayısı veya kapasite | 11 |
 | vector: n eleman ekleyip yeni sonu döndürme | 11 |
 | C++ şablon kodu: boş vector kurucusu | 11 |
 | C++ şablon kodu: vector: aralık silme (erase) | 10 |
 | C++ şablon kodu: vector sınır dışı hatası | 9 |
 | C++ şablon kodu: vector: çoklu ekleme (insert_n) | 7 |
+| çalışma zamanı: göreli adresi modül tabanına (0x400000) ekleme | 7 |
 | C++ şablon kodu: bellek bloğu kaydırma (memmove) | 6 |
 | C++ şablon kodu: değeri aynen döndürme | 5 |
 | C++ şablon kodu: 8 baytlık elemanları aynı değerle doldurma | 5 |
@@ -2588,39 +2590,38 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | iterator kurucusu | 5 |
 | C++ şablon kodu: yıkıcı | 5 |
 | iterator çifti döndürme (begin/end) | 5 |
-| her zaman sabit değer döndüren boş işlev | 5 |
+| C++ şablon kodu: map düğümü alanına erişim | 5 |
 | C++ şablon kodu: küçük sarmalayıcı | 4 |
 | üç alanlı nesneyi (iterator) kopyalama | 4 |
+| her zaman sabit değer döndüren boş işlev | 4 |
 | C++ şablon kodu: aynı değeri yazma | 3 |
-| C++ şablon kodu: 84 baytlık elemanları aynı değerle doldurma | 3 |
-| C++ şablon kodu: 84 baytlık elemanları sondan başa kopyalama | 3 |
 | pazar listesinde toplu fiyat değiştirme | 3 |
 | C++ şablon kodu: vector büyütme ve ekleme | 3 |
-| içe aktarılan fonksiyon köprüsü: _System__LStrAsg_qqrr27System__AnsiSt | 2 |
-| içe aktarılan fonksiyon köprüsü: _System__LStrCat_qqrr27System__AnsiSt | 2 |
-| içe aktarılan fonksiyon köprüsü: _System__LStrCat3_qqrr27System__AnsiS | 2 |
+| C++ şablon kodu: 24 baytlık elemanları aynı değerle doldurma | 2 |
+| C++ şablon kodu: 24 baytlık elemanları sondan başa kopyalama | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrAsg_qqrr27System__AnsiStringT_us_i0__ | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrCat_qqrr27System__AnsiStringT_us_i0__ | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrCat3_qqrr27System__AnsiStringT_us_i0_ | 2 |
 | içe aktarılan fonksiyon köprüsü: _System__LStrClr_qqrpv | 2 |
-| içe aktarılan fonksiyon köprüsü: _System__LStrDelete_qqrr27System__Ans | 2 |
-| içe aktarılan fonksiyon köprüsü: _System__LStrFromPChar_qqrr27System__ | 2 |
-| içe aktarılan fonksiyon köprüsü: _System__LStrSetLength_qqrr27System__ | 2 |
-| içe aktarılan fonksiyon köprüsü: _System__LStrFromPWCharLen_qqrr27Syst | 2 |
-| içe aktarılan fonksiyon köprüsü: _System_Sysutils_Exception__bctr_qqrp | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrDelete_qqrr27System__AnsiStringT_us_i | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrFromPChar_qqrr27System__AnsiStringT_u | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrSetLength_qqrr27System__AnsiStringT_u | 2 |
+| içe aktarılan fonksiyon köprüsü: _System__LStrFromPWCharLen_qqrr27System__AnsiStrin | 2 |
+| içe aktarılan fonksiyon köprüsü: _System_Sysutils_Exception__bctr_qqrp20System_TRes | 2 |
+| çalışma zamanı: C++Builder başlangıç kodu işareti (0xBCB05000) | 1 |
 | çalışma zamanı: boş AnsiString kurucusu | 1 |
 | C++ şablon kodu: vector başlangıç/bitiş erişimi | 1 |
 | çalışma zamanı: AnsiString başlık adresi (veri - 12) | 1 |
+| C++ şablon kodu: 16 baytlık elemanları aynı değerle doldurma | 1 |
+| C++ şablon kodu: 16 baytlık elemanları sondan başa kopyalama | 1 |
 | listeyi temizleyip ilgili ayarı yeniden okuma | 1 |
 | çalışma zamanı: arayüz nesnesi tutucusunun yıkıcısı | 1 |
-| etkin skill listesi uzunluğu | 1 |
-| etkin skill listesinden kimlik okuma | 1 |
-| listede ad var mı | 1 |
-| C++ iostream: akış yıkıcısı | 1 |
-| ad beyaz/kara listede var mı | 1 |
+| C++ metin: biçimli metin (printf) üretme | 1 |
 
-(+ 194 ek tür.) Bu fonksiyonlar Embarcadero RTL/VCL/Indy ve C++ STL şablon kodudur; botun davranışını taşımazlar.
+(+ 202 ek tür.) Bu fonksiyonlar Embarcadero RTL/VCL/Indy ve C++ STL şablon kodudur; botun davranışını taşımazlar.
 
-## İncelenmedi / çok kısa (54)
+## İncelenmedi (49)
 
-- `0x133C4` — captcha zinciri; incelenmedi
 - `0x2530B` — captcha zinciri; incelenmedi
 - `0x2532C` — captcha zinciri; incelenmedi
 - `0x2534E` — captcha zinciri; incelenmedi
@@ -2634,15 +2635,12 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x256DC` — captcha zinciri; incelenmedi
 - `0x25788` — captcha zinciri; incelenmedi
 - `0x258B4` — captcha zinciri; incelenmedi
-- `0x25B5C` — metin nesnesi yardımcısı (çağıranlarına göre; gövdesi incelenmedi)
-- `0x25B80` — metin yardımcısı (çağıranlarına göre; gövdesi incelenmedi)
 - `0x25BB0` — captcha zinciri; incelenmedi
 - `0x25F20` — captcha zinciri; incelenmedi
 - `0x26574` — captcha zinciri; incelenmedi
 - `0x267DC` — captcha zinciri; incelenmedi
 - `0x26830` — captcha zinciri; incelenmedi
 - `0x272FC` — captcha zinciri; incelenmedi
-- `0x27B4C` — genel C++ yardımcısı (çağıranlarına göre; gövdesi incelenmedi)
 - `0x27BB8` — captcha zinciri; incelenmedi
 - `0x2842C` — captcha zinciri; incelenmedi
 - `0x284B4` — captcha zinciri; incelenmedi
@@ -2665,9 +2663,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x2926C` — captcha zinciri; incelenmedi
 - `0x29318` — captcha zinciri; incelenmedi
 - `0x29364` — captcha zinciri; incelenmedi
-- `0x2ACA4` — ayarları INI dosyasına kaydetme (çağıranlarına göre; gövdesi incelenmedi)
-- `0x38650` — ayarları INI dosyasından yükleme (çağıranlarına göre; gövdesi incelenmedi)
-- `0x60138` — yalnızca captcha zincirinden çağrılıyor; incelenmedi
+- `0x2ACA4` — ayarları INI dosyasına kaydetme; captcha bölümü incelenmedi
+- `0x38650` — ayarları INI dosyasından yükleme; captcha bölümü incelenmedi
 - `0x6FF34` — captcha zinciri; incelenmedi
 - `0xAE618` — captcha zinciri; incelenmedi
 - `0xAE63C` — captcha zinciri; incelenmedi

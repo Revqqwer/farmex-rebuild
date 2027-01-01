@@ -271,7 +271,7 @@
 0x12EE8,321,yok,,,,,0,,oyun belleği okuyucu,,giriş ekranı kancası: otomatik giriş adımları ve denetim bağlantısı döngüsü,gövde okundu
 0x1334C,14,dolayli,,,,,1,,,,yeniden giriş için karakter sırası ve sunucu bilgisini saklama,gövde okundu
 0x13378,21,dolayli,,,,,1,,,,yeniden giriş düğmesi işi: oyuna bağlıysa bağlantıyı kesme,gövde okundu
-0x133C4,886,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
+0x133C4,886,dogrudan,,,,,,,,,"giriş ayarlarını (USKO, STEAMLOGIN, OTP) INI dosyasından okuma; captcha anahtarları incelenmedi",gövde okundu
 0x14138,10,dolayli,,,,,20,,,,çalışma zamanı: AnsiString başlık adresi (veri - 12),gövde okundu
 0x14148,10,yok,,,,,2,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
 0x1415B,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
@@ -479,15 +479,15 @@
 0x256DC,56,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x25788,100,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x258B4,212,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
-0x25B5C,16,incelenmedi,,,,,,,,,metin nesnesi yardımcısı (çağıranlarına göre; gövdesi incelenmedi),çağrı bağı
-0x25B80,18,incelenmedi,,,,,,,,,metin yardımcısı (çağıranlarına göre; gövdesi incelenmedi),çağrı bağı
+0x25B5C,16,yok,,,,,,,metin/akış yardımcısı,,C++ metin: biçimli metin (printf) üretme,gövde okundu
+0x25B80,18,yok,,,,,,,metin/akış yardımcısı,,C++ metin: boş metin nesnesi kurucusu,gövde okundu
 0x25BB0,267,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x25F20,458,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x26574,205,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x267DC,27,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x26830,780,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x272FC,585,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
-0x27B4C,38,incelenmedi,,,,,,,,,genel C++ yardımcısı (çağıranlarına göre; gövdesi incelenmedi),çağrı bağı
+0x27B4C,38,yok,,,,,,,metin/akış yardımcısı,,C++ metin: tek karakterden metin kurucusu (%c),gövde okundu
 0x27BB8,594,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x2842C,48,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x284B4,72,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
@@ -512,7 +512,7 @@
 0x29364,1442,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x2A8A8,201,dogrudan,,,Default,,1,,,,kayıtlı ayar dosyalarını listeye doldurma,gövde okundu
 0x2AB30,123,dolayli,,,,,3,,,,ayar listesinde ada göre seçim yapma,gövde okundu
-0x2ACA4,13876,incelenmedi,,,,,,,,,ayarları INI dosyasına kaydetme (çağıranlarına göre; gövdesi incelenmedi),çağrı bağı
+0x2ACA4,13876,incelenmedi,,,,,,,,,ayarları INI dosyasına kaydetme; captcha bölümü incelenmedi,çağrı bağı
 0x3847C,22,dolayli,,,,,11,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
 0x384C0,23,dogrudan,,,%lli,,4,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
 0x38508,17,dolayli,,,,,6,,,,vector: eleman sayısı veya kapasite,kalıp
@@ -520,7 +520,7 @@
 0x385E0,17,dolayli,,,,,6,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x38604,24,dolayli,,,,,5,,,,iterator çifti döndürme (begin/end),kalıp
 0x38644,7,dolayli,,,,,5,,,,metin uzunluğu,kalıp
-0x38650,11962,incelenmedi,,,,,,,,,ayarları INI dosyasından yükleme (çağıranlarına göre; gövdesi incelenmedi),çağrı bağı
+0x38650,11962,incelenmedi,,,,,,,,,ayarları INI dosyasından yükleme; captcha bölümü incelenmedi,çağrı bağı
 0x44298,17,dolayli,,,,,3,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x442BC,67,dolayli,,,,,3,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
 0x4436C,22,dolayli,,,,,2,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
@@ -712,7 +712,7 @@
 0x5FDB0,91,dolayli,,,,,1,,,,metni sayıya çevirip alt/üst sınıra sıkıştırma,gövde okundu
 0x5FEB4,93,dolayli,,,,,10,,,,INI dosyasına metin yazma,gövde okundu
 0x5FFC8,120,dolayli,,,,,14,,,,INI dosyasından metin okuma,gövde okundu
-0x60138,123,incelenmedi,,,,,1,,incelenmedi,0x5A70,yalnızca captcha zincirinden çağrılıyor; incelenmedi,incelenmedi
+0x60138,123,dogrudan,,,,,1,,,,INI dosyasından metin okuma (en çok 100 bayt),gövde okundu
 0x602A8,82,dolayli,,,,,12,,,,INI dosyasından doğru/yanlış okuma,gövde okundu
 0x60394,76,dolayli,,,,,13,,,,INI dosyasından sayı okuma,gövde okundu
 0x60474,8,dolayli,,,,,9,,,,sabit bayrak değerini döndürme,gövde okundu

@@ -28,7 +28,7 @@
 
 - VIP depo veya banka penceresi açıksa ayrı davranır.
 - Yuva 6'daki alet bozulduysa yedek arar (`0x4780B4`) ve takar (Mattock / Golden Mattock).
-- Magic Hammer açıksa en sık 4 sn'de bir oyunun cast fonksiyonuyla skill **490202** (`0x77ADA`) atar.
+- Magic Hammer açıksa en sık 4 sn'de bir oyunun cast fonksiyonuyla skill **490202** (onaltılık `77ADA`) atar.
   Bitince ayara göre "Magic Hammer Bitti ! Bot Durduruldu !" ve durma.
 - Çanta dolunca ayara göre VIP depo, cevher kırma ya da bilgi kutusu + alarm + durma.
 - Bölgeye göre (EMC, Luferson, Moradon) /Town veya rota; kazı noktasından 50 birimden az

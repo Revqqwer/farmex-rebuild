@@ -48,7 +48,7 @@
 ### Vtable, arayüz ve obje ağacı
 **Vtable kurulumu:** `0x6c524` eski slotu saklayıp yenisini yazıyor. Hook'lar zincirleme kuruluyor:
 1. `0x25064`, giriş ekranına `0x12ee8`'i takıyor.
-2. `0x12ee8`, sonraki ekrana (muhtemelen karakter seçimi) `0x12cbc`'yi takıyor.
+2. `0x12ee8`, karakter seçim ekranına `0x12cbc`'yi takıyor.
 3. `0x12cbc`, oyun içine `0x70118`'i takıyor. **Botun oyun içi ana döngüsü bu.**
 
 **Arayüz ve ayarlar:** İlk oyun tick'inde `0x6f8c4` → `0xa1a00` 11 formu oluşturuyor. Karakter hazır olunca `0x5a70` → `0x38650` cfg dosyalarını yüklüyor ve "hazır" bayrağını (`0x16f449`) 1 yapıyor.
@@ -578,18 +578,18 @@ Kaynak: gömülü formlar (DFM), RTTI, Capstone ve Ghidra. Adresler RVA, `0x56�
 
 | Kanıt düzeyi | Fonksiyon |
 |---|---|
-| Doğrudan (olay adı, ayar, dize veya paket) | 1.069 |
+| Doğrudan (olay adı, ayar, dize veya paket) | 1.071 |
 | Dolaylı (etiketli bir fonksiyonun komşusu) | 938 |
-| Ayar, metin veya paket bağlantısı yok (türleri aşağıda) | 1.312 |
-| Gövdesi incelenmedi (49 captcha zinciri, 5 ayar/metin yardımcısı) | 54 |
+| Ayar, metin veya paket bağlantısı yok (türleri aşağıda) | 1.315 |
+| Gövdesi incelenmedi (47 captcha zinciri, ayar kaydetme ve yükleme) | 49 |
 
-Bağlantısı olmayan 1.313 fonksiyonun (`0x60138` dahil) otomatik tür ayrımı (dizinde `tur` sütunu):
+Bağlantısı olmayan 1.315 fonksiyonun otomatik tür ayrımı (dizinde `tur` sütunu):
 
 | Tür | Fonksiyon |
 |---|---|
 | küçük yardımcı | 452 |
 | kapsayıcı/bellek | 283 |
-| elle okunan (bkz. 10. bölüm) | 345 |
+| elle okunan (bkz. 10. bölüm) | 347 |
 | VCL/RTL sarmalayıcı | 144 |
 | oyun belleği okuyucu | 39 |
 | Win32/ağ | 23 |
@@ -696,7 +696,7 @@ Ban notice'taki "yalnızca listeden biri banlanırsa" kutusu da etkisiz: kutu `0
 - **Loot:** `0x14938` kutudaki item'ın hangi gözde (1-8) olduğunu buluyor.
 - **Skill listesi:** `0xFCBAC` sınıf kodu × 1000 + 0-1000 aralığını tarayıp var olan skilleri topluyor.
 
-`0x60138` yalnızca captcha zincirinden çağrılıyor; işlevi incelenmedi; gövdesi incelenmeyen fonksiyon sayısı 54 oldu.
+`0x60138` INI dosyasından metin okuyor (`GetPrivateProfileStringA`, 100 baytlık tampon); ayar yükleme (`0x38650`) çağırıyor.
 
 ## 11. Upgrade, depo, maden ve pazar kolları
 
@@ -781,16 +781,16 @@ Adresler RVA. Bu bölümde işlev sütunu boş kalan 2.917 fonksiyon etiketlendi
 
 | Kaynak | Sayı | Anlamı |
 |---|---:|---|
-| önceki bölümler | 402 | daha önce etiketlendi |
-| gövde okundu | 882 | etiket o fonksiyonun kendi decompile çıktısından yazıldı; uzun gövdelerin bir kısmında yalnızca başı, dizeleri ve çağrıları okundu |
+| önceki bölümler | 394 | daha önce etiketlendi |
+| gövde okundu | 933 | etiket o fonksiyonun kendi decompile çıktısından yazıldı; uzun gövdelerin bir kısmında yalnızca başı, dizeleri ve çağrıları okundu |
 | aynı gövde | 25 | okunan bir fonksiyonla aynı gövde |
-| çağrı bağı | 141 | tek çağrılık sarmalayıcı; etiket çağırdığı fonksiyondan geliyor |
-| olay bağı | 110 | arayüz olayı; etiket olay adı ve çağırdığı fonksiyondan geliyor |
-| kalıp | 1.530 | C++/VCL şablonu, paket alanı okuma-yazma veya import köprüsü kalıbı |
+| çağrı bağı | 138 | tek çağrılık sarmalayıcı; etiket çağırdığı fonksiyondan geliyor |
+| olay bağı | 107 | arayüz olayı; etiket olay adı ve çağırdığı fonksiyondan geliyor |
+| kalıp | 1.500 | C++/VCL şablonu, paket alanı okuma-yazma veya import köprüsü kalıbı |
 | kütüphane sınıfı | 229 | yalnızca hangi kütüphaneye ait olduğu belli |
-| incelenmedi | 54 | 49'u captcha zinciri; `0x2ACA4` / `0x38650` ayar kaydetme / yükleme, `0x25B80`, `0x25B5C`, `0x27B4C` genel yardımcı (çağıranlarına göre) |
+| incelenmedi | 47 | captcha zinciri; `0x2ACA4` / `0x38650` (ayar kaydetme / yükleme) captcha bölümü dışında çağrılarından etiketlendi |
 
-İncelenmeyen 54 fonksiyon hariç hepsinin bir etiketi var. Bu, her satırın tek tek çözüldüğü anlamına gelmez.
+İncelenmeyen 49 fonksiyon hariç hepsinin bir etiketi var. Bu, her satırın tek tek çözüldüğü anlamına gelmez.
 
 ### Loot (`0x17344`)
 

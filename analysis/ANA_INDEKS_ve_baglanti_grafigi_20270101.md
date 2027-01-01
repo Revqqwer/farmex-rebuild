@@ -62,16 +62,17 @@ Adres kuralı: VA = RVA + `0x400000`. Katalog ve CSV RVA kullanır; diğer belge
 - **Komut düzeyinde okundu:** çekirdek motor, legal/paket, koruma, bellek, giden ve gelen paketler, maden, pazar,
   upgrade, eşya kırma (belgelerde ayrıca işaretlenen yerler hariç), rota adımları, Salvatore yükleyicisi.
 - **Katalog denetimi:** bütün etiketler aynı gövde, eleman boyu, sonek ve okuma boyu kurallarıyla tarandı; botun 984 kendi
-  fonksiyonunun etiketi dizeleri ve çağrılarıyla karşılaştırıldı, 61 etiket düzeltildi. Her gövde satır satır çözülmedi.
+  fonksiyonunun etiketi dizeleri ve çağrılarıyla karşılaştırıldı, 66 etiket düzeltildi. Her gövde satır satır çözülmedi.
 - **Ayar haritası denetimi:** 591 alanın okuyucuları komutlarla karşılaştırıldı; 4 satır düzeltildi.
+- **Metin denetimi:** güncel Damon belgelerindeki 678 adres açıklaması katalogla, 76 çağrı zinciri komutlarla karşılaştırıldı.
 - **Tek tek yeniden doğrulanmadı:** form işlevleri, çözümlemeler
   belgesinin decompile çıktısına dayanan maddeleri.
 - Paketler canlı trafikle karşılaştırılmadı.
 
 ## 6. Eksikler
 
-- Captcha zinciri (`frmCaptcha`, `0x425F20`, 49 fonksiyon) incelenmedi. Ayar kaydetme (`0x2ACA4`) ve yükleme (`0x38650`) fonksiyonlarının
-  gövdesi ile üç küçük yardımcı da okunmadı.
+- Captcha zinciri (`frmCaptcha`, `0x425F20`, 47 fonksiyon) incelenmedi; eksik. Ayar kaydetme (`0x2ACA4`) ve yükleme
+  (`0x38650`) fonksiyonlarının captcha bölümü de okunmadı.
 - Profil alanlarının sayısal değerleri statik dosyada yok; her oturumda sunucudan gelir.
 - İkinci kurulumdaki `Damon.slv` ve `Richard.slv` çözülmedi.
 - `0xE9394` içindeki dört gönderimin koşulları, `0x56F706` bayrağını kuran kod ve `0x5631f4`'ü okuyan kod bulunmadı.
