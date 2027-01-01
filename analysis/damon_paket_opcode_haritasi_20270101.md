@@ -166,7 +166,7 @@ Toplam 95 fonksiyon, ilk opcode baytına göre gruplu.
 ## Opcode'u statik olarak çıkarılamayanlar
 
 Yukarıdaki "belirsiz" gruptaki 24 fonksiyonun (görev al/bırak/teslim, sohbet/PM, melee,
-NPC al/sat, pazar listesi, rota yorumlayıcısı, Warrior/okçu bazı skилl'leri) opcode baytı
+NPC al/sat, pazar listesi, rota yorumlayıcısı, Warrior/okçu bazı skill'leri) opcode baytı
 işlev metninde yoktu ve gövdede düz `mov byte imm`/`push imm` olarak yazılmıyor — paket
 tamponu `memcpy`/string kopyalarıyla kuruluyor. Opcode'ları ancak her fonksiyonun tamponunu
 adım adım izleyerek çıkarılabilir; bu turda yapılmadı, tahmin yürütülmedi.
