@@ -55,5 +55,5 @@ Loader yeniden başlatılmaz; giriş aynı oyun sürecinde yapılır.
    (`chRelogAfterSendPM`, `chRelogAfterSendChat`), slota döner (`chRelogAfterReturnSlot`) ve botu başlatır
    (`chDCControlStartBot`).
 
-`0x56F706` bayrağı açıkken aynı akışın ayrı bir geri sayım kolu çalışır; bu alan arayüz ayarı değildir ve onu
-kuran kod incelenmedi.
+`0x56F706` bayrağına bağlı ayrı bir geri sayım kolu daha var. Kodda bu bayrağı açan komut yok, başlangıç değeri 0;
+bu sürümde o kol çalışmıyor ([ayrıntı](damon_fonksiyon_ayrintilari_20270101.md)).

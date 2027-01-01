@@ -389,7 +389,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x65694` — oyunun paket gönderme fonksiyonuna köprü _(gövde okundu)_
 - `0x65760` — oyunun varlık arama fonksiyonuna köprü _(gövde okundu)_
 - `0x6578C` — sarmalayıcı: oyunun varlık arama fonksiyonuna köprü _(çağrı bağı)_
-- `0x6579C` — en yakın NPC'yi seçme (gövdesi koruyucu kod içeriyor, yalnız çağrı yeri görüldü) _(gövde okundu)_
+- `0x6579C` — en yakın NPC'yi seçme köprüsü; baştaki jmp gövdeyi atladığı için etkisiz _(gövde okundu)_
 - `0x658B0` — oyunun en yakın düşmanı seçme fonksiyonuna köprü _(gövde okundu)_
 - `0x65A38` — oyunun mesaj kutusu kapatma fonksiyonuna köprü _(gövde okundu)_
 - `0x65A94` — oyun içinde bilgi kutusu gösterme _(gövde okundu)_

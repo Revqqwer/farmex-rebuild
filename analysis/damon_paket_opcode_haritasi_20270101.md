@@ -159,7 +159,7 @@ Alt opcode'lar: `01` hazırlık, `02` uçuş, `03` vuruş, `04` bitiş, `06` ipt
 | `0xC7FF4` | `55 00/01 10 "31511_Pitman.lua"`, kırma (önce `64 07`) |
 | `0xCA8C0` | `55 00 0F "160…"`, eşya kırma (önce `64 07`) |
 | `0x5B44C` | `55 00 …`, FT / UTC / JR katılımı |
-| `0xF6E78` | `55 00 12 "315…"`, anvil/kapı NPC'si |
+| `0xF6E78` | `55 [seçim] 12 "3150x_yEnchant.lua"`, 21 bayt, anvil/kapı NPC'si |
 | `0xF926C` | `55 00 10 "70…"`, Delos Gate |
 
 ## `5B` — upgrade
@@ -244,7 +244,8 @@ Alt opcode'lar: `01` hazırlık, `02` uçuş, `03` vuruş, `04` bitiş, `06` ipt
 ## Giden paketleri inceleyen fonksiyon
 
 `0xE9394` oyunun kendi gönderdiği paketlere bakar (hareket, bölge geçişi, rota kaydı, Genie). İçinde `06`, `08` ve
-`31` ile başlayan dört gönderim daha var; bunların koşulları ayrıca çözülmedi.
+`31` ile başlayan dört gönderim daha var; bunlar ölü kodda ve çalışmıyor
+([ayrıntı](damon_fonksiyon_ayrintilari_20270101.md)).
 
 ## Gelen paketler
 

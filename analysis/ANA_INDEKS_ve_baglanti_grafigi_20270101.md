@@ -33,6 +33,7 @@ Loader ──tip 7, AAD FARMEX-LOADER-1──► Stephan.slv çöz ──► ken
 | Ana döngü, hedef seçimi, mod dağıtımı | [çekirdek motor](damon_cekirdek_motor_20270101.md) |
 | Legal kol ve paket kolu | [legal / paket](damon_legal_paket_mekanigi_20270101.md) |
 | Maden, mod 2 (`0x47c36c`) | [maden](damon_maden_modu_20270101.md) |
+| Ganimet, pot, maden dönüşü, skill seçicileri, ölü kod | [fonksiyon ayrıntıları](damon_fonksiyon_ayrintilari_20270101.md) |
 | Upgrade, mod 3 (`0x4fee20`) | [upgrade](damon_upgrade_modu_20270101.md) |
 | Pazar, mod 4 (`0x46fdb0`) | [pazar](damon_pazar_modu_20270101.md) |
 | Eşya kırma, mod 5 (`0x471e7c`) | [eşya kırma](damon_esya_kirma_modu_20270101.md) |
@@ -69,6 +70,8 @@ Adres kuralı: VA = RVA + `0x400000`. Katalog ve CSV RVA kullanır; diğer belge
   sabitlerle arandı; hepsi bulundu. Değerin hangi koşulda kullanıldığı her satır için ayrıca okunmadı.
 - **Tek tek yeniden doğrulanmadı:** form işlevleri, çözümlemeler
   belgesinin decompile çıktısına dayanan maddeleri.
+- **Ölü kod taraması:** captcha zinciri dışındaki fonksiyonlarda ulaşılamayan kollar ve skill bekleme sayaçları tarandı;
+  sonuçlar [fonksiyon ayrıntılarında](damon_fonksiyon_ayrintilari_20270101.md).
 - Paketler canlı trafikle karşılaştırılmadı.
 
 ## 6. Eksikler
@@ -77,7 +80,6 @@ Adres kuralı: VA = RVA + `0x400000`. Katalog ve CSV RVA kullanır; diğer belge
   (`0x38650`) fonksiyonlarının captcha bölümü de okunmadı.
 - Profil alanlarının sayısal değerleri statik dosyada yok; her oturumda sunucudan gelir.
 - İkinci kurulumdaki `Damon.slv` ve `Richard.slv` çözülmedi.
-- `0xE9394` içindeki dört gönderimin koşulları, `0x56F706` bayrağını kuran kod ve `0x5631f4`'ü okuyan kod bulunmadı.
 - Sunucunun paketlere uyguladığı kurallar statik analizle görülemez.
 
 ## 7. Diğer klasörler

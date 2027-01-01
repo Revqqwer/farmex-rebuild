@@ -32,7 +32,8 @@
   Bitince ayara göre "Magic Hammer Bitti ! Bot Durduruldu !" ve durma.
 - Çanta dolunca ayara göre VIP depo, cevher kırma ya da bilgi kutusu + alarm + durma.
 - Bölgeye göre (EMC, Luferson, Moradon) /Town veya rota; kazı noktasından 50 birimden az
-  uzaksa geri yürür, daha uzaksa dönüş rotası seçer (`0x478744`).
+  uzaksa geri yürür, daha uzaksa dönüş rotası seçer (`0x478744`;
+  [seçim tablosu](damon_fonksiyon_ayrintilari_20270101.md)).
 
 ## Cevher kırma kolu — `0x47A8E0` (doğrulanan)
 

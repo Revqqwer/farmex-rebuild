@@ -473,7 +473,7 @@ Her tick'te `0x470118` içinden (`0x7056F`) çağrılıyor. "Bot Başlat" gerekm
 
 1. FT, UTC ve JR kapalıysa çıkıyor.
 2. Son denemeden (`0x55E470`) beri **200 ms'den fazla** geçmediyse çıkıyor.
-3. Seçili hedef ID'si (`0x633AC`) 3000 veya altındaysa NPC seçtiriyor (`0x6579C`) ve paket göndermiyor.
+3. Seçili hedef ID'si (`0x633AC`) 3000 veya altındaysa `0x6579C`'yi çağırıyor ve paket göndermiyor. Bu fonksiyon NPC seçmek için yazılmış ama başındaki `jmp` gövdesini atlıyor, yani bir şey yapmıyor ([ayrıntı](damon_fonksiyon_ayrintilari_20270101.md)).
 4. ID 3000'den büyükse iki paketi kuyruğa koyuyor:
    - `0xC8E8C`: NPC ID'sini taşıyan 10 baytlık paket
    - `55 00 0E "13015_Iris.lua"`: 17 bayt, şablon VA `0x52949C`
@@ -486,7 +486,7 @@ Deneme sayısı sınırı ve artan bekleme yok; hız en fazla saniyede 5 deneme 
 ```
 chFTJoinClick 0xB18F8 → 0x58228 → 0x56F701 = 1
 tick 0x470118 → 0x5B44C
-  → NPC seçili değilse 0x6579C, >200 ms sonra tekrar
+  → NPC seçili değilse 0x6579C (etkisiz), >200 ms sonra tekrar
   → 0xC8E8C (NPC paketi) + 17 baytlık join → 0xC7620 (kuyruk)
   → sonraki tick'ler: 0xC78B0 → 0x65694 → [0x55E5F8] = 0x708700
   → >200 ms sonra baştan
@@ -623,7 +623,7 @@ Aynı işleyici bazı paketleri oyuna hiç ulaştırmıyor: kullanıcıları giz
 | Cure | `0xD6690` | yalnızca kendine; disease için 1. ağaç ≥ 35, curse için ≥ 25 |
 | Mage TP | `0x9A190` | HP'si düşük veya seçilen üye 20 birimden uzaksa ya da görünmüyorsa `xxx004` |
 | Warrior provoke | `0x10A770` | `xxx645`, ardından 75 → 60 → 35 → 25 sırasıyla Hate skilleri |
-| Pot / hammer | `0xE898` | sıra: hammer, MP, HP; seçili pot yoksa çantadaki diğer potlar |
+| Pot / hammer | `0xE898` | sıra: hammer, MP, HP; seçili pot yoksa çantadaki diğer potlar ([tablo](damon_fonksiyon_ayrintilari_20270101.md)) |
 | Pet | `0xFD0C` | çağırma, mod (`76 01 05`), açlık sınırında besleme |
 
 Priest heal, buff ve cure kolları da moda bakıyor: paket modunda `0xD8DE4`, `0xD8FE0`, `0xD90EC`/`0xD9108` kullanılıyor. **8. bölümdeki "paket modunda da legal wrapper'ı çağırıyor" cümlesi bu kollar için yanlıştı ve düzeltildi.**
@@ -799,7 +799,7 @@ Açılan her kutu için `0x54` baytlık bir kayıt tutuluyor: 8 item, alındı v
 1. `23` paketiyle kutu listeye giriyor (`0x1464C`), `24` ile içeriği (`0x14A28`), `26` ile alma sonucu (`0x14E7C`) yazılıyor.
 2. Açma ve alma istekleri kutu başına en az 1 sn arayla yineleniyor. Kutu 17 sn sonra listeden siliniyor.
 3. Kutuya uzaklık en fazla 15 birim. Loot kipindeki pet etkinse 80 birimden az olması yetiyor.
-4. Seçim `0x158CC`'de: her şey, yalnız coin ya da ölçütler (upgrade seviyesi, tür, NPC fiyatı) ile loot listesi.
+4. Seçim `0x158CC`'de: her şey, yalnız coin ya da ölçütler (upgrade seviyesi, tür, NPC fiyatı) ile loot listesi ([koşullar](damon_fonksiyon_ayrintilari_20270101.md)).
 
 **Hata:** `0x15148` liste bayrağını yalnızca item adı listedekiyle eşleşince yazıyor ve başta sıfırlamıyor. Bayraklar global (`0x55E3FD`–`0x55E404`). Listede olmayan bir item, aynı göz için önceki kutudan kalan değeri kullanıyor; istenmeyen item alınabilir veya istenen atlanabilir. Loot listesi tüm item'larla dolduruluyorsa etkisi görülmez.
 

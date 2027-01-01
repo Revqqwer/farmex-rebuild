@@ -89,6 +89,8 @@ Adlar arayüz listelerinden (`ItemData`), numaralar ve koşullar seçim fonksiyo
 | Exceed Break (15) | 815 | 3. ağaç ≥ 15, MP ≥ 400 |
 | Shock Stun (20) | 820 | 3. ağaç ≥ 20, MP ≥ 250 |
 
+Leg Cutting'in bekleme sayacı hatalı: [ayrıntı](damon_fonksiyon_ayrintilari_20270101.md).
+
 ## Mage
 
 | Skill | Sonek | Koşul |

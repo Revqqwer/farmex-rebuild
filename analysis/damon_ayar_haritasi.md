@@ -8,7 +8,7 @@ Form kaynakları (DFM), RTTI ve toplayıcı fonksiyonlardan otomatik çıkarıld
 
 | Alan (VA) | Nesne | Kontrol | Ad | Sekme | Okuyan |
 |---|---|---|---|---|---|
-| `0x56F415` | SpeedHack `+0x1` | `chsh` | Aktif | Genel > Speed Hack ( Tek Client Modunda Kullanilamaz !) | `0xAEDA8`, `0xE9394` |
+| `0x56F415` | SpeedHack `+0x1` | `chsh` | Aktif | Genel > Speed Hack ( Tek Client Modunda Kullanilamaz !) | `0xAEDA8`, `0xE9394` (ölü kod) |
 | `0x56F418` | SpeedHack `+0x4` | `rdswift` | Swift | Genel > Speed Hack ( Tek Client Modunda Kullanilamaz !) | belirsiz |
 | `0x56F41C` | SpeedHack `+0x8` | `sbSpeedHack` |  | Genel > Speed Hack ( Tek Client Modunda Kullanilamaz !) | belirsiz |
 | `0x56F458` | Bot `+0x30` | `rdmanuelsec` | Manuel Seçim | Bot > Hedef Seçimi | `0xBC20`, `0xD308`, `0x7254C`, `0x72620`, `0x9C498`, `0x9C640`, `0xD765C`, `0xD7800`, `0xE2198`, `0xE4098`, `0x109268`, `0x1094C0` |
@@ -119,7 +119,7 @@ Form kaynakları (DFM), RTTI ve toplayıcı fonksiyonlardan otomatik çıkarıld
 | `0x56F797` | Genel `+0xFF` | `chHideMerchantPre` | Merchant Önizlemeleri Gizle | Genel > Genel | okuyan kod yok |
 | `0x56F798` | Genel `+0x100` | `chHideObject` | Objeleri Gizle | Genel > Genel | okuyan kod yok |
 | `0x56F799` | Genel `+0x101` | `chTBLNoCastingFailed` | Anti Casting Failed | Genel > Genel | okuyan kod yok |
-| `0x56F79A` | Genel `+0x102` | `chFreeGenie` | Free Genie | Genel > Genel | `0xDDEA4`, `0xE9394` |
+| `0x56F79A` | Genel `+0x102` | `chFreeGenie` | Free Genie | Genel > Genel | `0xDDEA4`, `0xE9394` (ölü kod) |
 | `0x56F79B` | Genel `+0x103` | `chHelpChatBuff` | Buff yok ise | Diğer > Party Chat ' e Yaz | `0x59AD4` |
 | `0x56F79C` | Genel `+0x104` | `chHelpChatAC` | AC yok ise | Diğer > Party Chat ' e Yaz | `0x59AD4` |
 | `0x56F79D` | Genel `+0x105` | `chHelpChatSW` | Swift yok ise | Diğer > Party Chat ' e Yaz | `0x59AD4` |

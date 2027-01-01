@@ -812,7 +812,7 @@
 0x6570C,32,yok,,,,,7,,oyun belleği okuyucu,,oyunun skill tablosu arama fonksiyonuna köprü,gövde okundu
 0x65760,20,yok,,,,,1,,oyun belleği okuyucu,,oyunun varlık arama fonksiyonuna köprü,gövde okundu
 0x6578C,9,dolayli,,,,,27,,,,sarmalayıcı: oyunun varlık arama fonksiyonuna köprü,çağrı bağı
-0x6579C,81,dogrudan,,,,,1,,,,"en yakın NPC'yi seçme (gövdesi koruyucu kod içeriyor, yalnız çağrı yeri görüldü)",gövde okundu
+0x6579C,81,dogrudan,,,,,1,,,,en yakın NPC'yi seçme köprüsü; baştaki jmp gövdeyi atladığı için etkisiz,gövde okundu
 0x658B0,79,dolayli,,,,,2,,,,oyunun en yakın düşmanı seçme fonksiyonuna köprü,gövde okundu
 0x659B0,51,dolayli,,,,,5,,,,hedefe saldırılabilir mi,gövde okundu
 0x65A38,38,yok,,,,,1,,oyun belleği okuyucu,,oyunun mesaj kutusu kapatma fonksiyonuna köprü,gövde okundu

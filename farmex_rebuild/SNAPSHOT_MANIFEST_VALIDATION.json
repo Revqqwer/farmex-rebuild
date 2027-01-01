@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2027-01-01T14:59:11.685633+00:00",
+  "verified_at_utc": "2027-01-01T15:14:05.208617+00:00",
   "scope": "Farmex lisans, profil, kalici oturum, launcher/RPC, heartbeat semasi, 30 sn istege bagli heartbeat araligi, tip-6 zamanlayici, tip-201 ACK ayristirma/siniflama, keepalive_cycle, kullanici degeri olmadan otomatik root imza taramasi (dar + gevsek yedek + RPC dogrulama), observed_session akis yardimcilari, canli X/Y koordinat okuma, hedef ID okuma, KO ici uzak cagri ajani, atomik hareket ajani, yuksek seviye hareket/rota surucusu ve tek oturum surucusu (session_driver), arka plan heartbeat thread'i, eszamanli hareket, salt-okunur oyun durumu ozeti (game_state), skill kaydi arama + hedefe Dark Pursuer kullanimi (skill_runner), menzil bekleyen hareket etmeyen savas dongusu, hedef olene kadar tekrarli cast, yururken cast sonrasi hareketi surdurme, ev noktasina donme + en yakin canavari secme + otomatik oldurme dongusu (combat_runner/farm_runner/session_driver) canli dogrulandi. Loot/NPC ve animasyonsuz dogrudan paket yolu henuz kanitlanmadi; ayrintilar analysis/arsiv/FarmexBot_birebir_giris_20261224.md ve devir promptundadir.",
   "tests": 5258,
   "new_tests": 197,
@@ -14,12 +14,12 @@
   },
   "previous_GUI_validation": "LOCAL_PATH_IDENTITY_VALIDATION.json",
   "baseline_manifest_entries_verified": 1610,
-  "snapshot_manifest_entries": 1750,
+  "snapshot_manifest_entries": 1751,
   "full_test_command": "python -m unittest discover -s farmex_rebuild -p \"test_*.py\"",
   "full_test_result": "OK",
   "full_test_log_committed": false,
   "manifest_command": "python farmex_rebuild/verify_snapshot_manifest.py --root . --check-git",
-  "manifest_result": "1750/1750 manifest entries verified",
+  "manifest_result": "1751/1751 manifest entries verified",
   "source_files": {
     "farmex_rebuild/verify_snapshot_manifest.py": "a453abb73fc1ebbe6fe2d413485c23d98a1ea037c89f63207db327ffebfc2075",
     "farmex_rebuild/test_snapshot_manifest.py": "b5aeeee98b66e369805e7ba301b6a46232d33226946fc5e853ee0f87d29df0ad"
