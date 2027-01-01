@@ -106,6 +106,8 @@ Form kaynakları (DFM), RTTI ve toplayıcı fonksiyonlardan otomatik çıkarıld
 | `0x56F77C` | Genel `+0xE4` | `txtPartyControlCount` |  | Kontrol > Secenekler | `0x59AD4` |
 | `0x56F780` | Genel `+0xE8` | `chPartyCountBotStop` | Bot Durdur | Kontrol > Secenekler | `0x59AD4` |
 | `0x56F781` | Genel `+0xE9` | `chPartyCountAlarm` | Alarm Cal | Kontrol > Secenekler | `0x59AD4` |
+| `0x56F782` | Genel `+0xEA` | `chPartyNotPriestBotStop` | Bot Durdur | Kontrol > Secenekler | `0x59AD4` |
+| `0x56F783` | Genel `+0xEB` | `chPartyNotPriestAlarm` | Alarm Cal | Kontrol > Secenekler | `0x59AD4` |
 | `0x56F784` | Genel `+0xEC` | `chDevilItemAlarm` | Devil Item Mevcutsa | Kontrol > Alarm Secenekleri | `0x59AD4` |
 | `0x56F785` | Genel `+0xED` | `chAnyPMAlarm` | PM Gelirse Alarm | Kontrol > Alarm Secenekleri | `0x569FC` |
 | `0x56F786` | Genel `+0xEE` | `chNoLootedItemAlarm` | 10 Dakika Kutu Gelmezse | Kontrol > Alarm Secenekleri | `0x59AD4` |

@@ -47,4 +47,39 @@ Rastgele rota listeleri maden (`0xC5844`), dönüş (`0xDF0C4`) ve tedarik (`0xE
 | `frmDCWindow` | bağlantı kopunca DC edilecek karakterlerin listesi |
 | `frmCaptcha` | captcha penceresi; incelenmedi |
 
-Form işlevleri ad ve olay etiketlerinden çıkarıldı; olay gövdeleri tek tek doğrulanmadı.
+Captcha penceresi dışındaki formların olay gövdeleri komutlarla karşılaştırıldı; sonuç aşağıda.
+
+## Olay gövdeleri
+
+- **Ayar olayları:** 403 olayın gövdesi aynı kalıpta. `0x56F449` bayrağına bakıyor, sonra kendi ayar grubunun okuyucusunu
+  çağırıyor; başka iş yapmıyor. Yani bir kutuya dokunmak o gruptaki bütün ayarları yeniden okutuyor.
+- **Bağlantılar:** ayar haritasında alanı olan bütün kutuların olayı, o alanı dolduran okuyucuya bağlı. Yanlış gruba bağlı
+  veya olayı eksik kutu bulunmadı.
+- **İş yapan olaylar:** düğme, liste ve pencere olayları tek bir iş fonksiyonunu çağırıyor; etiketler gövdeyle uyuşuyor.
+
+### İşlevi olmayan düğmeler
+
+Formda olay bağlanmamış, kodda da alanına erişen yer yok: "Alarm Sustur [ ESC ]" (`btnAlarmMute`), "ROTALI GiT"
+(`btnGoKordRoute`), "DRAKI TOWER GIR" (`Button12`, pasif), görev sekmesindeki "Hepsini Ver" (`Button18`, pasif). Liste pencerelerindeki
+"Party Uyelerini Ekle" (`Button98`) ile "Etrafımdakileri Ekle" (`Button10`, `btnAddPMListNearest`) düğmelerine de olay bağlanmamış.
+
+### Kodun okumadığı ayarlar
+
+Aşağıdaki 50 denetimin değeri hiçbir karar fonksiyonuna ulaşmıyor. `*` işaretliler ayar dosyasına yazılıp geri yükleniyor ama
+kullanılmıyor; ötekilere kod hiç erişmiyor. `†` formda pasif (tıklanamıyor), `‡` başlangıçta gizli.
+
+| Sekme | Denetimler |
+|---|---|
+| Bot | Obje Varsa Mob Degistir (`CheckBox29`)†, Hedefi Büyüt (`CheckBox28`)†, `Edit19`†, Etrafindan Dolas (`RadioButton13`)†, Normal (`RadioButton15`) |
+| Job | Party'e Minor Healing % (`CheckBox17`)†‡, `Edit5`†‡ |
+| Kontrol | *Bekle (sn) (`chDCControlWaitSecond`)†, *Manuel Rota (`chRelogAfterUseManuelRoute`)†, *Karakter Hapise Girerse (`chPrisonAlarm`), *Manuel Rota Kullan (`chReturnManuelRoute`)†‡, *Bilgisayarı Kapat (`chDeadShutdown`), *sn Mob Secilmez ise Genie Durdur Baslat (`chGenieStartStopNoMob`), *`txtGenieStartStopNoMob` |
+| MS - Draki | Direkt Git (`RadioButton1`), Rotalı Git ( Yakında ! ) (`RadioButton4`)†, Draki Tower Modu Aktif (`CheckBox1`)†, Manuel Kat No (`RadioButton5`)†, `Edit1`†, 1. Kat (`RadioButton6`)†, Girebildigim En Yuksek Kat (`RadioButton9`)†, Bot'u Durdur (`RadioButton10`)†, Oyunu Kapat (`RadioButton11`)†, Rota Uygula (`RadioButton12`)†, `ComboBox7`†, Alarm Cal (`CheckBox2`)†, Draki Tower ' da Otomatik Kat Cık (`CheckBox3`)†, Otomatik Draki Tower Gir (`CheckBox4`)†, Belirlenen Kata Gelince Draki ' den Cık (`CheckBox5`)†, `Edit2`† |
+| Upgrade | Upgrade scroll bitince satın al (`CheckBox12`)†, Otomatik Item Satın Al (`CheckBox13`)†, Set Armor (`RadioButton7`)†, Tek Tür Armor (`RadioButton8`)†, `cmbUpgArmorList2`†, `ComboBox1`†, Otomatik Bankaya Koy Upgrade >= (`CheckBox14`)†, `Edit4`†, Upgrade Limitine Ulasınca Relog At (`CheckBox15`)†, Tam Otomatik Upgrade Aktif (`CheckBox16`)† |
+| Item Kır | Gem - Fragment (`rdGem`)†, Box - Chest (`rdBox`)†, Narki Items (`rdNarki`)†, Bankaya Konulacak Itemleri Kırma ( Narki ) (`CheckBox6`), Unique Itemleri Kırma ( Narki ) (`CheckBox7`), Kırdırma Rotası Bitince Tekrarla (`CheckBox9`), Kırdırılacak Item Bitince Alarm Çal (`CheckBox10`), Kırdırma Rotası ile Otomatik Kır (`CheckBox11`) |
+| Rota düzenleyici | Liste Sonuna (`RadioButton2`)‡, Secili Yere (`RadioButton3`)†‡ |
+
+Bunlara ek olarak değeri belleğe alınan ama okunmayan 36 alan var; [ayar haritasında](damon_ayar_haritasi.md) "okuyan kod yok"
+yazıyor. Dört seçenek düğmesi de okunmuyor, çünkü kod grubun diğer düğmesine bakıp bunları "aksi hâlde" sayıyor:
+`rdFollowManuelNick`, `rdListPartyAccept`, `rdgeniehammer`, `rdtpkontroldc`.
+
+Tarama, formun alan konumlarına yapılan erişimlere dayanıyor; denetime adıyla ulaşan bir kod varsa görünmez.

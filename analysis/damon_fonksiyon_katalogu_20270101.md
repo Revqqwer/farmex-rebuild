@@ -13,7 +13,7 @@ her satırın ayrıntısı (kanıt, çağıran sayısı, okuduğu ayar, paket al
 | Gövdesi incelenmedi | 49 |
 | **Toplam** | **3373** |
 
-Çözüm kaynağı dağılımı: kalıp 1395, gövde okundu 1314, önceki bölümler 375, çağrı bağı 130, olay bağı 95, incelenmedi 47, aynı gövde 17.
+Çözüm kaynağı dağılımı: kalıp 1397, gövde okundu 1409, önceki bölümler 375, çağrı bağı 128, incelenmedi 47, aynı gövde 17.
 
 ## Botun kendi fonksiyonları (2450) — tek tek
 
@@ -193,7 +193,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x2440C` — listeyi temizleyip ilgili ayarı yeniden okuma _(aynı gövde)_
 - `0x24740` — olay: yazılan adı beyaz listeye ekleme _(gövde okundu)_
 - `0x248B4` — olay: yazılan adı kara listeye ekleme _(gövde okundu)_
-- `0x24A28` — olay: pencereyi kapatma _(olay bağı)_
+- `0x24A28` — olay: pencereyi kapatma _(gövde okundu)_
 - `0x24B40` — VCL: TfrmBlackList form sınıfı yıkıcısı _(gövde okundu)_
 - `0x24B8C` — VCL: form kurucusu _(gövde okundu)_
 - `0x24BEC` — VCL: TForm yıkıcısı _(gövde okundu)_
@@ -256,7 +256,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x5C748` — bir oyun penceresinin süreç ve karakter bilgisini listeye ekleme _(gövde okundu)_
 - `0x5CA20` — açık oyun süreçlerini tarayıp DC listesine doldurma _(gövde okundu)_
 - `0x5CEFC` — sarmalayıcı: açık oyun süreçlerini tarayıp DC listesine doldurma _(çağrı bağı)_
-- `0x5CF14` — olay: açık oyun süreçlerini tarayıp DC listesine doldurma _(olay bağı)_
+- `0x5CF14` — olay: açık oyun süreçlerini tarayıp DC listesine doldurma _(gövde okundu)_
 - `0x5CFDC` — VCL: TfrmDCWindow form sınıfı yıkıcısı _(gövde okundu)_
 - `0x5D028` — form sınıfı kurucusu (TCustomForm) _(kalıp)_
 - `0x5D11C` — VCL: TfrmFirst form sınıfı yıkıcısı _(gövde okundu)_
@@ -624,7 +624,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xA9A44` — olay: ganimet tablosunda çantadakileri gösterme _(gövde okundu)_
 - `0xA9AE0` — olay: toplama sütununu topluca değiştirme _(gövde okundu)_
 - `0xA9B70` — olay: banka sütununu topluca değiştirme _(gövde okundu)_
-- `0xA9BB8` — olay: ganimet tablosunda tıklanan hücreyi EVET/HAYIR değiştirme _(olay bağı)_
+- `0xA9BB8` — olay: ganimet tablosunda tıklanan hücreyi EVET/HAYIR değiştirme _(gövde okundu)_
 - `0xAA214` — olay: yalnız oyuncu seçeneği, yalnız mob seçeneğini kapatır _(gövde okundu)_
 - `0xAA288` — olay: yalnız mob seçeneği, yalnız oyuncu seçeneğini kapatır _(gövde okundu)_
 - `0xAA3C0` — olay: merkez olarak başlangıç noktasını seçme _(gövde okundu)_
@@ -641,66 +641,66 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xAACDC` — olay: botu başlat/durdur düğmesi _(gövde okundu)_
 - `0xAAFD0` — olay: ok yağmuru uyarısını gösterme _(gövde okundu)_
 - `0xAB138` — olay: 3lü/5li ok bilgisini gösterme _(gövde okundu)_
-- `0xAB534` — olay: alışveriş listesine eşya ekleme _(olay bağı)_
-- `0xAD2B8` — olay: alışveriş listesinden satır silme _(olay bağı)_
-- `0xADA64` — olay: BlackList penceresini açma _(olay bağı)_
-- `0xADA80` — olay: PMList penceresini açma _(olay bağı)_
-- `0xADAE4` — olay: NoticeNickList penceresini açma _(olay bağı)_
-- `0xADB00` — olay: çantadaki yedek silahları listeleme _(olay bağı)_
+- `0xAB534` — olay: alışveriş listesine eşya ekleme _(gövde okundu)_
+- `0xAD2B8` — olay: alışveriş listesinden satır silme _(gövde okundu)_
+- `0xADA64` — olay: BlackList penceresini açma _(gövde okundu)_
+- `0xADA80` — olay: PMList penceresini açma _(gövde okundu)_
+- `0xADAE4` — olay: NoticeNickList penceresini açma _(gövde okundu)_
+- `0xADB00` — olay: çantadaki yedek silahları listeleme _(gövde okundu)_
 - `0xADB1C` — olay: yedek silah listesinde iki satırı sayısal karşılaştırma (sıralama için) _(gövde okundu)_
-- `0xADBE0` — olay: yedek silah seçimini kaydetme _(olay bağı)_
+- `0xADBE0` — olay: yedek silah seçimini kaydetme _(gövde okundu)_
 - `0xAE518` — olay: pencereyi üstte tutma _(gövde okundu)_
 - `0xAE5E8` — olay: çalışma modunu seçilen değere değiştirme _(gövde okundu)_
-- `0xAE6CC` — olay: oturum istatistiklerini sıfırlama _(olay bağı)_
+- `0xAE6CC` — olay: oturum istatistiklerini sıfırlama _(gövde okundu)_
 - `0xAE938` — olay: oyun penceresini gizleme/gösterme _(gövde okundu)_
-- `0xAED70` — olay: DCWindow penceresini açma _(olay bağı)_
-- `0xAED8C` — olay: SupplyRoutes penceresini açma _(olay bağı)_
+- `0xAED70` — olay: DCWindow penceresini açma _(gövde okundu)_
+- `0xAED8C` — olay: SupplyRoutes penceresini açma _(gövde okundu)_
 - `0xAEDA8` — olay: karakter sabitleme, oyun belleğindeki değeri değiştirir _(gövde okundu)_
-- `0xAF3C8` — olay: yeniden giriş düğmesi işi: oyuna bağlıysa bağlantıyı kesme _(olay bağı)_
-- `0xAF5AC` — olay: ReturnRoutes penceresini açma _(olay bağı)_
+- `0xAF3C8` — olay: yeniden giriş düğmesi işi: oyuna bağlıysa bağlantıyı kesme _(gövde okundu)_
+- `0xAF5AC` — olay: ReturnRoutes penceresini açma _(gövde okundu)_
 - `0xAF6D8` — olay: bilgi kutusu gösterme _(gövde okundu)_
 - `0xAF9CC` — olay: yazılan fiyatı binlik ayraçla biçimleme _(gövde okundu)_
 - `0xAFE20` — olay: yazılan fiyatı binlik ayraçla biçimleme _(gövde okundu)_
 - `0xB0F00` — olay: bütün Monster Stone başarımlarının ödülünü isteme _(gövde okundu)_
 - `0xB0FC8` — olay: Monster Stone modunu açma/kapama _(gövde okundu)_
-- `0xB1E90` — olay: çantadaki geliştirilebilir eşyaları listeleme _(olay bağı)_
-- `0xB1EB4` — olay: upgrade listesinde tümünü seçme _(olay bağı)_
+- `0xB1E90` — olay: çantadaki geliştirilebilir eşyaları listeleme _(gövde okundu)_
+- `0xB1EB4` — olay: upgrade listesinde tümünü seçme _(gövde okundu)_
 - `0xB1FB0` — olay: upgrade başlatma: işaretli gözleri listeye alma _(gövde okundu)_
 - `0xB1FD8` — olay: upgrade durdurma _(gövde okundu)_
-- `0xB2000` — olay: upgrade için NPC'den armor alma (10 birim içinde) _(olay bağı)_
+- `0xB2000` — olay: upgrade için NPC'den armor alma (10 birim içinde) _(gövde okundu)_
 - `0xB2094` — olay: flood listesinde seçili mesajı hemen gönderme _(gövde okundu)_
 - `0xB20D8` — olay: flood listesine mesaj ekleme _(gövde okundu)_
-- `0xB221C` — olay: otomatik flood başlatma/durdurma _(olay bağı)_
-- `0xB2238` — olay: tarama sonuçlarını süzgece göre listeleme _(olay bağı)_
-- `0xB225C` — olay: tarama sonuçlarını süzgece göre listeleme _(olay bağı)_
-- `0xB2280` — olay: tarama sonuçlarını süzgece göre listeleme _(olay bağı)_
+- `0xB221C` — olay: otomatik flood başlatma/durdurma _(gövde okundu)_
+- `0xB2238` — olay: tarama sonuçlarını süzgece göre listeleme _(gövde okundu)_
+- `0xB225C` — olay: tarama sonuçlarını süzgece göre listeleme _(gövde okundu)_
+- `0xB2280` — olay: tarama sonuçlarını süzgece göre listeleme _(gövde okundu)_
 - `0xB22A4` — olay: arama kutusundaki ipucu metnini silme _(gövde okundu)_
 - `0xB2388` — olay: arama kutusuna ipucu metnini geri koyma _(gövde okundu)_
-- `0xB2494` — olay: tabloda sıralama sütununu seçme _(olay bağı)_
-- `0xB25E0` — olay: tarama sonuçlarını metin dosyasına kaydetme _(olay bağı)_
+- `0xB2494` — olay: tabloda sıralama sütununu seçme _(gövde okundu)_
+- `0xB25E0` — olay: tarama sonuçlarını metin dosyasına kaydetme _(gövde okundu)_
 - `0xB2E10` — olay: ilk yuvadaki eşyayı alış formuna alma _(gövde okundu)_
 - `0xB2EB4` — olay: yazılan fiyatı binlik ayraçla biçimleme _(gövde okundu)_
 - `0xB37D8` — olay: yazılan fiyatı binlik ayraçla biçimleme _(gövde okundu)_
 - `0xB3C2C` — olay: simgeye çift tıklayınca oyun penceresini öne getirme _(gövde okundu)_
-- `0xB3CD4` — olay: tabloyu dosyadan yükleme _(olay bağı)_
-- `0xB3D00` — olay: tabloyu dosyadan yükleme _(olay bağı)_
+- `0xB3CD4` — olay: tabloyu dosyadan yükleme _(gövde okundu)_
+- `0xB3D00` — olay: tabloyu dosyadan yükleme _(gövde okundu)_
 - `0xB3D2C` — olay: F11 ile botu başlatma/durdurma _(gövde okundu)_
 - `0xB3E1C` — olay: alış listesinde tıklanan satırı forma alma _(gövde okundu)_
 - `0xB415C` — olay: Delete tuşuyla alış listesinden silme _(gövde okundu)_
-- `0xB4440` — olay: CoordList penceresini açma _(olay bağı)_
+- `0xB4440` — olay: CoordList penceresini açma _(gövde okundu)_
 - `0xB445C` — olay: PUS'tan alınan kask kostümünü giydirme _(gövde okundu)_
 - `0xB4608` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xB46F8` — olay: PUS'tan alınan zırh kostümünü giydirme _(gövde okundu)_
 - `0xB47F4` — olay: PUS pathos yuvası 1 eşyasını giydirme _(gövde okundu)_
 - `0xB4978` — olay: PUS pathos yuvası 2 eşyasını giydirme _(gövde okundu)_
 - `0xB4AFC` — olay: PUS kanat eşyasını giydirme _(gövde okundu)_
-- `0xB5318` — olay: MiningRoutes penceresini açma _(olay bağı)_
+- `0xB5318` — olay: MiningRoutes penceresini açma _(gövde okundu)_
 - `0xB5334` — olay: bilgi günlüğünü temizleme _(gövde okundu)_
-- `0xB537C` — olay: bölgedeki görevleri tarayıp listeleme _(olay bağı)_
-- `0xB53C8` — olay: seçili görevin ayrıntısını gösterme _(olay bağı)_
-- `0xB53F8` — olay: görevleri seçili NPC'ye göre listeleme _(olay bağı)_
-- `0xB5428` — olay: listedeki bütün görevleri alma _(olay bağı)_
-- `0xB5474` — olay: listedeki bütün görevleri bırakma _(olay bağı)_
+- `0xB537C` — olay: bölgedeki görevleri tarayıp listeleme _(gövde okundu)_
+- `0xB53C8` — olay: seçili görevin ayrıntısını gösterme _(gövde okundu)_
+- `0xB53F8` — olay: görevleri seçili NPC'ye göre listeleme _(gövde okundu)_
+- `0xB5428` — olay: listedeki bütün görevleri alma _(gövde okundu)_
+- `0xB5474` — olay: listedeki bütün görevleri bırakma _(gövde okundu)_
 - `0xB54C0` — olay: görev listesinde iki satırı sayısal karşılaştırma (sıralama için) _(gövde okundu)_
 - `0xB5708` — olay: boş (yalnızca döner) _(gövde okundu)_
 - `0xB5718` — olay: boş (yalnızca döner) _(gövde okundu)_
@@ -812,7 +812,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xC6CA8` — Monster Stone: taşı kullanıp bölgeye girme, taş bitince durma _(gövde okundu)_
 - `0xC6EC0` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
 - `0xC7094` — olay: yazılan adı Ban Notice listesine ekleme _(gövde okundu)_
-- `0xC728C` — olay: pencereyi kapatma _(olay bağı)_
+- `0xC728C` — olay: pencereyi kapatma _(gövde okundu)_
 - `0xC7340` — VCL: TfrmNoticeNickList form sınıfı yıkıcısı _(gövde okundu)_
 - `0xC770C` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
 - `0xC7734` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
@@ -837,7 +837,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xCC174` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
 - `0xCC1E8` — olay: hazır GM adlarını PM listesine ekleme _(gövde okundu)_
 - `0xCD148` — olay: yazılan adı PM listesine ekleme _(gövde okundu)_
-- `0xCD340` — olay: pencereyi kapatma _(olay bağı)_
+- `0xCD340` — olay: pencereyi kapatma _(gövde okundu)_
 - `0xCD3DC` — VCL: TfrmPMList form sınıfı yıkıcısı _(gövde okundu)_
 - `0xCD6B9` — sunucudan gelen adres tablosunu (0x57D054) ilk kurma _(gövde okundu)_
 - `0xCD6EC` — çıkışta sunucudan gelen adres tablosunu (0x57D054) silme _(gövde okundu)_
@@ -941,7 +941,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xEA894` — soketi kapatma ve bağlantı durumunu sıfırlama _(önceki bölümler)_
 - `0xEA91C` — oyun adreslerini loader/sunucu verisinden doldurma (2. oyun türü) _(gövde okundu)_
 - `0xEB9C4` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
-- `0xEBC5C` — olay: pencereyi kapatma _(olay bağı)_
+- `0xEBC5C` — olay: pencereyi kapatma _(gövde okundu)_
 - `0xEBD0C` — VCL: TfrmSupplyRoutes form sınıfı yıkıcısı _(gövde okundu)_
 - `0xEC1B8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
 - `0xEC1DC` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
@@ -1392,7 +1392,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xAE724` — olay: ayarları Default adıyla kaydetme _(gövde okundu)_
 - `0xAE784` — olay: ayarları yeni adla kaydetme _(gövde okundu)_
 - `0xAEAC4` — olay: onay alıp seçilen ayarı yükleme _(gövde okundu)_
-- `0xAEC34` — olay: kayıtlı ayar dosyalarını listeye doldurma _(olay bağı)_
+- `0xAEC34` — olay: kayıtlı ayar dosyalarını listeye doldurma _(gövde okundu)_
 - `0xAEC50` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xAEC74` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xAEC98` — arayüz olayı: Koruma ayarlarını yeniden okur _(kalıp)_
@@ -1423,8 +1423,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xAF0F8` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xAF11C` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xAF140` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
-- `0xAF164` — sarmalayıcı: koruma ayarlarını arayüzden okuma _(çağrı bağı)_
-- `0xAF188` — sarmalayıcı: koruma ayarlarını arayüzden okuma _(çağrı bağı)_
+- `0xAF164` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAF188` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xAF1AC` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xAF1D0` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xAF1F4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
@@ -1479,9 +1479,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB0E94` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB0EB8` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB0EDC` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
-- `0xB1024` — olay: Monster Stone ayarlarını arayüzden okuma _(olay bağı)_
-- `0xB1048` — olay: Monster Stone ayarlarını arayüzden okuma _(olay bağı)_
-- `0xB106C` — olay: Monster Stone ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB1024` — olay: Monster Stone ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xB1048` — olay: Monster Stone ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xB106C` — olay: Monster Stone ayarlarını arayüzden okuma _(gövde okundu)_
 - `0xB1090` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
 - `0xB10B4` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
 - `0xB10D8` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
@@ -1554,13 +1554,13 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB1E00` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xB1E24` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xB1E48` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
-- `0xB1ED8` — olay: upgrade ayarlarını arayüzden okuma _(olay bağı)_
-- `0xB1EFC` — olay: upgrade ayarlarını arayüzden okuma _(olay bağı)_
-- `0xB1F20` — olay: upgrade ayarlarını arayüzden okuma _(olay bağı)_
-- `0xB24EC` — olay: pazar tarama ayarlarını arayüzden okuma _(olay bağı)_
-- `0xB2510` — olay: pazar tarama ayarlarını arayüzden okuma _(olay bağı)_
-- `0xB2534` — olay: pazar tarama ayarlarını arayüzden okuma _(olay bağı)_
-- `0xB2558` — olay: pazar tarama ayarlarını arayüzden okuma _(olay bağı)_
+- `0xB1ED8` — olay: upgrade ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xB1EFC` — olay: upgrade ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xB1F20` — olay: upgrade ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xB24EC` — olay: pazar tarama ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xB2510` — olay: pazar tarama ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xB2534` — olay: pazar tarama ayarlarını arayüzden okuma _(gövde okundu)_
+- `0xB2558` — olay: pazar tarama ayarlarını arayüzden okuma _(gövde okundu)_
 - `0xB2C6C` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xB2D20` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xB3308` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
@@ -1721,11 +1721,11 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xA8BC0` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xA8BE2` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xA8C04` — pakete metin ekleme _(kalıp)_
-- `0xAF4B8` — olay: Button42 düğmesinin sabit skill paketleri (31 01 ve 31 03, skill 500117) _(olay bağı)_
-- `0xB4424` — olay: bir kez kırma paketi gönderme _(olay bağı)_
-- `0xB5398` — olay: görev alma: NPC yakınsa 64 07 ve iki 55 paketi, değilse 64 06 _(olay bağı)_
-- `0xB5444` — olay: seçili görevi bırakma paketi (64 05) _(olay bağı)_
-- `0xB5490` — olay: görev teslim etme paketleri _(olay bağı)_
+- `0xAF4B8` — olay: Button42 düğmesinin sabit skill paketleri (31 01 ve 31 03, skill 500117) _(gövde okundu)_
+- `0xB4424` — olay: bir kez kırma paketi gönderme _(gövde okundu)_
+- `0xB5398` — olay: görev alma: NPC yakınsa 64 07 ve iki 55 paketi, değilse 64 06 _(gövde okundu)_
+- `0xB5444` — olay: seçili görevi bırakma paketi (64 05) _(gövde okundu)_
+- `0xB5490` — olay: görev teslim etme paketleri _(gövde okundu)_
 - `0xB60E4` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
 - `0xB60F7` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
 - `0xB610D` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
@@ -1935,7 +1935,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
 - `0x773D0` — maden rota listesinden sıradakini seçme _(gövde okundu)_
 - `0xA4E90` — SUPPLY (tedarik) nesnesinin yıkıcısı _(gövde okundu)_
-- `0xAB964` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
+- `0xAB964` — olay: rota düzenleyiciyi açıp konumlandırma _(gövde okundu)_
 - `0xAB9EC` — olay: rota düzenleyiciyi kapatma _(gövde okundu)_
 - `0xABA20` — olay: rotaya Town adımı ekleme _(gövde okundu)_
 - `0xABC00` — olay: rotaya bulunulan koordinatı ekleme _(gövde okundu)_
@@ -1947,40 +1947,40 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xAC358` — olay: seçili NPC'yi türünü sorarak rotaya ekleme _(gövde okundu)_
 - `0xAD254` — olay: rota düzenleyici listesini temizleme _(gövde okundu)_
 - `0xAD278` — olay: rota düzenleyicide seçili satırı silme _(gövde okundu)_
-- `0xAD29C` — olay: rotayı dosyaya kaydetme _(olay bağı)_
-- `0xAD2D4` — olay: rota seçim kutusunu doldurma _(olay bağı)_
-- `0xAD2FC` — olay: rota seçim kutusunu doldurma _(olay bağı)_
-- `0xAD324` — olay: rota seçim kutusunu doldurma _(olay bağı)_
-- `0xAD34C` — olay: rota seçim kutusunu doldurma _(olay bağı)_
-- `0xAD374` — olay: rota seçim kutusunu doldurma _(olay bağı)_
-- `0xAD39C` — olay: rota seçim kutusunu doldurma _(olay bağı)_
-- `0xAD3C4` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xAD29C` — olay: rotayı dosyaya kaydetme _(gövde okundu)_
+- `0xAD2D4` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
+- `0xAD2FC` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
+- `0xAD324` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
+- `0xAD34C` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
+- `0xAD374` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
+- `0xAD39C` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
+- `0xAD3C4` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
 - `0xAEED8` — olay: rota kaydında kapıları da kaydetme seçeneği _(gövde okundu)_
-- `0xAF5C8` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
-- `0xAF650` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
-- `0xAF870` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xAF5C8` — olay: rota düzenleyiciyi açıp konumlandırma _(gövde okundu)_
+- `0xAF650` — olay: rota düzenleyiciyi açıp konumlandırma _(gövde okundu)_
+- `0xAF870` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
 - `0xAF898` — olay: seçilen rotayı düzenleyiciye yükleme _(gövde okundu)_
-- `0xB2BBC` — olay: rota seçim kutusunu doldurma _(olay bağı)_
-- `0xB2BE4` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
-- `0xB2D44` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
-- `0xB2DCC` — olay: rota seçim kutusunu doldurma _(olay bağı)_
-- `0xB344C` — olay: rota seçim kutusunu doldurma _(olay bağı)_
-- `0xB3474` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
-- `0xC5798` — olay: seçili satırı silme, ardından rastgele rota listesini arayüzden okuma _(olay bağı)_
-- `0xC57C4` — olay: listeyi temizleme, ardından rastgele rota listesini arayüzden okuma _(olay bağı)_
-- `0xC57F0` — olay: seçili satırı silme, ardından rastgele rota listesini arayüzden okuma _(olay bağı)_
-- `0xC581C` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xB2BBC` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
+- `0xB2BE4` — olay: rota düzenleyiciyi açıp konumlandırma _(gövde okundu)_
+- `0xB2D44` — olay: rota düzenleyiciyi açıp konumlandırma _(gövde okundu)_
+- `0xB2DCC` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
+- `0xB344C` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
+- `0xB3474` — olay: rota düzenleyiciyi açıp konumlandırma _(gövde okundu)_
+- `0xC5798` — olay: seçili satırı silme, ardından rastgele rota listesini arayüzden okuma _(gövde okundu)_
+- `0xC57C4` — olay: listeyi temizleme, ardından rastgele rota listesini arayüzden okuma _(gövde okundu)_
+- `0xC57F0` — olay: seçili satırı silme, ardından rastgele rota listesini arayüzden okuma _(gövde okundu)_
+- `0xC581C` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
 - `0xC5844` — olay: yazılan rotayı rastgele maden listesine ekleme _(gövde okundu)_
-- `0xDF084` — olay: rota seçim kutusunu doldurma _(olay bağı)_
+- `0xDF084` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
 - `0xDF0C4` — olay: seçilen rotayı rastgele dönüş listesine ekleme _(gövde okundu)_
-- `0xDF238` — olay: listeyi temizleme, ardından rastgele dönüş rotası listesini okuma _(olay bağı)_
-- `0xDF264` — olay: seçili satırı silme, ardından rastgele dönüş rotası listesini okuma _(olay bağı)_
-- `0xDF290` — olay: seçili satırı silme, ardından rastgele dönüş rotası listesini okuma _(olay bağı)_
+- `0xDF238` — olay: listeyi temizleme, ardından rastgele dönüş rotası listesini okuma _(gövde okundu)_
+- `0xDF264` — olay: seçili satırı silme, ardından rastgele dönüş rotası listesini okuma _(gövde okundu)_
+- `0xDF290` — olay: seçili satırı silme, ardından rastgele dönüş rotası listesini okuma _(gövde okundu)_
 - `0xEBA3C` — olay: seçilen rotayı rastgele tedarik listesine ekleme _(gövde okundu)_
-- `0xEBBB0` — olay: rota seçim kutusunu doldurma _(olay bağı)_
-- `0xEBBD8` — olay: listeyi temizleme, ardından rastgele tedarik rotası listesini okuma _(olay bağı)_
-- `0xEBC04` — olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma _(olay bağı)_
-- `0xEBC30` — olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma _(olay bağı)_
+- `0xEBBB0` — olay: rota seçim kutusunu doldurma _(gövde okundu)_
+- `0xEBBD8` — olay: listeyi temizleme, ardından rastgele tedarik rotası listesini okuma _(gövde okundu)_
+- `0xEBC04` — olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma _(gövde okundu)_
+- `0xEBC30` — olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma _(gövde okundu)_
 - `0xEFA08` — tedarik rota listesinden sıradakini seçme _(gövde okundu)_
 - `0xEFC70` — dönüş rota listesinden sıradakini seçme _(gövde okundu)_
 
@@ -2113,7 +2113,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
 - `0x4F84C` — maden ayarlarını INI dosyasına yazma/okuma _(gövde okundu)_
 - `0xA4D8C` — GUARD (AntiCR/DC) nesnesinin yıkıcısı _(gövde okundu)_
-- `0xB2754` — olay: maden tablosunda hücreyi EVET/HAYIR değiştirme _(olay bağı)_
+- `0xB2754` — olay: maden tablosunda hücreyi EVET/HAYIR değiştirme _(gövde okundu)_
 - `0xB2778` — sarmalayıcı: maden ayarlarını arayüzden okuma _(çağrı bağı)_
 - `0xB279C` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
 - `0xB27C0` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
@@ -2187,16 +2187,16 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x6FDB0` — pazar modu ana döngüsü _(önceki bölümler)_
 - `0x70988` — banka işi bitince penceredeki [0x55E830] düğmesine basma (olay 1) _(gövde okundu)_
 - `0xA5690` — BOT (ana bot) nesnesinin yıkıcısı _(gövde okundu)_
-- `0xB2478` — olay: pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme _(olay bağı)_
-- `0xB24BC` — olay: pazar tablosunda satır karşılaştırma (sıralama) _(olay bağı)_
+- `0xB2478` — olay: pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme _(gövde okundu)_
+- `0xB24BC` — olay: pazar tablosunda satır karşılaştırma (sıralama) _(gövde okundu)_
 - `0xB257C` — olay: pazar taramasını başlatma _(gövde okundu)_
 - `0xB25A0` — olay: pazar taramasını durdurma _(gövde okundu)_
-- `0xB25C4` — olay: çevredeki pazarları tek seferde tarama _(olay bağı)_
+- `0xB25C4` — olay: çevredeki pazarları tek seferde tarama _(gövde okundu)_
 - `0xB25FC` — olay: pazar tarama koordinatını silme _(gövde okundu)_
 - `0xB2620` — olay: pazar tarama koordinatlarını temizleme _(gövde okundu)_
 - `0xB2644` — olay: pazar tarama listesine bulunulan koordinatı ekleme _(gövde okundu)_
-- `0xB2738` — olay: pazar tarama için hazır koordinatları yükleme _(olay bağı)_
-- `0xB2DF4` — olay: oyundaki alış pazarının eşyalarını bot listesine aktarma _(olay bağı)_
+- `0xB2738` — olay: pazar tarama için hazır koordinatları yükleme _(gövde okundu)_
+- `0xB2DF4` — olay: oyundaki alış pazarının eşyalarını bot listesine aktarma _(gövde okundu)_
 - `0xB6378` — pazar eşya adı listesini kurma _(gövde okundu)_
 - `0xB9410` — pazar tarama nesnesinin kurucusu _(gövde okundu)_
 - `0xB9B70` — pazar tarama için hazır koordinatları yükleme _(gövde okundu)_
@@ -2467,17 +2467,17 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 ### arayüz (12)
 
 - `0x52FC` — çalışma zamanı: DelphiInterface<IDockManager> yıkıcısı _(gövde okundu)_
-- `0x24438` — olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma _(olay bağı)_
-- `0x24464` — olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma _(olay bağı)_
+- `0x24438` — olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma _(gövde okundu)_
+- `0x24464` — olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma _(gövde okundu)_
 - `0x5D3F8` — flood mesaj listesini arayüzden okuma _(gövde okundu)_
-- `0xB2024` — olay: seçili satırı silme, ardından flood mesaj listesini arayüzden okuma _(olay bağı)_
-- `0xB205C` — olay: listeyi temizleme, ardından flood mesaj listesini arayüzden okuma _(olay bağı)_
+- `0xB2024` — olay: seçili satırı silme, ardından flood mesaj listesini arayüzden okuma _(gövde okundu)_
+- `0xB205C` — olay: listeyi temizleme, ardından flood mesaj listesini arayüzden okuma _(gövde okundu)_
 - `0xC7208` — olay: listeyi temizleme, ardından Ban Notice listesini okuma _(gövde okundu)_
 - `0xC7234` — olay: seçili satırı silme, ardından Ban Notice listesini okuma _(gövde okundu)_
 - `0xC7260` — olay: seçili satırı silme, ardından Ban Notice listesini okuma _(gövde okundu)_
-- `0xCD2BC` — olay: listeyi temizleme, ardından PM listesini arayüzden okuma _(olay bağı)_
-- `0xCD2E8` — olay: seçili satırı silme, ardından PM listesini arayüzden okuma _(olay bağı)_
-- `0xCD314` — olay: seçili satırı silme, ardından PM listesini arayüzden okuma _(olay bağı)_
+- `0xCD2BC` — olay: listeyi temizleme, ardından PM listesini arayüzden okuma _(gövde okundu)_
+- `0xCD2E8` — olay: seçili satırı silme, ardından PM listesini arayüzden okuma _(gövde okundu)_
+- `0xCD314` — olay: seçili satırı silme, ardından PM listesini arayüzden okuma _(gövde okundu)_
 
 ### Genel (10)
 

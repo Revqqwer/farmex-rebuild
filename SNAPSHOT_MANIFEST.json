@@ -4,7 +4,7 @@
     {
       "path": "analysis/ANA_INDEKS_ve_baglanti_grafigi_20270101.md",
       "size": 6324,
-      "sha256": "f8a024a2a129ca40ffa91df9fccc50ceb4a52be59d5fd2a3991116c4c3a3909e"
+      "sha256": "a5a0305682f67d860c99e4210a29158fdd62fb216cbf2280fb3b8d49e1360d7c"
     },
     {
       "path": "analysis/arsiv/FarmexBot_baglanti_zinciri_20261220.md",
@@ -103,8 +103,8 @@
     },
     {
       "path": "analysis/damon_ayar_haritasi.md",
-      "size": 63773,
-      "sha256": "71fa31130219f0e33e19c47c581754512d92288a0617f3ac20fabe946d49fcc6"
+      "size": 63984,
+      "sha256": "203b6dd47847e9f1ed6e452525f5b1cc1a9160a1932035768f03ee10c0f52e8d"
     },
     {
       "path": "analysis/damon_cekirdek_motor_20270101.md",
@@ -123,13 +123,13 @@
     },
     {
       "path": "analysis/damon_fonksiyon_dizini.csv",
-      "size": 350805,
-      "sha256": "a49452d2d4cfa4f717e50afa629b2eafe77daf0d1dbfab4ca340e51bda3a60d3"
+      "size": 351025,
+      "sha256": "a29f87b8c4058ab87ce63fa08953a59b1359c39d3f1b655a0ee5591039cb9d72"
     },
     {
       "path": "analysis/damon_fonksiyon_katalogu_20270101.md",
-      "size": 199270,
-      "sha256": "dfc2e0fa90fec0a8ccc23a690de87f78759a25657b578d076efc42490ec15d50"
+      "size": 199418,
+      "sha256": "6a81f037bdcedde34f160180dbd30d4ca288a8993f4de2f8b25ec8a5d634c396"
     },
     {
       "path": "analysis/damon_gelen_paket_isleyici_20270101.md",
@@ -168,8 +168,8 @@
     },
     {
       "path": "analysis/damon_rota_ve_formlar_20270101.md",
-      "size": 2495,
-      "sha256": "c89b018e96ee35dc1fb4a6dfe2daa5928c8d638290eb3476c1e415dca56665ab"
+      "size": 6253,
+      "sha256": "6a4288ae847285a9154d32996bec969fcf1daf32ddddf72b1f09e7b4d54f0b61"
     },
     {
       "path": "analysis/damon_skill_id_kodlamasi_20270101.md",
@@ -188,8 +188,8 @@
     },
     {
       "path": "analysis/FarmexBot_damon_cozumlemeler_20270101.md",
-      "size": 52635,
-      "sha256": "3129e64571177f1d443edf9d3bdb55379f91c032eb0485794a4ac8b0b702807a"
+      "size": 52539,
+      "sha256": "58108e310f03d9c263309d8434a502dbe1772519b1aa9199cbfe976731d568c3"
     },
     {
       "path": "analysis/FarmexBot_dosya_baglanti_haritasi_20270101.md",
@@ -5344,7 +5344,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 28665,
-      "sha256": "f1bef12a5ca0445c9cec4426f5ae714d65e2fbc50037db40792f43c932221b30"
+      "sha256": "01a824d1120c47f65d4b2c9a64c70e95cdc11c835dcd387ec14a76299fcafd8d"
     },
     {
       "path": "farmex_rebuild/source_bank_item.py",

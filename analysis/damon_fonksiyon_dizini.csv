@@ -439,13 +439,13 @@
 0x24334,59,dolayli,,,,,11,,,,VCL: form kurucusu (görev çubuğu biçimi değişir),gövde okundu
 0x243E0,16,yok,,,,,0,,bot durumu (global),,listeyi temizleyip ilgili ayarı yeniden okuma,gövde okundu
 0x2440C,16,yok,,,,,0,,bot durumu (global),,listeyi temizleyip ilgili ayarı yeniden okuma,aynı gövde
-0x24438,16,dogrudan,AntiCRWhiteListDblClick,,,,0,,,,"olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma",olay bağı
-0x24464,16,dogrudan,AntiCRBlackListDblClick,,,,0,,,,"olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma",olay bağı
+0x24438,16,dogrudan,AntiCRWhiteListDblClick,,,,0,,,,"olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma",gövde okundu
+0x24464,16,dogrudan,AntiCRBlackListDblClick,,,,0,,,,"olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma",gövde okundu
 0x24490,103,dogrudan,btnAddWhiteListTargetClick,,Listeye eklemek icin hedef seciniz ! / Secili Hedef Bulunamadi !,,0,,,,olay: seçili hedefi beyaz listeye ekleme,gövde okundu
 0x245E8,103,dogrudan,btnAddBlackListTargetClick,,Listeye eklemek icin hedef seciniz ! / Secili Hedef Bulunamadi !,,0,,,,olay: seçili hedefi kara listeye ekleme,gövde okundu
 0x24740,122,dogrudan,btnAddTextWhiteListClick,,,,0,,,,olay: yazılan adı beyaz listeye ekleme,gövde okundu
 0x248B4,122,dogrudan,btnAddTextBlackListClick,,,,0,,,,olay: yazılan adı kara listeye ekleme,gövde okundu
-0x24A28,127,dogrudan,Button20Click,,ili Hedef Bulunamadi ! / jßP,,0,,,,olay: pencereyi kapatma,olay bağı
+0x24A28,127,dogrudan,Button20Click,,ili Hedef Bulunamadi ! / jßP,,0,,,,olay: pencereyi kapatma,gövde okundu
 0x24B40,24,dolayli,,,,,0,,,,VCL: TfrmBlackList form sınıfı yıkıcısı,gövde okundu
 0x24B8C,31,yok,,,,,0,,VCL/RTL sarmalayıcı,,VCL: form kurucusu,gövde okundu
 0x24BEC,305,dogrudan,,,ili Hedef Bulunamadi !,,11,,,,VCL: TForm yıkıcısı,gövde okundu
@@ -639,7 +639,7 @@
 0x5C748,219,dolayli,,,,,1,,,,bir oyun penceresinin süreç ve karakter bilgisini listeye ekleme,gövde okundu
 0x5CA20,341,dogrudan,,,.bnbx,,2,,,,açık oyun süreçlerini tarayıp DC listesine doldurma,gövde okundu
 0x5CEFC,13,dolayli,,,,,0,,,,sarmalayıcı: açık oyun süreçlerini tarayıp DC listesine doldurma,çağrı bağı
-0x5CF14,13,dogrudan,Button1Click,,,,0,,,,olay: açık oyun süreçlerini tarayıp DC listesine doldurma,olay bağı
+0x5CF14,13,dogrudan,Button1Click,,,,0,,,,olay: açık oyun süreçlerini tarayıp DC listesine doldurma,gövde okundu
 0x5CF2C,79,yok,,,,,0,,VCL/RTL sarmalayıcı,,olay: DC listesini okuyup pencereyi kapatma,gövde okundu
 0x5CFDC,24,dolayli,,,,,0,,,,VCL: TfrmDCWindow form sınıfı yıkıcısı,gövde okundu
 0x5D028,99,dogrudan,,,jßP,,0,,,,form sınıfı kurucusu (TCustomForm),kalıp
@@ -1365,7 +1365,7 @@
 0xA9AE0,23,dogrudan,btnSetAllLootClick,,,,0,,,,olay: toplama sütununu topluca değiştirme,gövde okundu
 0xA9B28,23,dogrudan,btnSetAllSellClick,,,,0,,,,olay: satış sütununu topluca değiştirme,gövde okundu
 0xA9B70,23,dogrudan,btnSetAllBankClick,,,,0,,,,olay: banka sütununu topluca değiştirme,gövde okundu
-0xA9BB8,13,dogrudan,lwItemListClick,,,,0,,,,olay: ganimet tablosunda tıklanan hücreyi EVET/HAYIR değiştirme,olay bağı
+0xA9BB8,13,dogrudan,lwItemListClick,,,,0,,,,olay: ganimet tablosunda tıklanan hücreyi EVET/HAYIR değiştirme,gövde okundu
 0xA9BD4,14,dogrudan,chLootNpcPriceClick,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
 0xA9BF8,14,dogrudan,chLootUpgradeClick,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
 0xA9C1C,14,dogrudan,chLootUpgradeBankClick,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
@@ -1450,7 +1450,7 @@
 0xAB4C8,14,dogrudan,cmbTransformationSkillChange,,,,0,,,,arayüz olayı: Pot ayarlarını yeniden okur,kalıp
 0xAB4EC,14,dogrudan,txttsbekleChange,,,,0,,,,arayüz olayı: Pot ayarlarını yeniden okur,kalıp
 0xAB510,14,dogrudan,chototsnoslotClick,,,,0,,,,arayüz olayı: Pot ayarlarını yeniden okur,kalıp
-0xAB534,13,dogrudan,Button14Click,,,,0,,,,olay: alışveriş listesine eşya ekleme,olay bağı
+0xAB534,13,dogrudan,Button14Click,,,,0,,,,olay: alışveriş listesine eşya ekleme,gövde okundu
 0xAB550,14,dogrudan,chTedarikBankadanAlClick,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
 0xAB574,14,dogrudan,chTedarikVipAlClick,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
 0xAB598,14,dogrudan,chotohammerClick,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
@@ -1480,7 +1480,7 @@
 0xAB8F8,14,dogrudan,chChangeSupplyRouteClick,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
 0xAB91C,14,dogrudan,chAutoRespawnClick,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
 0xAB940,14,dogrudan,txtAutoRespawnWaitChange,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
-0xAB964,38,dogrudan,Button26Click,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,olay bağı
+0xAB964,38,dogrudan,Button26Click,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,gövde okundu
 0xAB9EC,19,dogrudan,btnRouteWindowCloseClick,,,,0,,,,olay: rota düzenleyiciyi kapatma,gövde okundu
 0xABA20,76,dogrudan,btnRouteAddTownClick,,Town,,0,,,,olay: rotaya Town adımı ekleme,gövde okundu
 0xABB10,76,dogrudan,btnRouteAddGateSkillClick,,Gate Skill,,0,,,,olay: rotaya Gate Skill adımı ekleme,gövde okundu
@@ -1493,15 +1493,15 @@
 0xAC358,988,dogrudan,btnRouteAddNPCClick,,User Trade / Royal National / İşlem Kodunu Giriniz / NPC,,0,,,,olay: seçili NPC'yi türünü sorarak rotaya ekleme,gövde okundu
 0xAD254,16,dogrudan,Button122Click,,,,0,,,,olay: rota düzenleyici listesini temizleme,gövde okundu
 0xAD278,16,dogrudan,Button48Click,,,,0,,,,olay: rota düzenleyicide seçili satırı silme,gövde okundu
-0xAD29C,13,dogrudan,Button27Click,,,,0,,,,olay: rotayı dosyaya kaydetme,olay bağı
-0xAD2B8,13,dogrudan,BuyListDblClick,,,,0,,,,olay: alışveriş listesinden satır silme,olay bağı
-0xAD2D4,16,dogrudan,cmbTedarikRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
-0xAD2FC,16,dogrudan,cmbanticrDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
-0xAD324,16,dogrudan,cmbantienemyDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
-0xAD34C,16,dogrudan,cmbnoticerotaDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
-0xAD374,16,dogrudan,cmbpmkontrolDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
-0xAD39C,16,dogrudan,cmbRelogAfterReturnRouteNameDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
-0xAD3C4,16,dogrudan,cmbReturnRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
+0xAD29C,13,dogrudan,Button27Click,,,,0,,,,olay: rotayı dosyaya kaydetme,gövde okundu
+0xAD2B8,13,dogrudan,BuyListDblClick,,,,0,,,,olay: alışveriş listesinden satır silme,gövde okundu
+0xAD2D4,16,dogrudan,cmbTedarikRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
+0xAD2FC,16,dogrudan,cmbanticrDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
+0xAD324,16,dogrudan,cmbantienemyDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
+0xAD34C,16,dogrudan,cmbnoticerotaDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
+0xAD374,16,dogrudan,cmbpmkontrolDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
+0xAD39C,16,dogrudan,cmbRelogAfterReturnRouteNameDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
+0xAD3C4,16,dogrudan,cmbReturnRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
 0xAD3EC,14,dogrudan,cmbReturnRoutesChange,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
 0xAD410,14,dogrudan,chanticrClick,,,,0,,,,arayüz olayı: Koruma ayarlarını yeniden okur,kalıp
 0xAD434,14,dogrudan,chanticralarmClick,,,,0,,,,arayüz olayı: Koruma ayarlarını yeniden okur,kalıp
@@ -1548,13 +1548,13 @@
 0xAD9F8,14,dogrudan,rdPMControlDCClick,,,,0,,,,arayüz olayı: Koruma ayarlarını yeniden okur,kalıp
 0xADA1C,14,dogrudan,rdPMControlCloseGameClick,,,,0,,,,arayüz olayı: Koruma ayarlarını yeniden okur,kalıp
 0xADA40,14,dogrudan,chAntiCRDeadIgnoreClick,,,,0,,,,arayüz olayı: Koruma ayarlarını yeniden okur,kalıp
-0xADA64,12,dogrudan,Button15Click,,,,0,,,,olay: BlackList penceresini açma,olay bağı
-0xADA80,12,dogrudan,btnPMListClick,,,,0,,,,olay: PMList penceresini açma,olay bağı
+0xADA64,12,dogrudan,Button15Click,,,,0,,,,olay: BlackList penceresini açma,gövde okundu
+0xADA80,12,dogrudan,btnPMListClick,,,,0,,,,olay: PMList penceresini açma,gövde okundu
 0xADA9C,26,yok,,,,,0,,bot durumu (global),,"parti üyelerini okuma, ardından Ban Notice ad listesini arayüzden okuma",gövde okundu
-0xADAE4,12,dogrudan,Button78Click,,,,0,,,,olay: NoticeNickList penceresini açma,olay bağı
-0xADB00,13,dogrudan,btnRefreshChangeWeaponsClick,,,,0,,,,olay: çantadaki yedek silahları listeleme,olay bağı
+0xADAE4,12,dogrudan,Button78Click,,,,0,,,,olay: NoticeNickList penceresini açma,gövde okundu
+0xADB00,13,dogrudan,btnRefreshChangeWeaponsClick,,,,0,,,,olay: çantadaki yedek silahları listeleme,gövde okundu
 0xADB1C,73,dogrudan,WeaponListCompare,,,,0,,,,olay: yedek silah listesinde iki satırı sayısal karşılaştırma (sıralama için),gövde okundu
-0xADBE0,14,dogrudan,WeaponListClick,,,,0,,,,olay: yedek silah seçimini kaydetme,olay bağı
+0xADBE0,14,dogrudan,WeaponListClick,,,,0,,,,olay: yedek silah seçimini kaydetme,gövde okundu
 0xADC04,14,dogrudan,LwChatBlockClick,,,,0,,,,arayüz olayı: Chat ayarlarını yeniden okur,kalıp
 0xADC28,14,dogrudan,chkmtdcClick,,,,0,,,,arayüz olayı: Chat ayarlarını yeniden okur,kalıp
 0xADC4C,14,dogrudan,chkmtmerkezdonClick,,,,0,,,,arayüz olayı: Chat ayarlarını yeniden okur,kalıp
@@ -1606,13 +1606,13 @@
 0xAE660,14,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0xAE684,14,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0xAE6A8,14,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
-0xAE6CC,13,dogrudan,btnResetStaticsClick,,,,0,,,,olay: oturum istatistiklerini sıfırlama,olay bağı
+0xAE6CC,13,dogrudan,btnResetStaticsClick,,,,0,,,,olay: oturum istatistiklerini sıfırlama,gövde okundu
 0xAE6E8,21,dogrudan,chwhClick,,,,0,,,,arayüz olayı: WH bayrağını değiştirip Genel ayarlarını yeniden okur,gövde okundu
 0xAE724,30,dogrudan,btnSaveSettingsClick,,Default,,0,,,,olay: ayarları Default adıyla kaydetme,gövde okundu
 0xAE784,135,dogrudan,btnSaveAsSettingsClick,,MonsterStone / Ayarları Farklı Kaydet,,0,,,,olay: ayarları yeni adla kaydetme,gövde okundu
 0xAE938,125,dogrudan,btnGameHideShowClick,,Oyunu Gizle / Oyunu Göster,,0,,,,olay: oyun penceresini gizleme/gösterme,gövde okundu
 0xAEAC4,115,dogrudan,cmbLoadSettingsChange,, isimli ayar yuklensin mi ? / Emin misiniz,,0,,,,olay: onay alıp seçilen ayarı yükleme,gövde okundu
-0xAEC34,13,dogrudan,cmbLoadSettingsDropDown,,,,0,,,,olay: kayıtlı ayar dosyalarını listeye doldurma,olay bağı
+0xAEC34,13,dogrudan,cmbLoadSettingsDropDown,,,,0,,,,olay: kayıtlı ayar dosyalarını listeye doldurma,gövde okundu
 0xAEC50,14,dogrudan,chCombatBlockClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAEC74,14,dogrudan,chTradeBlockClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAEC98,14,dogrudan,chtpkontrolClick,,,,0,,,,arayüz olayı: Koruma ayarlarını yeniden okur,kalıp
@@ -1621,8 +1621,8 @@
 0xAED04,14,dogrudan,chhapiskapatClick,,,,0,,,,arayüz olayı: Koruma ayarlarını yeniden okur,kalıp
 0xAED28,14,dogrudan,chdckapatClick,,,,0,,,,arayüz olayı: Koruma ayarlarını yeniden okur,kalıp
 0xAED4C,14,dogrudan,chdchkapatlistClick,,,,0,,,,arayüz olayı: Koruma ayarlarını yeniden okur,kalıp
-0xAED70,12,dogrudan,Button72Click,,,,0,,,,olay: DCWindow penceresini açma,olay bağı
-0xAED8C,12,dogrudan,btnSupplyRoutesClick,,,,0,,,,olay: SupplyRoutes penceresini açma,olay bağı
+0xAED70,12,dogrudan,Button72Click,,,,0,,,,olay: DCWindow penceresini açma,gövde okundu
+0xAED8C,12,dogrudan,btnSupplyRoutesClick,,,,0,,,,olay: SupplyRoutes penceresini açma,gövde okundu
 0xAEDA8,38,dogrudan,chcharsabitleClick,chsh,,,0,,,,"olay: karakter sabitleme, oyun belleğindeki değeri değiştirir",gövde okundu
 0xAEE24,14,dogrudan,chshClick,,,,0,,,,arayüz olayı: SpeedHack ayarlarını yeniden okur,kalıp
 0xAEE48,14,dogrudan,rdswiftClick,,,,0,,,,arayüz olayı: SpeedHack ayarlarını yeniden okur,kalıp
@@ -1647,8 +1647,8 @@
 0xAF0F8,14,dogrudan,txtPartyControlCountChange,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF11C,14,dogrudan,chPartyCountBotStopClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF140,14,dogrudan,chPartyCountAlarmClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
-0xAF164,14,dolayli,,,,,0,,,,sarmalayıcı: koruma ayarlarını arayüzden okuma,çağrı bağı
-0xAF188,14,dolayli,,,,,0,,,,sarmalayıcı: koruma ayarlarını arayüzden okuma,çağrı bağı
+0xAF164,14,dogrudan,chPartyNotPriestBotStopClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
+0xAF188,14,dogrudan,chPartyNotPriestAlarmClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF1AC,14,dogrudan,chDCControlClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF1D0,14,dogrudan,dcDCControlAlarmClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF1F4,14,dogrudan,chDCControlWaitSecondClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
@@ -1664,23 +1664,23 @@
 0xAF35C,14,dogrudan,chRelogAfterSendPMClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF380,14,dogrudan,txtRelogAfterPMNickChange,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF3A4,14,dogrudan,txtRelogAfterPMTextChange,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
-0xAF3C8,13,dogrudan,btnRelogGameClick,,,,0,,,,olay: yeniden giriş düğmesi işi: oyuna bağlıysa bağlantıyı kesme,olay bağı
+0xAF3C8,13,dogrudan,btnRelogGameClick,,,,0,,,,olay: yeniden giriş düğmesi işi: oyuna bağlıysa bağlantıyı kesme,gövde okundu
 0xAF3E0,14,dogrudan,chAutoPetCallClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAF404,14,dogrudan,rdPetLootModeClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAF428,14,dogrudan,rdPetGuardModeClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAF44C,14,dogrudan,rdPetAtackModeClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAF470,14,dogrudan,chPetAutoFoodClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAF494,14,dogrudan,txtPetAutoFoodChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAF4B8,13,dogrudan,Button42Click,,,,0,,,,"olay: Button42 düğmesinin sabit skill paketleri (31 01 ve 31 03, skill 500117)",olay bağı
+0xAF4B8,13,dogrudan,Button42Click,,,,0,,,,"olay: Button42 düğmesinin sabit skill paketleri (31 01 ve 31 03, skill 500117)",gövde okundu
 0xAF4D4,14,dogrudan,chGenieWithBotClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF4F8,14,dogrudan,chAutoGenieCouponClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF51C,14,dogrudan,chNoRemainGenieTimeTownClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF540,14,dogrudan,chNoRemainGenieTimeAlarmClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF564,14,dogrudan,AutoScrollListClick,,,,0,,,,arayüz olayı: Pot ayarlarını yeniden okur,kalıp
 0xAF588,14,dogrudan,chChangeReturnRouteClick,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
-0xAF5AC,12,dogrudan,btnReturnRoutesClick,,,,0,,,,olay: ReturnRoutes penceresini açma,olay bağı
-0xAF5C8,38,dogrudan,Button52Click,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,olay bağı
-0xAF650,38,dogrudan,Button21Click,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,olay bağı
+0xAF5AC,12,dogrudan,btnReturnRoutesClick,,,,0,,,,olay: ReturnRoutes penceresini açma,gövde okundu
+0xAF5C8,38,dogrudan,Button52Click,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,gövde okundu
+0xAF650,38,dogrudan,Button21Click,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,gövde okundu
 0xAF6D8,38,dogrudan,Button104Click,,Bilgi,,0,,,,olay: bilgi kutusu gösterme,gövde okundu
 0xAF750,14,dogrudan,chClanBlockClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF774,14,dogrudan,chHideUsersClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
@@ -1690,7 +1690,7 @@
 0xAF804,14,dogrudan,chFreeGenieClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF828,14,dogrudan,chTBLNoCastingFailedClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAF84C,14,dogrudan,chSupplyTownAlarmClick,,,,0,,,,arayüz olayı: Tedarik ayarlarını yeniden okur,kalıp
-0xAF870,16,dogrudan,cmbRouteEditDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
+0xAF870,16,dogrudan,cmbRouteEditDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
 0xAF898,48,dogrudan,cmbRouteEditChange,,,,0,,,,olay: seçilen rotayı düzenleyiciye yükleme,gövde okundu
 0xAF928,54,dogrudan,btnSlot1IDAlSellClick,,,,0,,,,olay: ilk yuvadaki eşyayı satış formuna alma,gövde okundu
 0xAF9CC,354,dogrudan,txtAddSellMPriceChange,,,,0,,,,olay: yazılan fiyatı binlik ayraçla biçimleme,gövde okundu
@@ -1718,9 +1718,9 @@
 0xB0EDC,14,dogrudan,cmbSellMBotManuelRouteChange,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
 0xB0F00,54,dogrudan,btnAchieveGetMSClick,,,,0,,,,olay: bütün Monster Stone başarımlarının ödülünü isteme,gövde okundu
 0xB0FC8,29,dogrudan,chEnableMSModeClick,,,,0,,,,olay: Monster Stone modunu açma/kapama,gövde okundu
-0xB1024,14,dogrudan,rdMSEndMobClick,,,,0,,,,olay: Monster Stone ayarlarını arayüzden okuma,olay bağı
-0xB1048,14,dogrudan,rdMSAllMobClick,,,,0,,,,olay: Monster Stone ayarlarını arayüzden okuma,olay bağı
-0xB106C,14,dogrudan,chAnyMSEndAlarmClick,,,,0,,,,olay: Monster Stone ayarlarını arayüzden okuma,olay bağı
+0xB1024,14,dogrudan,rdMSEndMobClick,,,,0,,,,olay: Monster Stone ayarlarını arayüzden okuma,gövde okundu
+0xB1048,14,dogrudan,rdMSAllMobClick,,,,0,,,,olay: Monster Stone ayarlarını arayüzden okuma,gövde okundu
+0xB106C,14,dogrudan,chAnyMSEndAlarmClick,,,,0,,,,olay: Monster Stone ayarlarını arayüzden okuma,gövde okundu
 0xB1090,14,dogrudan,lwPriestBasicClick,,,,0,,,,arayüz olayı: Priest ayarlarını yeniden okur,kalıp
 0xB10B4,14,dogrudan,lwPriestHealClick,,,,0,,,,arayüz olayı: Priest ayarlarını yeniden okur,kalıp
 0xB10D8,14,dogrudan,lwPriestAuraClick,,,,0,,,,arayüz olayı: Priest ayarlarını yeniden okur,kalıp
@@ -1814,41 +1814,41 @@
 0xB1E24,14,dogrudan,txtHelpChatSWChange,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xB1E48,14,dogrudan,chGenieStopWithBotClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xB1E6C,14,dogrudan,chPartyChatInviteListControlClick,,,,0,,,,arayüz olayı: Chat ayarlarını yeniden okur,kalıp
-0xB1E90,14,dogrudan,btnUpgradeRefreshClick,,,,0,,,,olay: çantadaki geliştirilebilir eşyaları listeleme,olay bağı
-0xB1EB4,14,dogrudan,btnUpgradeSelectAllClick,,,,0,,,,olay: upgrade listesinde tümünü seçme,olay bağı
-0xB1ED8,14,dogrudan,cmbUpgradeScrollChange,,,,0,,,,olay: upgrade ayarlarını arayüzden okuma,olay bağı
-0xB1EFC,14,dogrudan,txtUpgradeWaitChange,,,,0,,,,olay: upgrade ayarlarını arayüzden okuma,olay bağı
-0xB1F20,14,dogrudan,txtUpgradeAnvilIDChange,,,,0,,,,olay: upgrade ayarlarını arayüzden okuma,olay bağı
+0xB1E90,14,dogrudan,btnUpgradeRefreshClick,,,,0,,,,olay: çantadaki geliştirilebilir eşyaları listeleme,gövde okundu
+0xB1EB4,14,dogrudan,btnUpgradeSelectAllClick,,,,0,,,,olay: upgrade listesinde tümünü seçme,gövde okundu
+0xB1ED8,14,dogrudan,cmbUpgradeScrollChange,,,,0,,,,olay: upgrade ayarlarını arayüzden okuma,gövde okundu
+0xB1EFC,14,dogrudan,txtUpgradeWaitChange,,,,0,,,,olay: upgrade ayarlarını arayüzden okuma,gövde okundu
+0xB1F20,14,dogrudan,txtUpgradeAnvilIDChange,,,,0,,,,olay: upgrade ayarlarını arayüzden okuma,gövde okundu
 0xB1F44,34,dogrudan,btnSetUpgradeAnvilIDClick,,,,0,,,,olay: seçili hedefi anvil olarak kaydetme,gövde okundu
 0xB1FB0,15,dogrudan,btnUpgradeAllClick,,,,0,,,,olay: upgrade başlatma: işaretli gözleri listeye alma,gövde okundu
 0xB1FD8,15,dogrudan,btnUpgradeStopClick,,,,0,,,,olay: upgrade durdurma,gövde okundu
-0xB2000,14,dogrudan,btnUpgradeArmorAlClick,,,,0,,,,olay: upgrade için NPC'den armor alma (10 birim içinde),olay bağı
-0xB2024,19,dogrudan,btnRemoveFloodListClick,,,,0,,,,"olay: seçili satırı silme, ardından flood mesaj listesini arayüzden okuma",olay bağı
-0xB205C,19,dogrudan,btnClearFloodListClick,,,,0,,,,"olay: listeyi temizleme, ardından flood mesaj listesini arayüzden okuma",olay bağı
+0xB2000,14,dogrudan,btnUpgradeArmorAlClick,,,,0,,,,olay: upgrade için NPC'den armor alma (10 birim içinde),gövde okundu
+0xB2024,19,dogrudan,btnRemoveFloodListClick,,,,0,,,,"olay: seçili satırı silme, ardından flood mesaj listesini arayüzden okuma",gövde okundu
+0xB205C,19,dogrudan,btnClearFloodListClick,,,,0,,,,"olay: listeyi temizleme, ardından flood mesaj listesini arayüzden okuma",gövde okundu
 0xB2094,23,dogrudan,btnChatSelectedClick,,,,0,,,,olay: flood listesinde seçili mesajı hemen gönderme,gövde okundu
 0xB20D8,108,dogrudan,btnAddFloodListClick,,,,0,,,,olay: flood listesine mesaj ekleme,gövde okundu
-0xB221C,13,dogrudan,btnAutoFloodClick,,,,0,,,,olay: otomatik flood başlatma/durdurma,olay bağı
-0xB2238,14,dogrudan,cmbMerchantScanGosterChange,,,,0,,,,olay: tarama sonuçlarını süzgece göre listeleme,olay bağı
-0xB225C,14,dogrudan,cmbScanMerchantItemTurChange,,,,0,,,,olay: tarama sonuçlarını süzgece göre listeleme,olay bağı
-0xB2280,14,dogrudan,txtMerchantScanSearchItemNameChange,,,,0,,,,olay: tarama sonuçlarını süzgece göre listeleme,olay bağı
+0xB221C,13,dogrudan,btnAutoFloodClick,,,,0,,,,olay: otomatik flood başlatma/durdurma,gövde okundu
+0xB2238,14,dogrudan,cmbMerchantScanGosterChange,,,,0,,,,olay: tarama sonuçlarını süzgece göre listeleme,gövde okundu
+0xB225C,14,dogrudan,cmbScanMerchantItemTurChange,,,,0,,,,olay: tarama sonuçlarını süzgece göre listeleme,gövde okundu
+0xB2280,14,dogrudan,txtMerchantScanSearchItemNameChange,,,,0,,,,olay: tarama sonuçlarını süzgece göre listeleme,gövde okundu
 0xB22A4,75,dogrudan,txtMerchantScanSearchItemNameEnter,,Aranan item ismini yazınız...,,0,,,,olay: arama kutusundaki ipucu metnini silme,gövde okundu
 0xB2388,76,dogrudan,txtMerchantScanSearchItemNameExit,,Aranan item ismini yazınız...,,0,,,,olay: arama kutusuna ipucu metnini geri koyma,gövde okundu
-0xB2478,13,dogrudan,LwMerchantScanClick,,,,0,,,,olay: pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme,olay bağı
-0xB2494,16,dogrudan,LwMerchantScanColumnClick,,,,0,,,,olay: tabloda sıralama sütununu seçme,olay bağı
-0xB24BC,18,dogrudan,LwMerchantScanCompare,,,,0,,,,olay: pazar tablosunda satır karşılaştırma (sıralama),olay bağı
-0xB24EC,14,dogrudan,chScanBuyMerchantClick,,,,0,,,,olay: pazar tarama ayarlarını arayüzden okuma,olay bağı
-0xB2510,14,dogrudan,chScanSellMerchantClick,,,,0,,,,olay: pazar tarama ayarlarını arayüzden okuma,olay bağı
-0xB2534,14,dogrudan,chMerchantScanAfterSaveTXTClick,,,,0,,,,olay: pazar tarama ayarlarını arayüzden okuma,olay bağı
-0xB2558,14,dogrudan,chMerchantScanWithRouteClick,,,,0,,,,olay: pazar tarama ayarlarını arayüzden okuma,olay bağı
+0xB2478,13,dogrudan,LwMerchantScanClick,,,,0,,,,olay: pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme,gövde okundu
+0xB2494,16,dogrudan,LwMerchantScanColumnClick,,,,0,,,,olay: tabloda sıralama sütununu seçme,gövde okundu
+0xB24BC,18,dogrudan,LwMerchantScanCompare,,,,0,,,,olay: pazar tablosunda satır karşılaştırma (sıralama),gövde okundu
+0xB24EC,14,dogrudan,chScanBuyMerchantClick,,,,0,,,,olay: pazar tarama ayarlarını arayüzden okuma,gövde okundu
+0xB2510,14,dogrudan,chScanSellMerchantClick,,,,0,,,,olay: pazar tarama ayarlarını arayüzden okuma,gövde okundu
+0xB2534,14,dogrudan,chMerchantScanAfterSaveTXTClick,,,,0,,,,olay: pazar tarama ayarlarını arayüzden okuma,gövde okundu
+0xB2558,14,dogrudan,chMerchantScanWithRouteClick,,,,0,,,,olay: pazar tarama ayarlarını arayüzden okuma,gövde okundu
 0xB257C,17,dogrudan,btnPazarDolasStartClick,,,,0,,,,olay: pazar taramasını başlatma,gövde okundu
 0xB25A0,17,dogrudan,btnPazarDolasStopClick,,,,0,,,,olay: pazar taramasını durdurma,gövde okundu
-0xB25C4,13,dogrudan,btnTaraClick,,,,0,,,,olay: çevredeki pazarları tek seferde tarama,olay bağı
-0xB25E0,13,dogrudan,btnSaveMScanResultsClick,,,,0,,,,olay: tarama sonuçlarını metin dosyasına kaydetme,olay bağı
+0xB25C4,13,dogrudan,btnTaraClick,,,,0,,,,olay: çevredeki pazarları tek seferde tarama,gövde okundu
+0xB25E0,13,dogrudan,btnSaveMScanResultsClick,,,,0,,,,olay: tarama sonuçlarını metin dosyasına kaydetme,gövde okundu
 0xB25FC,14,dogrudan,btnRemoveKordMerchantScanClick,,,,0,,,,olay: pazar tarama koordinatını silme,gövde okundu
 0xB2620,14,dogrudan,btnClearKordMerchantScanClick,,,,0,,,,olay: pazar tarama koordinatlarını temizleme,gövde okundu
 0xB2644,77,dogrudan,btnAddKordMerchantScanClick,,,,0,,,,olay: pazar tarama listesine bulunulan koordinatı ekleme,gövde okundu
-0xB2738,13,dogrudan,btnLoadScanMerchantDefaultRouteClick,,,,0,,,,olay: pazar tarama için hazır koordinatları yükleme,olay bağı
-0xB2754,14,dogrudan,LwMadenDropsClick,,,,0,,,,olay: maden tablosunda hücreyi EVET/HAYIR değiştirme,olay bağı
+0xB2738,13,dogrudan,btnLoadScanMerchantDefaultRouteClick,,,,0,,,,olay: pazar tarama için hazır koordinatları yükleme,gövde okundu
+0xB2754,14,dogrudan,LwMadenDropsClick,,,,0,,,,olay: maden tablosunda hücreyi EVET/HAYIR değiştirme,gövde okundu
 0xB2778,14,yok,,,,,0,,küçük yardımcı,,sarmalayıcı: maden ayarlarını arayüzden okuma,çağrı bağı
 0xB279C,14,dogrudan,rdMiningManuelKordClick,,,,0,,,,arayüz olayı: Maden ayarlarını yeniden okur,kalıp
 0xB27C0,14,dogrudan,txtMadenXChange,,,,0,,,,arayüz olayı: Maden ayarlarını yeniden okur,kalıp
@@ -1876,17 +1876,17 @@
 0xB2AD8,14,dogrudan,chMiningVipStorageClick,,,,0,,,,arayüz olayı: Maden ayarlarını yeniden okur,kalıp
 0xB2AFC,48,dogrudan,btnGetMadenXYClick,,,,0,,,,olay: maden için bulunulan koordinatı alma,gövde okundu
 0xB2B98,14,dogrudan,rdMiningStartKordClick,,,,0,,,,arayüz olayı: Maden ayarlarını yeniden okur,kalıp
-0xB2BBC,16,dogrudan,cmbMiningRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
-0xB2BE4,38,dogrudan,btnNewMiningRouteClick,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,olay bağı
+0xB2BBC,16,dogrudan,cmbMiningRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
+0xB2BE4,38,dogrudan,btnNewMiningRouteClick,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,gövde okundu
 0xB2C6C,14,dogrudan,chDevilItemAlarmClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xB2C90,14,dogrudan,chUseSpeedSkillClick,,,,0,,,,arayüz olayı: Maden ayarlarını yeniden okur,kalıp
 0xB2CB4,14,dogrudan,rdUseSprintClick,,,,0,,,,arayüz olayı: Maden ayarlarını yeniden okur,kalıp
 0xB2CD8,14,dogrudan,rdUseSwiftClick,,,,0,,,,arayüz olayı: Maden ayarlarını yeniden okur,kalıp
 0xB2CFC,14,dogrudan,rdUseLightFeetClick,,,,0,,,,arayüz olayı: Maden ayarlarını yeniden okur,kalıp
 0xB2D20,14,dogrudan,chRunMobBoxWaitClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xB2D44,38,dogrudan,btnSellMnewRouteClick,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,olay bağı
-0xB2DCC,16,dogrudan,cmbSellMBotManuelRouteDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
-0xB2DF4,13,dogrudan,btnLoadGameBuyMerchantClick,,,,0,,,,olay: oyundaki alış pazarının eşyalarını bot listesine aktarma,olay bağı
+0xB2D44,38,dogrudan,btnSellMnewRouteClick,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,gövde okundu
+0xB2DCC,16,dogrudan,cmbSellMBotManuelRouteDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
+0xB2DF4,13,dogrudan,btnLoadGameBuyMerchantClick,,,,0,,,,olay: oyundaki alış pazarının eşyalarını bot listesine aktarma,gövde okundu
 0xB2E10,54,dogrudan,btnSlot1IDAlBuyClick,,,,0,,,,olay: ilk yuvadaki eşyayı alış formuna alma,gövde okundu
 0xB2EB4,354,dogrudan,txtAddBuyMPriceChange,,,,0,,,,olay: yazılan fiyatı binlik ayraçla biçimleme,gövde okundu
 0xB3308,14,dogrudan,chBuyMBotReMerchantClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
@@ -1898,16 +1898,16 @@
 0xB33E0,14,dogrudan,chBuyMAnyItemAlarmClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
 0xB3404,14,dogrudan,rdBuyMAnyItemUseBankClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
 0xB3428,14,dogrudan,cmbBuyMBotManuelRouteChange,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
-0xB344C,16,dogrudan,cmbBuyMBotManuelRouteDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
-0xB3474,38,dogrudan,btnBuyMnewRouteClick,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,olay bağı
+0xB344C,16,dogrudan,cmbBuyMBotManuelRouteDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
+0xB3474,38,dogrudan,btnBuyMnewRouteClick,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,gövde okundu
 0xB34FC,72,dogrudan,btnAddBuyMListClick,,,,0,,,,arayüz olayı: alış listesine eşya ekleyip SellMerchant ayarlarını yeniden okur,gövde okundu
 0xB35E0,79,dogrudan,btnUpdateBuyMListClick,,,,0,,,,arayüz olayı: alış listesindeki satırı güncelleyip SellMerchant ayarlarını yeniden okur,gövde okundu
 0xB36D8,41,dogrudan,btnBuyFiyatArttirClick,,,,0,,,,arayüz olayı: alış fiyatlarını artırıp SellMerchant ayarlarını yeniden okur,gövde okundu
 0xB3758,41,dogrudan,btnBuyFiyatEksiltClick,,,,0,,,,arayüz olayı: alış fiyatlarını azaltıp SellMerchant ayarlarını yeniden okur,gövde okundu
 0xB37D8,354,dogrudan,txtBuyMPriceChangeChange,,,,0,,,,olay: yazılan fiyatı binlik ayraçla biçimleme,gövde okundu
 0xB3C2C,53,dogrudan,TrayDblClick,,,,0,,,,olay: simgeye çift tıklayınca oyun penceresini öne getirme,gövde okundu
-0xB3CD4,17,dogrudan,btnReLoadSellListClick,,,,0,,,,olay: tabloyu dosyadan yükleme,olay bağı
-0xB3D00,17,dogrudan,btnReLoadBuyListClick,,,,0,,,,olay: tabloyu dosyadan yükleme,olay bağı
+0xB3CD4,17,dogrudan,btnReLoadSellListClick,,,,0,,,,olay: tabloyu dosyadan yükleme,gövde okundu
+0xB3D00,17,dogrudan,btnReLoadBuyListClick,,,,0,,,,olay: tabloyu dosyadan yükleme,gövde okundu
 0xB3D2C,67,dogrudan,FormKeyDown,,Bot Başlat [ F11 ],,0,,,,olay: F11 ile botu başlatma/durdurma,gövde okundu
 0xB3DF8,14,dogrudan,chAnyPMAlarmClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xB3E1C,92,dogrudan,LwAutoBuyMerchantClick,,,,0,,,,olay: alış listesinde tıklanan satırı forma alma,gövde okundu
@@ -1920,8 +1920,8 @@
 0xB43B8,14,dogrudan,rdNarkiClick,,,,0,,,,arayüz olayı: ItemKir ayarlarını yeniden okur,kalıp
 0xB43DC,14,dogrudan,chAutoCrashItemsClick,,,,0,,,,arayüz olayı: ItemKir ayarlarını yeniden okur,kalıp
 0xB4400,14,dogrudan,txtCrashItemSpeedChange,,,,0,,,,arayüz olayı: ItemKir ayarlarını yeniden okur,kalıp
-0xB4424,13,dogrudan,Button5Click,,,,0,,,,olay: bir kez kırma paketi gönderme,olay bağı
-0xB4440,12,dogrudan,Button16Click,,,,0,,,,olay: CoordList penceresini açma,olay bağı
+0xB4424,13,dogrudan,Button5Click,,,,0,,,,olay: bir kez kırma paketi gönderme,gövde okundu
+0xB4440,12,dogrudan,Button16Click,,,,0,,,,olay: CoordList penceresini açma,gövde okundu
 0xB445C,75,dogrudan,btnPusHelmetEquipClick,,,,0,,,,olay: PUS'tan alınan kask kostümünü giydirme,gövde okundu
 0xB4558,17,dolayli,,,,,5,Genel,,,vector: eleman sayısı veya kapasite,kalıp
 0xB4580,17,dolayli,,,,,5,Genel,,,vector: eleman sayısı veya kapasite,kalıp
@@ -1938,17 +1938,17 @@
 0xB52A4,16,dogrudan,btnClearSkillClick,,,,0,,,,arayüz olayı: skill puanı listesini temizleyip Genel ayarlarını yeniden okur,gövde okundu
 0xB52D0,14,dogrudan,chAutoStatClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xB52F4,14,dogrudan,chAutoSkillClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
-0xB5318,12,dogrudan,btnMiningRoutesClick,,,,0,,,,olay: MiningRoutes penceresini açma,olay bağı
+0xB5318,12,dogrudan,btnMiningRoutesClick,,,,0,,,,olay: MiningRoutes penceresini açma,gövde okundu
 0xB5334,16,dogrudan,btnClearInfoLogClick,,,,0,,,,olay: bilgi günlüğünü temizleme,gövde okundu
 0xB5358,14,dogrudan,chChatInfoLogClick,,,,0,,,,arayüz olayı: Chat ayarlarını yeniden okur,kalıp
-0xB537C,13,dogrudan,btnRefreshQuestsClick,,,,0,,,,olay: bölgedeki görevleri tarayıp listeleme,olay bağı
-0xB5398,18,dogrudan,btnTakeQuestClick,,,,0,,,,"olay: görev alma: NPC yakınsa 64 07 ve iki 55 paketi, değilse 64 06",olay bağı
-0xB53C8,18,dogrudan,LwZoneQuestsClick,,,,0,,,,olay: seçili görevin ayrıntısını gösterme,olay bağı
-0xB53F8,18,dogrudan,cmbQuestNPCListChange,,,,0,,,,olay: görevleri seçili NPC'ye göre listeleme,olay bağı
-0xB5428,13,dogrudan,btnTakeAllQuestsClick,,,,0,,,,olay: listedeki bütün görevleri alma,olay bağı
-0xB5444,18,dogrudan,btnCancelQuestClick,,,,0,,,,olay: seçili görevi bırakma paketi (64 05),olay bağı
-0xB5474,13,dogrudan,btnCancelAllQuestsClick,,,,0,,,,olay: listedeki bütün görevleri bırakma,olay bağı
-0xB5490,18,dogrudan,Button22Click,,,,0,,,,olay: görev teslim etme paketleri,olay bağı
+0xB537C,13,dogrudan,btnRefreshQuestsClick,,,,0,,,,olay: bölgedeki görevleri tarayıp listeleme,gövde okundu
+0xB5398,18,dogrudan,btnTakeQuestClick,,,,0,,,,"olay: görev alma: NPC yakınsa 64 07 ve iki 55 paketi, değilse 64 06",gövde okundu
+0xB53C8,18,dogrudan,LwZoneQuestsClick,,,,0,,,,olay: seçili görevin ayrıntısını gösterme,gövde okundu
+0xB53F8,18,dogrudan,cmbQuestNPCListChange,,,,0,,,,olay: görevleri seçili NPC'ye göre listeleme,gövde okundu
+0xB5428,13,dogrudan,btnTakeAllQuestsClick,,,,0,,,,olay: listedeki bütün görevleri alma,gövde okundu
+0xB5444,18,dogrudan,btnCancelQuestClick,,,,0,,,,olay: seçili görevi bırakma paketi (64 05),gövde okundu
+0xB5474,13,dogrudan,btnCancelAllQuestsClick,,,,0,,,,olay: listedeki bütün görevleri bırakma,gövde okundu
+0xB5490,18,dogrudan,Button22Click,,,,0,,,,olay: görev teslim etme paketleri,gövde okundu
 0xB54C0,70,dogrudan,LwZoneQuestsCompare,,,,0,,,,olay: görev listesinde iki satırı sayısal karşılaştırma (sıralama için),gövde okundu
 0xB557C,14,dogrudan,chPriRouteNotSupportClick,,,,0,,,,arayüz olayı: Priest ayarlarını yeniden okur,kalıp
 0xB55A0,14,dogrudan,chNoLootedItemAlarmClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
@@ -2159,10 +2159,10 @@
 0xC5610,90,dogrudan,,,üVL,,0,,,,C++ iostream: ofstream yıkıcısı,gövde okundu
 0xC5708,39,dogrudan,,,lunamadi !,,0,,,,form sınıfı kurucusu (TCustomForm),kalıp
 0xC5780,11,yok,,,,,0,,VCL/RTL sarmalayıcı,,VCL: pencereyi kapatma,gövde okundu
-0xC5798,16,dogrudan,MiningRoutesListDblClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele rota listesini arayüzden okuma",olay bağı
-0xC57C4,16,dogrudan,btnClearRandomMiningRoutesClick,,,,0,,,,"olay: listeyi temizleme, ardından rastgele rota listesini arayüzden okuma",olay bağı
-0xC57F0,16,dogrudan,btnRemoveRandomMiningRoutesClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele rota listesini arayüzden okuma",olay bağı
-0xC581C,16,dogrudan,cmbAddMiningRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
+0xC5798,16,dogrudan,MiningRoutesListDblClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele rota listesini arayüzden okuma",gövde okundu
+0xC57C4,16,dogrudan,btnClearRandomMiningRoutesClick,,,,0,,,,"olay: listeyi temizleme, ardından rastgele rota listesini arayüzden okuma",gövde okundu
+0xC57F0,16,dogrudan,btnRemoveRandomMiningRoutesClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele rota listesini arayüzden okuma",gövde okundu
+0xC581C,16,dogrudan,cmbAddMiningRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
 0xC5844,187,dogrudan,btnAddRandomMiningRouteClick,,,,0,,,,olay: yazılan rotayı rastgele maden listesine ekleme,gövde okundu
 0xC5A50,24,dolayli,,,,,0,,,,VCL: TfrmMiningRoutes form sınıfı yıkıcısı,gövde okundu
 0xC5A9C,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
@@ -2197,7 +2197,7 @@
 0xC7208,16,dogrudan,Button81Click,,,,0,,,,"olay: listeyi temizleme, ardından Ban Notice listesini okuma",gövde okundu
 0xC7234,16,dogrudan,Button80Click,,,,0,,,,"olay: seçili satırı silme, ardından Ban Notice listesini okuma",gövde okundu
 0xC7260,16,dogrudan,lstbancheckDblClick,,,,0,,,,"olay: seçili satırı silme, ardından Ban Notice listesini okuma",gövde okundu
-0xC728C,82,dogrudan,Button84Click,,,,0,,,,olay: pencereyi kapatma,olay bağı
+0xC728C,82,dogrudan,Button84Click,,,,0,,,,olay: pencereyi kapatma,gövde okundu
 0xC7340,24,dolayli,,,,,0,,,,VCL: TfrmNoticeNickList form sınıfı yıkıcısı,gövde okundu
 0xC738C,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
 0xC739F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
@@ -2305,10 +2305,10 @@
 0xCC1E8,946,dogrudan,btnAddGMsClick,,Patheoz / Khenarth / Eryudes / Clutaah,,0,,,,olay: hazır GM adlarını PM listesine ekleme,gövde okundu
 0xCCFF0,103,dogrudan,btnAddPMListTargetClick,,Listeye eklemek icin hedef seciniz ! / Secili Hedef Bulunamadi !,,0,,,,olay: seçili hedefi PM listesine ekleme,gövde okundu
 0xCD148,122,dogrudan,btnAddTextPMListClick,,,,0,,,,olay: yazılan adı PM listesine ekleme,gövde okundu
-0xCD2BC,16,dogrudan,btnClearPMListClick,,,,0,,,,"olay: listeyi temizleme, ardından PM listesini arayüzden okuma",olay bağı
-0xCD2E8,16,dogrudan,btnDeletePMListClick,,,,0,,,,"olay: seçili satırı silme, ardından PM listesini arayüzden okuma",olay bağı
-0xCD314,16,dogrudan,PMListBoxDblClick,,,,0,,,,"olay: seçili satırı silme, ardından PM listesini arayüzden okuma",olay bağı
-0xCD340,65,dogrudan,btnPMListSaveClick,,jßP,,0,,,,olay: pencereyi kapatma,olay bağı
+0xCD2BC,16,dogrudan,btnClearPMListClick,,,,0,,,,"olay: listeyi temizleme, ardından PM listesini arayüzden okuma",gövde okundu
+0xCD2E8,16,dogrudan,btnDeletePMListClick,,,,0,,,,"olay: seçili satırı silme, ardından PM listesini arayüzden okuma",gövde okundu
+0xCD314,16,dogrudan,PMListBoxDblClick,,,,0,,,,"olay: seçili satırı silme, ardından PM listesini arayüzden okuma",gövde okundu
+0xCD340,65,dogrudan,btnPMListSaveClick,,jßP,,0,,,,olay: pencereyi kapatma,gövde okundu
 0xCD3DC,24,dolayli,,,,,0,,,,VCL: TfrmPMList form sınıfı yıkıcısı,gövde okundu
 0xCD428,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
 0xCD43B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
@@ -2542,12 +2542,12 @@
 0xDEF10,58,yok,,,,,0,,kapsayıcı/bellek,,gelen paketleri işleme (giriş ekranı),gövde okundu
 0xDEFAC,33,yok,,,,,1,,kapsayıcı/bellek,,gelen paket kancasını kurma (giriş ekranı),gövde okundu
 0xDF00C,42,dogrudan,,,unamadi !,,0,,,,form sınıfı kurucusu (TCustomForm),kalıp
-0xDF084,16,dogrudan,cmbAddReturnRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
+0xDF084,16,dogrudan,cmbAddReturnRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
 0xDF0AC,11,yok,,,,,0,,VCL/RTL sarmalayıcı,,VCL: pencereyi kapatma,aynı gövde
 0xDF0C4,122,dogrudan,btnAddRandomReturnRouteClick,,,,0,,,,olay: seçilen rotayı rastgele dönüş listesine ekleme,gövde okundu
-0xDF238,16,dogrudan,btnClearRandomReturnRoutesClick,,,,0,,,,"olay: listeyi temizleme, ardından rastgele dönüş rotası listesini okuma",olay bağı
-0xDF264,16,dogrudan,btnRemoveRandomReturnRoutesClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele dönüş rotası listesini okuma",olay bağı
-0xDF290,87,dogrudan,ReturnRoutesListDblClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele dönüş rotası listesini okuma",olay bağı
+0xDF238,16,dogrudan,btnClearRandomReturnRoutesClick,,,,0,,,,"olay: listeyi temizleme, ardından rastgele dönüş rotası listesini okuma",gövde okundu
+0xDF264,16,dogrudan,btnRemoveRandomReturnRoutesClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele dönüş rotası listesini okuma",gövde okundu
+0xDF290,87,dogrudan,ReturnRoutesListDblClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele dönüş rotası listesini okuma",gövde okundu
 0xDF354,24,dolayli,,,,,0,,,,VCL: TfrmReturnRoutes form sınıfı yıkıcısı,gövde okundu
 0xDF3A0,659,dogrudan,,charrowrain,,,19,Rogue,,,Rogue skill ayarlarını arayüzden okuma,gövde okundu
 0xDFEB0,43,dogrudan,,txtminor,,,2,Rogue,,,Rogue: HP sınırın altındaysa Minor Healing,gövde okundu
@@ -2628,11 +2628,11 @@
 0xEA91C,1080,yok,,,,,1,,adla çözülen adres tablosunu doldurma,,oyun adreslerini loader/sunucu verisinden doldurma (2. oyun türü),gövde okundu
 0xEB9C4,44,yok,,,,,0,,VCL,,form sınıfı kurucusu (TCustomForm),önceki bölümler
 0xEBA3C,122,dogrudan,btnAddRandomSupplyRouteClick,,,,0,,,,olay: seçilen rotayı rastgele tedarik listesine ekleme,gövde okundu
-0xEBBB0,16,dogrudan,cmbAddTedarikRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
-0xEBBD8,16,dogrudan,btnClearRandomSupplyRoutesClick,,,,0,,,,"olay: listeyi temizleme, ardından rastgele tedarik rotası listesini okuma",olay bağı
-0xEBC04,16,dogrudan,btnRemoveRandomSupplyRoutesClickClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma",olay bağı
-0xEBC30,16,dogrudan,SupplyRoutesListDblClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma",olay bağı
-0xEBC5C,80,dogrudan,btnCloseClick,,,,0,,,,olay: pencereyi kapatma,olay bağı
+0xEBBB0,16,dogrudan,cmbAddTedarikRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,gövde okundu
+0xEBBD8,16,dogrudan,btnClearRandomSupplyRoutesClick,,,,0,,,,"olay: listeyi temizleme, ardından rastgele tedarik rotası listesini okuma",gövde okundu
+0xEBC04,16,dogrudan,btnRemoveRandomSupplyRoutesClickClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma",gövde okundu
+0xEBC30,16,dogrudan,SupplyRoutesListDblClick,,,,0,,,,"olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma",gövde okundu
+0xEBC5C,80,dogrudan,btnCloseClick,,,,0,,,,olay: pencereyi kapatma,gövde okundu
 0xEBD0C,24,dolayli,,,,,0,,,,VCL: TfrmSupplyRoutes form sınıfı yıkıcısı,gövde okundu
 0xEBD58,358,dolayli,,,,,1,Tedarik,,,rota/tedarik nesnesinin kurucusu,gövde okundu
 0xEC1B8,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu

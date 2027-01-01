@@ -572,7 +572,7 @@ Warrior (`0x57D578`) ve Priest (`0x57D0F8`) aynı 7 adımlı kalıbı kullanıyo
 
 Kaynak: gömülü formlar (DFM), RTTI, Capstone ve Ghidra. Adresler RVA, `0x56…`/`0x57…` alanları VA. Ek dosyalar:
 
-- [damon_ayar_haritasi.md](damon_ayar_haritasi.md): 591 ayar alanı, hangi kutunun yazdığı ve hangi fonksiyonun okuduğu.
+- [damon_ayar_haritasi.md](damon_ayar_haritasi.md): 593 ayar alanı, hangi kutunun yazdığı ve hangi fonksiyonun okuduğu.
 - [damon_skill_tablosu.md](damon_skill_tablosu.md): 201 skill adı, soneki ve botun koşulu. Adında gereksinim yazan 34 skillin 34'inde koşul etiketle aynı.
 - [damon_fonksiyon_dizini.csv](damon_fonksiyon_dizini.csv): 3.373 fonksiyonun tamamı ve her birinin kanıt düzeyi.
 
@@ -788,11 +788,10 @@ Adresler RVA. Bu bölümde işlev sütunu boş kalan 2.917 fonksiyon etiketlendi
 | Kaynak | Sayı | Anlamı |
 |---|---:|---|
 | önceki bölümler | 375 | daha önce etiketlendi |
-| gövde okundu | 1.314 | etiket o fonksiyonun kendi decompile çıktısından yazıldı; uzun gövdelerin bir kısmında yalnızca başı, dizeleri ve çağrıları okundu |
+| gövde okundu | 1.409 | etiket o fonksiyonun kendi decompile çıktısından yazıldı; uzun gövdelerin bir kısmında yalnızca başı, dizeleri ve çağrıları okundu |
 | aynı gövde | 17 | okunan bir fonksiyonla aynı gövde |
-| çağrı bağı | 130 | tek çağrılık sarmalayıcı; etiket çağırdığı fonksiyondan geliyor |
-| olay bağı | 95 | arayüz olayı; etiket olay adı ve çağırdığı fonksiyondan geliyor |
-| kalıp | 1.395 | C++/VCL şablonu, paket alanı okuma-yazma veya import köprüsü kalıbı |
+| çağrı bağı | 128 | tek çağrılık sarmalayıcı; etiket çağırdığı fonksiyondan geliyor |
+| kalıp | 1.397 | C++/VCL şablonu, paket alanı okuma-yazma veya import köprüsü kalıbı |
 | incelenmedi | 47 | captcha zinciri; `0x2ACA4` / `0x38650` (ayar kaydetme / yükleme) captcha bölümü dışında çağrılarından etiketlendi |
 
 İncelenmeyen 49 fonksiyon hariç hepsinin bir etiketi var. Bu, her satırın tek tek çözüldüğü anlamına gelmez.

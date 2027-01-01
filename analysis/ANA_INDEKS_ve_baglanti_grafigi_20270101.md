@@ -43,7 +43,7 @@ Loader ──tip 7, AAD FARMEX-LOADER-1──► Stephan.slv çöz ──► ken
 | Rotalar ve formlar | [rota ve formlar](damon_rota_ve_formlar_20270101.md) |
 | Oyun belleğine erişim | [bellek](damon_oyun_bellek_haritasi_20270101.md) |
 | Skill kimlikleri ve koşulları | [kodlama](damon_skill_id_kodlamasi_20270101.md), [skill tablosu](damon_skill_tablosu.md) |
-| 591 ayar alanı | [ayar haritası](damon_ayar_haritasi.md) |
+| 593 ayar alanı | [ayar haritası](damon_ayar_haritasi.md) |
 | Konu konu çözümlemeler (loot, NPC, depo, FT, hook'lar) | [çözümlemeler](FarmexBot_damon_cozumlemeler_20270101.md) |
 | 3.373 fonksiyonun etiketi | [katalog](damon_fonksiyon_katalogu_20270101.md), [dizin (CSV)](damon_fonksiyon_dizini.csv) |
 
