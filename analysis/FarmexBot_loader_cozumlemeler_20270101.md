@@ -43,11 +43,11 @@
    modulus SHA-256 `6b1bc72970ed3f60…`). Yani loader ve Damon aynı kontrol sunucusuna bağlanır.
 3. **Paket kurulumu:** rastgele/oturum verisi ile ID ve PW, `0xAA 0x55 … 0x07 … 0x55 0xAA`
    çerçevesine konur. `0x07` tür alanı = **loader lisans girişi (tip 7)**. İçerik
-   `0x40C274` (AES-GCM, `BCryptEncrypt`) ile şifrelenip simetrik anahtar RSA ile sarılır.
+   `0x40C1F0` (AES-GCM, `BCryptEncrypt`, `[0x768728]`) ile şifrelenip simetrik anahtar RSA ile sarılır.
 4. **Ağ:** `0x40C528` → `185.106.209.68` : **19000** (adres/port `0x768ae4`/`0x768ae8`).
    Soket TCP'dir (`socket(2,1,6)`), non-blocking (`ioctlsocket FIONBIO`), `connect`/`send`/
    `recv` hepsi `select` zaman aşımıyla. `send` = `0x40C738`, `recv` = `0x40C834`.
-5. **Cevap:** `0xAA 0x55` çerçevesi doğrulanır, gövde `0x40C1F0` (`BCryptDecrypt`, GCM) ile
+5. **Cevap:** `0xAA 0x55` çerçevesi doğrulanır, gövde `0x40C274` (AES-GCM çözme: `BCryptGenerateSymmetricKey` + `BCryptDecrypt` `[0x76872c]`) ile
    çözülür. Cevabın ilk 32 baytı `0x778C9C`'ye kopyalanır — **bu, SLV çözme anahtarıdır**
    (madde 4). Durum baytı `0x66/0x67/0x68` → dönüş 6/7/8, diğer hatalar 5.
 6. **Sonuç (`0x40AAAC`/`0x40AF2C`):** dönüş `0xC` (12) = başarı → `0x40A424` (Stephan çöz+yükle).

@@ -70,9 +70,16 @@ reçete Salvatore'yi birebir çözer; aynısı tip-9 anahtarıyla Damon, tip-10 
 
 ## Stephan modülü (yeni çözülen) — ek bulgular
 
-- **Derleyici:** Delphi (register fastcall EAX/EDX/ECX, `fs:[eax]` SEH, UnicodeString rutinleri).
-  Not: Damon/loader C++Builder; Stephan saf Delphi. String sabitleri .data işaretçisiyle dolaylı
-  çağrıldığı için .text'te mutlak adres görünmez (çözme doğru, yalnızca Delphi kalıbı).
+- **Derleyici:** C++Builder, **dinamik BPL** bağlı (`rtl260.bpl`, `vcl260.bpl`, `cc32260mt.dll`,
+  `BORLNDMM.DLL`; `___CPPdebugHook` export'u, `Embarcadero RAD Studio` damgası). Yani Salvatore ile
+  aynı derleme profili; Stephan **Delphi değil**. (Önceki "saf Delphi" notu, kopyayı yanlış taban
+  adresiyle çözümlemekten kaynaklanan bir hataydı: dosyanın relocation tablosu vardır ve standart
+  taban `0x400000`'dir; bu tabana yeniden konumlandırınca çağrılar ve `FARMEX-SALVAT-1` gibi dizeler
+  doğru görünür.)
+- **Asıl uygulama penceresi Stephan'dır.** Tüm ayar formu (`TformLoaderMain`): ayar/proxy/Steam/USKO
+  panelleri, proxy testi, `KnightOnLine.exe` başlatma ve XIGNCODE kontrolleri Stephan'ın içindedir.
+  `FarmexUS_ST_Loader.exe` yalnızca lisans giriş ekranıdır (`TfrmMain`: ID/PW/LOGIN). Loader giriş
+  yapıp Stephan'ı kendi içine eşler; kullanıcının gördüğü ana arayüz Stephan'dır.
 - **Görevleri (string kanıtı):**
   - Sunucu `185.106.209.68` + güncelleme URL'i `http://185.106.209.68/Loader/`.
   - `Updating Damon.slv / Richard.slv / Stephan.slv / Salvatore.slv` + "HATA: … kopyalanamadi !"

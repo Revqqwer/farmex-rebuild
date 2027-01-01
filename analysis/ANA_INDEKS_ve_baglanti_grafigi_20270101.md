@@ -7,7 +7,7 @@ Statik analiz belgelerinin girişi. İkili dosyalar bu analizlerde çalıştır�
 | Dosya | Tür | Rol | Belge |
 |---|---|---|---|
 | `FarmexUS_ST_Loader.exe` | C++Builder EXE | lisans girişi (tip 7), Stephan'ı çözüp kendi sürecine yükleme | [loader](FarmexBot_loader_cozumlemeler_20270101.md) |
-| `Data/Stephan.slv` | Delphi | güncelleyici, Salvatore'yi çözme (tip 8) | [.slv formatı ve Stephan](FarmexBot_slv_cozme_formati_20270101.md) |
+| `Data/Stephan.slv` | C++Builder, BPL | asıl uygulama penceresi + güncelleyici, Salvatore'yi çözme (tip 8) | [.slv formatı ve Stephan](FarmexBot_slv_cozme_formati_20270101.md) |
 | `Data/Salvatore.slv` | C++Builder, BPL | Damon/Richard'ı çözüp oyun sürecine yükleme (tip 9/10) | [Salvatore](FarmexBot_salvatore_injector_20270101.md) |
 | `Data/Damon.slv` | C++Builder DLL | oyun içindeki bot motoru | [çekirdek motor](damon_cekirdek_motor_20270101.md) |
 | `Data/Richard.slv` | aynı PE | Damon ile aynı içerik | [REA analizi](FarmexBot_REA_statik_20270101.md) |

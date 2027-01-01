@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "analysis/ANA_INDEKS_ve_baglanti_grafigi_20270101.md",
-      "size": 6324,
-      "sha256": "a5a0305682f67d860c99e4210a29158fdd62fb216cbf2280fb3b8d49e1360d7c"
+      "size": 6360,
+      "sha256": "dea66edd519f22e5f862008d50da51655e46e2d9adad0800da054e97303b1f9d"
     },
     {
       "path": "analysis/arsiv/FarmexBot_baglanti_zinciri_20261220.md",
@@ -198,8 +198,8 @@
     },
     {
       "path": "analysis/FarmexBot_loader_cozumlemeler_20270101.md",
-      "size": 8370,
-      "sha256": "b9fdec1e81626e1fdbacdc98ee514a7c1d31ad9774d3b5e6ffd191188551dbe3"
+      "size": 8440,
+      "sha256": "b46b0bdd4746cad149ec1e01b37f89591a01367961e102ee44fbc6864c75b885"
     },
     {
       "path": "analysis/FarmexBot_REA_statik_20270101.md",
@@ -208,13 +208,13 @@
     },
     {
       "path": "analysis/FarmexBot_salvatore_injector_20270101.md",
-      "size": 5412,
-      "sha256": "e1e6a2b5aad3879a0930001b2fc94dd1247b14b6a4a9fa4291143d81973f63d0"
+      "size": 7010,
+      "sha256": "a3c38f19056e6dea1c70a2fe7681ca16650503d9d48e630e1e020c7c58261958"
     },
     {
       "path": "analysis/FarmexBot_slv_cozme_formati_20270101.md",
-      "size": 4485,
-      "sha256": "130d55aa132cc8f95c3c50772d7799dd3515327dcc851035da675c20e95f628d"
+      "size": 5126,
+      "sha256": "be3c2b314a596cdce4ac8257a81036ede10cbeaeaaa34a800a324a8a90596065"
     },
     {
       "path": "analysis/kanit/FarmexBot_baglanti_hazirlik_20261025_121911.json",
@@ -5344,7 +5344,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 28665,
-      "sha256": "f2786a8da7f4397d441b872d4b7bbf223b5100f4abe45e651d08462030f488a6"
+      "sha256": "3556433f3bc0619011a4583d5ff15d9b03c65c1ededa0ec29db45b032c199c23"
     },
     {
       "path": "farmex_rebuild/source_bank_item.py",

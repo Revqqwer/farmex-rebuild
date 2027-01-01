@@ -15,7 +15,7 @@ ve dört bileşenin sonuncusu.
 | Rol | Damon/Richard'ı çözüp hedef oyun istemcisine **enjekte eden** modül |
 
 Not: Damon C++Builder ama **statik linkli**; Salvatore **dinamik BPL** kullanıyor — aynı ürün,
-farklı derleme profili. Stephan ise Delphi. Üç farklı derleme profili tek üründe.
+farklı derleme profili. Stephan da Salvatore gibi dinamik BPL C++Builder'dır (önceki "Delphi" notu yanlıştı). Yani: Damon statik linkli, Stephan ve Salvatore dinamik BPL — aynı ürünün iki derleme profili.
 
 ## Kritik import'lar
 
@@ -86,10 +86,31 @@ Stephan      tip 8  AAD FARMEX-SALVAT-1   → güncelleyici; Salvatore.slv çöz
 Salvatore    tip 9/10 AAD FARMEX-DAMON-1 / FARMEX-RICHARD-1
                                           → Damon/Richard.slv çöz + oyun istemcisine
                                             ÇAPRAZ-SÜREÇ enjeksiyon                    (C++Builder/BPL)
+  (Stephan da C++Builder/BPL'dir; Delphi değildir.)
 Damon (==Richard) = oyun sürecine enjekte edilen bot motoru DLL'i                      (C++Builder statik)
 ```
 
 Her aşamanın AES anahtarı o aşamanın sunucu `session_key`'idir (gömülü değil).
+
+## Kod düzeyinde yeniden denetim (üç modül)
+
+Loader, Stephan ve Salvatore'nin çözülmüş PE'leri baştan okunup belgelerdeki iddialarla karşılaştırıldı.
+Düzeltilen gerçek hatalar:
+
+- **Loader'da AES-GCM yönü belgede tersti.** İstek `0x40C1F0` (`BCryptEncrypt`, `[0x768728]`) ile
+  **şifrelenir**, sunucu cevabı `0x40C274` (`BCryptGenerateSymmetricKey` + `BCryptDecrypt`, `[0x76872c]`)
+  ile **çözülür**. `.slv` çözme de `0x40C274`'ü kullanır (doğruydu).
+- **Stephan "Delphi" değil.** Import tablosu `rtl260.bpl`/`vcl260.bpl`/`cc32260mt.dll`/`BORLNDMM.DLL`,
+  export'u `___CPPdebugHook`: Salvatore ile aynı dinamik-BPL C++Builder profili. Önceki not yanlış taban
+  adresiyle çözümlemekten kaynaklanıyordu.
+- **Asıl arayüz Stephan'da.** `TformLoaderMain` (ayar/proxy/Steam/USKO panelleri, proxy testi, oyun
+  başlatma, XIGNCODE kontrolleri) Stephan içindedir; `FarmexUS_ST_Loader.exe` yalnızca lisans giriş
+  ekranıdır (`TfrmMain`).
+
+Doğrulanan iddialar: `.slv` biçimi (`FMX1`+nonce12+tag16+ct) ve AAD'ler; `185.106.209.68:19000` (tip 7)
+ve güncelleme URL'i `http://185.106.209.68/Loader/`; tip 9/10 = Damon/Richard seçimi (`0x40dd90` `cl=9/0xa`);
+Salvatore'nin `OpenProcess`+`VirtualAllocEx`+`WriteProcessMemory`+`CreateRemoteThread` ile çapraz-süreç
+manuel PE eşlemesi. Sunucu oturum anahtarı olmadan `.slv` dosyaları çözülemez (anahtar gömülü değil).
 
 ## Sonuç: analiz durumu
 
