@@ -495,3 +495,73 @@ tick 0x470118 → 0x5B44C
 **Başarı/başarısızlık:** Bu fonksiyon sunucu cevabını beklemiyor ve sonuç durumu tutmuyor. Giriş başarılı olunca bayrağı silen bir kod da bulamadım, yani kutu kapatılana kadar denemeye devam ediyor görünüyor.
 
 **Çıkarım:** NPC paketi diyaloğu açıyor, `55` paketi de menü seçimini yapıyor gibi görünüyor. Event kapalıyken isteği sunucu reddediyor olmalı; statik analizle doğrulanamaz.
+
+## 8. Diğer sınıfların cast yolları
+
+**Beş sınıfın hepsinde legal yol var. Paket yolu Rogue, Warrior, Priest ve Mage'de skill gönderiyor; Kurian'ın paket kolunda ise skill yok, yalnızca temel atak var.** Hepsi statik okuma. Adresler RVA. Skill ID = `sınıf kodu × 1000 + sonek`; aşağıda sonekler yazılı.
+
+### Zincirler
+
+| Sınıf | Legal | Paket |
+|---|---|---|
+| Warrior | `0x1094C0` → `0x10A350` → `0x109640` | `0x109268` → `0x108594` → `0x10AA20` / `0x10AD3C` |
+| Priest | `0xD7800` → `0xD8520` → `0xD815C` | `0xD765C` → `0xD710C` → `0xD8960` |
+| Mage | `0x9C498` → `0x9BE88` → `0x9B0D4` | `0x9C640` → `0x9C80C` → `0x9F58C` → tipe göre 7 kurucu |
+| Kurian | `0x72620` → `0x72E54` → `0x73274` | `0x7254C` → yalnızca `0xDB4C` (temel atak) |
+
+Legal yolların hepsi oyunun kendi skill fonksiyonuna (`0x6632C` / `0x66384`) gidiyor. Priest'in paket kolu karışık: `0xD5330`, `0xD6690`, `0xD56EC` ve `0xD4890` paket modunda da legal wrapper'ı çağırıyor. Debuff kolu `0xD5EAC` ise moda bakıyor: legalde wrapper, pakette `0xD8A24`.
+
+### Skill seçimi
+
+Seçim sabit bir öncelik listesi: kutu işaretli mi, skill ağacı puanı yeterli mi, MP yeterli mi, bekleme süresi doldu mu. İlk uyan skill atılıyor. Legal modda bekleme süresi oyunun kaydından (`0x6520C`), paket modunda botun kendi sayaçlarından okunuyor.
+
+| Sınıf | Öncelik sırası (saldırı) |
+|---|---|
+| Warrior | 775, 760, 735, 725, 820, 815, 575, 802, 752, 554, 745, 540, 733, 530, 520, 510, 500, 9, 5, 3; sonra 782, 580, 570, 758, 560, 757, 557, 555, 545, 737, 535, 727, 525, 717, 515, 715, 707, 505 |
+| Priest | 551, 650, 750, 542, 641, 739, 520, 620, 721, 511, 611, 712, 815, 802, 6 |
+| Mage (paket) | 671/571/771, 660/560/760, 645/545/745, 633/533/733; sonra 674, 575, 670/570/770, 657/557/757, 554/754, 651/551/751 ve aşağısı |
+| Kurian (legal) | 572, 566, 563, 560, 557, 554, 551, 548, 535, 530, 525, 520, 518, 515, 512, 506, 503, 500, 9, 5, 3, 540 |
+
+Warrior'ın ikinci grubunda iki modda da bekleme süresi kontrolü yok; bunlar her turda atılabilen skiller gibi görünüyor.
+
+### Paketler
+
+| Kurucu | Kullanım | Sıra |
+|---|---|---|
+| `0x10AA20` | Warrior, çoğu skill | tek `31 03` (0x1E bayt), gecikme 0 |
+| `0x10AD3C` | Warrior 775, 760, 735, 725 | tek `31 03` (0x26), hedef ID `FFFFFFFF`, koordinatlı |
+| `0xD8960` | Priest saldırı ve buff | tek `31 03` (0x2E), gecikme 0 |
+| `0xD8A24` | Priest debuff | `31 01` (0x30), 1500 ms sonra `31 03` (0x26) |
+| `0x9E804` | Mage 503, 518, 551, 570, 575 … | `31 01`, skill süresi sonra `31 03` |
+| `0x9E414` | Mage 515, 527, 535, 674, 751 … | `31 01`, `31 02`, `31 03`, `31 04` |
+| `0x9EC38` | Mage 533, 633, 733 | `31 01`, `31 02`, `31 03`, `31 04`; alan hedefli |
+| `0x9EF74` | Mage 545, 560, 571, 771 … | `31 01`, `31 03`; alan hedefli |
+| `0x9E30C` | Mage 542, 572, 10 … | tek `31 03` (0x2A), gecikme 0 |
+| `0x10AE90` | Warrior xxx645 | `31 01`, 500 ms sonra `31 03` |
+
+Mage'de döküm süresi skille geliyor: çoğunda 1500 ms; 671/571/771'de 1300; 575 ve 670/570/770'te 1100; 503, 543/643/743 ve 556/656/756'da 1000; 518'de 1200. Aynı değer meşgul süresine (`0x56F484`) de yazılıyor.
+
+### Menzil
+
+| Sınıf | Saldırı fonksiyonundaki sınır |
+|---|---|
+| Warrior, Priest, Kurian | 8; ayar 8'den küçükse ayar |
+| Mage | 45; ayar 8'den küçükse ayar |
+
+Mage'de 8 ile 44 arasındaki menzil ayarı bu kontrolde etkisiz: kod yalnızca `ayar < 8` ise ayarı kullanıyor. Legal Warrior, Priest ve Kurian'da dış fonksiyon (`0x10A350`, `0xD8520`, `0x72E54`) ayrıca 10 sınırı koyuyor; skill için içerideki 8 geçerli oluyor.
+
+### Legal durum sayacı
+
+Warrior (`0x57D578`) ve Priest (`0x57D0F8`) aynı 7 adımlı kalıbı kullanıyor: cast → 50 ms → ilk ek hareket → 200 ms → hareket paketi çifti (20 ms aralıklı) → başlangıçtan 900 ms sonra başa dönüş. Kurian'daki eşikler de aynı (50, 200, 20, 20, 900). Mage'in sayacı `0x55E57C`; cast sonrası bekleme 50 yerine 200 ms, eşikler de farklı.
+
+### Koddaki hatalar
+
+1. **Kurian paket modu skill atmıyor.** `0x7254C` içinde ne skill seçimi ne de saldırı/buff fonksiyonu çağrısı var.
+2. **Warrior legal modda master skilleri yanlış ağaca bakıyor.** 802, 815 ve 820 için `0x109640` üçüncü ağacın puanını (`0x63BB0`) okuyor; paket modu doğru olanı (`0x63BDC`) okuyor.
+3. **Priest 712 iki modda da yanlış puana bakıyor.** 721, 739 ve 750 üçüncü ağacı okurken 712 ikinci ağacı okuyor. Yalnızca üçüncü ağaca puan veren bir karakterde 712 hiç seçilmez.
+
+### Kesin olmayanlar
+
+- Skill adlarını yazmadım; binary'de yalnızca sonekler var.
+- "MP" alanı (`[0x55E728]`) kullanımından çıkarıldı.
+- Sunucunun paketleri kabul edip etmediği statik analizle görülemez.
