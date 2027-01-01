@@ -162,3 +162,24 @@ Toplam 95 fonksiyon, ilk opcode baytına göre gruplu.
 - `0xF6E78` bölgeye göre anvil/kapı NPC iletişim kutusu paketleri
 - `0xF926C` rota yorumlayıcısı: her rota adımını yürütme
 
+
+## Opcode'u statik olarak çıkarılamayanlar
+
+Yukarıdaki "belirsiz" gruptaki 24 fonksiyonun (görev al/bırak/teslim, sohbet/PM, melee,
+NPC al/sat, pazar listesi, rota yorumlayıcısı, Warrior/okçu bazı skилl'leri) opcode baytı
+işlev metninde yoktu ve gövdede düz `mov byte imm`/`push imm` olarak yazılmıyor — paket
+tamponu `memcpy`/string kopyalarıyla kuruluyor. Opcode'ları ancak her fonksiyonun tamponunu
+adım adım izleyerek çıkarılabilir; bu turda yapılmadı, tahmin yürütülmedi.
+
+## Gelen paketler (alım tarafı)
+
+`0x4DEF10` gelen paket ara-işleyicisidir: her gelen paketin ilk opcode baytına bakar.
+
+- **`2B`**: paketin 2. ofsetinden 3 bayt alınır (amaç ayrıca detaylandırılmadı).
+- **`C0 01`**: captcha kontrol resmi bildirimi → captcha alt sistemine (`0x425F20`) yönlendirilir.
+  Bu alt sistem (captcha algılama/çözme zinciri) **bilinçli olarak incelenmemiş ve
+  belgelenmemiştir**; kapsam dışıdır.
+- Diğer tüm opcode'lar değiştirilmeden geçirilir.
+
+Yani loader/Damon'un giden paketleri oyun eylemleridir (skill, pazar, etkinlik, onarım vb.);
+gelen tarafta bot yalnızca dar bir kümeyi (bir durum baytı ve captcha tetikleyicisi) yakalar.
