@@ -24,7 +24,7 @@ bayrağı, `+0x5f8` son işlem zamanı (64 bit).
 | `Gate` | `4B` + 4 baytlık değer |
 | `Delos Gate Open` | `[Teleport Gate]` adlı NPC'ye yaklaş, `20 01` |
 | `Delos Gate` | `55 00 10 "70…"` iletişim kutusu paketi |
-| `Change Camp` | `27 04`; değer `Randomize` ise rastgele kamp (`4c89a8`) |
+| `Change Camp` | `27 04`; değer `Randomize` ise sıradaki kamp (`4c89a8`; rastgele sayı kullanılmıyor) |
 | `NPC` | NPC ziyareti (`0xF7CBC`) |
 | tanınmayan ad | işlem yapılmaz, adım tamamlanmış sayılır (`0x4fa2ed`) |
 

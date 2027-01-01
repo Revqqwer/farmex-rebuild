@@ -403,5 +403,108 @@ Yalnızca "kütüphane" diye işaretli 229 satırın her birine ayrı işlev yaz
 Ayrıca upgrade ve pazar taraması için "durdur" düğmeleri "başlat" düğmelerinden, 1, 2 ve 4 baytlık oyun belleği yazma
 fonksiyonları birbirinden ayrıldı. `0x24FD0` oyunun bir fonksiyon işaretçisine süreç kapatma fonksiyonunu yazıyor.
 
-Kütüphane adları gövde ve çağrılardan çıkarıldı; derleyicinin sembol tablosuyla karşılaştırılmadı. Üç tur da her fonksiyonun komut
-komut okunması anlamına gelmiyor.
+Bu üç tur, her fonksiyonun komut komut okunması anlamına gelmiyor.
+
+### Dördüncü tur: dosyadaki tür kayıtları ve komut komut okuma
+
+Dosyada tam bir sembol tablosu yok: dışa aktarılan yalnızca 14 ad var. Derleyicinin bıraktığı 270 C++ tür kaydı, 12 sanal fonksiyon
+tablosu ve içe aktarma adları etiketlerle karşılaştırıldı. Tür kayıtları yıkıcı fonksiyonun adresini de tuttuğu için yıkıcı adları
+kesin. `filebuf` sanal fonksiyonlarının etiketleri tabloyla uyumlu çıktı. Bu kayıtlarda geçmeyen iç kütüphane fonksiyonlarının adı
+dosyadan doğrulanamıyor; onlarda etiket gövdeye dayanıyor.
+
+İki etiket yer değiştirmişti: `0x6AE70` ostream, `0x6AEE4` istream yıkıcısı. `0xA5690` pazar taramasının değil ana bot nesnesinin (`BOT`),
+`0xA4D8C` madenin değil `GUARD` nesnesinin yıkıcısı. Genel adla duran yıkıcılara gerçek tür adı yazıldı.
+
+Ardından belgelerde hiç geçmeyen 211 bot fonksiyonu ile yalnızca bir kez geçen veya çok kısa olan 183 fonksiyon baştan sona okundu.
+Okuma, komutlardan betikle üretilen sözde kod üzerinden yapıldı; şüpheli yerler ham komutlarla doğrulandı. Değişen etiketler:
+
+| Fonksiyon | Eski etiket | Gövdenin yaptığı |
+|---|---|---|
+| `0xA100` | metni sayıya çevirme | ad veya kimlik mob listesinde mi |
+| `0x7840C` | kazmayı çantaya çıkarma | eller boşsa kazmayı yeniden giyme; çıkaran `0x7854C` |
+| `0x655B0`, `0x6E52C`, `0x6E998` | çıkış kodu çalıştırma | diğer oyun sürecinde 1 baytlık `01` paketi gönderme |
+| `0x65A38` | mesaj kutusunu kapatma | mesaj kutusunu gösterme |
+| `0x73F10`, `0x7472C` | MAC üretme, üretip kaydetme | GUID üretme; INI'deki `FULLMAC` değerini sahte ağ kartı kaydına yazma |
+| `0x773D0`, `0xEFA08`, `0xEFC70`, `0xC89A8` | rastgele rota veya kamp | listede sıradakine geçme; rastgele sayı yok |
+| `0x3E2C` | alarm sesini seçip çalma | dört alarm dosyasının yolunu kurma |
+| `0x69704`, `0x5FA2C`, `0x6977C` | metin birleştirme | alt metin alma, metin taşıma |
+| `0x6891C`, `0xBD154` | metin birleştirme, sunucu adını büyütme | genel küçük ve büyük harfe çevirme |
+| `0x10C734` | sayıdan metin | geniş karakterli metinden AnsiString |
+
+Daha önce belgelenmiş büyük karar fonksiyonlarının tamamı bu turda baştan sona okunmadı. Captcha zinciri incelenmedi; eksik.
+
+## Ana nesneler ve gerçek sınıf adları
+
+Adlar tür kayıtlarından; adresler VA. "—" olanların tür kaydı yok, işlevi kullanımından çıkarıldı.
+
+| Sınıf | Adres | Boyut | İşlev |
+|---|---|---:|---|
+| `PTR` | `0x55E5A4` | `0x410` | oyun adresleri |
+| `USERLOGIN` | `0x55E9B4` | `0x49B0` | denetim sunucusu oturumu |
+| `CAPTCHA` | `0x563364` | `0xC088` | incelenmedi; eksik |
+| `PacketSystem` | `0x56F3EC` | `0x28` | paket kurma ve gönderme |
+| `BOT` | `0x56F428` | `0x248` | ana bot, hedef ve saldırı |
+| `MSBOT` | `0x56F670` | `0x28` | Monster Stone |
+| `CONTROLS` | `0x56F698` | `0x118` | koruma ve POT |
+| `LOOT` | `0x56F7B0` | `0x5E10` | ganimet |
+| `TBL` | `0x5755C0` | `0x20` | skill tablosu |
+| — | `0x5755E0`, `0x5756F4`, `0x575824`, `0x575BCC` | | Rogue, Priest, Warrior, Kurian ayarları |
+| `MAGE` | `0x5759EC` | `0x1E0` | Mage ayarları |
+| `SUPPLY` | `0x575CAC` | `0x910` | tedarik |
+| `GUARD` | `0x5765FC` | `0x128` | AntiCR/DC |
+| `CHAT` | `0x576724` | `0x348` | sohbet |
+| `ALARMSYSTEM` | `0x576A6C` | `0x1C` | alarm |
+| `PARTY` | `0x576A88` | `0x1F0` | parti |
+| `CFG` | `0x576C78` | `0x6C` | ayar dosyası |
+| `AUTOMERCHANT` | `0x576CE4` | `0x130` | pazar kurma |
+| `FLOOD` | `0x576E14` | `0x58` | flood |
+| `MSCAN` | `0x576E6C` | `0xB8` | pazar taraması |
+| `UPGRADE` | `0x576F34` | `0x68` | upgrade |
+| `MADEN` | `0x576F9C` | `0x6050` | maden |
+| `QUEST` | `0x57CFEC` | `0x20` | görev |
+| `cPointerTable` | `0x57D054` | `0x58` | sunucudan gelen adres tablosu |
+
+## Komut komut okumada çıkan davranışlar
+
+### Denetim bağlantısı
+
+Mesaj çerçevesi (`0x1002E0` kurar, `0x10051C` açar):
+
+`AA 55 [2 bayt uzunluk] [1 bayt tür] [12 bayt nonce] [2 bayt şifreli uzunluk] [şifreli] [16 bayt etiket] 55 AA`
+
+- Şifreli uzunluğun dışında çerçeve 37 bayt; şifrelenecek içerik en çok 8000 bayt. İçerik 2 baytlık sayaçla başlıyor.
+- Baştaki uzunluk gizleniyor: toplam çiftse 15100, tekse 8000 ekleniyor.
+- Giden türler: 2 durum (`0x100CE0`), 6 canlı tutma (`0x101384`, geçen süreyi taşır), 16 OTP ayarı (`0x1014D0`).
+- Durum mesajında mod (1 saldırı, 2 chaos, 3 maden, 4 upgrade, 255 diğer), durum kodu (1, 2, 9, 10, 51, 52, 53), bölge, seviye, sınıf,
+  EXP yüzdesi, para, konum, ölü bayrağı, sunucu ve karakter adı var.
+- `0x101CA0` iki mesaj arasını 25 sn ile 2 saat arasında bekliyor. `0x101DD0` öteki saat için 20 sn ile 2 saat arası istiyor; ayrıca saat,
+  bilgisayarın saatinden en çok 7 gün geri veya 1 gün ileri olabiliyor. İkisinde de art arda 5 ihlal hata sayılıyor.
+- `0x6F7F8`: bağlantı açıkken son mesaj 30 dakikadan, kapalıyken 5 dakikadan eskiyse oturum geçersiz.
+- Geçersiz oturumda `0x102D7C` botu durduruyor, bir kez `/Town` gönderiyor ve 10 sn'de bir nedeni gösteriyor: hatalı kimlik, süre sonu,
+  hesabın başka bilgisayarda kullanılması veya kullanımın durdurulması.
+
+### Maden, kırma ve rota
+
+- `0x7C614` madeni yalnızca Moradon, Luferson ve EMC'de başlatıyor. Botun başlatıldığı nokta seçiliyse, kazı durumu 68 değil
+  ve kayıtlı nokta yoksa bot duruyor.
+- `0x780B4` yedek kazmada dayanıklılığı biten kazmayı atlıyor, Golden Mattock'a öncelik veriyor.
+- `0x7BEF4` yürürken hız skilli: Rogue'da 2, 10 (seviye 10) veya 725 (üçüncü dal 25 puan). Biri etkinse yenisi atılmıyor; denemeler en az 2 sn arayla.
+- `0xE178` koordinat listesinde noktaya varınca ayarlanan saniye kadar bekleyip sıradakine geçiyor.
+- `0xF1A94` tedarikte iki mesajı sırayla kullanıyor; PM seçiliyse kişiye, değilse seçili kanala.
+- `0xC85A8` kampları: Luferson 1, 5, 6; EMC 2, 7; Moradon 21, 22, 23; Karus Eslant 11, 13; Human Eslant 12, 15.
+
+### Monster Stone ve oyuncu
+
+- `0xC6AF4` 81, 82 ve 83. bölgelerde çalışıyor; hedef yoksa (55, 55) noktasına dönüyor. `0xC6CA8` taşı en sık saniyede bir kullanıyor,
+  taş bitince bot duruyor.
+- `0xF2F0` POT döngüsü, pot kullandıysa 3 sn, kullanmadıysa 50 ms sonra yeniden bakıyor; banka ve VIP penceresi açıkken çalışmıyor.
+- `0xE01BC` sohbetten istenen Swift için seviye 10, Light Feet için seviye 30 arıyor.
+- `0xEA300` hız alanını normalde 45, geri giderken `0xF1FF` yapıyor; durum değişmedikçe en sık 200 ms'de bir.
+
+### Ağ
+
+- `0xEA4EC` bloklamayan TCP soketi açıyor.
+- `0xDA2CC` ve `0xDA464` oyunun `connect` ve `WSAConnect` çağrılarını proxy üzerinden geçiriyor. `TYPE` 0 ise HTTP `CONNECT` (`0xD9B6C`), değilse SOCKS5
+  (`0xD9D34`); veri alma zaman aşımı 10 sn.
+- `0x655B0` oyunun nesne ve fonksiyon adresini 26 baytlık koda yazıp diğer sürecin içinde çalıştırıyor. `0x6E52C` aynı karakter adını, `0x6E998`
+  listedeki pencere adını arıyor; ikisi de yalnızca giriş ve karakter seçme ekranında olmayan, sunucuya bağlı oyunda işlem yapıyor.

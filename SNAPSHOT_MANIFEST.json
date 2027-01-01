@@ -118,18 +118,18 @@
     },
     {
       "path": "analysis/damon_fonksiyon_ayrintilari_20270101.md",
-      "size": 23930,
-      "sha256": "52ab1632b227f71e131d17c1b5d180993fc9f4ca0de27bab3c6afb9a34251571"
+      "size": 30923,
+      "sha256": "145d5dc14ed642c61c1efc7e3dd07e9f51b266af141a2f2816d0742f059ca35c"
     },
     {
       "path": "analysis/damon_fonksiyon_dizini.csv",
-      "size": 349787,
-      "sha256": "39c0ef655ce6e2dfd076baf3be7cb2e9471a7b4d9e6912c59ef8400c11788586"
+      "size": 350805,
+      "sha256": "096a3a4b9845c0c0b78a45e24f5fdee5b20dcbf1170175460bfe8288468d6ee9"
     },
     {
       "path": "analysis/damon_fonksiyon_katalogu_20270101.md",
-      "size": 198830,
-      "sha256": "21b8be058858e43f64cd3d58271f8a149531265943e7291b89e68917ddf98b87"
+      "size": 199270,
+      "sha256": "68038b32b22dd463169723ce3f47a934b956703700ba073adc5352a1839b90eb"
     },
     {
       "path": "analysis/damon_gelen_paket_isleyici_20270101.md",
@@ -168,8 +168,8 @@
     },
     {
       "path": "analysis/damon_rota_ve_formlar_20270101.md",
-      "size": 2462,
-      "sha256": "264c94844be698bb9c538f5cf1cc8e085df2cdc005236f3824ffbb8fb50b8c89"
+      "size": 2495,
+      "sha256": "c89b018e96ee35dc1fb4a6dfe2daa5928c8d638290eb3476c1e415dca56665ab"
     },
     {
       "path": "analysis/damon_skill_id_kodlamasi_20270101.md",
@@ -189,7 +189,7 @@
     {
       "path": "analysis/FarmexBot_damon_cozumlemeler_20270101.md",
       "size": 52635,
-      "sha256": "56b9e99a1c6331d5d1ea207d8f6ea4711dac13cc35d9d942b37c5bdd30b1923e"
+      "sha256": "3129e64571177f1d443edf9d3bdb55379f91c032eb0485794a4ac8b0b702807a"
     },
     {
       "path": "analysis/FarmexBot_dosya_baglanti_haritasi_20270101.md",
@@ -5344,7 +5344,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 28665,
-      "sha256": "78643af1b61ea833cbbab9d184273d287518e2bf97815a16903b217267b882c6"
+      "sha256": "02b8785cd51559e72df1697121fcf6dd638d0e8fd97f76ebc2c4ee4cba13afd0"
     },
     {
       "path": "farmex_rebuild/source_bank_item.py",

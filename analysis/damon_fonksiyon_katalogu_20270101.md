@@ -13,7 +13,7 @@ her satırın ayrıntısı (kanıt, çağıran sayısı, okuduğu ayar, paket al
 | Gövdesi incelenmedi | 49 |
 | **Toplam** | **3373** |
 
-Çözüm kaynağı dağılımı: kalıp 1432, gövde okundu 1263, önceki bölümler 382, çağrı bağı 135, olay bağı 95, incelenmedi 47, aynı gövde 19.
+Çözüm kaynağı dağılımı: kalıp 1395, gövde okundu 1314, önceki bölümler 375, çağrı bağı 130, olay bağı 95, incelenmedi 47, aynı gövde 17.
 
 ## Botun kendi fonksiyonları (2450) — tek tek
 
@@ -38,10 +38,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x37C4` — gecikmeli yüklenen DLL listesinden düğüm çıkarma _(önceki bölümler)_
 - `0x37E8` — çalışma zamanı: gecikmeli yükleme adres hesabı _(kalıp)_
 - `0x37F8` — çalışma zamanı: gecikmeli yükleme adres hesabı _(kalıp)_
-- `0x3BA8` — alarm oynatıcı kurucusu: ses dosyasını seçip TMediaPlayer ile açma _(gövde okundu)_
+- `0x3BA8` — alarm oynatıcı kurucusu: dosya yollarını kurup Default sesini TMediaPlayer ile açma _(gövde okundu)_
 - `0x3C74` — VCL: alarm oynatıcı penceresi nesnesini sıfırlayıp kurma _(gövde okundu)_
 - `0x3D9C` — çalışma zamanı: AnsiString'i UnicodeString'e çevirme _(gövde okundu)_
-- `0x3E2C` — alarm adına göre ses dosyasını seçme (Default, DC, Devil...) ve çalma; dosya yoksa DefaultAlarm.mp3 _(gövde okundu)_
+- `0x3E2C` — dört alarm dosyasının yolunu kurma (DefaultAlarm, DCAlarm, DevilAlarm, PMKontrolAlarm) _(gövde okundu)_
 - `0x4110` — çalışma zamanı: AnsiString yıkıcısı _(gövde okundu)_
 - `0x4190` — çalışma zamanı: iki AnsiString'i birleştirme _(gövde okundu)_
 - `0x4930` — C++ metin: sabit 0 döndürme _(gövde okundu)_
@@ -49,7 +49,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x4A0C` — VCL: pencere denetimi kurucusu _(gövde okundu)_
 - `0x4A64` — dört alanlı yapı kurucusu _(önceki bölümler)_
 - `0x4D9C` — C++ metin: parçayı silme _(gövde okundu)_
-- `0x4FC0` — C++ şablon kodu: 9 metin alanlı yapının yıkıcısı _(gövde okundu)_
+- `0x4FC0` — C++ metin: std::string yıkıcısı _(gövde okundu)_
 - `0x56ED` — global metinleri çıkışta silme _(önceki bölümler)_
 - `0x8A6C` — oturum istatistiklerini sıfırlama _(gövde okundu)_
 - `0x8AA4` — HP/MP çubuklarını güncelleme _(gövde okundu)_
@@ -94,7 +94,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x117CC` — metin elemanını yerinde kurma _(önceki bölümler)_
 - `0x1182C` — tek elemanı yok etme _(önceki bölümler)_
 - `0x11874` — C++ şablon kodu: vector en büyük eleman sayısı _(gövde okundu)_
-- `0x118AC` — C++ şablon kodu: hata nesnesi yıkıcısı _(gövde okundu)_
+- `0x118AC` — C++ istisna: std::length_error yıkıcısı _(gövde okundu)_
 - `0x119D0` — C++ metin: C metninden kurucu _(gövde okundu)_
 - `0x11A48` — C++ şablon kodu: hata nesnesi kopyalama _(gövde okundu)_
 - `0x11AC4` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
@@ -111,7 +111,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x11DB4` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
 - `0x11DE8` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
 - `0x11E78` — C++ şablon kodu: yerinde kurucu, adresi aynen döndürür _(gövde okundu)_
-- `0x11E9C` — C++ şablon kodu: hata nesnesi yıkıcısı _(gövde okundu)_
+- `0x11E9C` — C++ istisna: std::logic_error yıkıcısı _(gövde okundu)_
 - `0x11F34` — C++ şablon kodu: hata sınıfı tablosunu geri yazma _(gövde okundu)_
 - `0x11F60` — C++ metin: kopya kurucusu _(gövde okundu)_
 - `0x12064` — C++ metin: C metninden atama _(gövde okundu)_
@@ -163,8 +163,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x1CEF8` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
 - `0x1CF96` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
 - `0x1D18C` — sanal yıkıcıyı çağırma _(önceki bölümler)_
-- `0x1D5E0` — çalışma zamanı: bellek akışı nesnesinin yıkıcısı _(gövde okundu)_
-- `0x1D730` — çalışma zamanı: dinamik dizi tutucusunun yıkıcısı _(gövde okundu)_
+- `0x1D5E0` — çalışma zamanı: TBytesStream yıkıcısı _(gövde okundu)_
+- `0x1D730` — çalışma zamanı: DynamicArray<unsigned char> yıkıcısı _(gövde okundu)_
 - `0x1D75C` — çalışma zamanı: dinamik dizi sayacını azaltma _(gövde okundu)_
 - `0x1D784` — çalışma zamanı: dinamik dizi belleğini bırakma _(gövde okundu)_
 - `0x1D7DC` — çalışma zamanı: dinamik dizi uzunluğu _(gövde okundu)_
@@ -194,10 +194,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x24740` — olay: yazılan adı beyaz listeye ekleme _(gövde okundu)_
 - `0x248B4` — olay: yazılan adı kara listeye ekleme _(gövde okundu)_
 - `0x24A28` — olay: pencereyi kapatma _(olay bağı)_
-- `0x24B40` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0x24B40` — VCL: TfrmBlackList form sınıfı yıkıcısı _(gövde okundu)_
 - `0x24B8C` — VCL: form kurucusu _(gövde okundu)_
-- `0x24BEC` — VCL: form yıkıcısı _(gövde okundu)_
-- `0x24EF4` — çalışma zamanı: dinamik dizi tutucusunun yıkıcısı _(gövde okundu)_
+- `0x24BEC` — VCL: TForm yıkıcısı _(gövde okundu)_
+- `0x24EF4` — çalışma zamanı: DynamicArray<TPopupWnd> yıkıcısı _(gövde okundu)_
 - `0x24F20` — çalışma zamanı: dinamik dizi sayacını azaltma _(gövde okundu)_
 - `0x24F48` — çalışma zamanı: dinamik dizi belleğini bırakma _(gövde okundu)_
 - `0x24FA0` — çalışma zamanı: dinamik dizi uzunluğu _(gövde okundu)_
@@ -208,7 +208,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x25064` — başlatma iş parçacığı: pencereyi bekler, kancaları kurar, ana döngüyü bağlar _(gövde okundu)_
 - `0x385E0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0x44298` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
-- `0x5492C` — C++ şablon kodu: hata nesnesi yıkıcısı _(gövde okundu)_
+- `0x5492C` — C++ istisna: std::out_of_range yıkıcısı _(gövde okundu)_
 - `0x54A50` — C++ şablon kodu: sınır dışı hata nesnesi kurucusu _(gövde okundu)_
 - `0x54AE4` — iterator kurucusu _(önceki bölümler)_
 - `0x54B10` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
@@ -249,17 +249,17 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x5C254` — C++ şablon kodu: 12 baytlık elemanlara aynı değeri atama _(gövde okundu)_
 - `0x5C29C` — C++ şablon kodu: 12 baytlık elemanları sondan başa atama _(gövde okundu)_
 - `0x5C322` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
-- `0x5C3C4` — yıkıcı: çalışma zamanı: AnsiString yıkıcısı _(çağrı bağı)_
+- `0x5C3C4` — AutoSkillStatInfo kaydının yıkıcısı _(gövde okundu)_
 - `0x5C408` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
-- `0x5C688` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0x5C688` — VCL: TfrmCoordList form sınıfı yıkıcısı _(gövde okundu)_
 - `0x5C6D4` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
 - `0x5C748` — bir oyun penceresinin süreç ve karakter bilgisini listeye ekleme _(gövde okundu)_
 - `0x5CA20` — açık oyun süreçlerini tarayıp DC listesine doldurma _(gövde okundu)_
 - `0x5CEFC` — sarmalayıcı: açık oyun süreçlerini tarayıp DC listesine doldurma _(çağrı bağı)_
 - `0x5CF14` — olay: açık oyun süreçlerini tarayıp DC listesine doldurma _(olay bağı)_
-- `0x5CFDC` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0x5CFDC` — VCL: TfrmDCWindow form sınıfı yıkıcısı _(gövde okundu)_
 - `0x5D028` — form sınıfı kurucusu (TCustomForm) _(kalıp)_
-- `0x5D11C` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0x5D11C` — VCL: TfrmFirst form sınıfı yıkıcısı _(gövde okundu)_
 - `0x5D168` — flood mesajını adı verilen kanala gönderme _(gövde okundu)_
 - `0x5D68C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0x5D6B0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
@@ -308,7 +308,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x5F4F4` — dosya var mı (açmayı deneyerek) _(gövde okundu)_
 - `0x5F524` — metni tek karakterlik ayraçla bölüp istenen parçayı döndürme _(gövde okundu)_
 - `0x5F8C0` — metni ayraçla parçalara bölme _(gövde okundu)_
-- `0x5FA2C` — metin birleştirme yardımcısı _(önceki bölümler)_
+- `0x5FA2C` — AnsiString'den alt metin alma (ikinci sarmalayıcı) _(gövde okundu)_
 - `0x5FAE4` — metin sayıya çevrilebilir mi _(gövde okundu)_
 - `0x5FB9C` — metin yalnızca rakam ve noktadan mı oluşuyor _(önceki bölümler)_
 - `0x5FD20` — metni 64 bit sayıya çevirme, hata olursa varsayılan _(gövde okundu)_
@@ -376,7 +376,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x646CC` — çantada adı verilen eşya var mı _(gövde okundu)_
 - `0x647D4` — çantada eşyanın yuva sırası _(gövde okundu)_
 - `0x64808` — çantadaki ilk boş yuva _(gövde okundu)_
-- `0x6483C` — çanta dolu mu _(gövde okundu)_
+- `0x6483C` — çantadaki boş göz sayısı verilen sayıyı aşmıyor mu (0: çanta dolu mu) _(gövde okundu)_
 - `0x6487C` — eşya kimliğinden ad ve derece metni _(gövde okundu)_
 - `0x64D40` — eldeki silah türü (okçu/hançer ayrımı) _(gövde okundu)_
 - `0x64E68` — etkin skill listesi uzunluğu _(aynı gövde)_
@@ -389,13 +389,13 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x65490` — yürümeyi durdurma _(gövde okundu)_
 - `0x654BC` — bu süreçte kod parçasını iş parçacığıyla çalıştırma _(gövde okundu)_
 - `0x65534` — başka süreçte kod parçasını iş parçacığıyla çalıştırma _(gövde okundu)_
-- `0x655B0` — başka oyun sürecinde küçük kod parçası çalıştırma _(gövde okundu)_
+- `0x655B0` — başka oyun sürecinde oyunun paket gönderme fonksiyonuyla veri gönderme (26 baytlık kod) _(gövde okundu)_
 - `0x65694` — oyunun paket gönderme fonksiyonuna köprü _(gövde okundu)_
 - `0x65760` — oyunun varlık arama fonksiyonuna köprü _(gövde okundu)_
 - `0x6578C` — sarmalayıcı: oyunun varlık arama fonksiyonuna köprü _(çağrı bağı)_
 - `0x6579C` — en yakın NPC'yi seçme köprüsü; baştaki jmp gövdeyi atladığı için etkisiz _(gövde okundu)_
 - `0x658B0` — oyunun en yakın düşmanı seçme fonksiyonuna köprü _(gövde okundu)_
-- `0x65A38` — oyunun mesaj kutusu kapatma fonksiyonuna köprü _(gövde okundu)_
+- `0x65A38` — oyunun mesaj kutusu gösterme fonksiyonuna köprü _(gövde okundu)_
 - `0x65A94` — oyun içinde bilgi kutusu gösterme _(gövde okundu)_
 - `0x65D3C` — pete eşya yedirme _(gövde okundu)_
 - `0x65E1C` — stat artırma düğmesini oyuna uygulama _(gövde okundu)_
@@ -428,14 +428,14 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x68418` — oyun fonksiyonuna köprü: kazma durumu _(gövde okundu)_
 - `0x68530` — eşya adını derece ve ekiyle oluşturma _(gövde okundu)_
 - `0x688EC` — aralıktan rastgele sayı _(gövde okundu)_
-- `0x6891C` — metin birleştirme yardımcısı _(önceki bölümler)_
+- `0x6891C` — metni küçük harfe çevirme _(gövde okundu)_
 - `0x689B8` — listede ad var mı _(aynı gövde)_
 - `0x68AE0` — oyunun para mesajı fonksiyonuna köprü _(gövde okundu)_
 - `0x68B04` — oyunun para mesajı fonksiyonuna köprü _(gövde okundu)_
 - `0x68B38` — onarım sonucunu yuvadaki dayanıklılığa yazma _(gövde okundu)_
 - `0x694D4` — gizlenmiş kısa metni açma veya gizleme: her bayta 0x7C (çift uzunluk) ya da 0x78 (tek uzunluk) ekleme/çıkarma _(gövde okundu)_
-- `0x69704` — metin birleştirme yardımcısı _(önceki bölümler)_
-- `0x6977C` — metin birleştirme yardımcısı _(önceki bölümler)_
+- `0x69704` — AnsiString'den alt metin alma _(gövde okundu)_
+- `0x6977C` — AnsiString taşıma kurucusu (içeriği boş nesneyle takas) _(gövde okundu)_
 - `0x698B8` — iostream: streambuf işaretçilerini sıfırlama _(önceki bölümler)_
 - `0x69944` — iostream: dosya tamponunu başlatma _(önceki bölümler)_
 - `0x69B30` — sistem kilidi alma _(önceki bölümler)_
@@ -488,9 +488,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x73918` — loader'ın yeni kopyası varsa eski süreci kapatıp üzerine kopyalama _(gövde okundu)_
 - `0x73E89` — temizlik parçası _(önceki bölümler)_
 - `0x73ECB` — temizlik parçası _(önceki bölümler)_
-- `0x73F10` — rastgele MAC adresi üretme (CoCreateGuid) _(gövde okundu)_
-- `0x745E4` — GetAdaptersInfo ile ağ kartı listesini alma _(gövde okundu)_
-- `0x7472C` — MAC değerini INI'den okuma veya üretip kaydetme _(gövde okundu)_
+- `0x73F10` — rastgele GUID metni üretme (ağ kartı adı) _(gövde okundu)_
+- `0x745E4` — ağ kartı listesini alma, IP adresini saklama ve GUID üretme _(gövde okundu)_
+- `0x7472C` — INI'deki FULLMAC değerini 6 bayta ayırıp sahte ağ kartı kaydına yazma _(gövde okundu)_
 - `0x75144` — GetAdaptersInfo girişine atlama kodu yazma _(gövde okundu)_
 - `0x75228` — MAC değiştirme açıksa GetAdaptersInfo kancasını kurma _(gövde okundu)_
 - `0x76A88` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
@@ -512,7 +512,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x7DA0C` — C++ şablon kodu: 16 baytlık elemanları sondan başa atama _(gövde okundu)_
 - `0x7DAA6` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
 - `0x7DB48` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
-- `0x7DCF0` — çalışma zamanı: nesne yıkıcısı _(gövde okundu)_
+- `0x7DCF0` — MineItem kaydının yıkıcısı _(gövde okundu)_
 - `0x7EE7C` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
 - `0xA0E34` — modül genel yıkıcısı _(gövde okundu)_
 - `0xA1A00` — VCL uygulamasını başlatıp pencereleri oluşturma _(gövde okundu)_
@@ -529,14 +529,14 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xA2618` — Bot saldırı ayarlarının (0x56F4D0) kurucusu, varsayılan hız ve mesafeler _(gövde okundu)_
 - `0xA27C0` — C++ şablon kodu: vector kurucu/temizleme _(gövde okundu)_
 - `0xA2A60` — C++ metin: boş metin kurucusu _(gövde okundu)_
-- `0xA2C50` — bir ayar nesnesinin alanlarını sıfırlayan kurucu (komut sayısına ardındaki tür verisi de girmiş) _(gövde okundu)_
-- `0xA3F80` — yıkıcı: C++ şablon kodu: vector: elemanları silip belleği bırakma _(çağrı bağı)_
-- `0xA4048` — çalışma zamanı: nesne yıkıcısı _(gövde okundu)_
-- `0xA48D8` — çalışma zamanı: nesne yıkıcısı _(gövde okundu)_
-- `0xA5344` — çalışma zamanı: nesne yıkıcısı _(gövde okundu)_
-- `0xA59F4` — denetim bağlantısı nesnesinin yıkıcısı _(gövde okundu)_
+- `0xA2C50` — QUEST (görev) nesnesinin kurucusu (komut sayısına ardındaki tür verisi de girmiş) _(gövde okundu)_
+- `0xA3F80` — BOT::AtackSetting kaydının yıkıcısı _(gövde okundu)_
+- `0xA4048` — QUEST (görev) nesnesinin yıkıcısı _(gövde okundu)_
+- `0xA48D8` — PARTY (parti) nesnesinin yıkıcısı _(gövde okundu)_
+- `0xA5344` — TBL (skill tablosu) nesnesinin yıkıcısı _(gövde okundu)_
+- `0xA59F4` — USERLOGIN (denetim bağlantısı) nesnesinin yıkıcısı _(gövde okundu)_
 - `0xA5BC0` — geçici klasörü bulma (LOCALAPPDATA\FBTemp) _(gövde okundu)_
-- `0xA5E88` — 0x10C734 ile metin nesnesi kurma (sarmalayıcı) _(gövde okundu)_
+- `0xA5E88` — geniş karakterli metinden AnsiString kurma (sarmalayıcı) _(gövde okundu)_
 - `0xA5EC8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
 - `0xA5EEC` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
 - `0xA5F78` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
@@ -605,9 +605,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xA7B5C` — tek elemanı yok etme _(önceki bölümler)_
 - `0xA7BA8` — tek elemanı yok etme _(önceki bölümler)_
 - `0xA7BF4` — tek elemanı yok etme _(önceki bölümler)_
-- `0xA88E8` — yıkıcı: çalışma zamanı: AnsiString yıkıcısı _(çağrı bağı)_
-- `0xA892C` — yıkıcı: çalışma zamanı: AnsiString yıkıcısı _(çağrı bağı)_
-- `0xA8970` — yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv _(çağrı bağı)_
+- `0xA88E8` — BuyNpcItemInfo kaydının yıkıcısı _(gövde okundu)_
+- `0xA892C` — SellNpcItemInfo kaydının yıkıcısı _(gövde okundu)_
+- `0xA8970` — SUPPLY::BuyItem kaydının yıkıcısı _(gövde okundu)_
 - `0xA8C45` — çıkışta form olaylarının yedi statik metnini silme _(gövde okundu)_
 - `0xA8D58` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
 - `0xA8DC8` — olay: pencere ilk açılışı, görev çubuğu biçimi _(gövde okundu)_
@@ -711,7 +711,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB5EAC` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
 - `0xB5EE0` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
 - `0xB5F76` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(gövde okundu)_
-- `0xB6098` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xB6098` — VCL: TfrmMain form sınıfı yıkıcısı _(gövde okundu)_
 - `0xB9320` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xB9540` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
 - `0xB9564` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
@@ -726,7 +726,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xBB504` — C++ iostream: bayrak birleştirme _(gövde okundu)_
 - `0xBB8BC` — tarama sonuçlarını süzgece göre listeleme _(gövde okundu)_
 - `0xBD0E4` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
-- `0xBD154` — sunucu adını büyük harfe çevirme _(gövde okundu)_
+- `0xBD154` — metni büyük harfe çevirme _(gövde okundu)_
 - `0xBF18C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xBF6C8` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xBF6EC` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
@@ -757,7 +757,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xC306C` — iostream: akış kilidi (sentry) kurucusu _(önceki bölümler)_
 - `0xC3134` — iostream: tamponda kalan yer _(önceki bölümler)_
 - `0xC3154` — iostream: yazma işaretçisini ilerletme _(önceki bölümler)_
-- `0xC3214` — C++ iostream: akış yıkıcısı _(gövde okundu)_
+- `0xC3214` — C++ iostream: ostream sentry yıkıcısı _(gövde okundu)_
 - `0xC32D0` — iterator kurucusu _(önceki bölümler)_
 - `0xC32FC` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
 - `0xC3326` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
@@ -798,10 +798,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xC531E` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
 - `0xC53C6` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
 - `0xC546E` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
-- `0xC5610` — C++ iostream: dosya akışı yıkıcısı _(gövde okundu)_
+- `0xC5610` — C++ iostream: ofstream yıkıcısı _(gövde okundu)_
 - `0xC5708` — form sınıfı kurucusu (TCustomForm) _(kalıp)_
 - `0xC5780` — VCL: pencereyi kapatma _(gövde okundu)_
-- `0xC5A50` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xC5A50` — VCL: TfrmMiningRoutes form sınıfı yıkıcısı _(gövde okundu)_
 - `0xC5D2D` — bcrypt.dll fonksiyon adreslerini alma _(gövde okundu)_
 - `0xC5E88` — bcrypt hazırlığı: gömülü RSA açık anahtarı ve AES-GCM _(gövde okundu)_
 - `0xC6254` — şifreleme hazır mı _(gövde okundu)_
@@ -813,7 +813,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xC6EC0` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
 - `0xC7094` — olay: yazılan adı Ban Notice listesine ekleme _(gövde okundu)_
 - `0xC728C` — olay: pencereyi kapatma _(olay bağı)_
-- `0xC7340` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xC7340` — VCL: TfrmNoticeNickList form sınıfı yıkıcısı _(gövde okundu)_
 - `0xC770C` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
 - `0xC7734` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
 - `0xC775C` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
@@ -824,7 +824,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xC7CA4` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
 - `0xC7CEC` — sarmalayıcı: 24 baytlık elemanları kopyalama _(gövde okundu)_
 - `0xC85A8` — ana bölgelerde kamp değiştirme _(gövde okundu)_
-- `0xC89A8` — rastgele kamp seçip değiştirme _(gövde okundu)_
+- `0xC89A8` — Change Camp 'Randomize': sıradaki kampa geçme _(gövde okundu)_
 - `0xCA268` — verilen ada PM gönderme _(gövde okundu)_
 - `0xCA962` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
 - `0xCA9FC` — iterator kurucusu _(önceki bölümler)_
@@ -838,12 +838,12 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xCC1E8` — olay: hazır GM adlarını PM listesine ekleme _(gövde okundu)_
 - `0xCD148` — olay: yazılan adı PM listesine ekleme _(gövde okundu)_
 - `0xCD340` — olay: pencereyi kapatma _(olay bağı)_
-- `0xCD3DC` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xCD3DC` — VCL: TfrmPMList form sınıfı yıkıcısı _(gövde okundu)_
 - `0xCD6B9` — sunucudan gelen adres tablosunu (0x57D054) ilk kurma _(gövde okundu)_
 - `0xCD6EC` — çıkışta sunucudan gelen adres tablosunu (0x57D054) silme _(gövde okundu)_
 - `0xCD720` — sunucudan gelen adres tablosu nesnesinin kurucusu (map ve kritik bölge) _(gövde okundu)_
 - `0xCD7C4` — map kurucusu _(önceki bölümler)_
-- `0xCD8AC` — sunucudan gelen adres tablosu nesnesinin yıkıcısı _(gövde okundu)_
+- `0xCD8AC` — cPointerTable (sunucudan gelen adres tablosu) nesnesinin yıkıcısı _(gövde okundu)_
 - `0xCD9E4` — sunucudan gelen "ad → 4 baytlık değer" tablosunu çözüp kaydetme _(gövde okundu)_
 - `0xCDF74` — map: anahtar arama (lower_bound) _(önceki bölümler)_
 - `0xCDFA0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
@@ -923,7 +923,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xDDABC` — C++ şablon kodu: 28 baytlık elemanları sondan başa atama _(gövde okundu)_
 - `0xDDB6E` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
 - `0xDF00C` — form sınıfı kurucusu (TCustomForm) _(kalıp)_
-- `0xDF354` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xDF354` — VCL: TfrmReturnRoutes form sınıfı yıkıcısı _(gövde okundu)_
 - `0xE7694` — ortam doğrulaması 1: ilk satırda bayrağı 1 yapıp çıkar, kalanı çalışmaz _(gövde okundu)_
 - `0xE7B18` — çalışma zamanı: metni tekil kopyaya çevirme _(gövde okundu)_
 - `0xE7B28` — ortam doğrulaması 3: ilk satırda bayrağı 1 yapıp çıkar, kalanı çalışmaz _(gövde okundu)_
@@ -934,7 +934,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xE8E1C` — ortam doğrulamalarını iki grup halinde sırayla çalıştırma _(gövde okundu)_
 - `0xEA4EC` — denetim sunucusu soketini hazırlama _(gövde okundu)_
 - `0xEA60C` — denetim bağlantısı nesnesinin kurucusu _(gövde okundu)_
-- `0xEA718` — denetim bağlantısını kapatma _(gövde okundu)_
+- `0xEA718` — Socket (denetim bağlantısı) nesnesinin yıkıcısı: bağlantıyı kapatma _(gövde okundu)_
 - `0xEA790` — sokete yazma _(gövde okundu)_
 - `0xEA7A8` — soketten okuma _(gövde okundu)_
 - `0xEA7C0` — denetim sunucusuna bağlanma _(gövde okundu)_
@@ -942,7 +942,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xEA91C` — oyun adreslerini loader/sunucu verisinden doldurma (2. oyun türü) _(gövde okundu)_
 - `0xEB9C4` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
 - `0xEBC5C` — olay: pencereyi kapatma _(olay bağı)_
-- `0xEBD0C` — VCL: form sınıfı yıkıcısı _(kalıp)_
+- `0xEBD0C` — VCL: TfrmSupplyRoutes form sınıfı yıkıcısı _(gövde okundu)_
 - `0xEC1B8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
 - `0xEC1DC` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
 - `0xEC318` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
@@ -1070,14 +1070,14 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x10C050` — her zaman -1 döndüren sarmalayıcı _(önceki bölümler)_
 - `0x10C360` — AnsiString uzunluğu _(önceki bölümler)_
 - `0x10C408` — istisna nesnesi kurucusu _(önceki bölümler)_
-- `0x10C734` — sayıdan metin nesnesi kurma _(önceki bölümler)_
+- `0x10C734` — geniş karakterli metinden AnsiString kurma (uzunluk -1 ise ölçerek) _(gövde okundu)_
 - `0x10C894` — biçimli metin üretme (vsnprintf) _(önceki bölümler)_
 - `0x10CB74` — istisna nesnesi kurucusu _(önceki bölümler)_
 - `0x10CC64` — istisna nesnesi kurucusu _(önceki bölümler)_
 - `0x10CDB0` — istisna nesnesi kurucusu _(önceki bölümler)_
 - `0x10CE3C` — istisna nesnesi kurucusu _(önceki bölümler)_
 - `0x10CEC4` — istisna nesnesi kurucusu _(önceki bölümler)_
-- `0x10D02C` — istisna nesnesi yıkıcısı _(önceki bölümler)_
+- `0x10D02C` — çalışma zamanı: EIntError yıkıcısı _(gövde okundu)_
 - `0x10D250` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
 - `0x10D714` — içe aktarılan fonksiyon: _System__LStrFromUStr_qqrr27System__AnsiStringT_us_i0__x20Sy _(kalıp)_
 - `0x10D8F0` — içe aktarılan fonksiyon: _System_TObject_Free_qqrv _(kalıp)_
@@ -1238,7 +1238,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x6A664` — iostream: okuma alanını ayarlama _(önceki bölümler)_
 - `0x9FBD1` — modül genel kurucusu: yollar, ayarlar ve bütün bot nesneleri _(gövde okundu)_
 - `0xA26CC` — pet ayarlarının kurucusu _(gövde okundu)_
-- `0xA4B44` — sohbet ayar nesnesinin yıkıcısı _(gövde okundu)_
+- `0xA4B44` — CHAT (sohbet) nesnesinin yıkıcısı _(gövde okundu)_
 - `0xA9128` — olay: ayar bölümünü gizleme/gösterme _(gövde okundu)_
 - `0xAA13C` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xAA160` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
@@ -1933,8 +1933,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
 ### rota (50)
 
-- `0x773D0` — rastgele seçenek açıksa sıradaki maden rotasını seçme _(gövde okundu)_
-- `0xA4E90` — rota/tedarik nesnesinin yıkıcısı _(gövde okundu)_
+- `0x773D0` — maden rota listesinden sıradakini seçme _(gövde okundu)_
+- `0xA4E90` — SUPPLY (tedarik) nesnesinin yıkıcısı _(gövde okundu)_
 - `0xAB964` — olay: rota düzenleyiciyi açıp konumlandırma _(olay bağı)_
 - `0xAB9EC` — olay: rota düzenleyiciyi kapatma _(gövde okundu)_
 - `0xABA20` — olay: rotaya Town adımı ekleme _(gövde okundu)_
@@ -1981,8 +1981,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xEBBD8` — olay: listeyi temizleme, ardından rastgele tedarik rotası listesini okuma _(olay bağı)_
 - `0xEBC04` — olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma _(olay bağı)_
 - `0xEBC30` — olay: seçili satırı silme, ardından rastgele tedarik rotası listesini okuma _(olay bağı)_
-- `0xEFA08` — rastgele seçenek açıksa sıradaki tedarik rotasını seçme _(gövde okundu)_
-- `0xEFC70` — rastgele seçenek açıksa sıradaki dönüş rotasını seçme _(gövde okundu)_
+- `0xEFA08` — tedarik rota listesinden sıradakini seçme _(gövde okundu)_
+- `0xEFC70` — dönüş rota listesinden sıradakini seçme _(gövde okundu)_
 
 ### Tedarik (39)
 
@@ -2112,7 +2112,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 ### maden (34)
 
 - `0x4F84C` — maden ayarlarını INI dosyasına yazma/okuma _(gövde okundu)_
-- `0xA4D8C` — maden nesnesinin yıkıcısı _(gövde okundu)_
+- `0xA4D8C` — GUARD (AntiCR/DC) nesnesinin yıkıcısı _(gövde okundu)_
 - `0xB2754` — olay: maden tablosunda hücreyi EVET/HAYIR değiştirme _(olay bağı)_
 - `0xB2778` — sarmalayıcı: maden ayarlarını arayüzden okuma _(çağrı bağı)_
 - `0xB279C` — arayüz olayı: Maden ayarlarını yeniden okur _(kalıp)_
@@ -2155,7 +2155,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x8244` — çalışma modunu değiştirme (saldırı, maden, upgrade, pazar, kırma); yapım aşamasındaki modlarda uyarı _(gövde okundu)_
 - `0x9838` — mob listesine satır ekleme: yazılan ad, hedefin adı veya hedefin kimliği _(gövde okundu)_
 - `0x9C70` — saldırılacak mob listesini arayüzden okuma _(gövde okundu)_
-- `0xA100` — metin alanını sayıya çevirip okuma, boşsa varsayılan değer _(gövde okundu)_
+- `0xA100` — ad veya kimlik mob listesinde mi (listedeki sayı kimlikle de eşleşir) _(gövde okundu)_
 - `0xA2F4` — merkez koordinatını kaydetme ve arayüze yazma _(gövde okundu)_
 - `0xA3B4` — genel saldırı ayarlarını arayüzden okuma _(gövde okundu)_
 - `0xAB70` — legal/normal moda göre etkin hız ve mesafe değerlerini seçme _(gövde okundu)_
@@ -2186,7 +2186,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
 - `0x6FDB0` — pazar modu ana döngüsü _(önceki bölümler)_
 - `0x70988` — banka işi bitince penceredeki [0x55E830] düğmesine basma (olay 1) _(gövde okundu)_
-- `0xA5690` — pazar tarama nesnesinin yıkıcısı _(gövde okundu)_
+- `0xA5690` — BOT (ana bot) nesnesinin yıkıcısı _(gövde okundu)_
 - `0xB2478` — olay: pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme _(olay bağı)_
 - `0xB24BC` — olay: pazar tablosunda satır karşılaştırma (sıralama) _(olay bağı)_
 - `0xB257C` — olay: pazar taramasını başlatma _(gövde okundu)_
@@ -2345,8 +2345,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x7797C` — maden tablosunda hücreyi EVET/HAYIR değiştirme _(gövde okundu)_
 - `0x780B4` — yedek kazma arama _(önceki bölümler)_
 - `0x782E0` — çantadaki cevher sayısı _(önceki bölümler)_
-- `0x7840C` — eldeki kazmayı çantaya çıkarma _(gövde okundu)_
-- `0x7854C` — kırma kolunu başlatma _(önceki bölümler)_
+- `0x7840C` — eller boşsa çıkarılan kazmayı yeniden giyme _(gövde okundu)_
+- `0x7854C` — kırma kolunu başlatma; ayar açıksa eldeki kazmayı çantaya alma _(gövde okundu)_
 - `0x78744` — maden dönüş rotası seçimi _(önceki bölümler)_
 - `0x7A208` — tek cevher kırma _(önceki bölümler)_
 - `0x7A4F8` — Miner NPC bulma _(önceki bölümler)_
@@ -2355,7 +2355,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x7BEF4` — yürürken hız skilli _(önceki bölümler)_
 - `0x7C36C` — maden ana döngüsü _(önceki bölümler)_
 - `0x7C614` — maden modunu başlatma/durdurma _(gövde okundu)_
-- `0x7DC0C` — çalışma zamanı: üç metin dizisini yok etme _(gövde okundu)_
+- `0x7DC0C` — Route (rota) nesnesinin yıkıcısı _(gövde okundu)_
 - `0x7EED8` — gömülü hazır rotaları belleğe doldurma (EMCMiningRoute1 vb.) _(gövde okundu)_
 
 ### Mage (20)
@@ -2430,9 +2430,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x6DBF4` — çevredeki 3000 kimliği tarayıp oyuncu, düşman ve kara liste denetimi _(gövde okundu)_
 - `0x6DF34` — yabancı/düşman oyuncu görüldüğünde tepki verme _(gövde okundu)_
 - `0x6E294` — hapis bölgesinde diğer oyun süreçlerini kapatma _(gövde okundu)_
-- `0x6E52C` — bağlantı kopunca diğer oyun süreçlerinde çıkış kodu çalıştırma _(gövde okundu)_
+- `0x6E52C` — aynı adlı karakterin diğer oyun süreçlerinde 1 baytlık 01 paketi gönderme _(gövde okundu)_
 - `0x6E884` — listedeki oyun süreçlerini kapatma _(gövde okundu)_
-- `0x6E998` — listedeki oyun süreçlerinde çıkış kodu çalıştırma _(gövde okundu)_
+- `0x6E998` — pencere adı listedeki oyun süreçlerinde 1 baytlık 01 paketi gönderme _(gövde okundu)_
 
 ### Chat (12)
 
@@ -2466,7 +2466,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
 ### arayüz (12)
 
-- `0x52FC` — çalışma zamanı: arayüz nesnesi tutucusunun yıkıcısı _(gövde okundu)_
+- `0x52FC` — çalışma zamanı: DelphiInterface<IDockManager> yıkıcısı _(gövde okundu)_
 - `0x24438` — olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma _(olay bağı)_
 - `0x24464` — olay: seçili satırı silme, ardından AntiCR beyaz ve kara listesini arayüzden okuma _(olay bağı)_
 - `0x5D3F8` — flood mesaj listesini arayüzden okuma _(gövde okundu)_
@@ -2585,7 +2585,6 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | C++ şablon kodu: iterator ilerletme | 22 |
 | C++ şablon kodu: iterator alma | 22 |
 | C++ şablon kodu: iki iterator arası eleman sayısı | 22 |
-| C++ şablon kodu: vector yıkıcısı | 22 |
 | C++ şablon kodu: vector: araya eleman ekleme (insert) | 21 |
 | boş işlev | 21 |
 | C++ şablon kodu: vector: elemanları silip belleği bırakma | 21 |
@@ -2606,7 +2605,6 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | C++ şablon kodu: 8 baytlık elemanları aynı değerle doldurma | 5 |
 | C++ şablon kodu: 8 baytlık elemanları sondan başa kopyalama | 5 |
 | iterator kurucusu | 5 |
-| C++ şablon kodu: yıkıcı | 5 |
 | iterator çifti döndürme (begin/end) | 5 |
 | C++ şablon kodu: map düğümü alanına erişim | 5 |
 | üç alanlı nesneyi (iterator) kopyalama | 4 |
@@ -2640,8 +2638,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | JSON: 0x28E8 için varsayılan değerli sarmalayıcı | 1 |
 | JSON: ada göre değeri bulup türüne çevirme, olmazsa varsayılan (1 baytlık tür) | 1 |
 | JSON: 0x294C için varsayılan değerli sarmalayıcı | 1 |
+| JSON: ada göre değeri bulup 1 baytlık türe çevirme | 1 |
+| JSON: değeri 4 baytlık türe çevirme, çevrilemezse istisna | 1 |
 
-(+ 442 ek tür.) Bu fonksiyonlar Embarcadero RTL/VCL/Indy ve C++ STL şablon kodudur; botun davranışını taşımazlar.
+(+ 467 ek tür.) Bu fonksiyonlar Embarcadero RTL/VCL/Indy ve C++ STL şablon kodudur; botun davranışını taşımazlar.
 
 ## İncelenmedi (49)
 
