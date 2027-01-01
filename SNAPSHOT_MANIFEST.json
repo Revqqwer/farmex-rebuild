@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "analysis/ANA_INDEKS_ve_baglanti_grafigi_20270101.md",
-      "size": 6271,
-      "sha256": "03700d2f59dc4cc5bda87efa250f5408f039e57db92c1b9cba8d68355c7c8934"
+      "size": 6324,
+      "sha256": "f8a024a2a129ca40ffa91df9fccc50ceb4a52be59d5fd2a3991116c4c3a3909e"
     },
     {
       "path": "analysis/arsiv/FarmexBot_baglanti_zinciri_20261220.md",
@@ -118,8 +118,8 @@
     },
     {
       "path": "analysis/damon_fonksiyon_ayrintilari_20270101.md",
-      "size": 12975,
-      "sha256": "dfd01c40fb187744464720166d275d8c9de85dcfe6a066fb25f9056dfcc522f3"
+      "size": 18008,
+      "sha256": "f8d62eec43f75945c8f2d9d328c09102b431715ea852c9cf874e797f53e72beb"
     },
     {
       "path": "analysis/damon_fonksiyon_dizini.csv",
@@ -5344,7 +5344,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 28665,
-      "sha256": "0083f5400a9271c16a84d3049867e7a1d5a9c446210f2895ebe0b2f93a72827d"
+      "sha256": "b695fbba801a8429a199387c0f623b174cb5cfcb9468ce48da678f3626489001"
     },
     {
       "path": "farmex_rebuild/source_bank_item.py",

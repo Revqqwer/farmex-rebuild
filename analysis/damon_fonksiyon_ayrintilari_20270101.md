@@ -207,11 +207,112 @@ Rota gereken her durumda `chSupplyTownAlarm` açıksa rota yerine bot duruyor, `
 - Miktar penceresi açılırsa tam adet yazılıp onaylanıyor; pencere hâlâ açıksa yarısı deneniyor, yine açıksa kapatılıyor.
 - Silmeler arası bekleme `0x55E5AC` açıkken 0,5–1 sn, kapalıyken 1,3–2,5 sn arasında rastgele.
 
+## Tedarik eşya tablosu (`0xEC750`)
+
+Alışverişte kullanılan eşya, yer, ağırlık ve fiyatlar programın içinde sabit; NPC penceresinden okunmuyor. Oyunda biri
+değişirse ağırlık ve para denetimi eski değerle yapılır.
+
+| Eşya | Kimlik | NPC | Sayfa / göz | Ağırlık | Fiyat |
+|---|---:|---|---|---:|---:|
+| Water of Life (90 HP) | 389011000 | Potion | 0 / 1 | 30 | 121 |
+| Water of Love (180 HP) | 389012000 | Potion | 0 / 2 | 35 | 462 |
+| Water of Grace (360 HP) | 389013000 | Potion | 0 / 3 | 40 | 1540 |
+| Water of Fav. (720 HP) | 389014000 | Potion | 0 / 4 | 45 | 5390 |
+| Potion Spirit (90 MP) | 389016000 | Potion | 0 / 6 | 11 | 121 |
+| Potion of Inte. (180 MP) | 389017000 | Potion | 0 / 7 | 12 | 462 |
+| Potion of Sagaci.(480 MP) | 389018000 | Potion | 0 / 8 | 13 | 1540 |
+| Potion of Wisdom (960 MP) | 389019000 | Potion | 0 / 9 | 14 | 5390 |
+| Potion of Soul (1920 MP) | 389020000 | Potion | 0 / 10 | 15 | 11550 |
+| Arrow | 391010000 | Sundries | 0 / 0 | 0 | 1 |
+| Stone of Life | 379006000 | Sundries | 0 / 6 | 1 | 22000 |
+| Blood of wolf | 370004000 | Sundries | 0 / 7 | 5 | 528 |
+| Prayer of gods power | 389026000 | Sundries | 0 / 11 | 50 | 2640 |
+| Transformation Scroll | 381001000 | Sundries | 0 / 19 | 0 | 440000 |
+| Stone of Rogue | 379060000 | Sundries | 0 / 21 | 0 | 572 |
+| Stone of Mage | 379061000 | Sundries | 0 / 22 | 0 | 572 |
+| Stone of Priest | 379062000 | Sundries | 0 / 23 | 0 | 572 |
+| Transformation Gem | 379091000 | Sundries | 1 / 2 | 1 | 11000 |
+| Blessing Potion | 370005000 | Sundries | 0 / 9 | 150 | 528 |
+| Cure Potion | 370006000 | Sundries | 0 / 10 | 150 | 528 |
+| DC Water of Favors | 399284000 | DC Sundries | 0 / 0 | 30 | 3850 |
+| DC Potion of Soul | 399285000 | DC Sundries | 0 / 1 | 10 | 5950 |
+
+## Yedek silah listesi (`0xEE82C`, `0xEF570`)
+
+Çantadaki eşyalar, eşya tablosunun `+0x50` alanındaki türe göre listeleniyor:
+
+| Sınıf | Listelenen türler |
+|---|---|
+| Rogue | 70, 71 |
+| Mage | 110 |
+| Warrior, Priest, Kurian | 32, 42, 52 |
+
+Diğer türdeki silahlar yedek listesine hiç girmiyor. Silah kırılınca listedeki sırayla, çantada bulunan ve dayanıklılığı 0
+olmayan ilk eşya giyiliyor.
+
+## Priest iyileştirme, buff ve AC seçimi
+
+Kutuda belirli bir skill seçiliyse yalnız MP'sine bakılıyor (`0xD43B4`); skill ağacı puanı denetlenmiyor. Otomatik seçimde:
+
+**İyileştirme (`0xD3FD4`)**, eksik HP'ye göre:
+
+| Eksik HP | Skill | 1. ağaç | MP |
+|---:|---:|---:|---:|
+| 1500 | 545 | 45 | 320 |
+| 1000 | 536 | 36 | 160 |
+| 700 | 527 | 27 | 80 |
+| 300 | 518 | 18 | 40 |
+| 100 | 509 | 9 | 20 |
+| 60 | 500 | 1 | 10 |
+| 30 | 5 | seviye 5 | 10 |
+
+Eksik HP'ye denk gelen skill kullanılamıyorsa veya eksik 30'dan azsa kullanılabilen **en güçlü** skill seçiliyor; en sonda skill 2 (MP 5) var.
+
+**Buff (`0xD4194`)**, 2. ağaç puanı / skill / MP: 78 / 675 / 690, 70 / 670 / 460, 57 / 657 / 360, 54 / 655 / 300,
+42 / 642 / 240, 33 / 633 / 120, 24 / 624 / 60, 15 / 615 / 30, 6 / 606 / 15.
+
+**AC (`0xD42B8`)**, aynı düzende: 76 / 674 / 300, 60 / 660 / 150, 51 / 651 / 100, 39 / 639 / 80, 30 / 630 / 80,
+21 / 621 / 40, 12 / 612 / 20, 3 / 603 / 10.
+
+Buff ve AC'de puanın yettiği en yüksek skill'in MP'si yoksa bir alt skill denenmiyor, o turda hiç atılmıyor.
+
+## Görev listesi (`0xDC268`)
+
+0–30000 arası görev kimlikleri oyun tablosunda aranıyor. Listeye girme koşulları: bulunulan bölgenin görevi olması (Moradon,
+Luferson, EMC, Karus Eslant, Human Eslant), ırk ve sınıfa uyması, görev seviyesinin karakterinkinden yüksek olmaması (seviye
+alanı 0 veya 100 olanlar eleniyor) ve durumunun 2 olmaması. Görevin `+0x1A` alanı 3 veya 4 olanlar, `+0x24` alanı 4
+olmayanlar ve `[Familiar Tamer] Kate` görevleri de eleniyor.
+
+## Denetim sunucusundan gelen mesajlar (`0x1016A0`)
+
+Mesaj AES-GCM ile çözülüyor; ilk alan zaman, ikincisi mesaj türü. Zaman sırası ve tekrar denetleniyor. Bir öncekinden
+en çok 10 sn sonra gelen mesajlar sayılıyor; art arda 10 tanede `0x5631F8`'e hata değeri yazılıyor.
+
+| Tür | Etkisi |
+|---:|---|
+| 11 | oyun sürecini kapatma (`TerminateProcess`) |
+| 12 | oyun bağlantısını kesme (`shutdown`) |
+| 13 | işlem yok |
+| 14 | botu başlatma |
+| 15 | botu durdurma |
+| 101 | kalan süre |
+| 102–107 | `0x5631F4`'e sabit yazma (okuyan kod yok) |
+| 120 | oyun adresleri profili |
+| 130 | giriş ekranında gösterilecek en çok 15 karakterlik kod |
+
+Yani bu sunucu botu uzaktan başlatıp durdurabiliyor, oyunu kapatabiliyor ve bağlantısını kesebiliyor. Bağlantıda ilk giden
+tanıtım paketi (`0x100684`) oturum anahtarını, oyun türünü, iki kayıtlı metin alanını (`0x562D14`, `0x562D18`), yerel IP adresini ve
+bilgisayar adını RSA ile şifreli taşıyor.
+
 ## Pazar taraması (`0xC07FC`)
 
 1'den 5000'e kadar her varlık kimliği aranıyor. Pazar bayrağı (`0x55E8B0`) açık olan karakterin türü, konumu, adı ve
 üstünde görünen en çok **dört** eşya kimliği oyun belleğinden okunuyor. Bu tarama paket göndermiyor ve pazarın fiyatını veya
 geri kalan eşyalarını okumuyor.
+
+Sonuçları `0xBB8BC` listeliyor: önce satış veya alış pazarı, sonra eşya türü (Magic 1, Rare 2, Craft 3, Unique 4, Upgrade 5,
+Rebirth 11, Rebirth Unique 12), en son yazılan metin aranıyor. `0xBA598` görünen listeyi tarih ve karakter adını taşıyan bir
+`.txt` dosyasına kaydediyor.
 
 ## Anvil ve kapı iletişim kutusu (`0xF6E78`)
 
