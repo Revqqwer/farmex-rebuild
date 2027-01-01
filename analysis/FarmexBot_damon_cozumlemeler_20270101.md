@@ -583,7 +583,22 @@ Kaynak: gömülü formlar (DFM), RTTI, Capstone ve Ghidra. Adresler RVA, `0x56�
 | Etiket yok (çoğu küçük RTL/kapsayıcı kodu) | 1.313 |
 | Kapsam dışı (captcha) | 53 |
 
-Yani dosyanın tamamı %100 çözülmüş değil. Etiketsiz grupta ağ/lisans tarafına ait bazı büyük fonksiyonlar da var.
+Etiketsiz 1.313 fonksiyonun otomatik tür ayrımı (dizinde `tur` sütunu):
+
+| Tür | Fonksiyon |
+|---|---|
+| küçük yardımcı | 452 |
+| kapsayıcı/bellek | 283 |
+| işlevi belirsiz, üst fonksiyonu belli | 209 |
+| VCL/RTL sarmalayıcı | 144 |
+| işlevi belirsiz | 136 |
+| oyun belleği okuyucu | 39 |
+| Win32/ağ | 23 |
+| bot durumu (global) | 19 |
+| istisna/temizlik | 4 |
+| elle tanınan | 4 |
+
+Tür ayrımı desen eşleştirmesine dayanır; işlevin çözüldüğü anlamına gelmez. Dosyanın tamamı %100 çözülmüş değil. Dizindeki komut sayısı, fonksiyondan sonra gelen veri de komut gibi okunduğunda olduğundan büyük çıkabilir.
 
 ### Durum bayrakları (gelen paket işleyicisi `0xDDEA4`)
 
@@ -657,4 +672,4 @@ Ban notice'taki "yalnızca listeden biri banlanırsa" kutusu da etkisiz: kutu `0
 
 - Sunucunun bu paketlere cevabı ve kabul kuralları.
 - Oyun offset'lerinin değerleri; bağlantı sonrası loader'dan geliyor.
-- Okuyanı bulunamayan alanların dolaylı bir kopya üzerinden okunup okunmadığı.
+- Okuyanı bulunamayan 38 alan ikinci kez sınandı: kod bölümünde mutlak adresleri geçmiyor ve aynı nesneyi kullanan, toplayıcı dışındaki fonksiyonlarda o offset'i okuyan komut yok. Nesnenin bütün olarak kopyalanıp okunması ihtimali dışlanmadı.
