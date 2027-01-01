@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "analysis/ANA_INDEKS_ve_baglanti_grafigi_20270101.md",
-      "size": 5755,
-      "sha256": "6ffc373f2605227a55a5b8113ad7264e42558f1996cbb8545487e575c45022e8"
+      "size": 6004,
+      "sha256": "d3840729fcbe0998524a0171cbc5d302b1e82f98d0c0a1d9726b28dee54ea3b4"
     },
     {
       "path": "analysis/arsiv/FarmexBot_baglanti_zinciri_20261220.md",
@@ -5339,7 +5339,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 28665,
-      "sha256": "e066c7123a6edbaefa1fca113e209704b4eb6b90f3bf3eff7abab9f1eefc7e07"
+      "sha256": "56cb6cb91ea5314d005e43bf3cf4b34fa7262954b49d9a3c073c551d64a964e7"
     },
     {
       "path": "farmex_rebuild/source_bank_item.py",

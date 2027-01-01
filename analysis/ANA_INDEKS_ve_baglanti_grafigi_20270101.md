@@ -65,6 +65,8 @@ Adres kuralı: VA = RVA + `0x400000`. Katalog ve CSV RVA kullanır; diğer belge
   fonksiyonunun etiketi dizeleri ve çağrılarıyla karşılaştırıldı, 66 etiket düzeltildi. Her gövde satır satır çözülmedi.
 - **Ayar haritası denetimi:** 591 alanın okuyucuları komutlarla karşılaştırıldı; 4 satır düzeltildi.
 - **Metin denetimi:** güncel Damon belgelerindeki 678 adres açıklaması katalogla, 76 çağrı zinciri komutlarla karşılaştırıldı.
+- **Sayı denetimi:** yanında veya başlığında fonksiyon adresi bulunan 155 süre, mesafe, boy ve eşik değeri o fonksiyonlardaki
+  sabitlerle arandı; hepsi bulundu. Değerin hangi koşulda kullanıldığı her satır için ayrıca okunmadı.
 - **Tek tek yeniden doğrulanmadı:** form işlevleri, çözümlemeler
   belgesinin decompile çıktısına dayanan maddeleri.
 - Paketler canlı trafikle karşılaştırılmadı.
