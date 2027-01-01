@@ -1,5 +1,7 @@
 # Damon — Upgrade / Çanta Doldurma Modu Derin Analizi
 
+> Adres notu: büyük harfli `0x1E8F0` biçimindeki katalog adresleri **RVA**'dır (VA = RVA + 0x400000).
+
 Statik analiz (Damon_new.bin). Kare-başı ana döngünün mod dağıtıcısından çağrılan upgrade modu
 (`0x4fee20`). Omurga: [[damon_cekirdek_motor_20270101]]. Adresler VA.
 
@@ -32,9 +34,8 @@ Statik analiz (Damon_new.bin). Kare-başı ana döngünün mod dağıtıcısınd
 - Sabit paket şablonu `0x55a408`'den kopyalanır (≈0x39 bayt) — başlık **5B 02 01** (anvil/upgrade
   isteği).
 - `_memcpy`'lerle paket kurulur: göz indeksi (4), hedef eşya id (4), bir bayrak (1), scroll id (4)…
-- Yani bir scroll ile bir eşyayı örste (anvil) birleştirip basma isteği. Sonuç (başarı/başarısızlık)
-  gelen `5B` paketinden okunur; `0xA2C50` ("UPGRADE" dizeli büyük iç işlev, vtable üzerinden)
-  durum/float hesabını yürütür.
+- Yani bir scroll ile bir eşyayı örste (anvil) birleştirip basma isteği. Sonucun nasıl okunduğu
+  (gelen paket / ilgili işlev) **incelenmedi**.
 
 ## Çanta doldurma paketi — `0x4fdd64` (21 01, NPC alım)
 
@@ -56,7 +57,6 @@ Statik analiz (Damon_new.bin). Kare-başı ana döngünün mod dağıtıcısınd
 ## Özet
 
 Upgrade modu: arayüzdeki onay-kutulu listeden seçilen eşyaları, çantadaki uygun scroll'larla
-(gözler 14–41) eşleştirip **5B 02 01** anvil paketiyle sırayla basar; sonucu gelen 5B paketinden
-okur. Gerektiğinde **"Sundries"** NPC'sinden **21 01** alım paketiyle çanta doldurur (malzeme/stok).
+(gözler 14–41) eşleştirip **5B 02 01** anvil paketiyle sırayla basar (sonuç okuma yolu incelenmedi). Gerektiğinde **"Sundries"** NPC'sinden **21 01** alım paketiyle çanta doldurur (malzeme/stok).
 Çanta dolunca veya iş bitince bilgi kutusu + alarm + bot durdurma. Tüm paketler gecikmeli kuyruktan,
 zamanlama GetTickCount kapılarıyla.

@@ -1,5 +1,7 @@
 # Damon — Eşya Kırma (Item Breaking) Modu Derin Analizi
 
+> Adres notu: büyük harfli `0x1E8F0` biçimindeki katalog adresleri **RVA**'dır (VA = RVA + 0x400000).
+
 Statik analiz (Damon_new.bin). Kare-başı ana döngünün mod dağıtıcısından çağrılan beşinci ve son
 mod: eşya kırma (`0x471e7c`). Omurga: [[damon_cekirdek_motor_20270101]]. Adresler VA.
 

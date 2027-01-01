@@ -5,45 +5,37 @@ istemcisini okumak/sürmek için kullandığı bellek yapıları: okuma köprül
 düzeni (vtable/alan ofsetleri), sabit-kodlu istemci adresleri ve çalışma-zamanı doldurulan
 globaller. Adresler VA (Damon imaj tabanı 0x400000).
 
-## Okuma köprüleri (oyun belleğine erişim)
+> **Düzeltme (2027-01-01):** Bu belgenin ilk sürümündeki "istemci nesne düzeni" ve "sabit istemci
+> adresleri" bölümleri **yanlıştı** ve kaldırıldı. `[0x55e164]` değeri `0x57d00c`'dir; bu adres
+> Damon'ın kendi `_frmMain` export'udur (botun ana penceresi). `0x46c550`'nin okuduğu `+0x748…`
+> alanları ve `vtable+0x130` çağrıları botun **arayüz denetimlerini** okur (katalog: "koruma
+> (AntiCR, enemy) ayarlarını arayüzden okuma"), oyunun bellek düzenini değil.
 
-Damon oyun sürecine enjekte olduğu için istemci belleğini doğrudan okur. Üç köprü:
+## Okuma yardımcıları
 
-| Fonksiyon | İşlev |
+| Fonksiyon | Yaptığı (komut düzeyinde) |
 |---|---|
-| `0x45eb30` | adresten **4 bayt** oku (`ReadProcessMemory`, len=4; adres 0 ise 0 döner) |
-| `0x45eac8` | adresten **1 bayt** oku |
-| `0x45eca4` | adresten **float** oku |
+| `0x45eb30` | adres 0 değilse `VirtualProtect(adres,4,0x40)`, başarılıysa 4 baytı doğrudan okur |
+| `0x45eac8` | aynı kalıp, 1 bayt |
+| `0x45eca4` | aynı kalıp, float |
 
-Kullanım kalıbı (legal yol): `taban = [global]; alan = *(taban) + ofset; deger = oku(alan)`.
+`ReadProcessMemory` kullanılmaz; Damon süreç içinde çalıştığı için işaretçiyi doğrudan okur.
+Yan etki: okunan sayfa RWX (`0x40`) yapılır. `0x46c524` bu sayede `_memcpy` ile yazabilir.
 
-## İstemci nesne düzeni (statik — vtable + alan ofsetleri)
+## Oyunun cast fonksiyonu
 
-Oyun-arayüz nesnesi global `0x55e164` üzerinden erişilir → statik yuva `0x57d00c`
-(çalışma zamanında istemci nesne işaretçisiyle doldurulur). Okuma fonksiyonu `0x46c550`
-şu düzeni **sabit** kullanır:
+`0x46632c` ve `0x466384`, oyundaki bir fonksiyonu işaretçiyle çağırır:
+`ecx = *(*[0x55e5e8] + [0x55e808])`, `call [0x55e64c]`. Bu globallerin sayısal değerleri
+bu analizde çıkarılmadı.
 
-- **Sanal metot indeksi:** `call dword ptr [vtbl + 0x130]` — istemci nesnelerinde durum
-  okumak için çağrılan sanal metot hep **+0x130**.
-- **Ana nesnede alt-nesne/alan ofsetleri** (4 bayt adımlı bitişik blok):
-  `+0x120`, `+0x748`, `+0x74c`, `+0x750`, `+0x754`, `+0x758`, `+0x75c`, `+0x760`, `+0x764`…
-  `+0x78c` (≈18 ardışık alan), ayrıca `+0x7d8` ve `+0xb28`.
-  Bot bu blokları `0x46c550`'de topluca okuyup bot-durum nesnesine (`+0x39`, `+8`, `+9`…) yazar.
+## `0x55e5b0`
 
-Bu ofsetler **belirli bir Knight Online istemci derlemesine** özgüdür; başka sürümde kayar.
-
-## Sabit-kodlu istemci adresleri (sürüme özel)
-
-Statik imajda bulunan, KO istemci adres aralığına (~0x100000) düşen tek sabit çift:
-
-| Global | Değer(ler) | Yorum |
-|---|---|---|
-| `0x55e5b0` | `0x10097f`, `0x1009d4` | istemci kod/veri adresleri (okuma tabanı tohumları); sürüme bağımlı |
-| `0x57d5b8` | `0x51010c` | Damon kendi .data işaretçisi (istemci değil) |
+`0x49fffd`/`0x4a0011`, bir bayrağa göre `0x10097f` veya `0x1009d4` yazar. Anlamı **belirlenmedi**;
+istemci adresi olduğuna dair kanıt yoktur.
 
 ## Zamanlama / mesafe sabitleri (statik)
 
-`c7 05` ile atanan başlıca ayar sabitleri:
+`c7 05` ile atanan sabitler. Değerler koddan okundu; **"Yorum" sütunu tahmindir**, kullanım yerleri doğrulanmadı.
 
 | Global | Değer(ler) | Yorum |
 |---|---|---|
@@ -57,25 +49,14 @@ Statik imajda bulunan, KO istemci adres aralığına (~0x100000) düşen tek sab
 Rastgele gecikme havuzu ([[damon_cekirdek_motor_20270101]] içindeki `4688ec` "aralıktan rastgele
 sayı" ile birlikte), botun sabit ritimden kaçınıp insan gibi görünmesini sağlar.
 
-## Çalışma-zamanı doldurulan globaller (statik imajda YOK)
+## Taban ve ofset globalleri
 
-Aşağıdaki çekirdek globaller `.data`'nın **BSS kuyruğunda** (yükte sıfır) ve imajın hiçbir yerinde
-mutlak store ile yazılmıyor → enjeksiyon sonrası, oyun modül tabanı çözülünce çalışma zamanında
-doldurulur. Sayısal değerleri statik ikilide bulunmaz:
+`0x55e5e4`, `0x55e794`, `0x55e798`, `0x55e79c` yükte sıfırdır (`.data`'nın ham veri dışındaki kısmı).
+Taranan mutlak yazma ve `push adres` kalıplarında bunları dolduran komut **bulunamadı**. Dolaylı bir
+yazma (işaretçi/taban+ofset üzerinden) olabilir; ne zaman ve nereden doldurulduğu bilinmiyor.
 
-| Global | Rol |
-|---|---|
-| `0x55e5e4` | oyuncu/varlık nesnesi **taban adresi** (okuma tabanı) |
-| `0x55e164` | oyun-arayüz nesnesi işaretçisi (yuva `0x57d00c`) |
-| `0x55e794`, `0x55e798`, `0x55e79c` | varlık yapısındaki **alan ofsetleri** (taban'a eklenir) |
-| `0x55e594`/`0x55e598` | saldırı aralığı / son-vuruş GetTickCount damgası |
+## Sonuç ve sınır
 
-## Sonuç
-
-Statik imaj, botun istemci **nesne düzenini** (vtable +0x130, alan bloğu +0x748…+0x78c, +0xb28)
-ve birkaç sabit istemci adresini (`0x10097f`, `0x1009d4`) içerir; bunlar botu **belirli bir KO
-istemci derlemesine** sabitler. Ancak asıl taban-işaretçi ve alan-ofset globalleri (`0x55e5e4`,
-`0x55e79x`) sıfır-başlangıçlı BSS olup enjeksiyon sonrası çözülür — tam sayısal ofset tablosu
-statik ikilide bulunmaz (dürüst sınır). Yani "hangi sürüme bağlı" sorusunun cevabı: layout
-ofsetleri + `0x100xxx` sabit adresleri tek bir istemci sürümünü işaret eder, fakat kesin sürüm
-etiketi ancak bu adresler o sürümün istemcisiyle eşleştirilerek doğrulanabilir.
+Botun hangi istemci sürümüne bağlı olduğu bu analizden **çıkarılamadı**. Kesin olan: süreç içi
+doğrudan okuma, oyunun cast fonksiyonunun işaretçiyle çağrılması ve taban/ofsetlerin statik imajda
+hazır değer olarak bulunmaması.

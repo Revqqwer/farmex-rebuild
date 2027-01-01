@@ -48,8 +48,8 @@ Mod-dışı omurga: koruma + yeniden bağlanma → [[damon_koruma_ve_yeniden_bag
 ### Çekirdek kavramlar (modlar arası ortak)
 - **Legal vs paket yolu:** `rdUseLegalSkill` → oyun fonksiyonu mu, ham paket mi
   ([[damon_legal_paket_mekanigi_20270101]]).
-- **Oyun bellek erişimi:** okuma köprüleri 45eb30/45eac8/45eca4, istemci layout (vtable +0x130,
-  alan bloğu +0x748…), çalışma-zamanı çözülen taban/ofsetler ([[damon_oyun_bellek_haritasi_20270101]]).
+- **Oyun bellek erişimi:** süreç içi doğrudan okuma (45eb30/45eac8/45eca4), cast fonksiyonunun
+  işaretçiyle çağrılması ([[damon_oyun_bellek_haritasi_20270101]]). İstemci düzeni/sürümü çıkarılamadı.
 - **SkillID:** `class×1000 + offset` ([[damon_skill_id_kodlamasi_20270101]]).
 - **Opcode'lar:** `31 03` skill, `86 01/03` kazı, `68` market, `5B 02 01` upgrade, `64 07` kırma,
   `20 01` NPC, `21 01` alım, `12 01` respawn, `48 00` Town, `97` Genie ...
@@ -63,8 +63,8 @@ Mod-dışı omurga: koruma + yeniden bağlanma → [[damon_koruma_ve_yeniden_bag
 
 - **Settings.ini → motor:** her mod ayarlarını arayüz/INI'den okur (maden `0x76E6C`, pazar
   SellMerchant formları, upgrade ListView, kırma `chAutoCrashItems`, koruma `0x59AD4`).
-- **Yeniden başlatma döngüsü:** Damon bağlantı kopunca (`0x45a4ac`) WinExec ile loader'ı yeniden
-  başlatır → zincir baştan kurulur (Damon ↔ Loader bağı).
+- **Kopma davranışı:** Damon bağlantı kopunca (`0x45a4ac`) alarm verir, ayara göre `shutdown -s`
+  çalıştırır ve süreci sonlandırır. Loader'ı yeniden başlattığı **gösterilemedi** (düzeltme).
 - **Çoklu-istemci:** Damon `46e52c/46e998` ile birden çok KO sürecini yönetir.
 - **Sunucu:** login akışı (loader) → session_key → `.slv` çözme → bot motoru; hepsi tek sunucuya bağlı.
 - **Anti-detection:** `0xD2D9B` NtPowerInformation hook (VM gizleme), `0xE851C` `xxd-0.xem` süreç
@@ -78,8 +78,10 @@ Mod-dışı omurga: koruma + yeniden bağlanma → [[damon_koruma_ve_yeniden_bag
 - **Captcha** algılama/çözme/cevap zinciri (`frmCaptcha`, `0x425F20`, ~54 fonksiyon) kalıcı kapsam
   dışı — analiz edilmedi, belgelenmedi.
 
-## 6. Durum
+## 6. Durum ve güven düzeyi
 
-Dört bileşen + tüm Damon alt sistemleri (5 mod, çekirdek motor, legal/paket, bellek haritası,
-koruma, yeniden bağlanma, opcode/skill/rota/form) statik olarak çözüldü ve bağlantıları kuruldu.
-Captcha dışında statikle ulaşılabilecek yüzey tamamlanmıştır.
+Bileşenler ve ana alt sistemler statik olarak incelendi. Derinlik eşit değildir: mod ve alt sistem
+belgelerinin önemli kısmı çağrı haritası ile katalog etiketlerine dayanır ve her iddia komut
+düzeyinde doğrulanmamıştır. 2027-01-01 düzeltme turunda yalnızca şüpheli iddiaların bir kısmı
+sınandı ve birkaç hata bulundu; kalanlar için aynı güvence yoktur. Yeniden yazımda kritik noktalar
+koddan ayrıca doğrulanmalıdır.

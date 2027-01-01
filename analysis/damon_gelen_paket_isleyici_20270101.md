@@ -1,5 +1,7 @@
 # Damon — Gelen Paket İşleyici (Inbound Hook)
 
+> Adres notu: büyük harfli `0x1E8F0` biçimindeki katalog adresleri **RVA**'dır (VA = RVA + 0x400000).
+
 Statik analiz (Damon_new.bin). Giden opcode haritasını ([[damon_paket_opcode_haritasi_20270101]])
 tamamlayan **okuma tarafı**: sunucudan gelen paketleri gözetleyip bot durumunu güncelleyen hook
 (`0x4DEF10`). Adresler VA. Captcha opcode'u (`0xC0`) burada yalnızca yönlendirme düzeyinde anılır.
@@ -14,7 +16,9 @@ mekaniğiyle tutarlı. Enjekte edilen Damon, istemcinin gelen-paket akışına b
 ## Dağıtım
 
 Fonksiyon gelen paketin **ilk baytını (opcode)** okur (`[[arg]+8] → ptr; *ptr`) ve karşılaştırma
-zinciriyle dallanır. İşlenen opcode'lar ve güncellenen bot durumu:
+zinciriyle dallanır. Karşılaştırılan opcode'lar kesindir. Sağdaki anlamlar ise yalnızca her dalda **ilk çağrılan
+yardımcıya** bakılarak verilmiş **tahmindir**; bu yardımcılar okuma işlevidir, hangi durumun
+güncellendiği komut düzeyinde doğrulanmadı.
 
 | Opcode | İşlev (gözetlenen) |
 |---|---|

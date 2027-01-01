@@ -6,8 +6,8 @@ nasıl kullandığı ve `0x46c524` fonksiyon-tablosu yamasıyla ilişkisi. Adres
 
 ## 1) Seçici bayrak ve ayar
 
-- Ayar: **`rdUseLegalSkill`** (arayüzdeki radyo/onay kutusu), `0x4A3B4`'te okunur
-  ("genel saldırı ayarlarını arayüzden okuma") ve bot-durum nesnesinde **`this+0x64`**'e yazılır.
+- Ayar: **`rdUseLegalSkill`** (arayüzdeki radyo/onay kutusu), `0x40A3B4`'te okunur
+  ("genel saldırı ayarlarını arayüzden okuma") ve bot-durum nesnesinde **`this+0x64`** alanına gider (alanı yazan komut: `0x40ac2a`).
 - Dağıtıcı `0x40d63c`'de tek dallanma:
 
 ```
@@ -24,7 +24,7 @@ nasıl kullandığı ve `0x46c524` fonksiyon-tablosu yamasıyla ilişkisi. Adres
 Her iki blokta da aynı **sınıf adı string'i** karşılaştırması (Rogue/Priest/Warrior/Mage/Kurian)
 yapılır; tek fark çağrılan işleyici kümesidir.
 
-- Ek olarak `0x4AB70` legal/normal moda göre **ayrı mesafe ve hız** değerleri seçer:
+- Ek olarak `0x40AB70` legal/normal moda göre **ayrı mesafe ve hız** değerleri seçer:
   `txtLAtackDistance / txtLMobSelectDistance / txtLMobSelectSpeed / chLManuelAtackSpeed`
   (L = legal) vs `txtNAtackDistance / txtNMobSelectDistance / chNManuelAtackSpeed` (N = normal/paket).
   Yani iki mod için bağımsız zamanlama/mesafe ayarlanabiliyor.
@@ -34,12 +34,11 @@ yapılır; tek fark çağrılan işleyici kümesidir.
 Örnek: Mage legal işleyici `0x49c498` → skill cast köprüsü `0x49a6f8`.
 
 - `[0x56f483]` global güvenlik/dur bayrağı (set ise atla) — hem `0x49c498` hem `0x49a6f8`'de.
-- Oyunun **varlık yapısını süreç belleğinden** okur:
-  - `[0x55e5e4]` / `[0x55e164]` = oyun istemcisinin nesne baz işaretçileri (oyundan bir kez alınır).
-  - `45eb30` (4 bayt oku) / `45eac8` (1 bayt) / `45eca4` (float) köprüleriyle, baz + sabit ofsetler
-    (`[0x55e794]`, `[0x55e798]`, `[0x55e79c]` …) üzerinden HP/konum/durum alanları okunur.
-  - `call dword ptr [edx+0x130]` — oyunun **kendi C++ vtable'ı** üzerinden sanal metot çağrıları
-    (alt nesneler `+0xb28`, `+0x748`, `+0x754`): bot, istemcinin sınıf düzenini biliyor.
+- Oyun verisini süreç içinden okur: `45eb30` / `45eac8` / `45eca4` (`VirtualProtect` + doğrudan
+  okuma), taban `[0x55e5e4]` ve ofset globalleri `[0x55e794]`, `[0x55e798]`, `[0x55e79c]`.
+- Cast: `0x46632c` → `ecx = *(*[0x55e5e8] + [0x55e808])`, `call [0x55e64c]` (oyunun fonksiyonu).
+- **Düzeltme:** ilk sürümdeki "`call [edx+0x130]` ile oyunun vtable'ı" ifadesi yanlıştı; o çağrılar
+  botun kendi penceresindeki (`_frmMain`) denetimleri okur.
 - Zamanlama kapısı: `GetTickCount - [0x55e598] >= [0x55e594]` (son vuruş / saldırı aralığı).
 - SkillID **paket yoluyla aynı formül**: `imul classValue, 0x3e8` (×1000) `+ offset`
   (ör. `+0x28e`, `+0x276`) — bkz. [[damon_skill_id_kodlamasi_20270101]].
@@ -66,7 +65,7 @@ args: [ebp+8]=orijinali saklama yuvası, [ebp+0xc]=oyundaki hedef adres, [ebp+0x
 Yani oyunun bir fonksiyon-tablosu/işaretçi girdisini değiştirip eskisini geri-yükleme için saklar.
 Kare-başı döngüden (`0x470671`) ve saldırı döngüsünden (`0x46fbf1`) çağrılır; botun istemciye
 kanca takma (hook) altyapısıdır. **Legal yol bunu gerektirmez** — legal yol zaten oyunun
-fonksiyonlarını/vtable'ını çözülmüş işaretçiler üzerinden doğrudan çağırır. İkisi ayrı mekanizmalar:
+fonksiyonunu işaretçi üzerinden doğrudan çağırır. İkisi ayrı mekanizmalar:
 biri istemciyi *sürer* (legal cast), diğeri istemci fonksiyon tablosunu *yamalar* (detour).
 
 ## Özet
@@ -75,9 +74,9 @@ biri istemciyi *sürer* (legal cast), diğeri istemci fonksiyon tablosunu *yamal
 |---|---|---|
 | Seçici | `rdUseLegalSkill` ≠ 0 (`this+0x64`) | `rdUseLegalSkill` = 0 |
 | Eylem | Oyunun skill fonksiyonunu çağırır | `31 03` paketini sokete yazar |
-| Okuma | Oyun belleği + vtable (`[0x55e164/5e5e4]` + ofsetler) | (paket alanlarını doğrudan doldurur) |
+| Okuma | Oyun belleği (`[0x55e5e4]` + ofset globalleri) | (paket alanlarını doğrudan doldurur) |
 | Ayarlar | `txtL…`, `chL…` (legal mesafe/hız) | `txtN…`, `chN…` (normal mesafe/hız) |
-| Tespit | Zor (gerçek istemci eylemi) | Kolay (ham paket) |
+| Tespit (tahmin, sınanmadı) | Daha zor | Daha kolay |
 | SkillID | `class×1000 + offset` (ortak formül) | `class×1000 + offset` (ortak formül) |
 
 `0x46c524` her iki yoldan bağımsız, ayrı bir istemci-kanca (detour) aracıdır.

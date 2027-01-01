@@ -1,5 +1,7 @@
 # Damon — Pazar (Market / Merchant) Modu Derin Analizi
 
+> Adres notu: büyük harfli `0x1E8F0` biçimindeki katalog adresleri **RVA**'dır (VA = RVA + 0x400000).
+
 Statik analiz (Damon_new.bin). Kare-başı ana döngünün mod dağıtıcısından çağrılan pazar modu
 (`0x46fdb0`). Omurga: [[damon_cekirdek_motor_20270101]]. Adresler VA.
 

@@ -1,5 +1,7 @@
 # Damon — Maden (Mining) Modu Derin Analizi
 
+> Adres notu: büyük harfli `0x1E8F0` biçimindeki katalog adresleri **RVA**'dır (VA = RVA + 0x400000).
+
 Statik analiz (Damon_new.bin). Kare-başı ana döngünün mod dağıtıcısından çağrılan maden modu
 (`0x47c36c`) iç döngüsü. Omurga için bkz. [[damon_cekirdek_motor_20270101]]. Adresler VA.
 

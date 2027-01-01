@@ -1,7 +1,7 @@
 # FarmexBot — Salvatore Modülü (Injector) Statik Analizi
 
 Statik analiz. `Salvatore_new.bin` (123.904 B, sha256 `d6b0a429…`) `.slv` çözme reçetesiyle
-(tip-9 session_key) üretildi ve doğrulandı; eski (21 Ara) `Salvatore.bin` ile birebir aynı —
+(tip-8 session_key) üretildi ve doğrulandı; eski (21 Ara) `Salvatore.bin` ile birebir aynı —
 yani Salvatore kodu 21 Ara'dan beri değişmemiş (Damon gibi). Bu, aşamalı zincirin **son halkası**
 ve dört bileşenin sonuncusu.
 
