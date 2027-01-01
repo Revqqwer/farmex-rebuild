@@ -97,9 +97,9 @@ Alt opcode'lar: `01` hazırlık, `02` uçuş, `03` vuruş, `04` bitiş, `06` ipt
 | `0xE4714` | 01+02+3×03+04 | okçu 3lü ok paketi, başka hedefe |
 | `0xE4A10` | 01+02+5×03+04 | okçu 5li ok paketi (sınıf+555): hazırlık ve 5 vuruş |
 | `0xE4F4C` | 01+02+5×03+04 | okçu 5li ok paketi, başka hedefe |
-| `0xE5348` | 03 · 01+02+03+04 | hançer skill paketi |
+| `0xE5348` | 03 · 01+02+03+04 | okçu skill paketi; 552 ve 575 için tek `31 03` |
 | `0xE5690` | 01+02+03+04 | okçu tek ok paketi |
-| `0xE59D4` | 01+03 | okçu özel ok paketleri |
+| `0xE59D4` | 01+03 | hançer skill paketleri (610, 630, 650, 656, 685…) |
 | `0xE6A70` | 03 | Rogue sınıf+002 skill paketi |
 | `0xE6B08` | 01+03 | Swift paketi (sınıf+010, 1,5 sn) |
 | `0xE6C08` | 03 | Rogue sınıf+725 skill paketi |

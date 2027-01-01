@@ -1,7 +1,7 @@
 # Arşiv
 
 Tarihli çalışma kayıtları, devir belgeleri ve canlı gözlem raporları. Yazıldıkları günün bilgisini taşırlar; sonraki
-bulgularla değiştirilmediler. Güncel statik analiz için [ana indekse](../ANA_INDEKS_ve_baglanti_grafigi_20270101.md),
+bulgularla değiştirilmediler; geçersizleşen iddiası olanların başına "Sonraki bulgu" notu eklendi. Güncel statik analiz için [ana indekse](../ANA_INDEKS_ve_baglanti_grafigi_20270101.md),
 yeniden yapımın durumu için [CURRENT_STATUS](../../farmex_rebuild/CURRENT_STATUS.md) belgesine bakın.
 
 | Belge | Konu |

@@ -45,7 +45,7 @@ verilmez**, aksi halde eski fonksiyona atlanır. Paket verisi `[arg+8]`, uzunlu�
 | `29` | kendi karakterinin durum değişimi → `[0x56f462]` |
 | `2F` | parti daveti kabul/ret |
 | `31 03` | üzerine skill atanı `08` gibi karşı saldırı hedefi yapar |
-| `35` | yasaklı oyuncu/GM listesi denetimi (`0x457F74`) |
+| `35` | PM kontrolü: gelen adı PM listesiyle karşılaştırma (`0x457F74`) |
 | `3B` | onarım sonucunu dayanıklılığa yazma |
 | `3C 11` | klan daveti; ayar açıksa otomatik yanıt |
 | `68` | pazar: tarayıcı açıkken `05`/`23` içeriği okunur (`0x4BD1F0`); ayrıca kendi pazarının adım bayrakları |

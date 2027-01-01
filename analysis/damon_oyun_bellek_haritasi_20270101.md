@@ -39,5 +39,5 @@ Canlı okunan bazı değerler: [birebir giriş gözlemi](arsiv/FarmexBot_birebir
 | `0x55e3a4` | 50 / 3000 | pot döngüsü aralığı, ms |
 | `0x56f484` | 1200–3500 | son kullanılan skillin meşgul süresi, ms. Değer skille birlikte sabit seçilir, rastgele değildir |
 | `0x55e4e8` | 640 | `GetAdaptersInfo` tampon boyutu |
-| `0x5631f4` | 1644, 2851, 3852, 5843, 7175, 9176 | denetim sunucusundan gelen komutu işlerken (`0x501ad7`–`0x501b70`) yazılan kod; okuyan komut bulunmadı |
-| `0x55e5b0` | `0x10097f` / `0x1009d4` | oyun türüne (`0x55e5ae` = 2 / 1) göre seçilir; anlamı belirlenmedi |
+| `0x5631f4` | 1644, 2851, 3852, 5843, 7175, 9176 | denetim sunucusundan gelen komutu işlerken (`0x501ad7`–`0x501b70`) yazılan kod; sunucunun 102–107 yanıt türlerine karşılık gelir; okuyan komut bulunmadı |
+| `0x55e5b0` | `0x10097f` / `0x1009d4` | oyun türüne (`0x55e5ae` = 2 / 1) göre seçilir; yalnızca yazılıyor, okuyan komut bulunmadı |

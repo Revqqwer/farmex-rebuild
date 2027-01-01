@@ -37,3 +37,6 @@ Aşağıdaki bağlamla devam et. Amaç: FarmexUS_ST_Loader → Stephan → oyun 
 
 ## İstenen devam
 Önce açık boşluklardan birini seçip kanıtla ilerle (yeni dump gerekmeden mevcut carve/dump ile): 1) `0x40e2c0` durum makinesi+opcode etiketleme, 2) Stephan `ctx` alan haritası + `0x3c871f0` alt kontrolleri, 3) Salvatore PE çıkarma yolu (mevcut dump/anahtar ile mümkün mü değerlendir). Değişiklik yapma, sadece analiz/kanıt üret.
+
+> **Sonraki bulgu:** Salvatore, Damon ve Richard 21 Aralık'ta çözüldü; aşağıdaki açık boşluklar o günün durumudur.
+> Bkz. [ana indeks](../ANA_INDEKS_ve_baglanti_grafigi_20270101.md).

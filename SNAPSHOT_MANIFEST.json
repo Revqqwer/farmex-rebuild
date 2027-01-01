@@ -3,13 +3,13 @@
   "files": [
     {
       "path": "analysis/ANA_INDEKS_ve_baglanti_grafigi_20270101.md",
-      "size": 5175,
-      "sha256": "6e9b2f8470c0959f742ed6ce3cd165de44c9c4ba6772b8022104c4b7b15533bc"
+      "size": 5516,
+      "sha256": "ff4cd4fa6a025d0e579b41850875a2924935ee976efe1c66f4f80b76642d3cc2"
     },
     {
       "path": "analysis/arsiv/FarmexBot_baglanti_zinciri_20261220.md",
-      "size": 8702,
-      "sha256": "cf6f2acc6629d7549c2310bb222d8f28c70efce90fe6f129ce1659c19c956615"
+      "size": 9145,
+      "sha256": "a00a6430a103af2c5f3c6fd88cc1daa11b2da126ed1d86b563a12c35bd24e70a"
     },
     {
       "path": "analysis/arsiv/FarmexBot_birebir_giris_20261224.md",
@@ -23,13 +23,13 @@
     },
     {
       "path": "analysis/arsiv/FarmexBot_canli_dogrulama_20261221.md",
-      "size": 4075,
-      "sha256": "f47ec1868bca2d45b4bd4c1dd2a17bf89d452605b1ff57485684ac0ee33853a2"
+      "size": 4228,
+      "sha256": "9551cf875e0295dca33c88c892f86633d22c15658640416e4628e5ef5d444ef2"
     },
     {
       "path": "analysis/arsiv/FarmexBot_damon_statik_20261221.md",
-      "size": 39033,
-      "sha256": "e8f6e3dedae422df9eed9cbbdd57ebb05acc68df023c33b7124b48fbd05d6cfe"
+      "size": 39736,
+      "sha256": "c5a27c2d77b0af0f86627a5b5426a487e7f816ddfbeb009aaa9dbb0e7dc0cc3f"
     },
     {
       "path": "analysis/arsiv/FarmexBot_devir_20261222.md",
@@ -53,8 +53,8 @@
     },
     {
       "path": "analysis/arsiv/FarmexBot_handoff_yeni_pencere_20261220.md",
-      "size": 4956,
-      "sha256": "d7fdbee55006ab0755c595ad6f817ad3bb76218883c1dd00462d649099767b3f"
+      "size": 5156,
+      "sha256": "2ded65cd7ffca643523ed4729a1abbcbc462b30827b10cc7c625a0a7754337cf"
     },
     {
       "path": "analysis/arsiv/FarmexBot_inceleme_durumu.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "analysis/arsiv/FarmexBot_skill_ve_ajan_analizi_20261227.md",
-      "size": 20534,
-      "sha256": "41759d06add582dc288cda40b905f2ac52942ccafcd01ea19b8ca86c50560dfa"
+      "size": 20806,
+      "sha256": "96cb3f5d521d5c08085c492c1cbaeabf2493cffaa622b4594be173fbfeae1a9e"
     },
     {
       "path": "analysis/arsiv/FarmexBot_yeni_model_devir_promptu_20261226.md",
@@ -98,8 +98,8 @@
     },
     {
       "path": "analysis/arsiv/README.md",
-      "size": 1951,
-      "sha256": "44fe7dd7aed48164c92b9b2e71ee2c7f86c897e43c82264f7ff381fff1d3822b"
+      "size": 2026,
+      "sha256": "17c8e94d8106732eb11a72688c739d8c3da2c936313f3a6fd6eb4ecb85af7cb0"
     },
     {
       "path": "analysis/damon_ayar_haritasi.md",
@@ -118,18 +118,18 @@
     },
     {
       "path": "analysis/damon_fonksiyon_dizini.csv",
-      "size": 342043,
-      "sha256": "ed7c73eae15075b527e8837f750e53eda2dd2e02845fb73a23a50cb707722a94"
+      "size": 342835,
+      "sha256": "465b12359e16dccd0a559c29832a8364da0e1d47c614200465fd439afe4af99b"
     },
     {
       "path": "analysis/damon_fonksiyon_katalogu_20270101.md",
-      "size": 193443,
-      "sha256": "67d4236c6a54dd42c7d7f3542a6391d8857ba44f86074d8dee5dd8ae528dac86"
+      "size": 194005,
+      "sha256": "b551e0dfd725c2a8a1caf869b3fa404eb01c4bf7c8daedb0eb0dc900a4c4aca1"
     },
     {
       "path": "analysis/damon_gelen_paket_isleyici_20270101.md",
-      "size": 4314,
-      "sha256": "45d648274e6d84c289eed017de5dd6ea4fee30b74904366ed86d944d61bde72a"
+      "size": 4335,
+      "sha256": "1ac25b0e2c1f56db438b4cca36098496430e3eb7ffa9361be40b5e861597fb4e"
     },
     {
       "path": "analysis/damon_koruma_ve_yeniden_baglanma_20270101.md",
@@ -148,13 +148,13 @@
     },
     {
       "path": "analysis/damon_oyun_bellek_haritasi_20270101.md",
-      "size": 2205,
-      "sha256": "77e1d01b687d64ec66743a7e2d0a65b139b1d9661474f2ffd8720d8741bdd192"
+      "size": 2288,
+      "sha256": "19bd927df5778aee2b0c07474fe7a141303c18472f43a32c69e4f7f80c141346"
     },
     {
       "path": "analysis/damon_paket_opcode_haritasi_20270101.md",
-      "size": 8327,
-      "sha256": "b9a3f90913f3fcd7d5a52d72b915506f24b2fb023e1ed14f7a4f222661c68fd3"
+      "size": 8383,
+      "sha256": "b6c68bb469d856a0d4ea3a664552c5b572dd0a20f919ef6a6a9c3e0e058ced30"
     },
     {
       "path": "analysis/damon_pazar_modu_20270101.md",
@@ -163,8 +163,8 @@
     },
     {
       "path": "analysis/damon_rota_ve_formlar_20270101.md",
-      "size": 2136,
-      "sha256": "31818dffca5ebed5aaa346763a33af3912379062af23efb8a2f2864f72708d44"
+      "size": 2462,
+      "sha256": "264c94844be698bb9c538f5cf1cc8e085df2cdc005236f3824ffbb8fb50b8c89"
     },
     {
       "path": "analysis/damon_skill_id_kodlamasi_20270101.md",
@@ -183,8 +183,8 @@
     },
     {
       "path": "analysis/FarmexBot_damon_cozumlemeler_20270101.md",
-      "size": 51636,
-      "sha256": "ecbbbb5a7439ab093d791fbcf54560efdc46653b21f37d9ba8a2d5083f83d9cc"
+      "size": 51810,
+      "sha256": "a78374da0afb409d110c02850d82b30d546cc525e5328a5c9894533f3c6a28b3"
     },
     {
       "path": "analysis/FarmexBot_dosya_baglanti_haritasi_20270101.md",
@@ -198,8 +198,8 @@
     },
     {
       "path": "analysis/FarmexBot_REA_statik_20270101.md",
-      "size": 9611,
-      "sha256": "7d4a0050ba676d8e7f118085b625e633ae8533cc378d3b12c0fcb0d6f0464c43"
+      "size": 9623,
+      "sha256": "743480318522b4c85fa3d868be5ef5f7cf23b07187fbf182e55af06bc75d0bf8"
     },
     {
       "path": "analysis/FarmexBot_salvatore_injector_20270101.md",
@@ -5339,7 +5339,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 28665,
-      "sha256": "a2c043d2289c6cc27352755e2678f33225f32e4a2c3c910478716b19e8b92b35"
+      "sha256": "cd1e4fb19b65e5b0711c66eeee5374ef29c324b748b9bd5ec4665194c965a868"
     },
     {
       "path": "farmex_rebuild/source_bank_item.py",

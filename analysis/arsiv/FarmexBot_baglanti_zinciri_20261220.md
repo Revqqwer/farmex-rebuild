@@ -1,5 +1,9 @@
 # Farmex → Knight Online bağlantı zinciri — 20 Aralık 2026
 
+> **Sonraki bulgu:** bu rapor eski Damon sürümüne dayanır. Güncel dört `.slv` 21 Aralık'ta çözüldü. Stephan güncelleyici ve
+> oyun başlatıcıdır, oyun modülünü Salvatore yükler. Güncel Damon oyunun içinde çalışır ve paketi doğrudan oyunun
+> gönderme fonksiyonuna verir; §4.3'teki uzak çağrı yalnızca diğer oyun süreçleri için kullanılır. Bkz. [ana indeks](../ANA_INDEKS_ve_baglanti_grafigi_20270101.md).
+
 Bu rapor, yerel ikili dosyalar üzerinde yapılan statik incelemeyi kaydeder.
 Hiçbir oyun süreci açılmadı, oyun belleği okunmadı/yazılmadı ve hiçbir modül
 çalıştırılmadı. Adresler dosya üzerindeki VA değerleridir.

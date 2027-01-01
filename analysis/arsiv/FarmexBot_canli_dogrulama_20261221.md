@@ -1,5 +1,7 @@
 # Farmex canlı lisans doğrulaması — 21 Aralık 2026
 
+> **Sonraki bulgu:** "henüz incelenmedi" denen oyun içi bölüm sonradan incelendi. Bkz. [ana indeks](../ANA_INDEKS_ve_baglanti_grafigi_20270101.md).
+
 Kapsam: Kullanıcının kendi lisans hesabıyla lisans sunucusunun canlı
 doğrulaması. Kimlik bilgileri, oturum anahtarları ve düz metin içerik
 kaydedilmedi; yalnız durum kodları, boyutlar, hash'ler ve PE başlık

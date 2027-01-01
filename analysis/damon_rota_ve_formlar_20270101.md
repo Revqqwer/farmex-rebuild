@@ -25,9 +25,11 @@ bayrağı, `+0x5f8` son işlem zamanı (64 bit).
 | `Delos Gate Open` | `[Teleport Gate]` adlı NPC'ye yaklaş, `20 01` |
 | `Delos Gate` | `55 00 10 "70…"` iletişim kutusu paketi |
 | `Change Camp` | `27 04`; değer `Randomize` ise rastgele kamp (`4c89a8`) |
-| `NPC` ve diğer adlar | NPC ziyareti (`0xF7CBC`) |
+| `NPC` | NPC ziyareti (`0xF7CBC`) |
+| tanınmayan ad | işlem yapılmaz, adım tamamlanmış sayılır (`0x4fa2ed`) |
 
 `Randomize` ayrı bir adım değil, `Change Camp` değeridir; `[Teleport Gate]` de adım değil, NPC adıdır.
+Arayüz rotaya `Change Speed Hack` adımı ekleyebilir (`0xAC008`); yorumlayıcıda bu ada karşılık gelen dal yoktur, adım atlanır.
 
 Rastgele rota listeleri maden (`0xC5844`), dönüş (`0xDF0C4`) ve tedarik (`0xEBA3C`) için ayrı tutulur.
 
@@ -40,8 +42,8 @@ Rastgele rota listeleri maden (`0xC5844`), dönüş (`0xDF0C4`) ve tedarik (`0xE
 | `frmBlackList` | kara liste |
 | `frmCoordList` | gezinti koordinatları |
 | `frmMiningRoutes` / `frmReturnRoutes` / `frmSupplyRoutes` | rastgele rota listeleri |
-| `frmNoticeNickList` | duyuruda aranacak adlar |
-| `frmPMList` | PM listesi |
+| `frmNoticeNickList` | Ban Notice kontrolünde duyuruda aranacak adlar (`0x6D4AC`, `0x6D944`) |
+| `frmPMList` | PM kontrolünde aranacak adlar; hazır GM adları düğmesi var (`0x6D2FC`, `0xCC1E8`) |
 | `frmDCWindow` | bağlantı kopunca DC edilecek karakterlerin listesi |
 | `frmCaptcha` | captcha penceresi; incelenmedi |
 

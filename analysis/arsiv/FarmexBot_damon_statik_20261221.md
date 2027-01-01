@@ -1,5 +1,12 @@
 # Damon/Richard statik analizi — 21 Aralık 2026
 
+> **Sonraki bulgu (1 Ocak 2027):**
+> - `0x4e9394` paket dağıtıcısı değil, oyunun **giden** paketlerini inceleyen kancadır; gelen paketleri `0x4DDEA4` işler.
+> - Kök ve işlev adreslerinin yazıcısı bulunamadı diyen bölümler belgenin sonundaki profil yapısı bölümüyle geçersizdir: yazan `0x504744` / `0x4ea91c`.
+> - 26 baytlık uzak çağrı (`0x4655b0`) botun kendi oyununa paket göndermez; yalnızca diğer oyun süreçlerinde çıkış kodu
+>   çalıştırır (`0x46e52c`, `0x46e998`). Kendi oyununa gönderim aynı süreç içinde `0x465694` üzerinden yapılır.
+> - `0x408bf8`, `0x40856c`, `0x40a155` gibi Salvatore adresleri Damon'daki aynı sayılı adreslerle ilgisizdir.
+
 Kapsam: Çözülmüş `Damon.bin` (düz metni `Richard.bin` ile birebir aynı,
 SHA-256 `98ea19c1…d71fe`) üzerinde çevrimdışı statik analiz. PE32,
 imagebase `0x400000`, giriş RVA `0x2590`, 7 bölüm. Adresler VA'dır

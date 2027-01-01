@@ -1,5 +1,9 @@
 # FarmexBot skill tetikleme, savaş döngüsü ve yardımcı ajan analizleri (27 Aralık 2026)
 
+> **Sonraki bulgu (1 Ocak 2027):** animasyonsuz skill hipotezleri sonuçlandı. Farmex oyunun skill fonksiyonunu çağırmıyor,
+> `31 01`–`31 04` paketlerini doğrudan gönderiyor. Bkz.
+> [DARK_PURSUER_ANIMASYONSUZ](../../farmex_rebuild/DARK_PURSUER_ANIMASYONSUZ.md).
+
 Bu belge, 27 Aralık 2026 oturumunda skill (Dark Pursuer) tetikleme yolunun
 çözülmesi, savaş döngüsü, animasyonsuz/yürürken saldırı araştırması ve bu süreçte
 yardımcı ajanlara verilen analiz işlerinin özetini tek yerde toplar. Etiketler:

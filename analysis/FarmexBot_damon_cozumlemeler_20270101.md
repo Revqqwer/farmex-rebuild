@@ -581,7 +581,7 @@ Kaynak: gömülü formlar (DFM), RTTI, Capstone ve Ghidra. Adresler RVA, `0x56�
 | Doğrudan (olay adı, ayar, dize veya paket) | 1.069 |
 | Dolaylı (etiketli bir fonksiyonun komşusu) | 938 |
 | Ayar, metin veya paket bağlantısı yok (türleri aşağıda) | 1.312 |
-| İncelenmedi (captcha) | 54 |
+| Gövdesi incelenmedi (49 captcha zinciri, 5 ayar/metin yardımcısı) | 54 |
 
 Bağlantısı olmayan 1.313 fonksiyonun (`0x60138` dahil) otomatik tür ayrımı (dizinde `tur` sütunu):
 
@@ -696,7 +696,7 @@ Ban notice'taki "yalnızca listeden biri banlanırsa" kutusu da etkisiz: kutu `0
 - **Loot:** `0x14938` kutudaki item'ın hangi gözde (1-8) olduğunu buluyor.
 - **Skill listesi:** `0xFCBAC` sınıf kodu × 1000 + 0-1000 aralığını tarayıp var olan skilleri topluyor.
 
-`0x60138` yalnızca captcha zincirinden çağrılıyor; işlevi incelenmedi; incelenmeyen captcha fonksiyonu sayısı 54 oldu.
+`0x60138` yalnızca captcha zincirinden çağrılıyor; işlevi incelenmedi; gövdesi incelenmeyen fonksiyon sayısı 54 oldu.
 
 ## 11. Upgrade, depo, maden ve pazar kolları
 
@@ -788,7 +788,7 @@ Adresler RVA. Bu bölümde işlev sütunu boş kalan 2.917 fonksiyon etiketlendi
 | olay bağı | 110 | arayüz olayı; etiket olay adı ve çağırdığı fonksiyondan geliyor |
 | kalıp | 1.530 | C++/VCL şablonu, paket alanı okuma-yazma veya import köprüsü kalıbı |
 | kütüphane sınıfı | 229 | yalnızca hangi kütüphaneye ait olduğu belli |
-| incelenmedi | 54 | captcha zinciri |
+| incelenmedi | 54 | 49'u captcha zinciri; `0x2ACA4` / `0x38650` ayar kaydetme / yükleme, `0x25B80`, `0x25B5C`, `0x27B4C` genel yardımcı (çağıranlarına göre) |
 
 İncelenmeyen 54 fonksiyon hariç hepsinin bir etiketi var. Bu, her satırın tek tek çözüldüğü anlamına gelmez.
 
@@ -841,7 +841,7 @@ NPC grup ID'leri: Sundries 255000, Armor 202001, Weapon 201001, Potion 253000, A
 | Delos Gate Open | NPC'ye 8 birim yaklaş, `20 01` |
 | Delos Gate | iletişim kutusu paketi; 10 birimden çok yer değişince tamam |
 | Change Camp | `27 04` |
-| diğer adlar | NPC adı sayılıyor, `0xF7CBC` çağrılıyor |
+| `NPC` | `0xF7CBC` çağrılıyor; tanınmayan ad atlanıyor |
 
 `0xF1DC4` rotayı yürütürken ilk 10 sn'den sonra saniyede bir düşman ve AntiCR denetimi yapıyor. Rota bitince slota 1,5–70 birim uzaktaysa yürüyerek dönüyor.
 
