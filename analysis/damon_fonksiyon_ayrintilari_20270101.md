@@ -297,12 +297,22 @@ en çok 10 sn sonra gelen mesajlar sayılıyor; art arda 10 tanede `0x5631F8`'e 
 | 15 | botu durdurma |
 | 101 | kalan süre |
 | 102–107 | `0x5631F4`'e sabit yazma (okuyan kod yok) |
-| 120 | oyun adresleri profili |
+| 120 | oyun adresleri tablosu (aşağıda) |
 | 130 | giriş ekranında gösterilecek en çok 15 karakterlik kod |
 
 Yani bu sunucu botu uzaktan başlatıp durdurabiliyor, oyunu kapatabiliyor ve bağlantısını kesebiliyor. Bağlantıda ilk giden
 tanıtım paketi (`0x100684`) oturum anahtarını, oyun türünü, iki kayıtlı metin alanını (`0x562D14`, `0x562D18`), yerel IP adresini ve
 bilgisayar adını RSA ile şifreli taşıyor.
+
+### Oyun adresleri tablosu (tür 120)
+
+Zaman sırası denetlenmeyen tek tür bu; tablo bir kez kabul ediliyor. `0xCD9E4` mesajın kalanını şöyle çözüyor:
+
+`[2 bayt kayıt sayısı]`, ardından her kayıt için `[1 bayt ad uzunluğu] [ad] [4 bayt değer]`
+
+Tablo `0x57D054`'te tutuluyor. Oyun türüne göre `0x104744` 212, `0xEA91C` 198 değeri 16 haneli onaltılık adlarla (`0xCF2E8`) okuyup
+bot değişkenlerine yazıyor; ardından `0xCF1E4` tabloyu sıfırlıyor. Bulunmayan ad için 0 dönüyor ve eksik sayacı artıyor.
+Başlatma iş parçacığı (`0x25064`) ile bağlantı durum makinesi (`0x103CF8`) tablonun alınıp alınmadığını `0xCF2BC` ile soruyor.
 
 ## Pazar taraması (`0xC07FC`)
 
@@ -375,3 +385,23 @@ etiketleri gömülü başlık baytlarıyla karşılaştırıldı. Anlamı deği�
 
 Ayrıca sekiz liste olayının etiketine temizleme veya seçili satırı silme adımı eklendi. Uzun fonksiyonlarda özet yalnızca baştaki
 sabitleri ve çağrıları gösterdiği için ayrıntı düzeyindeki hatalar gözden kaçmış olabilir. Captcha zinciri incelenmedi; eksik.
+
+### Üçüncü tur: kalıp, olay, sarmalayıcı ve kütüphane etiketleri
+
+Etiketi kalıptan, olay adından, çağrıdan veya kütüphane adından gelen 1.880 fonksiyonun 874 farklı gövdesi var. Her gövdenin özeti
+etiketiyle karşılaştırıldı. İlk iki turda yalnızca baş kısmı görülen uzun fonksiyonların kalan sabitleri ve çağrıları da gözden
+geçirildi; bunlarda yanlış etiket bulunmadı.
+
+Yalnızca "kütüphane" diye işaretli 229 satırın her birine ayrı işlev yazıldı. Onu aslında botun kendi kodu:
+
+| Fonksiyon | Gövdenin yaptığı |
+|---|---|
+| `0xCD6B9`, `0xCD6EC`, `0xCD8AC`, `0xCD9E4`, `0xCF068`, `0xCF1E4`, `0xCF2BC`, `0xCF2E8` | sunucudan gelen oyun adresleri tablosu |
+| `0x694D4` | gizlenmiş kısa metinleri açma: uzunluk çiftse her bayta `0x7C`, tekse `0x78` ekleme; öteki kipte çıkarma |
+| `0x3BA8` | alarm oynatıcısını kurma |
+
+Ayrıca upgrade ve pazar taraması için "durdur" düğmeleri "başlat" düğmelerinden, 1, 2 ve 4 baytlık oyun belleği yazma
+fonksiyonları birbirinden ayrıldı. `0x24FD0` oyunun bir fonksiyon işaretçisine süreç kapatma fonksiyonunu yazıyor.
+
+Kütüphane adları gövde ve çağrılardan çıkarıldı; derleyicinin sembol tablosuyla karşılaştırılmadı. Üç tur da her fonksiyonun komut
+komut okunması anlamına gelmiyor.

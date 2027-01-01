@@ -118,18 +118,18 @@
     },
     {
       "path": "analysis/damon_fonksiyon_ayrintilari_20270101.md",
-      "size": 21914,
-      "sha256": "81a623943c06f64a91f4bdebdba73dd223ad2aa4a6106d7b47483b05469693a4"
+      "size": 23930,
+      "sha256": "52ab1632b227f71e131d17c1b5d180993fc9f4ca0de27bab3c6afb9a34251571"
     },
     {
       "path": "analysis/damon_fonksiyon_dizini.csv",
-      "size": 347111,
-      "sha256": "bee4c270428778f3ca06e783408e46e165abe7a24a92db644cc73dd729a5a3fc"
+      "size": 349787,
+      "sha256": "39c0ef655ce6e2dfd076baf3be7cb2e9471a7b4d9e6912c59ef8400c11788586"
     },
     {
       "path": "analysis/damon_fonksiyon_katalogu_20270101.md",
-      "size": 197595,
-      "sha256": "dae4f07bbde46368a17c39197f1b0bb0955cf597ab23867fe818a93bb8b710c9"
+      "size": 198830,
+      "sha256": "21b8be058858e43f64cd3d58271f8a149531265943e7291b89e68917ddf98b87"
     },
     {
       "path": "analysis/damon_gelen_paket_isleyici_20270101.md",
@@ -188,8 +188,8 @@
     },
     {
       "path": "analysis/FarmexBot_damon_cozumlemeler_20270101.md",
-      "size": 52784,
-      "sha256": "6cbd57c825501306ef5871b925586e1c49001af8e48308064b343b744bcb5276"
+      "size": 52635,
+      "sha256": "56b9e99a1c6331d5d1ea207d8f6ea4711dac13cc35d9d942b37c5bdd30b1923e"
     },
     {
       "path": "analysis/FarmexBot_dosya_baglanti_haritasi_20270101.md",
@@ -5344,7 +5344,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 28665,
-      "sha256": "5d0e277d9cd0ec9a21938ed12c968e72d6bae9e91f58f3284f5d38d74d683d9e"
+      "sha256": "78643af1b61ea833cbbab9d184273d287518e2bf97815a16903b217267b882c6"
     },
     {
       "path": "farmex_rebuild/source_bank_item.py",

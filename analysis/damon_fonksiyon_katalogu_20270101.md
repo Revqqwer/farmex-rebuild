@@ -8,20 +8,20 @@ her satırın ayrıntısı (kanıt, çağıran sayısı, okuduğu ayar, paket al
 
 | Kategori | Adet |
 |---|---|
-| Botun kendi kodu (anlamlı) | 2440 |
-| C++Builder RTL/VCL/STL kütüphanesi | 884 |
+| Botun kendi kodu (anlamlı) | 2450 |
+| C++Builder RTL/VCL/STL kütüphanesi | 874 |
 | Gövdesi incelenmedi | 49 |
 | **Toplam** | **3373** |
 
-Çözüm kaynağı dağılımı: kalıp 1415, gövde okundu 1043, önceki bölümler 384, kütüphane sınıfı 229, çağrı bağı 137, olay bağı 99, incelenmedi 47, aynı gövde 19.
+Çözüm kaynağı dağılımı: kalıp 1432, gövde okundu 1263, önceki bölümler 382, çağrı bağı 135, olay bağı 95, incelenmedi 47, aynı gövde 19.
 
-## Botun kendi fonksiyonları (2440) — tek tek
+## Botun kendi fonksiyonları (2450) — tek tek
 
 CSV'deki `komut` sayısı, gövdenin ardından gelen tür verisini de içerebilir.
 
 Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
-### diğer (1185)
+### diğer (1195)
 
 - `0x26D1` — thread verisi ayırma _(önceki bölümler)_
 - `0x274F` — thread verisi bırakma _(önceki bölümler)_
@@ -38,6 +38,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x37C4` — gecikmeli yüklenen DLL listesinden düğüm çıkarma _(önceki bölümler)_
 - `0x37E8` — çalışma zamanı: gecikmeli yükleme adres hesabı _(kalıp)_
 - `0x37F8` — çalışma zamanı: gecikmeli yükleme adres hesabı _(kalıp)_
+- `0x3BA8` — alarm oynatıcı kurucusu: ses dosyasını seçip TMediaPlayer ile açma _(gövde okundu)_
 - `0x3C74` — VCL: alarm oynatıcı penceresi nesnesini sıfırlayıp kurma _(gövde okundu)_
 - `0x3D9C` — çalışma zamanı: AnsiString'i UnicodeString'e çevirme _(gövde okundu)_
 - `0x3E2C` — alarm adına göre ses dosyasını seçme (Default, DC, Devil...) ve çalma; dosya yoksa DefaultAlarm.mp3 _(gövde okundu)_
@@ -201,7 +202,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x24F48` — çalışma zamanı: dinamik dizi belleğini bırakma _(gövde okundu)_
 - `0x24FA0` — çalışma zamanı: dinamik dizi uzunluğu _(gövde okundu)_
 - `0x24FBC` — oyun sürecini kapatma _(gövde okundu)_
-- `0x24FD0` — sarmalayıcı: oyun belleğine yazma _(çağrı bağı)_
+- `0x24FD0` — oyunun [0x55E718] fonksiyon işaretçisine süreç kapatma fonksiyonunu (0x24FBC) yazma _(gövde okundu)_
 - `0x24FF0` — GetForegroundWindow üzerine kanca kurma _(gövde okundu)_
 - `0x25020` — oyun penceresi bu sürece mi ait _(gövde okundu)_
 - `0x25064` — başlatma iş parçacığı: pencereyi bekler, kancaları kurar, ana döngüyü bağlar _(gövde okundu)_
@@ -295,9 +296,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x5EB60` — oyun belleğinden 2 bayt okuma _(gövde okundu)_
 - `0x5EB94` — oyun belleğinden metin okuma _(gövde okundu)_
 - `0x5ECA4` — oyun belleğinden ondalık sayı okuma _(gövde okundu)_
-- `0x5ECE0` — oyun belleğine yazma _(kalıp)_
-- `0x5ED0C` — oyun belleğine yazma _(kalıp)_
-- `0x5ED38` — oyun belleğine yazma _(kalıp)_
+- `0x5ECE0` — oyun belleğine 4 bayt yazma _(gövde okundu)_
+- `0x5ED0C` — oyun belleğine 2 bayt yazma _(gövde okundu)_
+- `0x5ED38` — oyun belleğine 1 bayt yazma _(gövde okundu)_
 - `0x5ED64` — çalıştırılabilir dosyanın sürüm bilgisini okuma _(gövde okundu)_
 - `0x5F0E0` — ada göre süreç kimliği bulma _(gövde okundu)_
 - `0x5F24C` — C++ metin: karakter dizisiyle karşılaştırma _(gövde okundu)_
@@ -432,6 +433,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x68AE0` — oyunun para mesajı fonksiyonuna köprü _(gövde okundu)_
 - `0x68B04` — oyunun para mesajı fonksiyonuna köprü _(gövde okundu)_
 - `0x68B38` — onarım sonucunu yuvadaki dayanıklılığa yazma _(gövde okundu)_
+- `0x694D4` — gizlenmiş kısa metni açma veya gizleme: her bayta 0x7C (çift uzunluk) ya da 0x78 (tek uzunluk) ekleme/çıkarma _(gövde okundu)_
 - `0x69704` — metin birleştirme yardımcısı _(önceki bölümler)_
 - `0x6977C` — metin birleştirme yardımcısı _(önceki bölümler)_
 - `0x698B8` — iostream: streambuf işaretçilerini sıfırlama _(önceki bölümler)_
@@ -663,8 +665,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB0FC8` — olay: Monster Stone modunu açma/kapama _(gövde okundu)_
 - `0xB1E90` — olay: çantadaki geliştirilebilir eşyaları listeleme _(olay bağı)_
 - `0xB1EB4` — olay: upgrade listesinde tümünü seçme _(olay bağı)_
-- `0xB1FB0` — olay: upgrade başlatma: işaretli gözleri listeye alma _(olay bağı)_
-- `0xB1FD8` — olay: upgrade başlatma: işaretli gözleri listeye alma _(olay bağı)_
+- `0xB1FB0` — olay: upgrade başlatma: işaretli gözleri listeye alma _(gövde okundu)_
+- `0xB1FD8` — olay: upgrade durdurma _(gövde okundu)_
 - `0xB2000` — olay: upgrade için NPC'den armor alma (10 birim içinde) _(olay bağı)_
 - `0xB2094` — olay: flood listesinde seçili mesajı hemen gönderme _(gövde okundu)_
 - `0xB20D8` — olay: flood listesine mesaj ekleme _(gövde okundu)_
@@ -837,8 +839,12 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xCD148` — olay: yazılan adı PM listesine ekleme _(gövde okundu)_
 - `0xCD340` — olay: pencereyi kapatma _(olay bağı)_
 - `0xCD3DC` — VCL: form sınıfı yıkıcısı _(kalıp)_
-- `0xCD720` — bağlantı nesnesi kurucusu (map ve kritik bölge) _(önceki bölümler)_
+- `0xCD6B9` — sunucudan gelen adres tablosunu (0x57D054) ilk kurma _(gövde okundu)_
+- `0xCD6EC` — çıkışta sunucudan gelen adres tablosunu (0x57D054) silme _(gövde okundu)_
+- `0xCD720` — sunucudan gelen adres tablosu nesnesinin kurucusu (map ve kritik bölge) _(gövde okundu)_
 - `0xCD7C4` — map kurucusu _(önceki bölümler)_
+- `0xCD8AC` — sunucudan gelen adres tablosu nesnesinin yıkıcısı _(gövde okundu)_
+- `0xCD9E4` — sunucudan gelen "ad → 4 baytlık değer" tablosunu çözüp kaydetme _(gövde okundu)_
 - `0xCDF74` — map: anahtar arama (lower_bound) _(önceki bölümler)_
 - `0xCDFA0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xCE020` — yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv _(çağrı bağı)_
@@ -851,6 +857,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xCEAE0` — map atama _(önceki bölümler)_
 - `0xCEC10` — iterator kurucusu _(önceki bölümler)_
 - `0xCEC44` — sarmalayıcı: map: sonraki düğüm _(çağrı bağı)_
+- `0xCF068` — adres tablosunda ada göre değer arama, yoksa 0 döndürüp eksik sayacını artırma _(gövde okundu)_
+- `0xCF1E4` — adres tablosunu sıfırlayıp boşaltma _(gövde okundu)_
+- `0xCF2BC` — adres tablosu alındı mı _(gövde okundu)_
+- `0xCF2E8` — 0x57D054 tablosundan adı verilen değeri okuma _(gövde okundu)_
 - `0xCF324` — map düğümü oluşturma yardımcısı _(önceki bölümler)_
 - `0xCF394` — map baş düğümünü oluşturma _(önceki bölümler)_
 - `0xCF684` — map begin() _(önceki bölümler)_
@@ -1008,7 +1018,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xFE02C` — armor sırasını eşya kimliğine çevirme _(gövde okundu)_
 - `0xFE284` — upgrade listesinde tümünü seçme _(gövde okundu)_
 - `0xFE2D8` — çantadaki geliştirilebilir eşyaları listeleme _(gövde okundu)_
-- `0xFE630` — upgrade başlatma: işaretli gözleri listeye alma _(önceki bölümler)_
+- `0xFE630` — upgrade başlatma (işaretli gözleri listeye alma) veya durdurma _(gövde okundu)_
 - `0xFE858` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xFE87C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xFE8A0` — vector: aralık silme (erase) _(önceki bölümler)_
@@ -1454,8 +1464,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB0358` — arayüz olayı: satış listesindeki satırı güncelleyip SellMerchant ayarlarını yeniden okur _(gövde okundu)_
 - `0xB0450` — arayüz olayı: satış fiyatlarını artırıp SellMerchant ayarlarını yeniden okur _(gövde okundu)_
 - `0xB04D0` — arayüz olayı: satış fiyatlarını azaltıp SellMerchant ayarlarını yeniden okur _(gövde okundu)_
-- `0xB07BC` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
-- `0xB0808` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
+- `0xB07BC` — arayüz olayı: satış pazarı açılırsa alışı kapatıp SellMerchant ayarlarını yeniden okur _(gövde okundu)_
+- `0xB0808` — arayüz olayı: alış pazarı açılırsa satışı kapatıp SellMerchant ayarlarını yeniden okur _(gövde okundu)_
 - `0xB0854` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB0878` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB089C` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
@@ -2179,8 +2189,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xA5690` — pazar tarama nesnesinin yıkıcısı _(gövde okundu)_
 - `0xB2478` — olay: pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme _(olay bağı)_
 - `0xB24BC` — olay: pazar tablosunda satır karşılaştırma (sıralama) _(olay bağı)_
-- `0xB257C` — olay: pazar taramasını başlatma/durdurma _(olay bağı)_
-- `0xB25A0` — olay: pazar taramasını başlatma/durdurma _(olay bağı)_
+- `0xB257C` — olay: pazar taramasını başlatma _(gövde okundu)_
+- `0xB25A0` — olay: pazar taramasını durdurma _(gövde okundu)_
 - `0xB25C4` — olay: çevredeki pazarları tek seferde tarama _(olay bağı)_
 - `0xB25FC` — olay: pazar tarama koordinatını silme _(gövde okundu)_
 - `0xB2620` — olay: pazar tarama koordinatlarını temizleme _(gövde okundu)_
@@ -2220,7 +2230,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x63BB0` — skill dalı 3 puanı _(gövde okundu)_
 - `0x63BDC` — usta skill dalı puanı _(gövde okundu)_
 - `0x63C08` — dağıtılmamış skill puanı _(gövde okundu)_
-- `0x63FF0` — sarmalayıcı: verilen skill etkin mi _(çağrı bağı)_
+- `0x63FF0` — 500117 numaralı skill etkin mi _(gövde okundu)_
 - `0x64E14` — etkin skill listesi uzunluğu _(gövde okundu)_
 - `0x64EBC` — etkin skill listesinden kimlik okuma _(gövde okundu)_
 - `0x64FE4` — verilen skill etkin mi _(gövde okundu)_
@@ -2566,13 +2576,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
 - `0x613A0` — yüzde hesabı (sıfıra bölme korumalı) _(gövde okundu)_
 
-## Kütüphane kodu (884) — gruplu
+## Kütüphane kodu (874) — gruplu
 
 | İşlev | Adet |
 |---|---|
-| derleyici/çalışma zamanı kütüphanesi | 133 |
-| C++ iostream kütüphanesi | 62 |
-| C++ map kütüphanesi | 30 |
 | C++ şablon kodu: belleği bırakma | 24 |
 | C++ şablon kodu: bellek ayırma | 24 |
 | C++ şablon kodu: iterator ilerletme | 22 |
@@ -2602,11 +2609,20 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | C++ şablon kodu: yıkıcı | 5 |
 | iterator çifti döndürme (begin/end) | 5 |
 | C++ şablon kodu: map düğümü alanına erişim | 5 |
-| C++ şablon kodu: küçük sarmalayıcı | 4 |
 | üç alanlı nesneyi (iterator) kopyalama | 4 |
 | her zaman sabit değer döndüren boş işlev | 4 |
+| map: boş karşılaştırıcı veya ayırıcı kurucusu | 4 |
 | C++ şablon kodu: aynı değeri yazma | 3 |
 | C++ şablon kodu: vector büyütme ve ekleme | 3 |
+| çalışma zamanı: AnsiString karşılaştırma (LStrCmp) | 2 |
+| çalışma zamanı: gecikmeli yüklemede DLL ve fonksiyon adresi çözme | 2 |
+| çalışma zamanı: metin uzunluğu (strlen) | 2 |
+| çalışma zamanı: sıfırla biten işaretçi dizisinin uzunluğu | 2 |
+| C++ şablon kodu: boş ayırıcı kurucusu | 2 |
+| iostream: codecvt dönüşümü gerekmiyor (noconv) | 2 |
+| iostream: taban tampon işlemi, dosya sonu döndürme | 2 |
+| iostream: taban tamponda geçersiz konum döndürme | 2 |
+| çalışma zamanı: AnsiString sıralama karşılaştırması | 2 |
 | içe aktarılan fonksiyon köprüsü: _System__LStrAsg_qqrr27System__AnsiStringT_us_i0__ | 2 |
 | içe aktarılan fonksiyon köprüsü: _System__LStrCat_qqrr27System__AnsiStringT_us_i0__ | 2 |
 | içe aktarılan fonksiyon köprüsü: _System__LStrCat3_qqrr27System__AnsiStringT_us_i0_ | 2 |
@@ -2616,22 +2632,16 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | içe aktarılan fonksiyon köprüsü: _System__LStrSetLength_qqrr27System__AnsiStringT_u | 2 |
 | içe aktarılan fonksiyon köprüsü: _System__LStrFromPWCharLen_qqrr27System__AnsiStrin | 2 |
 | içe aktarılan fonksiyon köprüsü: _System_Sysutils_Exception__bctr_qqrp20System_TRes | 2 |
+| modül giriş noktası: başlangıç koduna atlama ve C++Builder imzası | 1 |
+| çalışma zamanı: modül başlangıç kodu (tek kopya ve paylaşılan veri denetimi) | 1 |
 | çalışma zamanı: C++Builder başlangıç kodu işareti (0xBCB05000) | 1 |
-| AnsiString kurucusu: C metninden | 1 |
-| çalışma zamanı: boş AnsiString kurucusu | 1 |
-| AnsiString kurucusu: tam sayıdan (%i) | 1 |
-| AnsiString kurucusu: UnicodeString'den | 1 |
-| AnsiString kurucusu: 64 bit sayıdan (%lli) | 1 |
-| C++ şablon kodu: vector başlangıç/bitiş erişimi | 1 |
-| C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x1007E) | 1 |
-| C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x11052) | 1 |
-| C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x1226A) | 1 |
-| C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x12312) | 1 |
-| çalışma zamanı: AnsiString başlık adresi (veri - 12) | 1 |
-| C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x1C6A2) | 1 |
-| C++ şablon kodu: 84 baytlık elemanları aynı değerle doldurma | 1 |
+| çalışma zamanı: modülün TLS yuvasını bırakma | 1 |
+| JSON: ada göre değeri bulup türüne çevirme, olmazsa varsayılan (4 baytlık tür) | 1 |
+| JSON: 0x28E8 için varsayılan değerli sarmalayıcı | 1 |
+| JSON: ada göre değeri bulup türüne çevirme, olmazsa varsayılan (1 baytlık tür) | 1 |
+| JSON: 0x294C için varsayılan değerli sarmalayıcı | 1 |
 
-(+ 239 ek tür.) Bu fonksiyonlar Embarcadero RTL/VCL/Indy ve C++ STL şablon kodudur; botun davranışını taşımazlar.
+(+ 442 ek tür.) Bu fonksiyonlar Embarcadero RTL/VCL/Indy ve C++ STL şablon kodudur; botun davranışını taşımazlar.
 
 ## İncelenmedi (49)
 

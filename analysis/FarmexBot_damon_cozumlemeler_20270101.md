@@ -787,13 +787,12 @@ Adresler RVA. Bu bölümde işlev sütunu boş kalan 2.917 fonksiyon etiketlendi
 
 | Kaynak | Sayı | Anlamı |
 |---|---:|---|
-| önceki bölümler | 394 | daha önce etiketlendi |
-| gövde okundu | 933 | etiket o fonksiyonun kendi decompile çıktısından yazıldı; uzun gövdelerin bir kısmında yalnızca başı, dizeleri ve çağrıları okundu |
-| aynı gövde | 25 | okunan bir fonksiyonla aynı gövde |
-| çağrı bağı | 138 | tek çağrılık sarmalayıcı; etiket çağırdığı fonksiyondan geliyor |
-| olay bağı | 107 | arayüz olayı; etiket olay adı ve çağırdığı fonksiyondan geliyor |
-| kalıp | 1.500 | C++/VCL şablonu, paket alanı okuma-yazma veya import köprüsü kalıbı |
-| kütüphane sınıfı | 229 | yalnızca hangi kütüphaneye ait olduğu belli |
+| önceki bölümler | 382 | daha önce etiketlendi |
+| gövde okundu | 1.263 | etiket o fonksiyonun kendi decompile çıktısından yazıldı; uzun gövdelerin bir kısmında yalnızca başı, dizeleri ve çağrıları okundu |
+| aynı gövde | 19 | okunan bir fonksiyonla aynı gövde |
+| çağrı bağı | 135 | tek çağrılık sarmalayıcı; etiket çağırdığı fonksiyondan geliyor |
+| olay bağı | 95 | arayüz olayı; etiket olay adı ve çağırdığı fonksiyondan geliyor |
+| kalıp | 1.432 | C++/VCL şablonu, paket alanı okuma-yazma veya import köprüsü kalıbı |
 | incelenmedi | 47 | captcha zinciri; `0x2ACA4` / `0x38650` (ayar kaydetme / yükleme) captcha bölümü dışında çağrılarından etiketlendi |
 
 İncelenmeyen 49 fonksiyon hariç hepsinin bir etiketi var. Bu, her satırın tek tek çözüldüğü anlamına gelmez.
@@ -895,5 +894,4 @@ Hata ayıklayıcı araması değil, botun beklenen oyun ortamında çalışıp �
 
 - Sunucu tarafının davranışı ve lisans kararı.
 - Oyun içi yapıların adresleri: loader veya sunucu çalışma anında dolduruyor.
-- "kütüphane sınıfı" etiketli 229 fonksiyonun tek tek işlevi.
 - Captcha zinciri incelenmedi; eksik.

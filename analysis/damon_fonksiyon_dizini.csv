@@ -1,66 +1,66 @@
 ﻿rva,komut,kanit,olay,okudugu_ayarlar,dizeler,paket,cagiran_sayisi,nesne,tur,ust_fonksiyon,islev,islev_kaynak
-0x2590,12,yok,,,,,0,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x25A6,70,dogrudan,,,Nonshared DATA segment required / Cannot run multiple instances of a DLL under WIN32s,,0,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x2590,12,yok,,,,,0,,küçük yardımcı,,modül giriş noktası: başlangıç koduna atlama ve C++Builder imzası,gövde okundu
+0x25A6,70,dogrudan,,,Nonshared DATA segment required / Cannot run multiple instances of a DLL under WIN32s,,0,,,,çalışma zamanı: modül başlangıç kodu (tek kopya ve paylaşılan veri denetimi),gövde okundu
 0x26C4,5,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: C++Builder başlangıç kodu işareti (0xBCB05000),gövde okundu
 0x26D1,39,yok,,,,,1,,derleyici/çalışma zamanı,0x25A6,thread verisi ayırma,önceki bölümler
 0x274F,15,yok,,,,,1,,derleyici/çalışma zamanı,0x25A6,thread verisi bırakma,önceki bölümler
-0x2782,6,dolayli,,,,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x2782,6,dolayli,,,,,1,,,,çalışma zamanı: modülün TLS yuvasını bırakma,gövde okundu
 0x279C,100,yok,,,,,4,,derleyici/çalışma zamanı,0x25A6,thread verisini hazırlama,önceki bölümler
-0x28E8,40,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x293C,7,yok,,,,,1,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x294C,40,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x29A0,7,yok,,,,,1,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x29B0,12,dolayli,,,,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x29C8,70,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2A88,70,yok,,,,,2,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2B48,22,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2B84,21,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2BC0,49,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2C48,49,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2CD0,19,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2D04,19,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2D38,12,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2D4C,42,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2DB0,12,yok,,,,,2,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2DC4,12,yok,,,,,2,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2DD8,14,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2DF0,4,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2DF8,12,yok,,,,,2,Bot Tedarik Party Maden,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2E0C,6,yok,,,,,1,Maden,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2E18,14,yok,,,,,2,Bot,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2E30,14,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2E48,14,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x2E60,238,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x3138,261,yok,,,,,1,,Win32/ağ,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x28E8,40,yok,,,,,1,,VCL/RTL sarmalayıcı,,"JSON: ada göre değeri bulup türüne çevirme, olmazsa varsayılan (4 baytlık tür)",gövde okundu
+0x293C,7,yok,,,,,1,,küçük yardımcı,,JSON: 0x28E8 için varsayılan değerli sarmalayıcı,gövde okundu
+0x294C,40,yok,,,,,1,,VCL/RTL sarmalayıcı,,"JSON: ada göre değeri bulup türüne çevirme, olmazsa varsayılan (1 baytlık tür)",gövde okundu
+0x29A0,7,yok,,,,,1,,küçük yardımcı,,JSON: 0x294C için varsayılan değerli sarmalayıcı,gövde okundu
+0x29B0,12,dolayli,,,,,1,,,,JSON: ada göre değeri bulup 1 baytlık türe çevirme,gövde okundu
+0x29C8,70,yok,,,,,1,,VCL/RTL sarmalayıcı,,"JSON: değeri 4 baytlık türe çevirme, çevrilemezse istisna",gövde okundu
+0x2A88,70,yok,,,,,2,,VCL/RTL sarmalayıcı,,"JSON: değeri 1 baytlık türe çevirme, çevrilemezse istisna",gövde okundu
+0x2B48,22,yok,,,,,1,,VCL/RTL sarmalayıcı,,"TValue: 4 baytlık türe çevirme, çevrilemezse istisna",gövde okundu
+0x2B84,21,yok,,,,,1,,VCL/RTL sarmalayıcı,,"TValue: 1 baytlık türe çevirme, çevrilemezse istisna",gövde okundu
+0x2BC0,49,yok,,,,,1,,VCL/RTL sarmalayıcı,,TValue: 4 baytlık türe çevirmeyi deneme (TryCast),gövde okundu
+0x2C48,49,yok,,,,,1,,VCL/RTL sarmalayıcı,,TValue: 1 baytlık türe çevirmeyi deneme (TryCast),gövde okundu
+0x2CD0,19,yok,,,,,1,,VCL/RTL sarmalayıcı,,TValue: 4 baytlık ham veriyi alma,gövde okundu
+0x2D04,19,yok,,,,,1,,VCL/RTL sarmalayıcı,,TValue: 1 baytlık ham veriyi alma,gövde okundu
+0x2D38,12,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: AnsiString'i UnicodeString'e atama (UStrFromLStr),gövde okundu
+0x2D4C,42,yok,,,,,1,,VCL/RTL sarmalayıcı,,"çalışma zamanı: C metnini UnicodeString'e çevirme, gerekirse UTF-8 üzerinden",gövde okundu
+0x2DB0,12,yok,,,,,2,,VCL/RTL sarmalayıcı,,çalışma zamanı: UTF-8 metni UnicodeString'e çevirme,gövde okundu
+0x2DC4,12,yok,,,,,2,,VCL/RTL sarmalayıcı,,çalışma zamanı: UnicodeString sonuna ekleme (UStrCat),gövde okundu
+0x2DD8,14,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: iki UnicodeString'i birleştirme (UStrCat3),gövde okundu
+0x2DF0,4,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: UnicodeString uzunluğunu ayarlama (UStrSetLength),gövde okundu
+0x2DF8,12,yok,,,,,2,Bot Tedarik Party Maden,VCL/RTL sarmalayıcı,,çalışma zamanı: UnicodeString atama (UStrAsg),gövde okundu
+0x2E0C,6,yok,,,,,1,Maden,VCL/RTL sarmalayıcı,,çalışma zamanı: UnicodeString'i boşaltma (UStrClr),gövde okundu
+0x2E18,14,yok,,,,,2,Bot,VCL/RTL sarmalayıcı,,çalışma zamanı: iki UnicodeString eşit mi (UStrEqual),gövde okundu
+0x2E30,14,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: AnsiString karşılaştırma (LStrCmp),gövde okundu
+0x2E48,14,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: AnsiString karşılaştırma (LStrCmp),gövde okundu
+0x2E60,238,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: UTF-8 C metnini WideString'e çevirme,gövde okundu
+0x3138,261,yok,,,,,1,,Win32/ağ,,çalışma zamanı: gecikmeli yüklemede DLL ve fonksiyon adresi çözme,gövde okundu
 0x3418,106,yok,,,,,1,,derleyici/çalışma zamanı,,gecikmeli yüklenen DLL boşaltma,önceki bölümler
 0x3528,78,yok,,,,,0,,derleyici/çalışma zamanı,,gecikmeli yüklenen DLL importlarını topluca çözme,önceki bölümler
-0x35E8,7,yok,,,,,1,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x35F8,4,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x3604,12,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x3628,42,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x36C0,21,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x35E8,7,yok,,,,,1,,küçük yardımcı,,atomik değer değiştirme (InterlockedExchange),gövde okundu
+0x35F8,4,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: modülü kaydetme (RegisterModule),gövde okundu
+0x3604,12,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: modül kaydını silip DLL'i bırakma,gövde okundu
+0x3628,42,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: modül bilgisini ve komut satırını ilk kurma,gövde okundu
+0x36C0,21,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: çıkış fonksiyonlarını sırayla çağırma,gövde okundu
 0x36F0,9,yok,,,,,3,,küçük yardımcı,,çalışma zamanı: gecikmeli yükleme adres hesabı,kalıp
 0x3700,9,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: gecikmeli yükleme adres hesabı,kalıp
 0x3710,9,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: gecikmeli yükleme adres hesabı,kalıp
 0x3720,9,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: gecikmeli yükleme adres hesabı,kalıp
 0x3730,9,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: gecikmeli yükleme adres hesabı,kalıp
-0x3740,12,yok,,,,,2,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x3740,12,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: metin uzunluğu (strlen),gövde okundu
 0x3754,28,yok,,,,,2,,derleyici/çalışma zamanı,,bellek karşılaştırma,önceki bölümler
-0x3784,13,yok,,,,,2,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x3784,13,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: sıfırla biten işaretçi dizisinin uzunluğu,gövde okundu
 0x379C,23,yok,,,,,1,,derleyici/çalışma zamanı,,bellek kopyalama,önceki bölümler
 0x37C4,18,yok,,,,,1,,derleyici/çalışma zamanı,,gecikmeli yüklenen DLL listesinden düğüm çıkarma,önceki bölümler
 0x37E8,9,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: gecikmeli yükleme adres hesabı,kalıp
 0x37F8,17,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: gecikmeli yükleme adres hesabı,kalıp
-0x3820,14,dolayli,,,,,68,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x3820,14,dolayli,,,,,68,,,,C++ şablon kodu: boş ayırıcı kurucusu,gövde okundu
 0x3844,19,dolayli,,,,,72,,,,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
-0x3878,48,dogrudan,,chkmttown,,,85,Chat,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x38FC,54,dolayli,,,,,62,Chat,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x3878,48,dogrudan,,chkmttown,,,85,Chat,,,C++ metin: belleği bırakıp kısa metne dönme (_Tidy),gövde okundu
+0x38FC,54,dolayli,,,,,62,Chat,,,C++ metin: C metninden atama,gövde okundu
 0x398C,5,yok,,,,,21,,küçük yardımcı,,C++ şablon kodu: değeri aynen döndürme,kalıp
-0x3994,14,dolayli,,,,,36,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x3994,14,dolayli,,,,,36,,,,C++ şablon kodu: boş ayırıcı kurucusu,gövde okundu
 0x39B8,5,yok,,,,,21,,küçük yardımcı,,C++ şablon kodu: değeri aynen döndürme,kalıp
-0x39C0,179,dolayli,,,,,21,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x3B8C,12,dolayli,,,,,37,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x3BA8,67,dolayli,,,,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x39C0,179,dolayli,,,,,21,,,,C++ metin: içeriği taşıyarak atama,gövde okundu
+0x3B8C,12,dolayli,,,,,37,,,,"C++ metin: veri adresi (kısa metin içeride, uzun metin bellekte)",gövde okundu
+0x3BA8,67,dolayli,,,,,1,,,,alarm oynatıcı kurucusu: ses dosyasını seçip TMediaPlayer ile açma,gövde okundu
 0x3C74,92,yok,,,,,1,,kapsayıcı/bellek,,VCL: alarm oynatıcı penceresi nesnesini sıfırlayıp kurma,gövde okundu
 0x3D9C,59,dolayli,,,,,100,,,,çalışma zamanı: AnsiString'i UnicodeString'e çevirme,gövde okundu
 0x3E2C,220,dogrudan,,,DefaultAlarm.mp3 / DCAlarm.mp3 / DevilAlarm.mp3 / PMKontrolAlarm.mp3,,1,,,,"alarm adına göre ses dosyasını seçme (Default, DC, Devil...) ve çalma; dosya yoksa DefaultAlarm.mp3",gövde okundu
@@ -145,7 +145,7 @@
 0xB9BC,63,dolayli,,,,,1,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
 0xBA68,141,dogrudan,,chRunMobBoxWait; chrunmob,,,2,Bot,,,"mevcut hedef bırakılsın mı: ölüm, görünmezlik, kutu bekleme, mesafe",gövde okundu
 0xBC20,1489,dogrudan,,chmerkezedon; chrunmob; rdmanuelsec,<Suspicious Chest> / Mine Guard / <Captured Girl> / <Captured Karus Warrior>,,1,Bot,,,"en yakın uygun mobu arama (sandık, tutsak ve korumaları ayrı eler)",gövde okundu
-0xD2DC,11,dolayli,,,,,23,,,,C++ şablon kodu: küçük sarmalayıcı,kütüphane sınıfı
+0xD2DC,11,dolayli,,,,,23,,,,çalışma zamanı: AnsiString atama sarmalayıcısı,gövde okundu
 0xD2F4,9,dolayli,,,,,1,,,,çalışma zamanı: metin karşılaştırma sarmalayıcısı,gövde okundu
 0xD308,224,dogrudan,,rdmanuelsec,,,1,Bot,,,"hedef bulma: elle, en yakın, parti liderinin hedefi kipleri",gövde okundu
 0xD63C,444,dogrudan,,,Rogue / Priest / Warrior / Mage,,1,Bot,,,sınıfa göre saldırı fonksiyonuna yönlendirme,gövde okundu
@@ -455,7 +455,7 @@
 0x24F48,34,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: dinamik dizi belleğini bırakma,gövde okundu
 0x24FA0,15,yok,,,,,1,,metin/akış yardımcısı,,çalışma zamanı: dinamik dizi uzunluğu,gövde okundu
 0x24FBC,8,yok,,,,,0,,küçük yardımcı,,oyun sürecini kapatma,gövde okundu
-0x24FD0,12,yok,,,,,1,,oyun belleği okuyucu,,sarmalayıcı: oyun belleğine yazma,çağrı bağı
+0x24FD0,12,yok,,,,,1,,oyun belleği okuyucu,,oyunun [0x55E718] fonksiyon işaretçisine süreç kapatma fonksiyonunu (0x24FBC) yazma,gövde okundu
 0x24FF0,16,dogrudan,,,GetForegroundWindow / User32.dll,,1,,,,GetForegroundWindow üzerine kanca kurma,gövde okundu
 0x25020,27,dogrudan,,,Knight OnLine Client,,1,,,,oyun penceresi bu sürece mi ait,gövde okundu
 0x25064,74,dolayli,,,,,0,,,,"başlatma iş parçacığı: pencereyi bekler, kancaları kurar, ana döngüyü bağlar",gövde okundu
@@ -690,9 +690,9 @@
 0x5EB60,29,yok,,,,,3,,Win32/ağ,,oyun belleğinden 2 bayt okuma,gövde okundu
 0x5EB94,82,dolayli,,,,,29,,,,oyun belleğinden metin okuma,gövde okundu
 0x5ECA4,28,dogrudan,,,,,79,,,,oyun belleğinden ondalık sayı okuma,gövde okundu
-0x5ECE0,20,dolayli,,,,,12,,,,oyun belleğine yazma,kalıp
-0x5ED0C,20,dolayli,,,,,1,,,,oyun belleğine yazma,kalıp
-0x5ED38,20,dolayli,,,,,6,,,,oyun belleğine yazma,kalıp
+0x5ECE0,20,dolayli,,,,,12,,,,oyun belleğine 4 bayt yazma,gövde okundu
+0x5ED0C,20,dolayli,,,,,1,,,,oyun belleğine 2 bayt yazma,gövde okundu
+0x5ED38,20,dolayli,,,,,6,,,,oyun belleğine 1 bayt yazma,gövde okundu
 0x5ED64,297,dolayli,,,,,1,,,,çalıştırılabilir dosyanın sürüm bilgisini okuma,gövde okundu
 0x5F0E0,115,dolayli,,,,,2,,,,ada göre süreç kimliği bulma,gövde okundu
 0x5F24C,58,yok,,,,,2,,kapsayıcı/bellek,,C++ metin: karakter dizisiyle karşılaştırma,gövde okundu
@@ -703,9 +703,9 @@
 0x5F524,270,dolayli,,,,,1,,,,metni tek karakterlik ayraçla bölüp istenen parçayı döndürme,gövde okundu
 0x5F858,38,dolayli,,,,,6,,,,AnsiString kurucusu: tek karakterden (%c),gövde okundu
 0x5F8C0,116,yok,,,,,2,,VCL/RTL sarmalayıcı,,metni ayraçla parçalara bölme,gövde okundu
-0x5FA18,9,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: küçük sarmalayıcı,kütüphane sınıfı
+0x5FA18,9,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: AnsiString içinde metin arama sarmalayıcısı (Pos),gövde okundu
 0x5FA2C,54,yok,,,,,1,,metin/akış yardımcısı,0x70118,metin birleştirme yardımcısı,önceki bölümler
-0x5FACC,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: küçük sarmalayıcı,kütüphane sınıfı
+0x5FACC,11,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: AnsiString'den parça silme sarmalayıcısı (Delete),gövde okundu
 0x5FAE4,65,dolayli,,,,,7,,,,metin sayıya çevrilebilir mi,gövde okundu
 0x5FB9C,124,yok,,,,,1,,metin/akış yardımcısı,0x18E8C,metin yalnızca rakam ve noktadan mı oluşuyor,önceki bölümler
 0x5FD20,50,dolayli,,,,,40,,,,"metni 64 bit sayıya çevirme, hata olursa varsayılan",gövde okundu
@@ -770,7 +770,7 @@
 0x63F64,13,dolayli,,,,,2,,,,Genie kalan süresi,gövde okundu
 0x63F84,13,dolayli,,,,,1,,,,DC/EXP Flash kartı denetiminde okunan 2 baytlık alan,gövde okundu
 0x63FA4,26,dolayli,,,,,1,,,,pet tokluk yüzdesi,gövde okundu
-0x63FF0,7,dolayli,,,,,3,,,,sarmalayıcı: verilen skill etkin mi,çağrı bağı
+0x63FF0,7,dolayli,,,,,3,,,,500117 numaralı skill etkin mi,gövde okundu
 0x64000,19,dolayli,,,,,3,,,,pet davranış kipi,gövde okundu
 0x64030,153,dolayli,,,,,6,,,,kendi karakter adını okuma,gövde okundu
 0x64220,56,dolayli,,,,,33,,,,yuvadaki eşyanın kimliği,gövde okundu
@@ -858,78 +858,78 @@
 0x68AE0,13,dolayli,,,,,1,,,,oyunun para mesajı fonksiyonuna köprü,gövde okundu
 0x68B04,19,dolayli,,,,,1,,,,oyunun para mesajı fonksiyonuna köprü,gövde okundu
 0x68B38,112,dolayli,,,,,1,,,,onarım sonucunu yuvadaki dayanıklılığa yazma,gövde okundu
-0x68C84,22,dolayli,,,,,2,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x68CC4,77,dogrudan,,,àÃF / XÃF / ÒÂF / ÈÂF,,1,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x68DB0,46,dolayli,,,,,2,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x68E40,140,dolayli,,,,,2,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x68FE8,32,dolayli,,,,,5,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x69034,10,dolayli,,,,,2,,,,C++ iostream kütüphanesi,kütüphane sınıfı
+0x68C84,22,dolayli,,,,,2,,,,iostream: basic_ios kurucusu,gövde okundu
+0x68CC4,77,dogrudan,,,àÃF / XÃF / ÒÂF / ÈÂF,,1,,,,iostream: dosya akışı taban kurucusu (tampon bağlı),gövde okundu
+0x68DB0,46,dolayli,,,,,2,,,,iostream: dosya tamponu (filebuf) kurucusu,gövde okundu
+0x68E40,140,dolayli,,,,,2,,,,iostream: dosya tamponunu açma (filebuf open),gövde okundu
+0x68FE8,32,dolayli,,,,,5,,,,iostream: hata durumu bayrağı ekleme (setstate),gövde okundu
+0x69034,10,dolayli,,,,,2,,,,iostream: dosya açık mı (is_open),gövde okundu
 0x69048,7,dolayli,,,,,5,,,,metin uzunluğu,kalıp
-0x69054,18,dolayli,,,,,1,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6907C,24,dolayli,,,,,1,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x690C4,10,dolayli,,,,,1,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x690D8,20,dolayli,,,,,6,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x69104,108,dolayli,,,,,1,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x69240,37,dolayli,,,,,4,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x69298,29,dolayli,,,,,7,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x692F4,62,dolayli,,,,,2,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x693B4,101,dogrudan,,,ÒÂF / ÈÂF,,1,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x694D4,184,dolayli,,,,,3,,,,C++ iostream kütüphanesi,kütüphane sınıfı
+0x69054,18,dolayli,,,,,1,,,,iostream: tampon konumunu değiştirme sarmalayıcısı (pubseekoff),gövde okundu
+0x6907C,24,dolayli,,,,,1,,,,iostream: dosya konumu kurucusu (fpos),gövde okundu
+0x690C4,10,dolayli,,,,,1,,,,iostream: dosya konumunu bayt uzaklığına çevirme,gövde okundu
+0x690D8,20,dolayli,,,,,6,,,,iostream: durum bayraklarını yazma (clear),gövde okundu
+0x69104,108,dolayli,,,,,1,,,,iostream: akıştan ham bayt okuma (istream read),gövde okundu
+0x69240,37,dolayli,,,,,4,,,,iostream: dosya tamponunu kapatma (filebuf close),gövde okundu
+0x69298,29,dolayli,,,,,7,,,,iostream: basic_ios yıkıcısı,gövde okundu
+0x692F4,62,dolayli,,,,,2,,,,iostream: dosya tamponu yıkıcısı,gövde okundu
+0x693B4,101,dogrudan,,,ÒÂF / ÈÂF,,1,,,,iostream: dosya akışı yıkıcısı,gövde okundu
+0x694D4,184,dolayli,,,,,3,,,,gizlenmiş kısa metni açma veya gizleme: her bayta 0x7C (çift uzunluk) ya da 0x78 (tek uzunluk) ekleme/çıkarma,gövde okundu
 0x69704,40,yok,,,,,1,,metin/akış yardımcısı,,metin birleştirme yardımcısı,önceki bölümler
 0x6977C,31,yok,,,,,3,,metin/akış yardımcısı,0xBB8BC,metin birleştirme yardımcısı,önceki bölümler
-0x697D4,80,dolayli,,,,,1,,,,C++ iostream kütüphanesi,kütüphane sınıfı
+0x697D4,80,dolayli,,,,,1,,,,iostream: basic_ios ilk ayarları (init),gövde okundu
 0x698B8,55,yok,,,,,3,,metin/akış yardımcısı,0xBA598,iostream: streambuf işaretçilerini sıfırlama,önceki bölümler
 0x69944,181,yok,,,,,5,,metin/akış yardımcısı,0x6A9A8,iostream: dosya tamponunu başlatma,önceki bölümler
 0x69B30,28,yok,,,,,4,,derleyici/çalışma zamanı,0xBA598,sistem kilidi alma,önceki bölümler
-0x69B7C,71,dolayli,,,,,2,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x69C88,19,yok,,,,,4,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x69CC0,100,yok,,,,,4,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x69D98,299,yok,,,,,1,,istisna/temizlik,,C++ iostream kütüphanesi,kütüphane sınıfı
+0x69B7C,71,dolayli,,,,,2,,,,iostream: codecvt yerel ayar nesnesini alma (_Getcat),gövde okundu
+0x69C88,19,yok,,,,,4,,kapsayıcı/bellek,,iostream: bad_cast istisna kurucusu,gövde okundu
+0x69CC0,100,yok,,,,,4,,kapsayıcı/bellek,,iostream: yerel ayar kilidi yıkıcısı,gövde okundu
+0x69D98,299,yok,,,,,1,,istisna/temizlik,,iostream: okumadan önce akışı hazırlama (istream _Ipfx),gövde okundu
 0x6A10C,31,yok,,,,,1,,metin/akış yardımcısı,0xE7B28,iostream: akış kilidi (sentry) kurucusu,önceki bölümler
 0x6A15C,80,yok,,,,,1,,kapsayıcı/bellek,,C++ iostream: akış yıkıcısı,aynı gövde
-0x6A218,250,dolayli,,,,,4,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6A4FC,93,yok,,,,,1,,istisna/temizlik,,C++ iostream kütüphanesi,kütüphane sınıfı
+0x6A218,250,dolayli,,,,,4,,,,iostream: dönüştürme durumunu kapatan baytları yazma (_Endwrite),gövde okundu
+0x6A4FC,93,yok,,,,,1,,istisna/temizlik,,iostream: ctype yerel ayar nesnesini alma (use_facet),gövde okundu
 0x6A620,32,yok,,,,,1,,metin/akış yardımcısı,0x6A9A8,iostream: yazma alanını ayarlama,önceki bölümler
 0x6A664,36,yok,,,,,1,,metin/akış yardımcısı,0x6A9A8,iostream: okuma alanını ayarlama,önceki bölümler
 0x6A6AC,69,yok,,,,,1,,küçük yardımcı,,boş işlev,kalıp
-0x6A744,10,yok,,,,,2,,küçük yardımcı,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6A754,8,yok,,,,,2,,küçük yardımcı,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6A764,13,yok,,,,,1,,küçük yardımcı,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6A780,10,yok,,,,,1,,küçük yardımcı,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6A790,12,yok,,,,,1,,küçük yardımcı,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6A7A8,34,yok,,,,,1,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6A7F0,44,yok,,,,,1,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6A850,102,dolayli,,,,,2,,,,C++ iostream kütüphanesi,kütüphane sınıfı
+0x6A744,10,yok,,,,,2,,küçük yardımcı,,iostream: tamponu eşitleme sarmalayıcısı (pubsync),gövde okundu
+0x6A754,8,yok,,,,,2,,küçük yardımcı,,iostream: bayrak ekleme (|=),gövde okundu
+0x6A764,13,yok,,,,,1,,küçük yardımcı,,iostream: okuma tamponunda kalan bayt,gövde okundu
+0x6A780,10,yok,,,,,1,,küçük yardımcı,,iostream: okuma işaretçisi (gptr),gövde okundu
+0x6A790,12,yok,,,,,1,,küçük yardımcı,,iostream: okuma işaretçisini ilerletme,gövde okundu
+0x6A7A8,34,yok,,,,,1,,kapsayıcı/bellek,,iostream: karakter okuyup ilerleme (sbumpc),gövde okundu
+0x6A7F0,44,yok,,,,,1,,kapsayıcı/bellek,,iostream: karaktere ilerlemeden bakma (sgetc),gövde okundu
+0x6A850,102,dolayli,,,,,2,,,,C++ metin: n karakter ekleme (append),gövde okundu
 0x6A968,21,yok,,,,,3,,C++ şablon kodu,0x6A9A8,iterator kurucusu,önceki bölümler
 0x6A99C,7,yok,,,,,3,,küçük yardımcı,,metin uzunluğu,kalıp
-0x6A9A8,440,dogrudan,,,öÃF / ìÃF,,3,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6AE20,28,dolayli,,,,,2,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6AE70,36,dogrudan,,,XÃF,,2,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6AEE4,68,dogrudan,,,àÃF,,1,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6AFA0,29,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6AFFC,13,yok,,,,,0,,küçük yardımcı,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6B018,13,yok,,,,,0,,küçük yardımcı,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6B034,10,yok,,,,,0,,küçük yardımcı,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6B048,13,yok,,,,,0,,küçük yardımcı,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6B064,11,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6B078,11,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6B08C,353,dolayli,,,,,0,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6B4AC,138,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
+0x6A9A8,440,dogrudan,,,öÃF / ìÃF,,3,,,,C++ metin: aralığı tek karakterle doldurma (_Chassign),gövde okundu
+0x6AE20,28,dolayli,,,,,2,,,,iostream: streambuf yıkıcısı,gövde okundu
+0x6AE70,36,dogrudan,,,XÃF,,2,,,,iostream: istream yıkıcısı,gövde okundu
+0x6AEE4,68,dogrudan,,,àÃF,,1,,,,iostream: ostream yıkıcısı,gövde okundu
+0x6AFA0,29,yok,,,,,0,,kapsayıcı/bellek,,iostream: codecvt yıkıcısı,gövde okundu
+0x6AFFC,13,yok,,,,,0,,küçük yardımcı,,iostream: codecvt dönüşümü gerekmiyor (noconv),gövde okundu
+0x6B018,13,yok,,,,,0,,küçük yardımcı,,iostream: codecvt dönüşümü gerekmiyor (noconv),gövde okundu
+0x6B034,10,yok,,,,,0,,küçük yardımcı,,iostream: codecvt kapanış dönüşümü gerekmiyor (noconv),gövde okundu
+0x6B048,13,yok,,,,,0,,küçük yardımcı,,iostream: codecvt uzunluğu (küçük olan),gövde okundu
+0x6B064,11,yok,,,,,0,,kapsayıcı/bellek,,iostream: tamponu kilitleme,gövde okundu
+0x6B078,11,yok,,,,,0,,kapsayıcı/bellek,,iostream: tampon kilidini açma,gövde okundu
+0x6B08C,353,dolayli,,,,,0,,,,iostream: dosya tamponuna karakter yazma (overflow),gövde okundu
+0x6B4AC,138,yok,,,,,0,,kapsayıcı/bellek,,iostream: karakteri dosya tamponuna geri koyma (pbackfail),gövde okundu
 0x6B620,6,yok,,,,,0,,küçük yardımcı,,her zaman sabit değer döndüren boş işlev,kalıp
-0x6B628,53,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6B6A8,356,dolayli,,,,,0,,,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6BAD8,82,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6BBB4,82,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6BC90,118,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6BDE4,129,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
+0x6B628,53,yok,,,,,0,,kapsayıcı/bellek,,iostream: dosya tamponunda sıradaki karaktere bakma (underflow),gövde okundu
+0x6B6A8,356,dolayli,,,,,0,,,,iostream: dosya tamponundan karakter okuma (uflow),gövde okundu
+0x6BAD8,82,yok,,,,,0,,kapsayıcı/bellek,,iostream: tampondan blok okuma (xsgetn),gövde okundu
+0x6BBB4,82,yok,,,,,0,,kapsayıcı/bellek,,iostream: tampona blok yazma (xsputn),gövde okundu
+0x6BC90,118,yok,,,,,0,,kapsayıcı/bellek,,iostream: dosya konumunu uzaklıkla değiştirme (seekoff),gövde okundu
+0x6BDE4,129,yok,,,,,0,,kapsayıcı/bellek,,iostream: dosya konumunu kesin yere alma (seekpos),gövde okundu
 0x6BF4C,35,yok,,,,,0,,metin/akış yardımcısı,,iostream: setbuf,önceki bölümler
-0x6BFA4,38,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6C000,159,yok,,,,,0,,istisna/temizlik,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6C1B4,7,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6C1C0,7,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6C1CC,36,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6C220,30,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
-0x6C268,30,yok,,,,,0,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
+0x6BFA4,38,yok,,,,,0,,kapsayıcı/bellek,,iostream: dosya tamponunu diske yazma (sync),gövde okundu
+0x6C000,159,yok,,,,,0,,istisna/temizlik,,iostream: dosya tamponunun yerel ayarını değiştirme (imbue),gövde okundu
+0x6C1B4,7,yok,,,,,0,,kapsayıcı/bellek,,"iostream: taban tampon işlemi, dosya sonu döndürme",gövde okundu
+0x6C1C0,7,yok,,,,,0,,kapsayıcı/bellek,,"iostream: taban tampon işlemi, dosya sonu döndürme",gövde okundu
+0x6C1CC,36,yok,,,,,0,,kapsayıcı/bellek,,iostream: taban tamponda karakter okuyup ilerleme (uflow),gövde okundu
+0x6C220,30,yok,,,,,0,,kapsayıcı/bellek,,iostream: taban tamponda geçersiz konum döndürme,gövde okundu
+0x6C268,30,yok,,,,,0,,kapsayıcı/bellek,,iostream: taban tamponda geçersiz konum döndürme,gövde okundu
 0x6C2B0,5,yok,,,,,0,,küçük yardımcı,,C++ şablon kodu: değeri aynen döndürme,kalıp
 0x6C2B8,6,yok,,,,,0,,küçük yardımcı,,her zaman sabit değer döndüren boş işlev,kalıp
 0x6C2C0,256,yok,,,,,0,,küçük yardımcı,,boş işlev,kalıp
@@ -1701,8 +1701,8 @@
 0xB04D0,41,dogrudan,btnSellFiyatEksiltClick,,,,0,,,,arayüz olayı: satış fiyatlarını azaltıp SellMerchant ayarlarını yeniden okur,gövde okundu
 0xB0550,92,dogrudan,LwAutoSellMerchantClick,,,,0,,,,olay: satış listesinde tıklanan satırı forma alma,gövde okundu
 0xB067C,99,dogrudan,LwAutoSellMerchantSelectItem,,,,0,,,,olay: satış listesinde seçilen satırı forma alma,gövde okundu
-0xB07BC,25,dogrudan,chStartSellMBotClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
-0xB0808,25,dogrudan,chStartBuyMBotClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
+0xB07BC,25,dogrudan,chStartSellMBotClick,,,,0,,,,arayüz olayı: satış pazarı açılırsa alışı kapatıp SellMerchant ayarlarını yeniden okur,gövde okundu
+0xB0808,25,dogrudan,chStartBuyMBotClick,,,,0,,,,arayüz olayı: alış pazarı açılırsa satışı kapatıp SellMerchant ayarlarını yeniden okur,gövde okundu
 0xB0854,14,dogrudan,chSellMBotInvSortClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
 0xB0878,14,dogrudan,chSellMBotReMerchantClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
 0xB089C,14,dogrudan,txtSellMBotReMerchantTimeChange,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
@@ -1820,8 +1820,8 @@
 0xB1EFC,14,dogrudan,txtUpgradeWaitChange,,,,0,,,,olay: upgrade ayarlarını arayüzden okuma,olay bağı
 0xB1F20,14,dogrudan,txtUpgradeAnvilIDChange,,,,0,,,,olay: upgrade ayarlarını arayüzden okuma,olay bağı
 0xB1F44,34,dogrudan,btnSetUpgradeAnvilIDClick,,,,0,,,,olay: seçili hedefi anvil olarak kaydetme,gövde okundu
-0xB1FB0,15,dogrudan,btnUpgradeAllClick,,,,0,,,,olay: upgrade başlatma: işaretli gözleri listeye alma,olay bağı
-0xB1FD8,15,dogrudan,btnUpgradeStopClick,,,,0,,,,olay: upgrade başlatma: işaretli gözleri listeye alma,olay bağı
+0xB1FB0,15,dogrudan,btnUpgradeAllClick,,,,0,,,,olay: upgrade başlatma: işaretli gözleri listeye alma,gövde okundu
+0xB1FD8,15,dogrudan,btnUpgradeStopClick,,,,0,,,,olay: upgrade durdurma,gövde okundu
 0xB2000,14,dogrudan,btnUpgradeArmorAlClick,,,,0,,,,olay: upgrade için NPC'den armor alma (10 birim içinde),olay bağı
 0xB2024,19,dogrudan,btnRemoveFloodListClick,,,,0,,,,"olay: seçili satırı silme, ardından flood mesaj listesini arayüzden okuma",olay bağı
 0xB205C,19,dogrudan,btnClearFloodListClick,,,,0,,,,"olay: listeyi temizleme, ardından flood mesaj listesini arayüzden okuma",olay bağı
@@ -1840,8 +1840,8 @@
 0xB2510,14,dogrudan,chScanSellMerchantClick,,,,0,,,,olay: pazar tarama ayarlarını arayüzden okuma,olay bağı
 0xB2534,14,dogrudan,chMerchantScanAfterSaveTXTClick,,,,0,,,,olay: pazar tarama ayarlarını arayüzden okuma,olay bağı
 0xB2558,14,dogrudan,chMerchantScanWithRouteClick,,,,0,,,,olay: pazar tarama ayarlarını arayüzden okuma,olay bağı
-0xB257C,17,dogrudan,btnPazarDolasStartClick,,,,0,,,,olay: pazar taramasını başlatma/durdurma,olay bağı
-0xB25A0,17,dogrudan,btnPazarDolasStopClick,,,,0,,,,olay: pazar taramasını başlatma/durdurma,olay bağı
+0xB257C,17,dogrudan,btnPazarDolasStartClick,,,,0,,,,olay: pazar taramasını başlatma,gövde okundu
+0xB25A0,17,dogrudan,btnPazarDolasStopClick,,,,0,,,,olay: pazar taramasını durdurma,gövde okundu
 0xB25C4,13,dogrudan,btnTaraClick,,,,0,,,,olay: çevredeki pazarları tek seferde tarama,olay bağı
 0xB25E0,13,dogrudan,btnSaveMScanResultsClick,,,,0,,,,olay: tarama sonuçlarını metin dosyasına kaydetme,olay bağı
 0xB25FC,14,dogrudan,btnRemoveKordMerchantScanClick,,,,0,,,,olay: pazar tarama koordinatını silme,gövde okundu
@@ -2022,9 +2022,9 @@
 0xBA074,243,dolayli,,,,,1,,,,pazar tablosunda satır karşılaştırma (sıralama),gövde okundu
 0xBA324,174,dolayli,,,,,1,,,,pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme,gövde okundu
 0xBA598,951,dogrudan,,, - Filtre :  /  Merchant Tarama  / .txt / üVL,,2,,,,tarama sonuçlarını metin dosyasına kaydetme,gövde okundu
-0xBB41C,79,dogrudan,,,XÃF,,1,,,,C++ iostream kütüphanesi,kütüphane sınıfı
+0xBB41C,79,dogrudan,,,XÃF,,1,,,,iostream: çıkış akışı kurucusu (tampon bağlı),gövde okundu
 0xBB504,7,dolayli,,,,,1,,,,C++ iostream: bayrak birleştirme,gövde okundu
-0xBB510,332,dolayli,,,,,1,,,,C++ iostream kütüphanesi,kütüphane sınıfı
+0xBB510,332,dolayli,,,,,1,,,,iostream: akışa C metni yazma (operator<<),gövde okundu
 0xBB8BC,1595,dogrudan,,,Selling Merchant / Buying Merchant / Magic Item / Rare Item,,5,,,,tarama sonuçlarını süzgece göre listeleme,gövde okundu
 0xBD00C,18,dolayli,,,,,3,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
 0xBD034,60,dogrudan,,,invalid vector<T> subscript,,1,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
@@ -2090,13 +2090,13 @@
 0xC2EB4,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
 0xC2ED8,19,dolayli,,,,,2,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
 0xC2F10,8,dolayli,,,,,2,,,,C++ şablon kodu: bellek ayırma,kalıp
-0xC2F20,108,dolayli,,,,,1,,,,C++ iostream kütüphanesi,kütüphane sınıfı
+0xC2F20,108,dolayli,,,,,1,,,,iostream: yerel ayar nesnesini alma (use_facet),gövde okundu
 0xC306C,31,yok,,,,,1,,metin/akış yardımcısı,0xBA598,iostream: akış kilidi (sentry) kurucusu,önceki bölümler
 0xC30BC,7,yok,,,,,1,,küçük yardımcı,,metin uzunluğu,kalıp
-0xC30C8,45,yok,,,,,1,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
+0xC30C8,45,yok,,,,,1,,kapsayıcı/bellek,,iostream: çıkış akışını boşaltma (flush),gövde okundu
 0xC3134,16,yok,,,,,1,,metin/akış yardımcısı,0xBA598,iostream: tamponda kalan yer,önceki bölümler
 0xC3154,15,yok,,,,,1,,metin/akış yardımcısı,0xBA598,iostream: yazma işaretçisini ilerletme,önceki bölümler
-0xC3170,61,yok,,,,,2,,kapsayıcı/bellek,,C++ iostream kütüphanesi,kütüphane sınıfı
+0xC3170,61,yok,,,,,2,,kapsayıcı/bellek,,iostream: yazmadan sonra gerekirse boşaltma (_Osfx),gövde okundu
 0xC3214,78,yok,,,,,1,,kapsayıcı/bellek,,C++ iostream: akış yıkıcısı,gövde okundu
 0xC32D0,17,yok,,,,,2,,C++ şablon kodu,0xBB8BC,iterator kurucusu,önceki bölümler
 0xC32FC,15,yok,,,,,3,,C++ şablon kodu,0xBB8BC,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
@@ -2323,28 +2323,28 @@
 0xCD634,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xCD656,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xCD678,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
-0xCD6B9,15,yok,,,,,0,,bot durumu (global),,C++ map kütüphanesi,kütüphane sınıfı
-0xCD6EC,18,yok,,,,,0,,bot durumu (global),,C++ map kütüphanesi,kütüphane sınıfı
-0xCD720,48,yok,,,,,1,,ağ/lisans,,bağlantı nesnesi kurucusu (map ve kritik bölge),önceki bölümler
-0xCD7A0,14,yok,,,,,2,,küçük yardımcı,,C++ map kütüphanesi,kütüphane sınıfı
+0xCD6B9,15,yok,,,,,0,,bot durumu (global),,sunucudan gelen adres tablosunu (0x57D054) ilk kurma,gövde okundu
+0xCD6EC,18,yok,,,,,0,,bot durumu (global),,çıkışta sunucudan gelen adres tablosunu (0x57D054) silme,gövde okundu
+0xCD720,48,yok,,,,,1,,ağ/lisans,,sunucudan gelen adres tablosu nesnesinin kurucusu (map ve kritik bölge),gövde okundu
+0xCD7A0,14,yok,,,,,2,,küçük yardımcı,,map: boş karşılaştırıcı veya ayırıcı kurucusu,gövde okundu
 0xCD7C4,81,yok,,,,,2,,C++ şablon kodu,,map kurucusu,önceki bölümler
-0xCD8AC,30,yok,,,,,1,,kapsayıcı/bellek,,C++ map kütüphanesi,kütüphane sınıfı
-0xCD90C,79,yok,,,,,2,,kapsayıcı/bellek,,C++ map kütüphanesi,kütüphane sınıfı
-0xCD9E4,405,dolayli,,,,,1,,,,C++ map kütüphanesi,kütüphane sınıfı
+0xCD8AC,30,yok,,,,,1,,kapsayıcı/bellek,,sunucudan gelen adres tablosu nesnesinin yıkıcısı,gövde okundu
+0xCD90C,79,yok,,,,,2,,kapsayıcı/bellek,,map yıkıcısı,gövde okundu
+0xCD9E4,405,dolayli,,,,,1,,,,"sunucudan gelen ""ad → 4 baytlık değer"" tablosunu çözüp kaydetme",gövde okundu
 0xCDF74,19,yok,,,,,2,,C++ şablon kodu,,map: anahtar arama (lower_bound),önceki bölümler
 0xCDFA0,17,yok,,,,,4,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xCDFC4,11,yok,,,,,4,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0xCDFDC,7,yok,,,,,2,,küçük yardımcı,,metin uzunluğu,kalıp
 0xCDFE8,7,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: map düğümü alanına erişim,kalıp
-0xCDFF4,18,yok,,,,,2,,küçük yardımcı,,C++ map kütüphanesi,kütüphane sınıfı
+0xCDFF4,18,yok,,,,,2,,küçük yardımcı,,map: iki metin anahtarını sıralama için karşılaştırma,gövde okundu
 0xCE020,26,dolayli,,,,,2,,,,yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv,çağrı bağı
 0xCE068,23,yok,,,,,4,,C++ şablon kodu,,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0xCE098,44,dolayli,,,,,1,,,,C++ map kütüphanesi,kütüphane sınıfı
-0xCE118,501,dolayli,,,,,1,,,,C++ map kütüphanesi,kütüphane sınıfı
+0xCE098,44,dolayli,,,,,1,,,,map: metin ve sayı çifti kurma,gövde okundu
+0xCE118,501,dolayli,,,,,1,,,,map: ipucu konumuna eleman ekleme,gövde okundu
 0xCE78C,11,yok,,,,,3,,küçük yardımcı,,sarmalayıcı: C++ şablon kodu: map düğümü alanına erişim,çağrı bağı
 0xCE7A0,216,yok,,,,,1,,C++ şablon kodu,,map kopya kurucusu,önceki bölümler
-0xCEA0C,13,yok,,,,,1,,küçük yardımcı,,C++ map kütüphanesi,kütüphane sınıfı
-0xCEA28,11,yok,,,,,1,,küçük yardımcı,,C++ map kütüphanesi,kütüphane sınıfı
+0xCEA0C,13,yok,,,,,1,,küçük yardımcı,,map: ayırıcıyı alma,gövde okundu
+0xCEA28,11,yok,,,,,1,,küçük yardımcı,,"map: ayırıcılar eşit mi, her zaman 1",gövde okundu
 0xCEA48,28,yok,,,,,1,,C++ şablon kodu,,iki değeri takas etme (swap),önceki bölümler
 0xCEA88,22,yok,,,,,1,,C++ şablon kodu,,iki değeri takas etme (swap),önceki bölümler
 0xCEAB4,22,yok,,,,,1,,C++ şablon kodu,,iki değeri takas etme (swap),önceki bölümler
@@ -2352,18 +2352,18 @@
 0xCEC04,7,yok,,,,,9,,küçük yardımcı,,metin uzunluğu,kalıp
 0xCEC10,21,yok,,,,,8,,C++ şablon kodu,0xCF7F4,iterator kurucusu,önceki bölümler
 0xCEC44,11,dolayli,,,,,4,,,,sarmalayıcı: map: sonraki düğüm,çağrı bağı
-0xCEC58,32,yok,,,,,5,,kapsayıcı/bellek,,C++ map kütüphanesi,kütüphane sınıfı
-0xCECB0,9,dolayli,,,,,8,,,,C++ map kütüphanesi,kütüphane sınıfı
-0xCECC0,390,yok,,,,,6,,küçük yardımcı,,C++ map kütüphanesi,kütüphane sınıfı
-0xCF068,130,dolayli,,,,,1,,,,C++ map kütüphanesi,kütüphane sınıfı
-0xCF1E4,80,yok,,,,,1,,Win32/ağ,,C++ map kütüphanesi,kütüphane sınıfı
-0xCF2BC,19,yok,,,,,3,,Win32/ağ,,C++ map kütüphanesi,kütüphane sınıfı
-0xCF2E8,11,yok,,,,,2,,küçük yardımcı,,C++ map kütüphanesi,kütüphane sınıfı
-0xCF300,14,yok,,,,,4,,küçük yardımcı,,C++ map kütüphanesi,kütüphane sınıfı
+0xCEC58,32,yok,,,,,5,,kapsayıcı/bellek,,map: alt ağacı özyinelemeli silme,gövde okundu
+0xCECB0,9,dolayli,,,,,8,,,,map: kök düğümün adresi,gövde okundu
+0xCECC0,390,yok,,,,,6,,küçük yardımcı,,map: en sağdaki düğümün adresi,gövde okundu
+0xCF068,130,dolayli,,,,,1,,,,"adres tablosunda ada göre değer arama, yoksa 0 döndürüp eksik sayacını artırma",gövde okundu
+0xCF1E4,80,yok,,,,,1,,Win32/ağ,,adres tablosunu sıfırlayıp boşaltma,gövde okundu
+0xCF2BC,19,yok,,,,,3,,Win32/ağ,,adres tablosu alındı mı,gövde okundu
+0xCF2E8,11,yok,,,,,2,,küçük yardımcı,,0x57D054 tablosundan adı verilen değeri okuma,gövde okundu
+0xCF300,14,yok,,,,,4,,küçük yardımcı,,map: boş karşılaştırıcı veya ayırıcı kurucusu,gövde okundu
 0xCF324,39,yok,,,,,2,,C++ şablon kodu,,map düğümü oluşturma yardımcısı,önceki bölümler
 0xCF394,88,yok,,,,,2,,C++ şablon kodu,,map baş düğümünü oluşturma,önceki bölümler
 0xCF498,79,dolayli,,,,,5,,,,C++ şablon kodu: map düğümü alanına erişim,kalıp
-0xCF544,113,dolayli,,,,,4,,,,C++ map kütüphanesi,kütüphane sınıfı
+0xCF544,113,dolayli,,,,,4,,,,map: aralık silme (erase),gövde okundu
 0xCF684,20,yok,,,,,2,,C++ şablon kodu,,map begin(),önceki bölümler
 0xCF6B0,5,dolayli,,,,,5,,,,C++ şablon kodu: değeri aynen döndürme,kalıp
 0xCF6B8,7,yok,,,,,2,,küçük yardımcı,,boş işlev,kalıp
@@ -2372,30 +2372,30 @@
 0xCF6D8,9,yok,,,,,2,,kapsayıcı/bellek,,C++ şablon kodu: belleği bırakma,kalıp
 0xCF6E8,46,yok,,,,,1,,C++ şablon kodu,,map lower_bound araması,önceki bölümler
 0xCF764,42,dolayli,,,,,5,,,,iterator kurucusu,kalıp
-0xCF7CC,14,yok,,,,,1,,küçük yardımcı,,C++ map kütüphanesi,kütüphane sınıfı
-0xCF7F4,601,dogrudan,,,map/set<T> too long,,2,,,,C++ map kütüphanesi,kütüphane sınıfı
+0xCF7CC,14,yok,,,,,1,,küçük yardımcı,,map: boş iterator kurucusu,gövde okundu
+0xCF7F4,601,dogrudan,,,map/set<T> too long,,2,,,,map: düğüm ekleyip ağacı dengeleme (_Insert),gövde okundu
 0xD0020,7,yok,,,,,4,,küçük yardımcı,,C++ şablon kodu: map düğümü alanına erişim,kalıp
 0xD002C,5,yok,,,,,3,,küçük yardımcı,,C++ şablon kodu: değeri aynen döndürme,kalıp
 0xD0034,25,yok,,,,,3,,metin/akış yardımcısı,,metin sıralama karşılaştırması,önceki bölümler
 0xD0070,11,yok,,,,,2,,küçük yardımcı,,sarmalayıcı: map: önceki düğüm,çağrı bağı
-0xD0084,161,dolayli,,,,,1,,,,C++ map kütüphanesi,kütüphane sınıfı
+0xD0084,161,dolayli,,,,,1,,,,"map: eleman ekleme, aynı anahtar varsa eklememe (insert)",gövde okundu
 0xD0250,15,dolayli,,,,,3,,,,üç alanlı nesneyi (iterator) kopyalama,kalıp
 0xD0274,72,yok,,,,,3,,C++ şablon kodu,,map ağacını özyinelemeli kopyalama,önceki bölümler
-0xD0350,16,dolayli,,,,,4,,,,C++ map kütüphanesi,kütüphane sınıfı
-0xD0370,14,dolayli,,,,,4,,,,C++ map kütüphanesi,kütüphane sınıfı
+0xD0350,16,dolayli,,,,,4,,,,map: alt ağacın en küçük düğümü,gövde okundu
+0xD0370,14,dolayli,,,,,4,,,,map: alt ağacın en büyük düğümü,gövde okundu
 0xD0390,7,yok,,,,,2,,küçük yardımcı,,metin uzunluğu,kalıp
 0xD039C,49,yok,,,,,2,,C++ şablon kodu,0xD052C,map: sonraki düğüm,önceki bölümler
 0xD0418,27,dolayli,,,,,2,,,,tek elemanı yok etme,kalıp
 0xD0468,17,yok,,,,,1,,C++ şablon kodu,,yapı kurucusu,önceki bölümler
-0xD0498,14,yok,,,,,1,,küçük yardımcı,,C++ map kütüphanesi,kütüphane sınıfı
-0xD04BC,14,yok,,,,,1,,küçük yardımcı,,C++ map kütüphanesi,kütüphane sınıfı
+0xD0498,14,yok,,,,,1,,küçük yardımcı,,map: boş karşılaştırıcı veya ayırıcı kurucusu,gövde okundu
+0xD04BC,14,yok,,,,,1,,küçük yardımcı,,map: boş karşılaştırıcı veya ayırıcı kurucusu,gövde okundu
 0xD04E0,13,yok,,,,,2,,kapsayıcı/bellek,,C++ şablon kodu: bellek ayırma,kalıp
 0xD04F8,20,yok,,,,,1,,C++ şablon kodu,,işaretçiyi yerinde kurma,önceki bölümler
 0xD0524,7,yok,,,,,2,,küçük yardımcı,,boş işlev,kalıp
-0xD052C,948,dogrudan,,,invalid map/set<T> iterator,,1,,,,C++ map kütüphanesi,kütüphane sınıfı
+0xD052C,948,dogrudan,,,invalid map/set<T> iterator,,1,,,,map: tek eleman silip ağacı dengeleme (erase),gövde okundu
 0xD12AC,11,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: map: sonraki düğüm,çağrı bağı
-0xD12C0,19,dogrudan,,,54b60b81d42,,1,,,,C++ map kütüphanesi,kütüphane sınıfı
-0xD12F8,77,dolayli,,,,,2,,,,C++ map kütüphanesi,kütüphane sınıfı
+0xD12C0,19,dogrudan,,,54b60b81d42,,1,,,,map: en büyük eleman sayısı,gövde okundu
+0xD12F8,77,dolayli,,,,,2,,,,map: yeni düğüm kurma,gövde okundu
 0xD13E4,131,yok,,,,,1,,C++ şablon kodu,,map: önceki düğüm,önceki bölümler
 0xD1520,428,dolayli,,,,,1,,,,C++ map kütüphanesi: düğüm ekleme,gövde okundu
 0xD1930,554,yok,,,,,1,,kapsayıcı/bellek,,C++ map kütüphanesi: düğüm silme,gövde okundu
@@ -2802,7 +2802,7 @@
 0xFE158,96,dolayli,,,,,3,,,,upgrade ayarlarını arayüzden okuma,gövde okundu
 0xFE284,28,dolayli,,,,,1,,,,upgrade listesinde tümünü seçme,gövde okundu
 0xFE2D8,280,dolayli,,,,,2,,,,çantadaki geliştirilebilir eşyaları listeleme,gövde okundu
-0xFE630,164,dolayli,,,,,3,,,,upgrade başlatma: işaretli gözleri listeye alma,önceki bölümler
+0xFE630,164,dolayli,,,,,3,,,,upgrade başlatma (işaretli gözleri listeye alma) veya durdurma,gövde okundu
 0xFE858,17,dolayli,,,,,2,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xFE87C,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xFE8A0,63,yok,,,,,1,,C++ şablon kodu,0xB1FB0,vector: aralık silme (erase),önceki bölümler
@@ -2910,102 +2910,102 @@
 0x10AA20,249,dogrudan,,,,evet,2,Warrior,,,Warrior skill paketleri,gövde okundu
 0x10AD3C,113,dogrudan,,,,evet,1,Warrior,,,Warrior tek adım skill paketi,gövde okundu
 0x10AE90,122,dogrudan,,,,evet,2,Warrior,,,"Warrior sınıf+645 skill paketi (0,5 sn)",gövde okundu
-0x10AFFC,18,dolayli,,,,,11,Party Maden,,,C++ şablon kodu: küçük sarmalayıcı,kütüphane sınıfı
-0x10B020,117,dogrudan,,,Illegal mode in _vector_delete_,,2,Party Maden,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10B15C,178,dogrudan,,,Illegal mode in _vector_new_ / Illegal dtorMode in _vector_new_,,5,Loot Party Maden,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10B358,52,dolayli,,,,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10AFFC,18,dolayli,,,,,11,Party Maden,,,çalışma zamanı: nesne dizisini silme sarmalayıcısı,gövde okundu
+0x10B020,117,dogrudan,,,Illegal mode in _vector_delete_,,2,Party Maden,,,çalışma zamanı: nesne dizisini yok edip silme (_vector_delete_),gövde okundu
+0x10B15C,178,dogrudan,,,Illegal mode in _vector_new_ / Illegal dtorMode in _vector_new_,,5,Loot Party Maden,,,çalışma zamanı: nesne dizisi için yer ayırıp kurma (_vector_new_),gövde okundu
+0x10B358,52,dolayli,,,,,1,,,,çalışma zamanı: istisna ve kayan nokta desteğini kurma,gövde okundu
 0x10B440,4,dolayli,,,,,1,,,,boş işlev,kalıp
 0x10B444,4,dolayli,,,,,1,,,,boş işlev,kalıp
-0x10B448,51,dogrudan,,,vclshmem.cpp: GetBorMemPtrs failed,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10B4D4,25,dolayli,,,,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10B448,51,dogrudan,,,vclshmem.cpp: GetBorMemPtrs failed,,1,,,,çalışma zamanı: bellek yöneticisi fonksiyonlarını alma,gövde okundu
+0x10B4D4,25,dolayli,,,,,1,,,,çalışma zamanı: bellek yöneticisini değiştirme,gövde okundu
 0x10B519,3,yok,,,,,1,,küçük yardımcı,,içe aktarılan fonksiyon: _strstr,kalıp
-0x10B520,22,yok,,,,,2,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10B55D,110,dolayli,,,,,9,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10B652,149,dolayli,,,,,2,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10B788,281,yok,,,,,1,,Win32/ağ,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10B520,22,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: 64 bit çarpma,gövde okundu
+0x10B55D,110,dolayli,,,,,9,,,,çalışma zamanı: işaretli 64 bit bölme,gövde okundu
+0x10B652,149,dolayli,,,,,2,,,,çalışma zamanı: işaretli 64 bit bölmeden kalan,gövde okundu
+0x10B788,281,yok,,,,,1,,Win32/ağ,,çalışma zamanı: gecikmeli yüklemede DLL ve fonksiyon adresi çözme,gövde okundu
 0x10BAB0,9,yok,,,,,3,,küçük yardımcı,,çalışma zamanı: göreli adresi modül tabanına (0x400000) ekleme,gövde okundu
 0x10BAC0,9,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: göreli adresi modül tabanına (0x400000) ekleme,gövde okundu
 0x10BAD0,9,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: göreli adresi modül tabanına (0x400000) ekleme,gövde okundu
 0x10BAE0,9,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: göreli adresi modül tabanına (0x400000) ekleme,gövde okundu
 0x10BAF0,9,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: göreli adresi modül tabanına (0x400000) ekleme,gövde okundu
 0x10BB00,110,yok,,,,,1,,derleyici/çalışma zamanı,,gecikmeli yüklenen DLL boşaltma,önceki bölümler
-0x10BC24,12,yok,,,,,2,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10BC24,12,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: metin uzunluğu (strlen),gövde okundu
 0x10BC38,28,yok,,,,,2,,derleyici/çalışma zamanı,,bellek karşılaştırma,önceki bölümler
-0x10BC68,13,yok,,,,,2,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10BC68,13,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: sıfırla biten işaretçi dizisinin uzunluğu,gövde okundu
 0x10BC80,23,yok,,,,,1,,derleyici/çalışma zamanı,,bellek kopyalama,önceki bölümler
 0x10BCA8,18,yok,,,,,2,,derleyici/çalışma zamanı,,gecikmeli yüklenen DLL listesinden düğüm çıkarma,önceki bölümler
-0x10BCCC,75,yok,,,,,0,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10BCCC,75,yok,,,,,0,,küçük yardımcı,,çalışma zamanı: adı verilen gecikmeli DLL'in bütün fonksiyonlarını yükleme,gövde okundu
 0x10BD84,9,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: göreli adresi modül tabanına (0x400000) ekleme,gövde okundu
 0x10BD94,54,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: göreli adresi modül tabanına (0x400000) ekleme,gövde okundu
-0x10BE08,36,yok,,,,,0,,bot durumu (global),,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10BE08,36,yok,,,,,0,,bot durumu (global),,çalışma zamanı: gecikmeli DLL kayıt düğümü yıkıcısı,gövde okundu
 0x10BE54,107,yok,,,,,1,,küçük yardımcı,,her zaman -1 döndüren işlev,gövde okundu
 0x10C050,147,yok,,,,,0,,derleyici/çalışma zamanı,,her zaman -1 döndüren sarmalayıcı,önceki bölümler
-0x10C18C,9,dogrudan,,,cc32260mt.dll / RTLDLL cannot find itself!,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C1B0,19,dogrudan,,,___CPPdebugHook,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C1F4,6,yok,,,,,2,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C208,38,dolayli,,,,,2,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C278,34,dolayli,,,,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C2C8,13,yok,,,,,1,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C2F0,41,dolayli,,,,,983,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10C18C,9,dogrudan,,,cc32260mt.dll / RTLDLL cannot find itself!,,1,,,,çalışma zamanı: cc32260mt.dll'i yükleme,gövde okundu
+0x10C1B0,19,dogrudan,,,___CPPdebugHook,,1,,,,çalışma zamanı: cc32260mt.dll'i bırakma,gövde okundu
+0x10C1F4,6,yok,,,,,2,,küçük yardımcı,,çalışma zamanı: thread verisindeki istisna bayrağı açık mı,gövde okundu
+0x10C208,38,dolayli,,,,,2,,,,çalışma zamanı: yakalanmayan istisnada programı sonlandırma,gövde okundu
+0x10C278,34,dolayli,,,,,1,,,,çalışma zamanı: thread istisna verisini hazırlama,gövde okundu
+0x10C2C8,13,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: thread istisna verisine imza yazma,gövde okundu
+0x10C2F0,41,dolayli,,,,,983,,,,çalışma zamanı: istisna çerçevesi kurma,gövde okundu
 0x10C360,18,yok,,,,,2,,metin/akış yardımcısı,,AnsiString uzunluğu,önceki bölümler
-0x10C380,49,yok,,,,,4,,istisna/temizlik,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10C380,49,yok,,,,,4,,istisna/temizlik,,çalışma zamanı: kaynak metinli istisna fırlatma,gövde okundu
 0x10C408,152,yok,,,,,1,,derleyici/çalışma zamanı,,istisna nesnesi kurucusu,önceki bölümler
-0x10C590,30,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C5E0,42,dolayli,,,,,54,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C654,32,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C6A8,41,yok,,,,,1,,kapsayıcı/bellek,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C710,16,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10C590,30,yok,,,,,1,,VCL/RTL sarmalayıcı,,"çalışma zamanı: AnsiString kurucusu (C metninden, kod sayfalı)",gövde okundu
+0x10C5E0,42,dolayli,,,,,54,,,,çalışma zamanı: AnsiString kopya kurucusu,gövde okundu
+0x10C654,32,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: AnsiString kurucusu (UnicodeString'den),gövde okundu
+0x10C6A8,41,yok,,,,,1,,kapsayıcı/bellek,,çalışma zamanı: AnsiString kurucusu (C metni ve uzunluktan),gövde okundu
+0x10C710,16,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: AnsiString kurucusu (geniş metin ve uzunluktan),gövde okundu
 0x10C734,33,yok,,,,,1,,metin/akış yardımcısı,0x9FBD1,sayıdan metin nesnesi kurma,önceki bölümler
-0x10C788,14,yok,,,,,1,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C7A4,21,yok,,,,,6,,kapsayıcı/bellek,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C7CC,15,dolayli,,,,,107,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C7E8,13,dolayli,,,,,2,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C800,14,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C81C,16,dolayli,,,,,44,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C83C,16,dolayli,,,,,19,Mage,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10C788,14,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: geniş karakterli metin uzunluğu,gövde okundu
+0x10C7A4,21,yok,,,,,6,,kapsayıcı/bellek,,çalışma zamanı: AnsiString yıkıcısı,gövde okundu
+0x10C7CC,15,dolayli,,,,,107,,,,çalışma zamanı: AnsiString atama (=),gövde okundu
+0x10C7E8,13,dolayli,,,,,2,,,,çalışma zamanı: AnsiString sonuna ekleme (+=),gövde okundu
+0x10C800,14,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: iki AnsiString'i birleştirme (+),gövde okundu
+0x10C81C,16,dolayli,,,,,44,,,,çalışma zamanı: AnsiString sıralama karşılaştırması,gövde okundu
+0x10C83C,16,dolayli,,,,,19,Mage,,,çalışma zamanı: AnsiString sıralama karşılaştırması,gövde okundu
 0x10C85C,26,yok,,,,,2,Mage,metin/akış yardımcısı,0x3E2C,iki metni karşılaştırma (-1/0/1),önceki bölümler
 0x10C894,35,yok,,,,,1,,metin/akış yardımcısı,0x384C0,biçimli metin üretme (vsnprintf),önceki bölümler
-0x10C8DC,18,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C8FC,22,yok,,,,,2,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C928,18,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C95C,42,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10C9D4,42,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10CA4C,98,yok,,,,,1,,bot durumu (global),,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10CB5C,12,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10C8DC,18,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: AnsiString'den parça silme (Delete),gövde okundu
+0x10C8FC,22,yok,,,,,2,,VCL/RTL sarmalayıcı,,çalışma zamanı: AnsiString uzunluğunu ayarlama (SetLength),gövde okundu
+0x10C928,18,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: AnsiString içinde metin arama (Pos),gövde okundu
+0x10C95C,42,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: AnsiString'i küçük harfe çevirme,gövde okundu
+0x10C9D4,42,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: AnsiString'i büyük harfe çevirme,gövde okundu
+0x10CA4C,98,yok,,,,,1,,bot durumu (global),,çalışma zamanı: AnsiString'den parça alma (SubString),gövde okundu
+0x10CB5C,12,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: işaretçiyi atomik değiştirme,gövde okundu
 0x10CB74,87,yok,,,,,1,,derleyici/çalışma zamanı,,istisna nesnesi kurucusu,önceki bölümler
 0x10CC64,35,yok,,,,,1,,derleyici/çalışma zamanı,,istisna nesnesi kurucusu,önceki bölümler
-0x10CCC0,87,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10CCC0,87,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: istisna sınıfı kurucusu (ileti metniyle),gövde okundu
 0x10CDB0,56,yok,,,,,1,,derleyici/çalışma zamanı,,istisna nesnesi kurucusu,önceki bölümler
 0x10CE3C,51,yok,,,,,1,,derleyici/çalışma zamanı,,istisna nesnesi kurucusu,önceki bölümler
 0x10CEC4,149,yok,,,,,1,,derleyici/çalışma zamanı,,istisna nesnesi kurucusu,önceki bölümler
 0x10D02C,30,yok,,,,,1,,derleyici/çalışma zamanı,,istisna nesnesi yıkıcısı,önceki bölümler
-0x10D084,30,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D0DC,43,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D154,14,yok,,,,,0,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D17C,7,yok,,,,,0,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D188,53,yok,,,,,0,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D21C,21,yok,,,,,1,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10D084,30,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: istisna sınıfı yıkıcısı,gövde okundu
+0x10D0DC,43,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: kaynak metnini UnicodeString'e yükleme,gövde okundu
+0x10D154,14,yok,,,,,0,,küçük yardımcı,,çalışma zamanı: kayan nokta çarpanını hesaplama,gövde okundu
+0x10D17C,7,yok,,,,,0,,küçük yardımcı,,çalışma zamanı: UTF-8'den WideString'e çevirme köprüsü,gövde okundu
+0x10D188,53,yok,,,,,0,,VCL/RTL sarmalayıcı,,"çalışma zamanı: UTF-8'den AnsiString'e çevirme, kod sayfasını koruyarak",gövde okundu
+0x10D21C,21,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: üç UTF-8 dönüşüm fonksiyonu bağlı mı,gövde okundu
 0x10D250,22,yok,,,,,0,,C++ şablon kodu,,eleman aralığını yok etme sarmalayıcısı,önceki bölümler
-0x10D294,7,yok,,,,,0,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D2A0,21,dolayli,,,,,147,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D2DC,39,dolayli,,,,,43,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D34C,18,dolayli,,,,,340,Maden,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D370,13,dolayli,,,,,59,Bot Tedarik Party Maden,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D388,13,dolayli,,,,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D3A0,42,dolayli,,,,,21,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D424,7,dolayli,,,,,66,Bot Tedarik,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D434,14,dolayli,,,,,26,Bot,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D454,37,dolayli,,,,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D49C,14,dolayli,,,,,6,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D4B8,13,yok,,,,,1,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D4D0,52,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D564,52,dolayli,,,,,3,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D5F8,54,dolayli,,,,,21,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D69C,6,dolayli,,,,,28,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D6A4,2,dolayli,,,,,21,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D6A9,5,dolayli,,,,,28,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D6B1,20,dolayli,,,,,21,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10D6D5,10,yok,,,,,0,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10D294,7,yok,,,,,0,,küçük yardımcı,,çalışma zamanı: çıkış fonksiyonlarını çağırma köprüsü,gövde okundu
+0x10D2A0,21,dolayli,,,,,147,,,,çalışma zamanı: UnicodeString kurucusu (C metninden),gövde okundu
+0x10D2DC,39,dolayli,,,,,43,,,,çalışma zamanı: UnicodeString kopya kurucusu,gövde okundu
+0x10D34C,18,dolayli,,,,,340,Maden,,,çalışma zamanı: UnicodeString yıkıcısı,gövde okundu
+0x10D370,13,dolayli,,,,,59,Bot Tedarik Party Maden,,,çalışma zamanı: UnicodeString atama (=),gövde okundu
+0x10D388,13,dolayli,,,,,1,,,,çalışma zamanı: UnicodeString sonuna ekleme (+=),gövde okundu
+0x10D3A0,42,dolayli,,,,,21,,,,çalışma zamanı: iki UnicodeString'i birleştirme (+),gövde okundu
+0x10D424,7,dolayli,,,,,66,Bot Tedarik,,,çalışma zamanı: iki UnicodeString eşit mi,gövde okundu
+0x10D434,14,dolayli,,,,,26,Bot,,,çalışma zamanı: iki UnicodeString farklı mı,gövde okundu
+0x10D454,37,dolayli,,,,,1,,,,çalışma zamanı: UnicodeString'e biçimli yazma (vprintf),gövde okundu
+0x10D49C,14,dolayli,,,,,6,,,,çalışma zamanı: UnicodeString'e biçimli yazma (printf),gövde okundu
+0x10D4B8,13,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: UnicodeString uzunluğunu ayarlama (SetLength),gövde okundu
+0x10D4D0,52,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: UnicodeString'i küçük harfe çevirme,gövde okundu
+0x10D564,52,dolayli,,,,,3,,,,çalışma zamanı: UnicodeString'i büyük harfe çevirme,gövde okundu
+0x10D5F8,54,dolayli,,,,,21,,,,çalışma zamanı: C metniyle UnicodeString'i birleştirme,gövde okundu
+0x10D69C,6,dolayli,,,,,28,,,,çalışma zamanı: sanal NewInstance çağrısı,gövde okundu
+0x10D6A4,2,dolayli,,,,,21,,,,çalışma zamanı: sanal FreeInstance çağrısı,gövde okundu
+0x10D6A9,5,dolayli,,,,,28,,,,çalışma zamanı: sanal AfterConstruction çağrısı,gövde okundu
+0x10D6B1,20,dolayli,,,,,21,,,,çalışma zamanı: sanal BeforeDestruction çağrısı,gövde okundu
+0x10D6D5,10,yok,,,,,0,,küçük yardımcı,,çalışma zamanı: 64 bit sayıyı çarpıp sabite bölme,gövde okundu
 0x10D6EC,1,yok,,,,,0,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System__LStrAsg_qqrr27System__AnsiStringT_us_i0__,kalıp
 0x10D6F1,1,yok,,,,,0,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System__LStrCat_qqrr27System__AnsiStringT_us_i0__,kalıp
 0x10D6F6,1,yok,,,,,0,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System__LStrCat3_qqrr27System__AnsiStringT_us_i0_,kalıp
@@ -3015,7 +3015,7 @@
 0x10D714,4,yok,,,,,0,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _System__LStrFromUStr_qqrr27System__AnsiStringT_us_i0__x20Sy,kalıp
 0x10D728,1,yok,,,,,0,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System__LStrSetLength_qqrr27System__AnsiStringT_u,kalıp
 0x10D72D,2,yok,,,,,0,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System__LStrFromPWCharLen_qqrr27System__AnsiStrin,kalıp
-0x10D737,21,yok,,,,,0,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10D737,21,yok,,,,,0,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüleri bloğu (TObject sanal tablosu için),gövde okundu
 0x10D794,2,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_initialization_qqrv,kalıp
 0x10D7A0,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_LoadResString_qqrp20System_TResStringRec,kalıp
 0x10D7A6,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_UTF8ToUnicodeString_qqrpxc,kalıp
@@ -3048,12 +3048,12 @@
 0x10D86C,1,yok,,,,,0,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System__LStrFromPWCharLen_qqrr27System__AnsiStrin,kalıp
 0x10D872,1,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System__LStrClr_qqrpv,kalıp
 0x10D878,2,yok,,,,,3,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System__UStrClr_qqrpv,kalıp
-0x10D884,18,yok,,,,,4,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10D884,18,yok,,,,,4,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _System__RaiseExcept_qqrv,kalıp
 0x10D8F0,8,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _System_TObject_Free_qqrv,kalıp
 0x10D920,1,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_TObject_ClassName_qqrv,kalıp
 0x10D926,5,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _System__FillChar_qqrpvic,kalıp
 0x10D944,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_IsMemoryManagerSet_qqrv,kalıp
-0x10D94A,39,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10D94A,39,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _System_SetMemoryManager_qqrrx23System_TMemoryManagerEx,kalıp
 0x10DA34,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Sysutils_Exception__bdtr_qqrv,kalıp
 0x10DA3A,1,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Sysutils_Exception__bctr_qqrp20System_TRes,kalıp
 0x10DA40,1,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Sysutils_Exception__bctr_qqrp20System_TRes,kalıp
@@ -3070,9 +3070,9 @@
 0x10DA88,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Sysutils_AnsiCompareText_qqrx20System_Unic,kalıp
 0x10DA8E,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Sysutils_AnsiLowerCase_qqrx20System_Unicod,kalıp
 0x10DA94,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Sysutils_AnsiUpperCase_qqrx20System_Unicod,kalıp
-0x10DA9A,20,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10DA9A,20,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _System_Sysutils_CompareText_qqrx20System_UnicodeStringt1,kalıp
 0x10DB08,1,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Rtti_TValue_TryCast_qqrp24System_Typinfo_T,kalıp
-0x10DB0E,30,yok,,,,,2,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10DB0E,30,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _System_Rtti_TValue_ExtractRawData_qqrpv,kalıp
 0x10DBB8,3,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Classes_TComponent__bdtr_qqrv,kalıp
 0x10DBCA,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _System_Classes_TStringStream_WriteString_qqrx20Sy,kalıp
 0x10DBD0,2,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _System_Classes_TStringStream_GetDataString_qqrv,kalıp
@@ -3083,24 +3083,24 @@
 0x10DBF4,2,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Classes_TStringList__bctr_qqrv,kalıp
 0x10DC00,2,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Classes_TStrings_Append_qqrx20System_Unico,kalıp
 0x10DC0C,1,dolayli,,,,,2,,,,içe aktarılan fonksiyon köprüsü: _System_Classes_TCollection_GetCount_qqrv,kalıp
-0x10DC12,44,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10DC12,44,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _System_Classes_TCollectionItem_GetIndex_qqrv,kalıp
 0x10DD10,1,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Syncobjs_TInterlocked_Increment_qqrri,kalıp
-0x10DD16,26,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10DD16,26,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _System_Syncobjs_TInterlocked_Exchange_qqrrpvpv,kalıp
 0x10DDA8,1,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Json_TJSONValue_FindValue_qqrx20System_Uni,kalıp
 0x10DDAE,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _System_Json_TJSONArray_GetValue_qqrxi,kalıp
 0x10DDB4,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _System_Json_TJSONObject_GetValue_qqrx20System_Uni,kalıp
 0x10DDBA,1,yok,,,,,2,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Json_TJSONObject_Get_qqrx20System_UnicodeS,kalıp
 0x10DDC0,1,dolayli,,,,,2,,,,içe aktarılan fonksiyon köprüsü: _System_Json_TJSONObject_ParseJSONValue_qqrx20Syst,kalıp
 0x10DDC6,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Json_TJSONValue_GetValueP_qqrx20System_Uni,kalıp
-0x10DDCC,18,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10DDCC,18,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _System_Json_TJSONAncestor_Format_qqri,kalıp
 0x10DE38,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _System_Ansistrings_AnsiLowerCase_qqrx27System__An,kalıp
-0x10DE3E,29,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10DE3E,29,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _System_Ansistrings_AnsiUpperCase_qqrx27System__AnsiStringT_us_i0,kalıp
 0x10DEEC,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _Vcl_Graphics_TBitmap_SetPixelFormat_qqr25Vcl_Grap,kalıp
 0x10DEF2,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _Vcl_Graphics_TBitmap_GetCanvas_qqrv,kalıp
 0x10DEF8,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _Vcl_Graphics_TBitmap__bctr_qqrv,kalıp
 0x10DEFE,1,dolayli,,,,,2,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Graphics_TPicture_LoadFromFile_qqrx20System_U,kalıp
-0x10DF04,24,dolayli,,,,,6,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10DF94,16,dolayli,,,,,10,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10DF04,24,dolayli,,,,,6,,,,içe aktarılan fonksiyon: _Vcl_Graphics_TFont_SetColor_qqrx21System_Uitypes_TColor,kalıp
+0x10DF94,16,dolayli,,,,,10,,,,içe aktarılan fonksiyon: _Vcl_Controls_TWinControl_GetHandle_qqrv,kalıp
 0x10DFF4,7,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _Vcl_Controls_TWinControl__bctr_qqrp6HWND__,kalıp
 0x10E01E,1,dolayli,,,,,57,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Controls_TControl_SetText_qqrx20System_Unicod,kalıp
 0x10E024,2,dolayli,,,,,78,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Controls_TControl_GetText_qqrv,kalıp
@@ -3108,8 +3108,8 @@
 0x10E054,1,dolayli,,,,,7,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Controls_TControl_SetHeight_qqri,kalıp
 0x10E05A,1,dolayli,,,,,9,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Controls_TControl_SetWidth_qqri,kalıp
 0x10E060,1,dolayli,,,,,7,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Controls_TControl_SetTop_qqri,kalıp
-0x10E066,28,dolayli,,,,,7,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10E104,58,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10E066,28,dolayli,,,,,7,,,,içe aktarılan fonksiyon: _Vcl_Controls_TControl_SetLeft_qqri,kalıp
+0x10E104,58,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _Vcl_Stdctrls_TScrollBar_SetPosition_qqri,kalıp
 0x10E260,3,dolayli,,,,,5,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Comctrls_TCustomListView_AlphaSort_qqrv,kalıp
 0x10E272,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Comctrls_TListItems_Delete_qqri,kalıp
 0x10E278,1,dolayli,,,,,6,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Comctrls_TListItems_Clear_qqrv,kalıp
@@ -3125,17 +3125,17 @@
 0x10E2D8,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Comctrls_TCustomUpDown_SetPosition_qqri,kalıp
 0x10E2DE,7,dolayli,,,,,1,,,,içe aktarılan fonksiyon: _Vcl_Comctrls_TCustomUpDown_GetPosition_qqrv,kalıp
 0x10E308,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Comctrls_TTextAttributes_SetColor_qqr21System,kalıp
-0x10E30E,13,dolayli,,,,,2,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10E30E,13,dolayli,,,,,2,,,,içe aktarılan fonksiyon: _Vcl_Comctrls_TProgressBar_SetPosition_qqri,kalıp
 0x10E35C,1,dolayli,,,,,2,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Comctrls_TStatusPanels_GetItem_qqri,kalıp
 0x10E362,1,dolayli,,,,,2,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Comctrls_TStatusPanel_SetText_qqrx20System_Un,kalıp
 0x10E368,1,dolayli,,,,,2,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Comctrls_TTabSheet_SetTabVisible_qqro,kalıp
 0x10E36E,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Comctrls_TTabSheet_SetPageIndex_qqri,kalıp
-0x10E374,17,dolayli,,,,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10E374,17,dolayli,,,,,1,,,,içe aktarılan fonksiyon: _Vcl_Comctrls_TTabSheet_GetPageIndex_qqrv,kalıp
 0x10E3D0,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Dialogs_InputBox_qqrx20System_UnicodeStringt1,kalıp
 0x10E3D6,11,dolayli,,,,,1,,,,içe aktarılan fonksiyon: _Vcl_Dialogs_InputQuery_qqrx20System_UnicodeStringt1r20Syste,kalıp
 0x10E418,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Extctrls_TCustomTrayIcon_SetBalloonTitle_qqrx,kalıp
 0x10E41E,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Extctrls_TCustomTrayIcon_SetBalloonHint_qqrx2,kalıp
-0x10E424,19,dolayli,,,,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10E424,19,dolayli,,,,,1,,,,içe aktarılan fonksiyon: _Vcl_Extctrls_TCustomTrayIcon_SetHint_qqrx20System_UnicodeString,kalıp
 0x10E48C,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Forms_TApplication_SetMainFormOnTaskBar_qqrxo,kalıp
 0x10E492,2,dolayli,,,,,3,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Forms_TApplication_GetExeName_qqrv,kalıp
 0x10E49E,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Forms_TApplication_CreateForm_qqrp17System_TM,kalıp
@@ -3150,21 +3150,21 @@
 0x10E582,10,dolayli,,,,,3,,,,içe aktarılan fonksiyon: _Vcl_Forms_TCustomForm_GetLeft_qqrv,kalıp
 0x10E5BE,2,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Forms_TCustomForm__bdtr_qqrv,kalıp
 0x10E5CA,3,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _Vcl_Forms_TCustomForm__bctr_qqrp25System_Classes_,kalıp
-0x10E5DC,34,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10E5DC,34,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _Vcl_Forms_TCustomForm__bctr_qqrp25System_Classes_TComponent,kalıp
 0x10E694,1,dolayli,,,,,2,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Mplayer_TMediaPlayer_SetFileName_qqr20System_,kalıp
 0x10E69A,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Mplayer_TMediaPlayer_GetMode_qqrv,kalıp
 0x10E6A0,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon köprüsü: _Vcl_Mplayer_TMediaPlayer_Play_qqrv,kalıp
 0x10E6A6,9,dolayli,,,,,2,,,,içe aktarılan fonksiyon: _Vcl_Mplayer_TMediaPlayer_Open_qqrv,kalıp
-0x10E6DC,73,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10E6DC,73,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _Idglobalprotocols_GetMIMETypeFromFile_qqrx20System_UnicodeString,kalıp
 0x10E888,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _Idmultipartformdata_TIdMultiPartFormDataStream_AddFormField,kalıp
 0x10E88E,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon köprüsü: _Idmultipartformdata_TIdMultiPartFormDataStream_Ad,kalıp
 0x10E894,4,yok,,,,,1,,küçük yardımcı,,içe aktarılan fonksiyon: _Idmultipartformdata_TIdMultiPartFormDataStream__bctr_qqrv,kalıp
 0x10E8AC,1,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _Idhttp_TIdCustomHTTP_Post_qqr20System_UnicodeStringp46Idmul,kalıp
-0x10E8B2,23,yok,,,,,1,,VCL/RTL sarmalayıcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10E8B2,23,yok,,,,,1,,VCL/RTL sarmalayıcı,,içe aktarılan fonksiyon: _Idhttp_TIdCustomHTTP_Get_qqr20System_UnicodeString,kalıp
 0x10E93C,1,yok,,,,,1,,küçük yardımcı,,içe aktarılan fonksiyon köprüsü: _Idtcpclient_TIdTCPClientCustom_SetReadTimeout_qqr,kalıp
-0x10E942,13,yok,,,,,1,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10E990,43,yok,,,,,1,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x10EA88,28,yok,,,,,1,,küçük yardımcı,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10E942,13,yok,,,,,1,,küçük yardımcı,,içe aktarılan fonksiyon: _Idtcpclient_TIdTCPClientCustom_SetConnectTimeout_qqrxi,kalıp
+0x10E990,43,yok,,,,,1,,küçük yardımcı,,içe aktarılan fonksiyon: _Idtcpconnection_TIdTCPConnection__bdtr_qqrv,kalıp
+0x10EA88,28,yok,,,,,1,,küçük yardımcı,,içe aktarılan fonksiyon: _Idbasecomponent_TIdInitializerComponent__bctr_qqrv,kalıp
 0x10EB1C,8,dolayli,,,,,1,,,,içe aktarılan fonksiyon: GetAllocMemCount,kalıp
 0x10EB38,1,yok,,,,,7,,küçük yardımcı,,içe aktarılan fonksiyon: CloseHandle,kalıp
 0x10EB3E,1,dolayli,,,,,1,,,,içe aktarılan fonksiyon: CopyFileA,kalıp
@@ -3371,4 +3371,4 @@
 0x10F092,1,dolayli,,,,,3,,,,içe aktarılan fonksiyon: _time,kalıp
 0x10F098,1,yok,,,,,2,,küçük yardımcı,,içe aktarılan fonksiyon: _ungetc,kalıp
 0x10F09E,1,yok,,,,,1,,küçük yardımcı,,içe aktarılan fonksiyon: _vsnprintf,kalıp
-0x10F0A4,2027,dogrudan,,,ÀïP / nshared DATA segment required,,1,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
+0x10F0A4,2027,dogrudan,,,ÀïP / nshared DATA segment required,,1,,,,içe aktarılan fonksiyon: _vsnwprintf,kalıp
