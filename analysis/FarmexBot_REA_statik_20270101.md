@@ -99,6 +99,7 @@ Ghidra çağrı argümanlarının ve kayan nokta değerlerinin çoğunu bu dosya
 - Kalıpla etiketlenip veri taşıyan 65 fonksiyon elle doğrulandı; 5'i (listeye hedef ekle butonları `0xADFB4/0xAE424/0xB1B5C`, istisna thunk'u `0xB5F76`, büyük iç işlev `0xA2C50`) yeniden okunup düzeltildi, geri kalanı gerçekten STL/VCL şablon kodu çıktı.
 - `0xA2C50` vtable üzerinden çağrılan, dış çağrısı olmayan büyük iç işlev ('UPGRADE' dizesi); tam adı çözülmedi.
 - Salvatore/Stephan'ın çözülmüş içeriği hâlâ yok (sunucu oturum anahtarı gerektirir).
+- Ek dosyalar: skill ID kodlaması (`damon_skill_id_kodlamasi_20270101.md`), tüm dosya/bağlantı haritası (`FarmexBot_dosya_baglanti_haritasi_20270101.md`). Richard = Damon (aynı PE). Settings.ini tüm bölümleri ve PathHistory haritalandı.
 
 ## Yeniden üretme
 
