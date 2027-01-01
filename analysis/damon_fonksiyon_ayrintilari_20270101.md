@@ -442,6 +442,23 @@ ayrıca çözüldüğü için yeniden okunmadı.
 - Skill tablosunda Scream, Exceed Break ve Shock Stun koşulu yalnız legal yolu anlatıyordu; iki yol ayrıldı.
 - Yeni bulunan hatalar ve davranışlar [aşağıda](#komut-komut-okumada-çıkan-davranışlar).
 
+### Altıncı tur: "kalıp" etiketlerinin tamamı
+
+| Grup | Fonksiyon | Denetim |
+|---|---:|---|
+| Ayar olayları | 403 | hepsi aynı gövde; okuyucu ve ayar nesnesi etiketle uyuşuyor |
+| İçe aktarma köprüleri | 365 | köprünün gittiği ad, dosyanın import tablosundaki adla (Winsock'ta sıra numarasıyla) uyuşuyor |
+| Paket alanı okuma ve yazma | 265 | yön ve bayt sayısı gövdeyle uyuşuyor |
+| Şablon kodu ve kısa işlevler | 364 | 131 farklı gövdeye iniyor; her birinden bir örneğin başı, kısa olanların tamamı okundu |
+
+Etkinlik, parti ve savaş daveti paketlerinin sabit baytları da veri bölümündeki şablonlarla karşılaştırıldı. 85 kütüphane etiketi
+düzeltildi veya kesinleştirildi; bot davranışına ilişkin bir etiket değişmedi:
+
+- "metin uzunluğu" denen 17 fonksiyonun yalnız biri (`0x4D90`) metin uzunluğu. Ötekiler iterator'ün gösterdiği eleman, map'in
+  eleman sayısı ve en soldaki düğümü, akışın tamponu ve bağlı akışı.
+- "iterator alma" denen 22 fonksiyon içeriksiz bir tür etiketi döndürüyor.
+- "eleman sayısı veya kapasite" etiketleri okunan alana göre (`+0x14` / `+0x18`) ikiye ayrıldı.
+
 Captcha zinciri incelenmedi; eksik. Sonuçlar statik okumaya dayanıyor; oyunda denenmedi.
 
 ## Ana nesneler ve gerçek sınıf adları

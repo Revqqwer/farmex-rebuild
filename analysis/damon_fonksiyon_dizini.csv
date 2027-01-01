@@ -118,8 +118,8 @@
 0x9E8C,17,dolayli,,,,,10,,,,C++ şablon kodu: vector başlangıç/bitiş erişimi,gövde okundu
 0x9EB0,17,dolayli,,,,,9,,,,C++ şablon kodu: vector başlangıç/bitiş erişimi,aynı gövde
 0x9ED4,67,yok,,,,,8,,C++ şablon kodu,0x24438,vector: aralık silme (erase),önceki bölümler
-0x9F84,17,dolayli,,,,,11,Bot,,,vector: eleman sayısı veya kapasite,kalıp
-0x9FAC,17,dolayli,,,,,9,Bot,,,vector: eleman sayısı veya kapasite,kalıp
+0x9F84,17,dolayli,,,,,11,Bot,,,vector: eleman sayısı,kalıp
+0x9FAC,17,dolayli,,,,,9,Bot,,,vector: kapasite,kalıp
 0x9FD4,37,dolayli,,,,,9,Bot,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0xA034,75,dolayli,,,,,9,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0xA100,176,dolayli,,,,,2,Bot,,,ad veya kimlik mob listesinde mi (listedeki sayı kimlikle de eşleşir),gövde okundu
@@ -135,8 +135,8 @@
 0xB534,33,yok,,,,,1,,kapsayıcı/bellek,,C++ şablon kodu: bellek bloğu kaydırma (memmove),kalıp
 0xB58C,29,yok,,,,,2,,C++ şablon kodu,0xD308,eleman aralığını yok etme sarmalayıcısı,önceki bölümler
 0xB5D8,111,dolayli,,,,,1,Bot,,,hedefi atlananlar listesine zamanıyla ekleme,gövde okundu
-0xB714,17,yok,,,,,1,,C++ şablon kodu,0xBA68,vector: eleman sayısı veya kapasite,önceki bölümler
-0xB73C,17,yok,,,,,1,,C++ şablon kodu,0xBA68,vector: eleman sayısı veya kapasite,önceki bölümler
+0xB714,17,yok,,,,,1,,C++ şablon kodu,0xBA68,vector: eleman sayısı,önceki bölümler
+0xB73C,17,yok,,,,,1,,C++ şablon kodu,0xBA68,vector: kapasite,önceki bölümler
 0xB764,37,yok,,,,,1,,C++ şablon kodu,0xBA68,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0xB7C4,17,dolayli,,,,,2,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xB7E8,75,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
@@ -154,8 +154,8 @@
 0xDF04,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xDF28,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xDF4C,67,yok,,,,,1,,C++ şablon kodu,0xA3B4,vector: aralık silme (erase),önceki bölümler
-0xDFFC,17,yok,,,,,1,,C++ şablon kodu,0xA3B4,vector: eleman sayısı veya kapasite,önceki bölümler
-0xE024,17,yok,,,,,1,,C++ şablon kodu,0xA3B4,vector: eleman sayısı veya kapasite,önceki bölümler
+0xDFFC,17,yok,,,,,1,,C++ şablon kodu,0xA3B4,vector: eleman sayısı,önceki bölümler
+0xE024,17,yok,,,,,1,,C++ şablon kodu,0xA3B4,vector: kapasite,önceki bölümler
 0xE04C,37,yok,,,,,1,,C++ şablon kodu,0xA3B4,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0xE0AC,75,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0xE178,82,dogrudan,,Label43,,,1,Bot,,,koordinat listesinde sıradaki noktaya yürüme,gövde okundu
@@ -171,7 +171,7 @@
 0xFF8C,17,yok,,,,,2,,C++ şablon kodu,0x5A4AC,iterator kurucusu,önceki bölümler
 0xFFB8,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0xFFD0,23,yok,,,,,1,,C++ şablon kodu,0x24438,eleman aralığını kopyalama,önceki bölümler
-0x10008,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0x10008,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0x10024,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x10054,15,yok,,,,,3,,C++ şablon kodu,0x5A4AC,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
 0x10078,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x1007E),gövde okundu
@@ -181,7 +181,7 @@
 0x10168,468,dogrudan,,,vector<T> too long,,2,,,,C++ şablon kodu: vector büyütme ve ekleme (en büyük boy denetimli),gövde okundu
 0x10808,23,yok,,,,,2,,C++ şablon kodu,0x5A4AC,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
 0x10838,9,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator ilerletme,kalıp
-0x1084C,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0x1084C,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0x10868,7,yok,,,,,1,,küçük yardımcı,,boş işlev,kalıp
 0x10870,11,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: n kez aynı değeri yazma (fill_n),çağrı bağı
 0x10888,17,yok,,,,,2,,C++ şablon kodu,0xE5E88,iterator kurucusu,önceki bölümler
@@ -194,7 +194,7 @@
 0x10F68,17,yok,,,,,2,,C++ şablon kodu,0xA3B4,iterator kurucusu,önceki bölümler
 0x10F94,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0x10FAC,19,yok,,,,,1,,C++ şablon kodu,0xA3B4,8 baytlık elemanları kopyalama,önceki bölümler
-0x10FDC,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0x10FDC,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0x10FF8,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x11028,15,yok,,,,,2,,C++ şablon kodu,0xA3B4,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
 0x1104C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x11052),gövde okundu
@@ -221,7 +221,7 @@
 0x11BF8,11,dolayli,,,,,2,,,,C++ şablon kodu: bellek ayırma,kalıp
 0x11C0C,33,dolayli,,,,,1,,,,C++ şablon kodu: bellek bloğu kaydırma (memmove),kalıp
 0x11C64,24,dolayli,,,,,1,,,,sarmalayıcı: n kez aynı değeri yazma (fill_n),çağrı bağı
-0x11CA0,20,dolayli,,,,,1,,,,C++ şablon kodu: aynı değeri yazma,kalıp
+0x11CA0,20,dolayli,,,,,1,,,,C++ şablon kodu: 4 baytlık elemanları aynı değerle doldurma,kalıp
 0x11CC8,28,dolayli,,,,,1,,,,C++ şablon kodu: 4 baytlık elemanları kaydırma,gövde okundu
 0x11D04,20,yok,,,,,2,,C++ şablon kodu,0x1113C,eleman aralığını yok etme döngüsü,önceki bölümler
 0x11D30,20,yok,,,,,2,,C++ şablon kodu,,8 baytlık elemanı yerinde kurma,önceki bölümler
@@ -293,8 +293,8 @@
 0x14500,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0x14534,98,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0x1464C,111,dolayli,,,,,1,Loot,,,yere düşen kutuyu (paket 0x23) ganimet listesine ekleme,gövde okundu
-0x1479C,18,yok,,,,,1,,C++ şablon kodu,0xDDEA4,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
-0x147C4,18,yok,,,,,1,,C++ şablon kodu,0xDDEA4,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
+0x1479C,18,yok,,,,,1,,C++ şablon kodu,0xDDEA4,vector: eleman sayısı (büyük yapılar),önceki bölümler
+0x147C4,18,yok,,,,,1,,C++ şablon kodu,0xDDEA4,vector: kapasite (büyük yapılar),önceki bölümler
 0x147EC,34,yok,,,,,1,,C++ şablon kodu,0xDDEA4,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0x14848,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x1486C,76,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
@@ -316,7 +316,7 @@
 0x17B00,1170,dogrudan,,,ItemSettings / ENABLED / OTOLOOT / STYLE,,1,Loot,,,ganimet listesini JSON dosyasından yükleme,gövde okundu
 0x18D20,14,dolayli,,,,,2,,,,C++ şablon kodu: adresi aynen döndürme,gövde okundu
 0x18D44,17,dolayli,,,,,2,,,,iterator kurucusu,kalıp
-0x18D70,7,dolayli,,,,,2,,,,metin uzunluğu,kalıp
+0x18D70,7,dolayli,,,,,2,,,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0x18D7C,111,dolayli,,,,,2,,,,çalışma zamanı: tutulan nesneyi yok etme,gövde okundu
 0x18E8C,1670,dogrudan,,,"""ENABLED"":"" / ""STYLE"":"" / ""LOOTWAITVAL"":"" / ""LOOTNPCPRICE"":""",,1,Loot,,,ganimet ayarlarını ve listesini JSON dosyasına yazma,gövde okundu
 0x1A73C,41,dolayli,,,,,1,,,,JSON nesnesini biçimli metne çevirme,gövde okundu
@@ -339,7 +339,7 @@
 0x1C68C,8,dolayli,,,,,2,,,,C++ şablon kodu: bellek ayırma,kalıp
 0x1C69C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x1C6A2),gövde okundu
 0x1C6A2,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
-0x1C73C,14,dolayli,,,,,3,,,,C++ şablon kodu: iterator alma,kalıp
+0x1C73C,14,dolayli,,,,,3,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0x1C758,17,yok,,,,,1,,C++ şablon kodu,0xDDEA4,iterator kurucusu,önceki bölümler
 0x1C784,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
 0x1C7A0,430,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector büyütme ve ekleme,gövde okundu
@@ -385,8 +385,8 @@
 0x1E388,17,yok,,,,,2,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x1E3AC,17,yok,,,,,2,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x1E3D0,67,yok,,,,,2,,C++ şablon kodu,0x20D40,vector: aralık silme (erase),önceki bölümler
-0x1E480,17,yok,,,,,2,,C++ şablon kodu,0x20D40,vector: eleman sayısı veya kapasite,önceki bölümler
-0x1E4A8,17,yok,,,,,2,,C++ şablon kodu,0x20D40,vector: eleman sayısı veya kapasite,önceki bölümler
+0x1E480,17,yok,,,,,2,,C++ şablon kodu,0x20D40,vector: eleman sayısı,önceki bölümler
+0x1E4A8,17,yok,,,,,2,,C++ şablon kodu,0x20D40,vector: kapasite,önceki bölümler
 0x1E4D0,37,yok,,,,,2,,C++ şablon kodu,0x20D40,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0x1E530,75,dolayli,,,,,2,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0x1E5FC,168,dolayli,,,,,1,SellMerchant,,,alış pazarı listesini arayüzden okuma,gövde okundu
@@ -414,7 +414,7 @@
 0x23870,17,yok,,,,,2,,C++ şablon kodu,0x20D40,iterator kurucusu,önceki bölümler
 0x2389C,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0x238B4,26,yok,,,,,1,,C++ şablon kodu,0x20D40,16 baytlık elemanları kopyalama,gövde okundu
-0x238EC,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0x238EC,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0x23908,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x23938,15,yok,,,,,2,,C++ şablon kodu,0x20D40,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
 0x2395C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x23962),gövde okundu
@@ -515,16 +515,16 @@
 0x2ACA4,13876,incelenmedi,,,,,,,,,ayarları INI dosyasına kaydetme; captcha bölümü incelenmedi,çağrı bağı
 0x3847C,22,dolayli,,,,,11,,,,C++ metin: tam sayıdan metin üretme (%i),gövde okundu
 0x384C0,23,dogrudan,,,%lli,,4,,,,C++ metin: 64 bit sayıdan metin üretme (%lli),gövde okundu
-0x38508,17,dolayli,,,,,6,,,,vector: eleman sayısı veya kapasite,kalıp
+0x38508,17,dolayli,,,,,6,,,,vector: eleman sayısı,kalıp
 0x38530,60,dogrudan,,,invalid vector<T> subscript,,5,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
 0x385E0,17,dolayli,,,,,6,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x38604,24,dolayli,,,,,5,,,,iterator çifti döndürme (begin/end),kalıp
-0x38644,7,dolayli,,,,,5,,,,metin uzunluğu,kalıp
+0x38644,7,dolayli,,,,,5,,,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0x38650,11962,incelenmedi,,,,,,,,,ayarları INI dosyasından yükleme; captcha bölümü incelenmedi,çağrı bağı
 0x44298,17,dolayli,,,,,3,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x442BC,67,dolayli,,,,,3,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
 0x4436C,22,dolayli,,,,,2,,,,AnsiString kurucusu: 2 baytlık sayıdan (%hu),gövde okundu
-0x443B0,17,dolayli,,,,,3,,,,vector: eleman sayısı veya kapasite,kalıp
+0x443B0,17,dolayli,,,,,3,,,,vector: kapasite,kalıp
 0x443D8,37,dolayli,,,,,3,,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0x44438,75,dolayli,,,,,3,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0x44504,2260,dogrudan,,,ARCHERY / ROGUE / ASSASIN / SUPPORT,,2,,,,Rogue skill ayarlarını INI dosyasına yazma/okuma,gövde okundu
@@ -541,7 +541,7 @@
 0x54B10,15,yok,,,,,3,,C++ şablon kodu,0xEE82C,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
 0x54B34,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0x54B4C,19,yok,,,,,1,,C++ şablon kodu,0xEE82C,8 baytlık elemanları kopyalama,önceki bölümler
-0x54B7C,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0x54B7C,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0x54B98,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x54BC8,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x54BCE),gövde okundu
 0x54BCE,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
@@ -584,8 +584,8 @@
 0x594DC,17,dolayli,,,,,1,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x59500,17,dolayli,,,,,1,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x59524,67,dolayli,,,,,1,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
-0x595D4,18,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
-0x595FC,18,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
+0x595D4,18,dolayli,,,,,1,,,,vector: eleman sayısı (büyük yapılar),kalıp
+0x595FC,18,dolayli,,,,,1,,,,vector: kapasite (büyük yapılar),kalıp
 0x59624,39,dolayli,,,,,1,,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0x59688,119,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0x597AC,62,dolayli,,,,,1,Genel,,,bekleyen eşya kullanma isteklerinden birini oyuna verme,gövde okundu
@@ -602,7 +602,7 @@
 0x5B69C,17,yok,,,,,2,,C++ şablon kodu,0x58228,iterator kurucusu,önceki bölümler
 0x5B6C8,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0x5B6E0,31,yok,,,,,1,,C++ şablon kodu,0x58228,12 baytlık (metin + 2 sayı) elemanları kopyalama,önceki bölümler
-0x5B730,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0x5B730,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0x5B74C,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x5B77C,15,yok,,,,,2,,C++ şablon kodu,0x58228,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
 0x5B7A0,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x5B7A6),gövde okundu
@@ -614,7 +614,7 @@
 0x5BFE0,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator ilerletme,kalıp
 0x5BFF8,19,yok,,,,,1,,C++ şablon kodu,0x70118,8 baytlık elemanları kopyalama,önceki bölümler
 0x5C028,20,yok,,,,,2,,C++ şablon kodu,0xB5810,eleman aralığını yok etme döngüsü,önceki bölümler
-0x5C054,14,dolayli,,,,,3,,,,C++ şablon kodu: iterator alma,kalıp
+0x5C054,14,dolayli,,,,,3,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0x5C070,20,yok,,,,,2,,C++ şablon kodu,0x5B890,eleman aralığını yok etme döngüsü,önceki bölümler
 0x5C09C,41,yok,,,,,2,,C++ şablon kodu,,12 baytlık (metin + 2 sayı) elemanı yerinde kurma,önceki bölümler
 0x5C118,24,yok,,,,,3,,C++ şablon kodu,0x5B890,tek elemanı yok etme,önceki bölümler
@@ -649,8 +649,8 @@
 0x5D68C,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x5D6B0,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x5D6D4,67,yok,,,,,1,,C++ şablon kodu,0x545EC,vector: aralık silme (erase),önceki bölümler
-0x5D784,18,yok,,,,,1,,C++ şablon kodu,0x545EC,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
-0x5D7AC,18,yok,,,,,1,,C++ şablon kodu,0x545EC,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
+0x5D784,18,yok,,,,,1,,C++ şablon kodu,0x545EC,vector: eleman sayısı (büyük yapılar),önceki bölümler
+0x5D7AC,18,yok,,,,,1,,C++ şablon kodu,0x545EC,vector: kapasite (büyük yapılar),önceki bölümler
 0x5D7D4,39,yok,,,,,1,,C++ şablon kodu,0x545EC,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0x5D838,119,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0x5D960,18,dolayli,,,,,1,,,,flood listesindeki satırı kendi kanalına gönderme,gövde okundu
@@ -660,7 +660,7 @@
 0x5DD3C,17,yok,,,,,2,,C++ şablon kodu,0x545EC,iterator kurucusu,önceki bölümler
 0x5DD68,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0x5DD80,37,yok,,,,,1,,C++ şablon kodu,0x545EC,12 baytlık (2 metin + sayı) elemanları kopyalama,önceki bölümler
-0x5DDDC,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0x5DDDC,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0x5DDF8,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x5DE28,15,yok,,,,,2,,C++ şablon kodu,0x545EC,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
 0x5DE4C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x5DE52),gövde okundu
@@ -864,7 +864,7 @@
 0x68E40,140,dolayli,,,,,2,,,,iostream: dosya tamponunu açma (filebuf open),gövde okundu
 0x68FE8,32,dolayli,,,,,5,,,,iostream: hata durumu bayrağı ekleme (setstate),gövde okundu
 0x69034,10,dolayli,,,,,2,,,,iostream: dosya açık mı (is_open),gövde okundu
-0x69048,7,dolayli,,,,,5,,,,metin uzunluğu,kalıp
+0x69048,7,dolayli,,,,,5,,,,iostream: akışın tamponunu döndürme (rdbuf),kalıp
 0x69054,18,dolayli,,,,,1,,,,iostream: tampon konumunu değiştirme sarmalayıcısı (pubseekoff),gövde okundu
 0x6907C,24,dolayli,,,,,1,,,,iostream: dosya konumu kurucusu (fpos),gövde okundu
 0x690C4,10,dolayli,,,,,1,,,,iostream: dosya konumunu bayt uzaklığına çevirme,gövde okundu
@@ -901,7 +901,7 @@
 0x6A7F0,44,yok,,,,,1,,kapsayıcı/bellek,,iostream: karaktere ilerlemeden bakma (sgetc),gövde okundu
 0x6A850,102,dolayli,,,,,2,,,,C++ metin: n karakter ekleme (append),gövde okundu
 0x6A968,21,yok,,,,,3,,C++ şablon kodu,0x6A9A8,iterator kurucusu,önceki bölümler
-0x6A99C,7,yok,,,,,3,,küçük yardımcı,,metin uzunluğu,kalıp
+0x6A99C,7,yok,,,,,3,,küçük yardımcı,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0x6A9A8,440,dogrudan,,,öÃF / ìÃF,,3,,,,C++ metin: aralığı tek karakterle doldurma (_Chassign),gövde okundu
 0x6AE20,28,dolayli,,,,,2,,,,iostream: streambuf yıkıcısı,gövde okundu
 0x6AE70,36,dogrudan,,,XÃF,,2,,,,C++ iostream: ostream yıkıcısı,gövde okundu
@@ -943,8 +943,8 @@
 0x6D6CC,17,yok,,,,,2,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x6D6F0,17,yok,,,,,2,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x6D714,67,yok,,,,,2,,C++ şablon kodu,0x545EC,vector: aralık silme (erase),önceki bölümler
-0x6D7C4,18,yok,,,,,2,,C++ şablon kodu,0x545EC,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
-0x6D7EC,18,yok,,,,,2,,C++ şablon kodu,0x545EC,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
+0x6D7C4,18,yok,,,,,2,,C++ şablon kodu,0x545EC,vector: eleman sayısı (büyük yapılar),önceki bölümler
+0x6D7EC,18,yok,,,,,2,,C++ şablon kodu,0x545EC,vector: kapasite (büyük yapılar),önceki bölümler
 0x6D814,39,yok,,,,,2,,C++ şablon kodu,0x545EC,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0x6D878,76,dolayli,,,,,2,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0x6D944,83,dolayli,,,,,1,Koruma,,,metinde Ban Notice listesindeki bir ad geçiyor mu,gövde okundu
@@ -958,7 +958,7 @@
 0x6EB4C,17,yok,,,,,2,,C++ şablon kodu,0x545EC,iterator kurucusu,önceki bölümler
 0x6EB78,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0x6EB90,23,yok,,,,,1,,C++ şablon kodu,0x545EC,eleman aralığını kopyalama,önceki bölümler
-0x6EBC8,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0x6EBC8,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0x6EBE4,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x6EC14,15,yok,,,,,2,,C++ şablon kodu,0x545EC,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
 0x6EC38,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x6EC3E),gövde okundu
@@ -989,7 +989,7 @@
 0x6FDB0,21,dolayli,,,,,1,,,,pazar modu ana döngüsü,önceki bölümler
 0x6FDEC,60,dogrudan,,,invalid vector<T> subscript,,1,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
 0x6FE9C,24,dolayli,,,,,2,,,,iterator çifti döndürme (begin/end),kalıp
-0x6FEDC,7,dolayli,,,,,1,,,,metin uzunluğu,kalıp
+0x6FEDC,7,dolayli,,,,,1,,,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0x6FEE8,29,yok,,,,,1,Bot,C++ şablon kodu,,eleman aralığını yok etme sarmalayıcısı,önceki bölümler
 0x6FF34,123,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x70118,393,dogrudan,,chDCControlStartBot; chRelogAfterReturnSlot; chwh,Relog,,0,,,,"oyunun her karesinde çalışan ana döngü: yeniden giriş, NPC işleri, moda yönlendirme",gövde okundu
@@ -1045,8 +1045,8 @@
 0x76AAC,19,dolayli,,,,,1,,,,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0x76AE0,91,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0x76BE8,37,dolayli,,,,,2,Bot,,,C++ şablon kodu: boş vector kurucusu,kalıp
-0x76C48,17,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite,kalıp
-0x76C70,17,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite,kalıp
+0x76C48,17,dolayli,,,,,1,,,,vector: eleman sayısı,kalıp
+0x76C70,17,dolayli,,,,,1,,,,vector: kapasite,kalıp
 0x76C98,37,dolayli,,,,,1,,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0x76CF8,17,dolayli,,,,,1,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x76D1C,135,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
@@ -1076,7 +1076,7 @@
 0x7CECC,47,yok,,,,,2,Bot,küçük yardımcı,,C++ şablon kodu: vector kurucusu,gövde okundu
 0x7CF34,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x7CF3A),gövde okundu
 0x7CF3A,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
-0x7CFD4,14,dolayli,,,,,3,,,,C++ şablon kodu: iterator alma,kalıp
+0x7CFD4,14,dolayli,,,,,3,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0x7CFF0,17,yok,,,,,1,,C++ şablon kodu,0x75338,iterator kurucusu,önceki bölümler
 0x7D01C,21,yok,,,,,1,,C++ şablon kodu,0x75338,iterator kurucusu,önceki bölümler
 0x7D050,13,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -1282,27 +1282,27 @@
 0xA7524,19,dogrudan,,,ğõS,,1,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
 0xA755C,19,dolayli,,,,,1,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
 0xA7594,20,yok,,,,,2,,C++ şablon kodu,0xDD074,eleman aralığını yok etme döngüsü,önceki bölümler
-0xA75C0,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
-0xA75DC,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0xA75C0,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
+0xA75DC,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0xA75F8,7,yok,,,,,1,,küçük yardımcı,,boş işlev,kalıp
 0xA7600,20,yok,,,,,2,,C++ şablon kodu,0xC3410,eleman aralığını yok etme döngüsü,önceki bölümler
-0xA762C,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
-0xA7648,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0xA762C,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
+0xA7648,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0xA7664,7,yok,,,,,1,,küçük yardımcı,,boş işlev,kalıp
 0xA766C,20,yok,,,,,2,,C++ şablon kodu,0xC0170,eleman aralığını yok etme döngüsü,önceki bölümler
-0xA7698,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0xA7698,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0xA76B4,20,yok,,,,,2,,C++ şablon kodu,0xC26D8,eleman aralığını yok etme döngüsü,önceki bölümler
-0xA76E0,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0xA76E0,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0xA76FC,20,yok,,,,,2,,C++ şablon kodu,0xFBB8C,eleman aralığını yok etme döngüsü,önceki bölümler
-0xA7728,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0xA7728,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0xA7744,20,yok,,,,,2,,C++ şablon kodu,0xFB230,eleman aralığını yok etme döngüsü,önceki bölümler
-0xA7770,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
+0xA7770,14,dolayli,,,,,4,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0xA778C,20,yok,,,,,2,,C++ şablon kodu,0xFA820,eleman aralığını yok etme döngüsü,önceki bölümler
-0xA77B8,14,dolayli,,,,,3,,,,C++ şablon kodu: iterator alma,kalıp
+0xA77B8,14,dolayli,,,,,3,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0xA77D4,20,yok,,,,,2,,C++ şablon kodu,0xFD35C,eleman aralığını yok etme döngüsü,önceki bölümler
-0xA7800,14,dolayli,,,,,3,,,,C++ şablon kodu: iterator alma,kalıp
+0xA7800,14,dolayli,,,,,3,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0xA781C,20,yok,,,,,2,,C++ şablon kodu,0xCAA44,eleman aralığını yok etme döngüsü,önceki bölümler
-0xA7848,14,dolayli,,,,,3,,,,C++ şablon kodu: iterator alma,kalıp
+0xA7848,14,dolayli,,,,,3,,,,C++ şablon kodu: içeriksiz iterator türü etiketi döndürme,kalıp
 0xA7864,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0xA7894,12,dolayli,,,,,3,,,,boş işlev,kalıp
 0xA78AC,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
@@ -1923,8 +1923,8 @@
 0xB4424,13,dogrudan,Button5Click,,,,0,,,,olay: bir kez kırma paketi gönderme,gövde okundu
 0xB4440,12,dogrudan,Button16Click,,,,0,,,,olay: CoordList penceresini açma,gövde okundu
 0xB445C,75,dogrudan,btnPusHelmetEquipClick,,,,0,,,,olay: PUS'tan alınan kask kostümünü giydirme,gövde okundu
-0xB4558,17,dolayli,,,,,5,Genel,,,vector: eleman sayısı veya kapasite,kalıp
-0xB4580,17,dolayli,,,,,5,Genel,,,vector: eleman sayısı veya kapasite,kalıp
+0xB4558,17,dolayli,,,,,5,Genel,,,vector: eleman sayısı,kalıp
+0xB4580,17,dolayli,,,,,5,Genel,,,vector: kapasite,kalıp
 0xB45A8,37,dolayli,,,,,5,Genel,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0xB4608,17,dolayli,,,,,5,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xB462C,75,dolayli,,,,,5,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
@@ -1993,8 +1993,8 @@
 0xB6312,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xB6334,30,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0xB6378,3392,yok,,,,,1,,ayar dosyası işleyicisinin alt fonksiyonu (çıkarım),,pazar eşya adı listesini kurma,gövde okundu
-0xB9270,17,dolayli,,,,,4,,,,vector: eleman sayısı veya kapasite,kalıp
-0xB9298,17,dolayli,,,,,2,,,,vector: eleman sayısı veya kapasite,kalıp
+0xB9270,17,dolayli,,,,,4,,,,vector: eleman sayısı,kalıp
+0xB9298,17,dolayli,,,,,2,,,,vector: kapasite,kalıp
 0xB92C0,37,dolayli,,,,,2,,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0xB9320,17,dolayli,,,,,2,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xB9344,75,dolayli,,,,,2,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
@@ -2016,7 +2016,7 @@
 0xB9D14,60,dogrudan,,,invalid vector<T> subscript,,2,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
 0xB9DC4,17,dolayli,,,,,3,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xB9DE8,24,yok,,,,,2,,C++ şablon kodu,0xB2738,iterator çifti döndürme (begin/end),önceki bölümler
-0xB9E28,7,yok,,,,,2,,küçük yardımcı,,metin uzunluğu,kalıp
+0xB9E28,7,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0xB9E34,182,dogrudan,,,GİT,,2,,,,pazar tarama tablosuna sonuç satırı ekleme,gövde okundu
 0xBA04C,14,dolayli,,,,,1,,,,tabloda sıralama sütununu seçme,gövde okundu
 0xBA074,243,dolayli,,,,,1,,,,pazar tablosunda satır karşılaştırma (sıralama),gövde okundu
@@ -2026,14 +2026,14 @@
 0xBB504,7,dolayli,,,,,1,,,,C++ iostream: bayrak birleştirme,gövde okundu
 0xBB510,332,dolayli,,,,,1,,,,iostream: akışa C metni yazma (operator<<),gövde okundu
 0xBB8BC,1595,dogrudan,,,Selling Merchant / Buying Merchant / Magic Item / Rare Item,,5,,,,tarama sonuçlarını süzgece göre listeleme,gövde okundu
-0xBD00C,18,dolayli,,,,,3,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
+0xBD00C,18,dolayli,,,,,3,,,,vector: eleman sayısı (büyük yapılar),kalıp
 0xBD034,60,dogrudan,,,invalid vector<T> subscript,,1,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
 0xBD0E4,17,dolayli,,,,,3,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xBD108,25,dolayli,,,,,1,,,,iterator çifti döndürme (begin/end),kalıp
-0xBD148,7,dolayli,,,,,1,,,,metin uzunluğu,kalıp
+0xBD148,7,dolayli,,,,,1,,,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0xBD154,53,dolayli,,,,,2,,,,metni büyük harfe çevirme,gövde okundu
 0xBD1F0,2069,dogrudan,,, (Reverse) / Selling Merchant / Buying Merchant / Magic Item,,1,,,,pazar içeriğini okuma,önceki bölümler
-0xBF108,18,dolayli,,,,,2,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
+0xBF108,18,dolayli,,,,,2,,,,vector: kapasite (büyük yapılar),kalıp
 0xBF130,34,dolayli,,,,,2,,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0xBF18C,17,dolayli,,,,,3,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xBF1B0,76,dolayli,,,,,2,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
@@ -2047,23 +2047,23 @@
 0xBF8B4,67,dolayli,,,,,1,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
 0xBF964,67,dolayli,,,,,2,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
 0xBFA14,64,dolayli,,,,,1,,,,"C++ şablon kodu: küme arama, yoksa ekleme",gövde okundu
-0xBFABC,19,yok,,,,,2,,C++ şablon kodu,0x70118,vector: eleman sayısı veya kapasite (2 bayt),önceki bölümler
+0xBFABC,19,yok,,,,,2,,C++ şablon kodu,0x70118,vector: eleman sayısı (2 bayt),önceki bölümler
 0xBFAE4,60,dogrudan,,,invalid vector<T> subscript,,1,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
 0xBFB94,25,yok,,,,,1,,C++ şablon kodu,,iterator çifti döndürme (begin/end),önceki bölümler
-0xBFBD4,7,yok,,,,,1,,küçük yardımcı,,metin uzunluğu,kalıp
+0xBFBD4,7,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0xBFBE0,202,yok,,,,,1,,oyun belleği okuyucu,,yakındaki pazarları bulma,önceki bölümler
-0xBFE48,18,dolayli,,,,,2,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
-0xBFE70,18,yok,,,,,1,,C++ şablon kodu,0x70118,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
+0xBFE48,18,dolayli,,,,,2,,,,vector: eleman sayısı (büyük yapılar),kalıp
+0xBFE70,18,yok,,,,,1,,C++ şablon kodu,0x70118,vector: kapasite (büyük yapılar),önceki bölümler
 0xBFE98,39,yok,,,,,1,,C++ şablon kodu,0x70118,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0xBFEFC,76,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
-0xBFFC8,19,yok,,,,,1,,C++ şablon kodu,0x70118,vector: eleman sayısı veya kapasite (2 bayt),önceki bölümler
+0xBFFC8,19,yok,,,,,1,,C++ şablon kodu,0x70118,vector: kapasite (2 bayt),önceki bölümler
 0xBFFF0,38,yok,,,,,1,,C++ şablon kodu,0x70118,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0xC0050,77,dolayli,,,,,1,,,,C++ şablon kodu: 2 baytlık vector'e ekleme,gövde okundu
 0xC011C,27,dogrudan,,,,evet,1,,,,68 08 / 68 27 paketi,önceki bölümler
 0xC0170,204,dogrudan,,,,evet,1,,,,68 11/51 pazar açma,önceki bölümler
 0xC03E8,60,dogrudan,,,invalid vector<T> subscript,,1,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
 0xC0498,26,dolayli,,,,,1,,,,iterator çifti döndürme (begin/end),kalıp
-0xC04DC,7,dolayli,,,,,1,,,,metin uzunluğu,kalıp
+0xC04DC,7,dolayli,,,,,1,,,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0xC04E8,21,dolayli,,,,,2,,,,iterator kurucusu,kalıp
 0xC051C,19,dolayli,,,,,1,,,,sarmalayıcı: 12 baytlık elemanları kopyalama,çağrı bağı
 0xC054C,23,dolayli,,,,,2,,,,üç alanlı nesneyi (iterator) kopyalama,kalıp
@@ -2092,7 +2092,7 @@
 0xC2F10,8,dolayli,,,,,2,,,,C++ şablon kodu: bellek ayırma,kalıp
 0xC2F20,108,dolayli,,,,,1,,,,iostream: yerel ayar nesnesini alma (use_facet),gövde okundu
 0xC306C,31,yok,,,,,1,,metin/akış yardımcısı,0xBA598,iostream: akış kilidi (sentry) kurucusu,önceki bölümler
-0xC30BC,7,yok,,,,,1,,küçük yardımcı,,metin uzunluğu,kalıp
+0xC30BC,7,yok,,,,,1,,küçük yardımcı,,iostream: bağlı çıkış akışını döndürme (tie),kalıp
 0xC30C8,45,yok,,,,,1,,kapsayıcı/bellek,,iostream: çıkış akışını boşaltma (flush),gövde okundu
 0xC3134,16,yok,,,,,1,,metin/akış yardımcısı,0xBA598,iostream: tamponda kalan yer,önceki bölümler
 0xC3154,15,yok,,,,,1,,metin/akış yardımcısı,0xBA598,iostream: yazma işaretçisini ilerletme,önceki bölümler
@@ -2148,7 +2148,7 @@
 0xC5204,14,yok,,,,,2,,küçük yardımcı,,n kez aynı değeri yazma (fill_n),kalıp
 0xC5228,33,dolayli,,,,,1,,,,C++ şablon kodu: 2 baytlık elemanları kopyalama,aynı gövde
 0xC527C,24,dolayli,,,,,1,,,,sarmalayıcı: n kez aynı değeri yazma (fill_n),çağrı bağı
-0xC52B8,18,dolayli,,,,,1,,,,C++ şablon kodu: aynı değeri yazma,kalıp
+0xC52B8,18,dolayli,,,,,1,,,,C++ şablon kodu: 2 baytlık elemanları aynı değerle doldurma,kalıp
 0xC52E0,28,dolayli,,,,,1,,,,C++ şablon kodu: 2 baytlık elemanları kaydırma,gövde okundu
 0xC5318,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xC531E),gövde okundu
 0xC531E,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
@@ -2213,8 +2213,8 @@
 0xC75BA,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xC75DC,30,dolayli,,,,,4,,,,pakete metin ekleme,kalıp
 0xC7620,86,dogrudan,,,,,95,,,,paketi gecikmeli gönderme kuyruğuna ekleme,gövde okundu
-0xC770C,18,yok,,,,,2,,C++ şablon kodu,0xC7620,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
-0xC7734,18,yok,,,,,1,,C++ şablon kodu,0xC7620,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
+0xC770C,18,yok,,,,,2,,C++ şablon kodu,0xC7620,vector: eleman sayısı (büyük yapılar),önceki bölümler
+0xC7734,18,yok,,,,,1,,C++ şablon kodu,0xC7620,vector: kapasite (büyük yapılar),önceki bölümler
 0xC775C,39,yok,,,,,1,,C++ şablon kodu,0xC7620,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0xC77C0,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xC77E4,76,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
@@ -2222,7 +2222,7 @@
 0xC7B4C,60,dogrudan,,,invalid vector<T> subscript,,1,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
 0xC7BFC,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xC7C20,26,yok,,,,,1,,C++ şablon kodu,0x70118,iterator çifti döndürme (begin/end),önceki bölümler
-0xC7C64,7,yok,,,,,1,,küçük yardımcı,,metin uzunluğu,kalıp
+0xC7C64,7,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0xC7C70,21,yok,,,,,2,,C++ şablon kodu,0x70118,iterator kurucusu,önceki bölümler
 0xC7CA4,23,yok,,,,,2,,C++ şablon kodu,0x70118,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
 0xC7CD4,11,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: iterator ilerletme,kalıp
@@ -2334,7 +2334,7 @@
 0xCDF74,19,yok,,,,,2,,C++ şablon kodu,,map: anahtar arama (lower_bound),önceki bölümler
 0xCDFA0,17,yok,,,,,4,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xCDFC4,11,yok,,,,,4,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
-0xCDFDC,7,yok,,,,,2,,küçük yardımcı,,metin uzunluğu,kalıp
+0xCDFDC,7,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0xCDFE8,7,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: map düğümü alanına erişim,kalıp
 0xCDFF4,18,yok,,,,,2,,küçük yardımcı,,map: iki metin anahtarını sıralama için karşılaştırma,gövde okundu
 0xCE020,26,dolayli,,,,,2,,,,yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv,çağrı bağı
@@ -2349,7 +2349,7 @@
 0xCEA88,22,yok,,,,,1,,C++ şablon kodu,,iki değeri takas etme (swap),önceki bölümler
 0xCEAB4,22,yok,,,,,1,,C++ şablon kodu,,iki değeri takas etme (swap),önceki bölümler
 0xCEAE0,106,yok,,,,,1,,C++ şablon kodu,,map atama,önceki bölümler
-0xCEC04,7,yok,,,,,9,,küçük yardımcı,,metin uzunluğu,kalıp
+0xCEC04,7,yok,,,,,9,,küçük yardımcı,,map: en soldaki düğümün adresi,kalıp
 0xCEC10,21,yok,,,,,8,,C++ şablon kodu,0xCF7F4,iterator kurucusu,önceki bölümler
 0xCEC44,11,dolayli,,,,,4,,,,sarmalayıcı: map: sonraki düğüm,çağrı bağı
 0xCEC58,32,yok,,,,,5,,kapsayıcı/bellek,,map: alt ağacı özyinelemeli silme,gövde okundu
@@ -2383,7 +2383,7 @@
 0xD0274,72,yok,,,,,3,,C++ şablon kodu,,map ağacını özyinelemeli kopyalama,önceki bölümler
 0xD0350,16,dolayli,,,,,4,,,,map: alt ağacın en küçük düğümü,gövde okundu
 0xD0370,14,dolayli,,,,,4,,,,map: alt ağacın en büyük düğümü,gövde okundu
-0xD0390,7,yok,,,,,2,,küçük yardımcı,,metin uzunluğu,kalıp
+0xD0390,7,yok,,,,,2,,küçük yardımcı,,map: eleman sayısı,kalıp
 0xD039C,49,yok,,,,,2,,C++ şablon kodu,0xD052C,map: sonraki düğüm,önceki bölümler
 0xD0418,27,dolayli,,,,,2,,,,tek elemanı yok etme,kalıp
 0xD0468,17,yok,,,,,1,,C++ şablon kodu,,yapı kurucusu,önceki bölümler
@@ -2501,8 +2501,8 @@
 0xDCC0C,17,dolayli,,,,,1,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xDCC30,17,dolayli,,,,,1,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xDCC54,67,dolayli,,,,,1,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
-0xDCD04,18,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
-0xDCD2C,18,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
+0xDCD04,18,dolayli,,,,,1,,,,vector: eleman sayısı (büyük yapılar),kalıp
+0xDCD2C,18,dolayli,,,,,1,,,,vector: kapasite (büyük yapılar),kalıp
 0xDCD54,34,dolayli,,,,,1,,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0xDCDB0,76,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0xDCE7C,17,yok,,,,,2,,C++ şablon kodu,0xDC268,iterator kurucusu,önceki bölümler
@@ -2648,8 +2648,8 @@
 0xEC5FC,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0xEC630,104,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0xEC750,1463,dogrudan,,,Water of Life (90 HP) / Water of Love (180 HP) / Water of Grace (360 HP) / Water of Fav. (720 HP),,1,Tedarik,,,tedarik için NPC eşya tablosunu kurma,gövde okundu
-0xEDCD0,18,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
-0xEDCF8,18,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
+0xEDCD0,18,dolayli,,,,,1,,,,vector: eleman sayısı (büyük yapılar),kalıp
+0xEDCF8,18,dolayli,,,,,1,,,,vector: kapasite (büyük yapılar),kalıp
 0xEDD20,39,dolayli,,,,,1,,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0xEDD84,17,dolayli,,,,,1,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xEDDA8,76,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
@@ -2686,16 +2686,16 @@
 0xF6328,17,dolayli,,,,,1,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xF634C,17,dolayli,,,,,1,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xF6370,67,dolayli,,,,,1,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
-0xF6420,18,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
-0xF6448,18,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
+0xF6420,18,dolayli,,,,,1,,,,vector: eleman sayısı (büyük yapılar),kalıp
+0xF6448,18,dolayli,,,,,1,,,,vector: kapasite (büyük yapılar),kalıp
 0xF6470,39,dolayli,,,,,1,,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0xF64D4,76,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0xF65A0,480,dogrudan,,,Sundries / Armor / Weapon / Potion,,1,Tedarik,,,NPC'den alışveriş listesini alma,gövde okundu
 0xF6C00,17,dolayli,,,,,1,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xF6C24,17,dolayli,,,,,1,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xF6C48,67,dolayli,,,,,1,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
-0xF6CF8,18,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
-0xF6D20,18,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
+0xF6CF8,18,dolayli,,,,,1,,,,vector: eleman sayısı (büyük yapılar),kalıp
+0xF6D20,18,dolayli,,,,,1,,,,vector: kapasite (büyük yapılar),kalıp
 0xF6D48,39,dolayli,,,,,1,,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0xF6DAC,76,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0xF6E78,1050,dogrudan,,,Karus Eslant / Luferson / Human Eslant / EMC,evet,1,Tedarik,,,bölgeye göre anvil/kapı NPC iletişim kutusu paketleri,gövde okundu
@@ -2767,8 +2767,8 @@
 0xFCB04,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xFCB0A),gövde okundu
 0xFCB0A,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
 0xFCBAC,88,yok,,,,,2,,bot mantığı,0x5A70,sınıfın 0-1000 arası skill soneklerini tarayıp var olanları listeye ekleme,önceki bölümler
-0xFCCAC,17,yok,,,,,3,,C++ şablon kodu,0x5A70,vector: eleman sayısı veya kapasite,önceki bölümler
-0xFCCD4,17,yok,,,,,1,,C++ şablon kodu,0x5A70,vector: eleman sayısı veya kapasite,önceki bölümler
+0xFCCAC,17,yok,,,,,3,,C++ şablon kodu,0x5A70,vector: eleman sayısı,önceki bölümler
+0xFCCD4,17,yok,,,,,1,,C++ şablon kodu,0x5A70,vector: kapasite,önceki bölümler
 0xFCCFC,37,yok,,,,,1,,C++ şablon kodu,0x5A70,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0xFCD5C,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xFCD80,75,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
@@ -2776,7 +2776,7 @@
 0xFCF34,60,dogrudan,,,invalid vector<T> subscript,,2,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
 0xFCFE4,17,yok,,,,,2,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xFD008,24,yok,,,,,2,,C++ şablon kodu,0x5A70,iterator çifti döndürme (begin/end),önceki bölümler
-0xFD048,7,yok,,,,,2,,küçük yardımcı,,metin uzunluğu,kalıp
+0xFD048,7,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0xFD054,167,dolayli,,,,,1,,,,skill tablosundaki +0xA8 alanını 100 yapma veya geri alma,gövde okundu
 0xFD240,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0xFD246),gövde okundu
 0xFD246,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
@@ -2806,15 +2806,15 @@
 0xFE858,17,dolayli,,,,,2,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xFE87C,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xFE8A0,63,yok,,,,,1,,C++ şablon kodu,0xB1FB0,vector: aralık silme (erase),önceki bölümler
-0xFE94C,17,dolayli,,,,,2,,,,vector: eleman sayısı veya kapasite,kalıp
-0xFE974,17,yok,,,,,1,,C++ şablon kodu,0xB1FB0,vector: eleman sayısı veya kapasite,önceki bölümler
+0xFE94C,17,dolayli,,,,,2,,,,vector: eleman sayısı,kalıp
+0xFE974,17,yok,,,,,1,,C++ şablon kodu,0xB1FB0,vector: kapasite,önceki bölümler
 0xFE99C,37,yok,,,,,1,,C++ şablon kodu,0xB1FB0,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0xFE9FC,75,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0xFEAC8,248,dogrudan,,,Armor Merchant / Armor NPC Yakininda Olmalisiniz ! / Hata ! / Alinacak Armor Item Seciniz !,,1,,,,upgrade için NPC'den armor alma (10 birim içinde),gövde okundu
 0xFEE20,431,dogrudan,,,Upgrade Scroll Bulunamadi ! / Hata ! / Upgrade Islemi Tamamlandi. / Tamamlandi !,,1,,,,upgrade/çanta doldurma ana döngüsü,önceki bölümler
 0xFF3C0,60,dogrudan,,,invalid vector<T> subscript,,1,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
 0xFF470,24,dolayli,,,,,1,,,,iterator çifti döndürme (begin/end),kalıp
-0xFF4B0,7,dolayli,,,,,1,,,,metin uzunluğu,kalıp
+0xFF4B0,7,dolayli,,,,,1,,,,C++ şablon kodu: iterator: gösterdiği elemanın adresi,kalıp
 0xFF4BC,21,dolayli,,,,,2,,,,iterator kurucusu,kalıp
 0xFF4F0,33,dolayli,,,,,1,,,,C++ şablon kodu: bellek bloğu kaydırma (memmove),kalıp
 0xFF548,23,dolayli,,,,,2,,,,üç alanlı nesneyi (iterator) kopyalama,kalıp
@@ -2830,7 +2830,7 @@
 0xFFC90,11,dolayli,,,,,1,,,,C++ şablon kodu: bellek ayırma,kalıp
 0xFFCA4,33,dolayli,,,,,1,,,,C++ şablon kodu: bellek bloğu kaydırma (memmove),kalıp
 0xFFCFC,24,dolayli,,,,,1,,,,sarmalayıcı: n kez aynı değeri yazma (fill_n),çağrı bağı
-0xFFD38,20,dolayli,,,,,1,,,,C++ şablon kodu: aynı değeri yazma,kalıp
+0xFFD38,20,dolayli,,,,,1,,,,C++ şablon kodu: 4 baytlık elemanları aynı değerle doldurma,kalıp
 0xFFD60,28,dolayli,,,,,1,,,,C++ şablon kodu: 4 baytlık elemanları kaydırma,aynı gövde
 0xFFD9C,10,yok,,,,,2,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
 0xFFDAF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp

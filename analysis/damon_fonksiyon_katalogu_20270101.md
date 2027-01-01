@@ -59,8 +59,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB4BC` — iterator kurucusu _(önceki bölümler)_
 - `0xB4F0` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
 - `0xB58C` — eleman aralığını yok etme sarmalayıcısı _(önceki bölümler)_
-- `0xB714` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
-- `0xB73C` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0xB714` — vector: eleman sayısı _(önceki bölümler)_
+- `0xB73C` — vector: kapasite _(önceki bölümler)_
 - `0xB764` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
 - `0xB7C4` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xB998` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
@@ -68,8 +68,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xDF04` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xDF28` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xDF4C` — vector: aralık silme (erase) _(önceki bölümler)_
-- `0xDFFC` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
-- `0xE024` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0xDFFC` — vector: eleman sayısı _(önceki bölümler)_
+- `0xE024` — vector: kapasite _(önceki bölümler)_
 - `0xE04C` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
 - `0xE290` — kendi koordinatı hazır mı (sıfırdan farklı) _(gövde okundu)_
 - `0xFF8C` — iterator kurucusu _(önceki bölümler)_
@@ -138,8 +138,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x14494` — yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv _(çağrı bağı)_
 - `0x144DC` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
 - `0x14500` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
-- `0x1479C` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
-- `0x147C4` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0x1479C` — vector: eleman sayısı (büyük yapılar) _(önceki bölümler)_
+- `0x147C4` — vector: kapasite (büyük yapılar) _(önceki bölümler)_
 - `0x147EC` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
 - `0x14848` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0x1780C` — sarmalayıcı: 84 baytlık elemanları kopyalama _(gövde okundu)_
@@ -171,8 +171,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x1E388` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0x1E3AC` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0x1E3D0` — vector: aralık silme (erase) _(önceki bölümler)_
-- `0x1E480` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
-- `0x1E4A8` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0x1E480` — vector: eleman sayısı _(önceki bölümler)_
+- `0x1E4A8` — vector: kapasite _(önceki bölümler)_
 - `0x1E4D0` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
 - `0x23870` — iterator kurucusu _(önceki bölümler)_
 - `0x238B4` — 16 baytlık elemanları kopyalama _(gövde okundu)_
@@ -264,8 +264,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x5D68C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0x5D6B0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0x5D6D4` — vector: aralık silme (erase) _(önceki bölümler)_
-- `0x5D784` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
-- `0x5D7AC` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0x5D784` — vector: eleman sayısı (büyük yapılar) _(önceki bölümler)_
+- `0x5D7AC` — vector: kapasite (büyük yapılar) _(önceki bölümler)_
 - `0x5D7D4` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
 - `0x5D960` — flood listesindeki satırı kendi kanalına gönderme _(gövde okundu)_
 - `0x5D990` — flood listesine satır ekleme _(gövde okundu)_
@@ -446,8 +446,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x6D6CC` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0x6D6F0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0x6D714` — vector: aralık silme (erase) _(önceki bölümler)_
-- `0x6D7C4` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
-- `0x6D7EC` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0x6D7C4` — vector: eleman sayısı (büyük yapılar) _(önceki bölümler)_
+- `0x6D7EC` — vector: kapasite (büyük yapılar) _(önceki bölümler)_
 - `0x6D814` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
 - `0x6EB4C` — iterator kurucusu _(önceki bölümler)_
 - `0x6EB90` — eleman aralığını kopyalama _(önceki bölümler)_
@@ -733,11 +733,11 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xBF7BC` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xBF7E0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xBFA14` — C++ şablon kodu: küme arama, yoksa ekleme _(gövde okundu)_
-- `0xBFABC` — vector: eleman sayısı veya kapasite (2 bayt) _(önceki bölümler)_
+- `0xBFABC` — vector: eleman sayısı (2 bayt) _(önceki bölümler)_
 - `0xBFB94` — iterator çifti döndürme (begin/end) _(önceki bölümler)_
-- `0xBFE70` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0xBFE70` — vector: kapasite (büyük yapılar) _(önceki bölümler)_
 - `0xBFE98` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
-- `0xBFFC8` — vector: eleman sayısı veya kapasite (2 bayt) _(önceki bölümler)_
+- `0xBFFC8` — vector: kapasite (2 bayt) _(önceki bölümler)_
 - `0xBFFF0` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
 - `0xC0050` — C++ şablon kodu: 2 baytlık vector'e ekleme _(gövde okundu)_
 - `0xC051C` — sarmalayıcı: 12 baytlık elemanları kopyalama _(çağrı bağı)_
@@ -814,8 +814,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xC7094` — olay: yazılan adı Ban Notice listesine ekleme _(gövde okundu)_
 - `0xC728C` — olay: pencereyi kapatma _(gövde okundu)_
 - `0xC7340` — VCL: TfrmNoticeNickList form sınıfı yıkıcısı _(gövde okundu)_
-- `0xC770C` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
-- `0xC7734` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
+- `0xC770C` — vector: eleman sayısı (büyük yapılar) _(önceki bölümler)_
+- `0xC7734` — vector: kapasite (büyük yapılar) _(önceki bölümler)_
 - `0xC775C` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
 - `0xC77C0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xC7BFC` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
@@ -999,8 +999,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xFC9BA` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
 - `0xFCA62` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
 - `0xFCB0A` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
-- `0xFCCAC` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
-- `0xFCCD4` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0xFCCAC` — vector: eleman sayısı _(önceki bölümler)_
+- `0xFCCD4` — vector: kapasite _(önceki bölümler)_
 - `0xFCCFC` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
 - `0xFCD5C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xFCFE4` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
@@ -1022,7 +1022,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xFE858` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xFE87C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xFE8A0` — vector: aralık silme (erase) _(önceki bölümler)_
-- `0xFE974` — vector: eleman sayısı veya kapasite _(önceki bölümler)_
+- `0xFE974` — vector: kapasite _(önceki bölümler)_
 - `0xFE99C` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
 - `0xFEAC8` — upgrade için NPC'den armor alma (10 birim içinde) _(gövde okundu)_
 - `0xFEE20` — upgrade/çanta doldurma ana döngüsü _(önceki bölümler)_
