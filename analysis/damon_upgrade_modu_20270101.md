@@ -35,14 +35,28 @@ Arayüz listesindeki işaretli satırların sayı hücresi (`StrToInt`) kuyruğa
 | Ofset | Boy | Alan |
 |---|---|---|
 | 0 | 3 | `5B 02 01` |
-| 3 | 4 | nesnenin `+8` alanı (şablonda `0x278C`; anlamı doğrulanmadı, büyük olasılıkla NPC) |
+| 3 | 4 | Anvil NPC kimliği (nesnenin `+8` alanı) |
 | 7 | 4 | eşya kimliği |
 | 11 | 1 | eşya gözü |
 | 12 | 4 | scroll kimliği |
 | 16 | 1 | scroll gözü |
 | 17 | 40 | boş malzeme gözleri (şablon: kimlik 0, göz `FF`) |
 
-Sonucun nasıl okunduğu incelenmedi.
+**Anvil kimliği:** `0x4FE158`, `+8` alanını "Anvil NPC ID" kutusundan (`txtUpgradeAnvilID`) okuyor. "ID AL" düğmesi
+(`0x4B1F44`) kutuya seçili hedefin kimliğini yazıyor. Kutunun başlangıç değeri 0, yanında "Opsiyonel" yazıyor; boş veya
+bozuk metin de 0 sayılıyor. Şablondaki `0x278C` her gönderimde bu değerle eziliyor, yani kutu doldurulmazsa pakete 0 gidiyor.
+
+## Sonuç
+
+Bot upgrade sonucunu **okumuyor**:
+
+- Gelen paket işleyicilerinde (`0x4DDEA4`, `0x4DEF10`) `5B` dalı yok; cevap oyuna değiştirilmeden geçiyor.
+- Giden paketleri inceleyen `0x4E9394` içinde `5B 0D` için bir dal var, ama gövdesi boş.
+- Ana döngü paketten önce yalnız scroll gözündeki eşyanın adına bakıyor. Ad seçili scroll ile uyuşmuyorsa scroll'u çantada
+  yeniden arıyor. Eşyanın basıldığına, yandığına veya derecesine bakmıyor.
+
+Buna göre her işaretli göz için bir paket gidiyor, sonuç ne olursa olsun sıradakine geçiliyor. "Upgrade Islemi Tamamlandi."
+kutusu bütün paketlerin gönderildiğini gösteriyor, başarıyı değil. Yeni dereceler "Listeyi Yenile" ile görülüyor.
 
 ## Alım paketi — `0x4FDD64` (doğrulanan, 20 bayt)
 

@@ -183,8 +183,8 @@
     },
     {
       "path": "analysis/damon_upgrade_modu_20270101.md",
-      "size": 2257,
-      "sha256": "00d8b046f41d8f80df324c3629dc6a1a4c2d068255649be89a27d45192e1c418"
+      "size": 3284,
+      "sha256": "f565f32198487453fe257832f21e8ac5ab308d8d70ca6982af304678aef8f31c"
     },
     {
       "path": "analysis/FarmexBot_damon_cozumlemeler_20270101.md",
@@ -5344,7 +5344,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 28665,
-      "sha256": "01a824d1120c47f65d4b2c9a64c70e95cdc11c835dcd387ec14a76299fcafd8d"
+      "sha256": "00ed6c862ec46426fe14b15d4ada44cba9c8999f7ec07c6b47b943838bec501e"
     },
     {
       "path": "farmex_rebuild/source_bank_item.py",
