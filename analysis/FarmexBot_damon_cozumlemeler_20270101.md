@@ -770,3 +770,124 @@ Her eklemede sunucu yanıtı bekleniyor, 10 sn gelmezse bot duruyor. Satılacak 
 ### Açık kalanlar
 
 - Sunucunun bu paketlere uyguladığı kurallar (upgrade başarısı, pazar bekleme süresi).
+
+## 12. Kalan fonksiyonlar, loot, NPC, rota ve ağ kolları
+
+Adresler RVA. Bu bölümde işlev sütunu boş kalan 2.917 fonksiyon etiketlendi.
+
+### Kapsam
+
+`damon_fonksiyon_dizini.csv` dosyasına `islev_kaynak` sütunu eklendi. 3.373 fonksiyonun dağılımı:
+
+| Kaynak | Sayı | Anlamı |
+|---|---:|---|
+| önceki bölümler | 402 | daha önce etiketlendi |
+| gövde okundu | 882 | etiket o fonksiyonun kendi decompile çıktısından yazıldı; uzun gövdelerin bir kısmında yalnızca başı, dizeleri ve çağrıları okundu |
+| aynı gövde | 25 | okunan bir fonksiyonla aynı gövde |
+| çağrı bağı | 141 | tek çağrılık sarmalayıcı; etiket çağırdığı fonksiyondan geliyor |
+| olay bağı | 110 | arayüz olayı; etiket olay adı ve çağırdığı fonksiyondan geliyor |
+| kalıp | 1.530 | C++/VCL şablonu, paket alanı okuma-yazma veya import köprüsü kalıbı |
+| kütüphane sınıfı | 229 | yalnızca hangi kütüphaneye ait olduğu belli |
+| kapsam dışı | 54 | captcha zinciri; incelenmedi |
+
+Kapsam dışı 54 fonksiyon hariç hepsinin bir etiketi var. Bu, her satırın tek tek çözüldüğü anlamına gelmez.
+
+### Loot (`0x17344`)
+
+Açılan her kutu için `0x54` baytlık bir kayıt tutuluyor: 8 item, alındı ve istendi bayrakları, zaman damgaları.
+
+1. `23` paketiyle kutu listeye giriyor (`0x1464C`), `24` ile içeriği (`0x14A28`), `26` ile alma sonucu (`0x14E7C`) yazılıyor.
+2. Açma ve alma istekleri kutu başına en az 1 sn arayla yineleniyor. Kutu 17 sn sonra listeden siliniyor.
+3. Kutuya uzaklık en fazla 15 birim. Loot kipindeki pet etkinse 80 birimden az olması yetiyor.
+4. Seçim `0x158CC`'de: her şey, yalnız coin ya da ölçütler (upgrade seviyesi, tür, NPC fiyatı) ile loot listesi.
+
+**Hata:** `0x15148` liste bayrağını yalnızca item adı listedekiyle eşleşince yazıyor ve başta sıfırlamıyor. Bayraklar global (`0x55E3FD`–`0x55E404`). Listede olmayan bir item, aynı göz için önceki kutudan kalan değeri kullanıyor; istenmeyen item alınabilir veya istenen atlanabilir. Loot listesi tüm item'larla dolduruluyorsa etkisi görülmez.
+
+### NPC ziyareti (`0xF7CBC`)
+
+Durum `+0x600` alanında:
+
+| Durum | İş |
+|---|---|
+| 1-2 | NPC'yi bul, adına göre ne yapılacağını seç |
+| 3 | onarım: giyili item'lar, sonra çanta (`3B 01`, `3B 02`) |
+| 4 | satış (`0xF5710`, paket `0xC9068`) |
+| 5 | VIP depodan geri al; item kaldıysa 4'e dön |
+| 6 | alışveriş (`0xF65A0`, paket `0xC94B4`; ağırlık, coin ve adet denetimli) |
+| 7 | Inn / banka |
+| 8 | VIP depo; item kaldıysa 7'ye dön |
+| 9 | anvil veya kapı NPC'sinin iletişim kutusu (`0xF6E78`, `55 00 ..`) |
+| 10-11 | bitti, rotaya dön |
+
+NPC grup ID'leri: Sundries 255000, Armor 202001, Weapon 201001, Potion 253000, Amore 278000.
+
+### Supply ne zaman başlıyor (`0xF3EA0`)
+
+- Çanta dolu ya da ağırlık %85 ve üstüyse, 60 sn'de bir otomatik banka ve silme.
+- Silah kırıldıysa çantadaki sağlam yedeğe geçiş.
+- Kırık zırh, ayardaki ağırlık sınırı, dolu çanta veya eksik supply item'ında VIP depo ya da supply rotası.
+- İstenirse bunun yerine bot duruyor, `/Town` atıyor ve alarm çalıyor.
+
+### Rota yorumlayıcısı (`0xF926C`)
+
+| Adım | Davranış |
+|---|---|
+| Town | `48 00`, 2 sn bekleme |
+| Koordinat | 2,0 birim yaklaşınca tamam |
+| Bekle | ayardaki saniye |
+| Otur / Kalk | oyunun oturma komutu |
+| Gate Skill | Mage/Priest sınıf+700, 1,5 sn |
+| Gate / Gate Open | `4B` / `33` |
+| Delos Gate Open | NPC'ye 8 birim yaklaş, `20 01` |
+| Delos Gate | iletişim kutusu paketi; 10 birimden çok yer değişince tamam |
+| Change Camp | `27 04` |
+| diğer adlar | NPC adı sayılıyor, `0xF7CBC` çağrılıyor |
+
+`0xF1DC4` rotayı yürütürken ilk 10 sn'den sonra saniyede bir düşman ve AntiCR denetimi yapıyor. Rota bitince slota 1,5–70 birim uzaktaysa yürüyerek dönüyor.
+
+### Diğer kollar
+
+| Kol | Fonksiyon | Davranış |
+|---|---|---|
+| Monster Stone | `0xC6CA8`, `0xC66FC` | taşı `5F 06` ile kullanıyor, 50 birim içinde hedef seçiyor; taş bitince duruyor |
+| Item kırma (mod 5) | `0x71E7C` | `Moira` NPC'sine 10 birimden yakınken ayardaki aralıkla; çanta dolunca veya Abyss Gem bitince duruyor |
+| Otomatik stat/skill | `0x59934` | 500 ms'de bir puan dağıtıyor |
+| Koruma denetimleri | `0x59AD4` | NP, coin, seviye, saat, parti, priest, loot'suz süre, Devil item alarmı |
+| DC sonrası | `0x5A4AC` | alarm, oyunu veya bilgisayarı kapatma ya da yeniden giriş |
+| Sohbet | `0x569FC` | günlük, sohbetten uzaktan komut, sınıfa göre buff istekleri; "illegal software" duyurusunda ayara göre alarm, DC, Town, rota, Genie veya oyunu kapatma |
+| Satış | `0xF5710` | 14'erli gruplar; upgrade seviyesi banka sınırında olan item satılmıyor |
+| Supply eksik mi | `0xFA430` | item çantada yoksa ya da adedi 3'ten (Arrow'da 11'den) azsa eksik |
+| Parti | `0xCBEBC` | daveti ayara göre kabul veya ret |
+
+### Kontrol sunucusu ve giriş bilgileri
+
+- Trafik AES-GCM ile şifreli (`0xC63EC`, `0xC62E4`). Oturum anahtarı DLL'e gömülü RSA açık anahtarıyla şifreleniyor (`0xC6260`).
+- `0x100CE0` karakter adı, bölge, seviye, sınıf, coin, konum ve bot durumunu bildiriyor.
+- **OTP seed sunucuya gidiyor.** `0x133C4`, `Settings.ini` içindeki `[OTP] SEED` değerini `0x5132DC`'ye okuyor. Giriş ekranında kod istenince `0x1014D0` bu seed'i sunucuya gönderiyor. Cevap (`0x82`, en çok 15 karakter) `0x101484` ile saklanıp `0x127EC` ile OTP alanına yazılıyor. Kod yerelde üretilmiyor; seed'i alan sunucu sonradan da geçerli kod üretebilir.
+- Bu yol yalnızca OTP ayarı açık, seed dolu ve istemci türü 1 ise çalışıyor.
+- Kullanıcı adı ve şifre tamponlarını (`0x55E3C8`, `0x55E3CC`) doğrudan okuyan tek yer oyunun giriş ekranını dolduran `0x128A4`. Bu modülde sunucuya gönderildiklerini gösteren bir yol bulunmadı; loader incelenmedi.
+
+### Ortam doğrulamaları (`0xE8E1C`)
+
+Beş denetim, kodu çalışma anında açılıp sonra yeniden karıştırılan bir bölgede duruyor (`0xE8CDC`):
+
+| Fonksiyon | Ne yapıyor |
+|---|---|
+| `0xE7694`, `0xE7B28`, `0xE8930` | ilk komutlarda kendi bayrağını 1 yapıp dönüyor; gövdelerinin kalanı çalışmıyor |
+| `0xE851C` | `xxd-0.xem` adlı süreci arıyor; süreç **yoksa** doğrulama başarısız. Adın XIGNCODE'a ait olduğu dosyadan değil, genel bilgiden |
+| `0xE8BF0` | 14 karakterlik bir metnin sabit konumlarını karşılaştırıyor; metni yazan kod bu modülde bulunmadı |
+
+Hata ayıklayıcı araması değil, botun beklenen oyun ortamında çalışıp çalışmadığının denetimi. İlk üçünün boş olması derleme tercihi mi, sonradan yapılmış bir değişiklik mi, dosyadan anlaşılmıyor.
+
+### Nasıl kontrol edildi
+
+- Loot süre ve uzaklıkları, liste bayrağı hatası, NPC durum geçişleri, %85 / 60 sn eşiği, rota eşikleri, NPC grup ID'leri ve OTP yolu disassembly'den doğrulandı. Diğer maddeler decompile çıktısına dayanıyor.
+- Otomatik etiketlerden rastgele örnekler gövdeleriyle karşılaştırıldı. İlk turda kısa sarmalayıcılarda yanlış yayılan etiketler bulundu; kural değiştirilip etiketler yeniden üretildi.
+- Sınıf adı geçen etiketler `nesne` sütunuyla ve cast yoluyla karşılaştırıldı; Warrior/Kurian karışıklığı bu aşamada düzeltildi.
+
+### Hâlâ açık
+
+- Sunucu tarafının davranışı ve lisans kararı.
+- Oyun içi yapıların adresleri: loader veya sunucu çalışma anında dolduruyor.
+- "kütüphane sınıfı" etiketli 229 fonksiyonun tek tek işlevi.
+- Captcha zinciri bilinçli olarak kapsam dışı.
