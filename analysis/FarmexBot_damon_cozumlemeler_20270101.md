@@ -441,7 +441,7 @@ oyun tick'i → 0x470118 → 0x6FA0C
 ```
 
 ### Kesin olmayanlar
-- `0x56F462/463/464` paket hook'unda değişiyor; canlı/ölü/harita geçişi gibi görünüyorlar ama isimleri çıkarım.
+- `0x56F462/463/464` bayraklarının anlamı 9. bölümde gelen paketlerden çözüldü.
 - `0x470118`'in yerleştiği oyun fonksiyonunun adı ve saniyedeki çağrı sayısı DLL'den anlaşılmıyor.
 - `0x827F80` ve `0x896F80` adresleri önceki canlı profil kayıtlarından; DLL onları `[0x55E6B8]` ve `[0x55E64C]` üzerinden çağırıyor.
 
@@ -509,7 +509,7 @@ tick 0x470118 → 0x5B44C
 | Mage | `0x9C498` → `0x9BE88` → `0x9B0D4` | `0x9C640` → `0x9C80C` → `0x9F58C` → tipe göre 7 kurucu |
 | Kurian | `0x72620` → `0x72E54` → `0x73274` | `0x7254C` → yalnızca `0xDB4C` (temel atak) |
 
-Legal yolların hepsi oyunun kendi skill fonksiyonuna (`0x6632C` / `0x66384`) gidiyor. Priest'in paket kolu karışık: `0xD5330`, `0xD6690`, `0xD56EC` ve `0xD4890` paket modunda da legal wrapper'ı çağırıyor. Debuff kolu `0xD5EAC` ise moda bakıyor: legalde wrapper, pakette `0xD8A24`.
+Legal yolların hepsi oyunun kendi skill fonksiyonuna (`0x6632C` / `0x66384`) gidiyor. Priest'in destek kolları (`0xD5330`, `0xD6690`, `0xD56EC`, `0xD4890`) iki modda ortak; içeride moda bakıp legalde wrapper'ı, pakette kendi paket kurucusunu çağırıyorlar. Debuff kolu `0xD5EAC` de aynı: pakette `0xD8A24`.
 
 ### Skill seçimi
 
@@ -562,6 +562,99 @@ Warrior (`0x57D578`) ve Priest (`0x57D0F8`) aynı 7 adımlı kalıbı kullanıyo
 
 ### Kesin olmayanlar
 
-- Skill adlarını yazmadım; binary'de yalnızca sonekler var.
+- Skill adları: ilk sürümde "binary'de yalnızca sonekler var" yazmıştım, bu yanlıştı. Adlar arayüz listelerinde gömülü; bkz. [damon_skill_tablosu.md](damon_skill_tablosu.md).
 - "MP" alanı (`[0x55E728]`) kullanımından çıkarıldı.
 - Sunucunun paketleri kabul edip etmediği statik analizle görülemez.
+
+## 9. Ayarlar, destek kolları ve tick işleri
+
+Kaynak: gömülü formlar (DFM), RTTI, Capstone ve Ghidra. Adresler RVA, `0x56…`/`0x57…` alanları VA. Ek dosyalar:
+
+- [damon_ayar_haritasi.md](damon_ayar_haritasi.md): 591 ayar alanı, hangi kutunun yazdığı ve hangi fonksiyonun okuduğu.
+- [damon_skill_tablosu.md](damon_skill_tablosu.md): 201 skill adı, soneki ve botun koşulu. Adında gereksinim yazan 34 skillin 34'inde koşul etiketle aynı.
+- [damon_fonksiyon_dizini.csv](damon_fonksiyon_dizini.csv): 3.373 fonksiyonun tamamı ve her birinin kanıt düzeyi.
+
+### Kapsam
+
+| Kanıt düzeyi | Fonksiyon |
+|---|---|
+| Doğrudan (olay adı, ayar, dize veya paket) | 1.069 |
+| Dolaylı (etiketli bir fonksiyonun komşusu) | 938 |
+| Etiket yok (çoğu küçük RTL/kapsayıcı kodu) | 1.313 |
+| Kapsam dışı (captcha) | 53 |
+
+Yani dosyanın tamamı %100 çözülmüş değil. Etiketsiz grupta ağ/lisans tarafına ait bazı büyük fonksiyonlar da var.
+
+### Durum bayrakları (gelen paket işleyicisi `0xDDEA4`)
+
+| Bayrak | Anlam | Değiştiren paket |
+|---|---|---|
+| `0x56F463` | karakter ölü | `11` + kendi ID → 1; `12` → 0 |
+| `0x56F464` | bölge geçişi sürüyor | `27 03` (farklı bölge) → 1; `27 02` → 0 |
+| `0x56F462` | karakter durumu uygun | `29` + kendi ID, tip 3: değer 4 → 0, diğerleri → 1 |
+
+Aynı işleyici bazı paketleri oyuna hiç ulaştırmıyor: kullanıcıları gizle (`15 01`), clan daveti (`3C 11 01`, ret gönderir), savaş daveti (`75 01`, ret gönderir). `chFreeGenie` ise gelen `97 01 04/05` paketinin süre alanını değiştiriyor.
+
+### Ana tick `0x70118`
+
+`0x56F44C` çalışma modunu seçiyor: 0 normal bot (`0x6FA0C`), 2 maden (`0x7C36C`), 3 upgrade (`0xFEE20`), 4 pazar (`0x6FDB0`), 5 item kırma (`0x71E7C`). Oyun bağlantısı yoksa `0x5A4AC` relog/alarm koluna geçiyor.
+
+### Destek kolları
+
+| İş | Fonksiyon | Davranış |
+|---|---|---|
+| Priest heal | `0xD5330` | önce kendisi, sonra party; paket modunda `0xD8DE4`, kendine 2 sn aralık |
+| Party heal hedefi | `0xD4738` | yüzdesi sınırın altında, yaşayan, 29 birimden yakın üyeler içinde HP'si en düşük olan; üye başına 2,5 sn |
+| Buff / AC | `0xD56EC` | party buff, üyenin max HP'si son bufftan sonra kaydedilen değerden farklıysa; AC üye başına 603 sn'de bir |
+| Cure | `0xD6690` | yalnızca kendine; disease için 1. ağaç ≥ 35, curse için ≥ 25 |
+| Mage TP | `0x9A190` | HP'si düşük veya seçilen üye 20 birimden uzaksa ya da görünmüyorsa `xxx004` |
+| Warrior provoke | `0x10A770` | `xxx645`, ardından 75 → 60 → 35 → 25 sırasıyla Hate skilleri |
+| Pot / hammer | `0xE898` | sıra: hammer, MP, HP; seçili pot yoksa çantadaki diğer potlar |
+| Pet | `0xFD0C` | çağırma, mod (`76 01 05`), açlık sınırında besleme |
+
+Priest heal, buff ve cure kolları da moda bakıyor: paket modunda `0xD8DE4`, `0xD8FE0`, `0xD90EC`/`0xD9108` kullanılıyor. **8. bölümdeki "paket modunda da legal wrapper'ı çağırıyor" cümlesi bu kollar için yanlıştı ve düzeltildi.**
+
+### Chat komutları (`0x569FC`)
+
+Gelen `10` paketinin metni ayardaki kelimeyle karşılaştırılıyor: DC, kalk, bot başlat/durdur, genie başlat/durdur, town, merkeze dön. PM ve party mesajları ayrıca sınıfa göre buff/AC/cure/TP/swift isteği oluyor. Duyuru (`10 07`) içinde `illegal software` geçerse ban notice sayılıyor; eylem DC, town, rota, genie veya oyunu kapatma.
+
+### Tedarik (`0xF3EA0`)
+
+Sıra: dolu çanta/ağırlık temizliği, silah değiştirme, Monster Stone → EXP (`5F 0B`), RPR, ağırlık, çanta doluluğu (önce VIP depo), eksik item. Hepsi `0xF27BC` ile "Supply" rotasını yüklüyor; `chSupplyTownAlarm` açıksa rota yerine bot durup town ve alarm oluyor. Rotayı `0xF1DC4` → `0xF926C` yürütüyor: town (HP ≥ %50 ise `48`, 2 sn), koordinat (≤ 2 birim), bekleme, gate, NPC (`20 01`, < 8 birim) ve satıcı işlemleri (`0xF7CBC`).
+
+### Gönderilen diğer paketler
+
+| Paket | Tetikleyen |
+|---|---|
+| `08 01` | temel atak |
+| `00` | DC |
+| `12 01` | öldükten sonra kalk |
+| `48 00` | town |
+| `20 01` | NPC'ye tıkla |
+| `2F 02 01` / `2F 02 00` | party kabul / ret |
+| `3B 01` / `3B 02` | tedarikte tamir kolu (`0xF4A50`) |
+| `3C 11`, `75 04` | clan / savaş daveti reddi |
+| `5B 02` | upgrade |
+| `21 01` | NPC'den alım (upgrade ekranı) |
+| `5F 0B` | Monster Stone → EXP |
+| `76 01 05` | pet modu |
+| `97 01` | genie |
+| `99 02` | achieve ödülü |
+
+### Arayüzde olup çalışmayan kutular
+
+38 alan yazılıyor ama okuyan kod bulamadım. Öne çıkanlar:
+
+- **Priest:** party cure curse/disease, resistance, malice HP kontrolü, boşta otur, beş temel skill.
+- **Mage:** çift skill, Blaze, Vampiric Fire, Chill, Counter Spell, Light Shock.
+- **Warrior:** Binding, Wall of Iron, Inevitable Murderous.
+- **Genel:** trade block, kendi ırkını gizle, obje gizle, merchant önizleme gizle, Anti Casting Failed, bot durunca genie kapat.
+- **Diğer:** bankadan al, Monster Stone Magic Bag, slotta all chat, Anti-CR speed hack kapat, rasgele slot merkezi.
+
+Ban notice'taki "yalnızca listeden biri banlanırsa" kutusu da etkisiz: kutu `0x576654`'e yazıyor, kontrol `0x57663E`'ye bakıyor ve o alana yazan kod bulamadım.
+
+### Statik analizle kesinleşmeyenler
+
+- Sunucunun bu paketlere cevabı ve kabul kuralları.
+- Oyun offset'lerinin değerleri; bağlantı sonrası loader'dan geliyor.
+- Okuyanı bulunamayan alanların dolaylı bir kopya üzerinden okunup okunmadığı.
