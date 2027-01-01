@@ -631,8 +631,8 @@
 0x5C3C4,22,yok,,,,,0,,kapsayıcı/bellek,,yıkıcı: çalışma zamanı: AnsiString yıkıcısı,çağrı bağı
 0x5C408,51,yok,,,,,0,,VCL,,form sınıfı kurucusu (TCustomForm),önceki bölümler
 0x5C494,64,dogrudan,btnAddKoordinatDolasClick,,,,0,,,,arayüz olayı: bulunulan koordinatı gezinti listesine ekleyip Bot ayarlarını yeniden okur,gövde okundu
-0x5C564,21,dogrudan,btnClearKoordinatDolasClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0x5C59C,21,dogrudan,Button12Click,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
+0x5C564,21,dogrudan,btnClearKoordinatDolasClick,,,,0,,,,arayüz olayı: gezinti koordinat listesini temizleyip Bot ayarlarını yeniden okur,gövde okundu
+0x5C59C,21,dogrudan,Button12Click,,,,0,,,,arayüz olayı: gezinti listesinde seçili koordinatı silip Bot ayarlarını yeniden okur,gövde okundu
 0x5C5D4,78,dogrudan,txtkorddolasbeklemeChange,,ili Hedef Bulunamadi ! / jßP,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0x5C688,24,dolayli,,,,,0,,,,VCL: form sınıfı yıkıcısı,kalıp
 0x5C6D4,41,yok,,,,,0,,VCL,,form sınıfı kurucusu (TCustomForm),önceki bölümler
@@ -644,7 +644,7 @@
 0x5CFDC,24,dolayli,,,,,0,,,,VCL: form sınıfı yıkıcısı,kalıp
 0x5D028,99,dogrudan,,,jßP,,0,,,,form sınıfı kurucusu (TCustomForm),kalıp
 0x5D11C,24,dolayli,,,,,0,,,,VCL: form sınıfı yıkıcısı,kalıp
-0x5D168,214,dogrudan,,,All Chat / Party / Clan / Shout,,2,,,,flood kanal adını koda çevirme,gövde okundu
+0x5D168,214,dogrudan,,,All Chat / Party / Clan / Shout,,2,,,,flood mesajını adı verilen kanala gönderme,gövde okundu
 0x5D3F8,211,dolayli,,,,,4,,,,flood mesaj listesini arayüzden okuma,gövde okundu
 0x5D68C,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x5D6B0,17,yok,,,,,1,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
@@ -653,7 +653,7 @@
 0x5D7AC,18,yok,,,,,1,,C++ şablon kodu,0x545EC,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
 0x5D7D4,39,yok,,,,,1,,C++ şablon kodu,0x545EC,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0x5D838,119,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
-0x5D960,18,dolayli,,,,,1,,,,sarmalayıcı: flood kanal adını koda çevirme,çağrı bağı
+0x5D960,18,dolayli,,,,,1,,,,flood listesindeki satırı kendi kanalına gönderme,gövde okundu
 0x5D990,128,dolayli,,,,,1,,,,flood listesine satır ekleme,gövde okundu
 0x5DB1C,100,dogrudan,,,OTOMATIK FLOOD BASLAT / OTOMATIK FLOOD DURDUR,,1,,,,otomatik flood başlatma/durdurma,gövde okundu
 0x5DC58,86,dolayli,,,,,1,,,,flood döngüsü: süresi gelen mesajı sırayla gönderme,gövde okundu
@@ -723,7 +723,7 @@
 0x60BF0,440,dogrudan,,,ITEMCOUNT / INFO / SUBITEMCOUNT / CHECKED,,4,,,,tabloyu dosyadan yükleme,gövde okundu
 0x6119C,70,dolayli,,,,,2,,,,listeyi dosyadan yükleme,gövde okundu
 0x61274,33,dolayli,,,,,4,,,,başka süreçten metin okuma,gövde okundu
-0x612C4,43,dogrudan,,,,,54,,,,iki varlık arasındaki uzaklığı ölçme,gövde okundu
+0x612C4,43,dogrudan,,,,,54,,,,kendi konumunun verilen noktaya 2B uzaklığı,gövde okundu
 0x61348,31,dolayli,,,,,4,,,,iki nokta arası uzaklık (tam sayı koordinat),gövde okundu
 0x613A0,13,dolayli,,,,,3,,,,yüzde hesabı (sıfıra bölme korumalı),gövde okundu
 0x613B8,727,dolayli,,,,,19,,,,sayıyı binlik ayraçlı metne çevirme,gövde okundu
@@ -838,7 +838,7 @@
 0x66C08,21,dolayli,,,,,1,,,,oyunun skill puanı verme fonksiyonuna köprü,gövde okundu
 0x66C3C,25,dogrudan,,,,,24,,,,hedefe doğru durma/dönme,gövde okundu
 0x66C74,18,dogrudan,,,,,9,,,,oyunun yürüme fonksiyonuna köprü,gövde okundu
-0x66C9C,62,dogrudan,,,Rogue,,2,,,,elde kullanılacak normal menzil değerini seçme,gövde okundu
+0x66C9C,62,dogrudan,,,Rogue,,2,,,,"temel saldırı aralığının alt sınırı: okçuda 1250, diğerlerinde 950 ms",gövde okundu
 0x66D60,103,dolayli,,,,,14,,,,listede ad var mı,gövde okundu
 0x66E88,180,dolayli,,,,,7,,,,kimliği verilen oyuncunun adını okuma,gövde okundu
 0x670C0,486,dogrudan,,, Dakika /  Saat  /  Gün  / 0 Dakika,,1,,,,milisaniyeyi gün/saat/dakika metnine çevirme,gövde okundu
@@ -1341,7 +1341,7 @@
 0xA8BC0,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xA8BE2,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xA8C04,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
-0xA8C45,67,yok,,,,,0,,bot durumu (global),,pencerenin yeniden giriş bayraklarını sıfırlama,gövde okundu
+0xA8C45,67,yok,,,,,0,,bot durumu (global),,çıkışta form olaylarının yedi statik metnini silme,gövde okundu
 0xA8D58,39,yok,,,,,0,,VCL,,form sınıfı kurucusu (TCustomForm),önceki bölümler
 0xA8DC8,84,dogrudan,FormCreate,,,,0,,,,"olay: pencere ilk açılışı, görev çubuğu biçimi",gövde okundu
 0xA8EFC,25,dogrudan,btnCloseGameClick,,Emin misiniz / Oyun Kapatılsın mı ?,,0,,,,olay: onay isteyip oyunu kapatma,gövde okundu
@@ -1382,9 +1382,9 @@
 0xAA1F0,14,dogrudan,chcounteratakClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAA214,35,dogrudan,chOnlyPlayerSelectClick,,,,0,,,,"olay: yalnız oyuncu seçeneği, yalnız mob seçeneğini kapatır",gövde okundu
 0xAA288,35,dogrudan,chOnlyMobSelectClick,,,,0,,,,"olay: yalnız mob seçeneği, yalnız oyuncu seçeneğini kapatır",gövde okundu
-0xAA2FC,16,dogrudan,Button19Click,,,,0,,,,arayüz olayı: saldırılacak mob listesini yeniden okur,gövde okundu
+0xAA2FC,16,dogrudan,Button19Click,,,,0,,,,arayüz olayı: saldırılacak mob listesini temizleyip yeniden okur,gövde okundu
 0xAA328,23,dogrudan,Button7Click,,,,0,,,,arayüz olayı: mob listesinden satır silip listeyi yeniden okur,gövde okundu
-0xAA374,16,dogrudan,lwMobListDblClick,,,,0,,,,arayüz olayı: saldırılacak mob listesini yeniden okur,gövde okundu
+0xAA374,16,dogrudan,lwMobListDblClick,,,,0,,,,arayüz olayı: mob listesinde seçili satırı silip listeyi yeniden okur,gövde okundu
 0xAA3A0,14,dogrudan,lwMobListItemChecked,,,,0,,,,arayüz olayı: saldırılacak mob listesini yeniden okur,gövde okundu
 0xAA3C0,32,dogrudan,rdMerkezBotStartClick,,,,0,,,,olay: merkez olarak başlangıç noktasını seçme,gövde okundu
 0xAA420,32,dogrudan,rdMerkezManuelClick,,,,0,,,,olay: merkezi elle girme,gövde okundu
@@ -1550,10 +1550,10 @@
 0xADA40,14,dogrudan,chAntiCRDeadIgnoreClick,,,,0,,,,arayüz olayı: Koruma ayarlarını yeniden okur,kalıp
 0xADA64,12,dogrudan,Button15Click,,,,0,,,,olay: BlackList penceresini açma,olay bağı
 0xADA80,12,dogrudan,btnPMListClick,,,,0,,,,olay: PMList penceresini açma,olay bağı
-0xADA9C,26,yok,,,,,0,,bot durumu (global),,parti bilgisini arayüze yazma,gövde okundu
+0xADA9C,26,yok,,,,,0,,bot durumu (global),,"parti üyelerini okuma, ardından Ban Notice ad listesini arayüzden okuma",gövde okundu
 0xADAE4,12,dogrudan,Button78Click,,,,0,,,,olay: NoticeNickList penceresini açma,olay bağı
 0xADB00,13,dogrudan,btnRefreshChangeWeaponsClick,,,,0,,,,olay: çantadaki yedek silahları listeleme,olay bağı
-0xADB1C,73,dogrudan,WeaponListCompare,,,,0,,,,olay: yedek silah listesini sıralama,gövde okundu
+0xADB1C,73,dogrudan,WeaponListCompare,,,,0,,,,olay: yedek silah listesinde iki satırı sayısal karşılaştırma (sıralama için),gövde okundu
 0xADBE0,14,dogrudan,WeaponListClick,,,,0,,,,olay: yedek silah seçimini kaydetme,olay bağı
 0xADC04,14,dogrudan,LwChatBlockClick,,,,0,,,,arayüz olayı: Chat ayarlarını yeniden okur,kalıp
 0xADC28,14,dogrudan,chkmtdcClick,,,,0,,,,arayüz olayı: Chat ayarlarını yeniden okur,kalıp
@@ -1581,10 +1581,10 @@
 0xADF40,36,dogrudan,btnAddPartyListClick,,,,0,,,,arayüz olayı: partideki diğer üyeleri izin listesine ekleyip Party ayarlarını yeniden okur,gövde okundu
 0xADFB4,85,dogrudan,btnAddPartyListUserClick,,Secili Hedef Bulunamadi ! / Listeye eklemek icin hedef seciniz !,,0,,,,arayüz olayı: listeye hedef ekle butonu — hedef seçili değilse 'Seçili Hedef Bulunamadı!' uyarısı (Party),gövde okundu
 0xAE0CC,122,dogrudan,btnAddTextPartyListClick,,,,0,,,,arayüz olayı: yazılan adı listede yoksa ekleyip Party ayarlarını yeniden okur,gövde okundu
-0xAE240,16,dogrudan,btnClearPartyListClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
+0xAE240,16,dogrudan,btnClearPartyListClick,,,,0,,,,arayüz olayı: parti izin listesini temizleyip Party ayarlarını yeniden okur,gövde okundu
 0xAE26C,14,dogrudan,rdAllPartyAcceptClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
 0xAE290,14,dogrudan,rdListPartyAcceptClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
-0xAE2B4,16,dogrudan,btnRemovePartyListClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
+0xAE2B4,16,dogrudan,btnRemovePartyListClick,,,,0,,,,arayüz olayı: parti izin listesinde seçili adı silip Party ayarlarını yeniden okur,gövde okundu
 0xAE2E0,14,dogrudan,chPartyBlockClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xAE304,14,dogrudan,CheckBox29Click,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAE328,14,dogrudan,CheckBox28Click,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
@@ -1825,7 +1825,7 @@
 0xB2000,14,dogrudan,btnUpgradeArmorAlClick,,,,0,,,,olay: upgrade için NPC'den armor alma (10 birim içinde),olay bağı
 0xB2024,19,dogrudan,btnRemoveFloodListClick,,,,0,,,,"olay: seçili satırı silme, ardından flood mesaj listesini arayüzden okuma",olay bağı
 0xB205C,19,dogrudan,btnClearFloodListClick,,,,0,,,,"olay: listeyi temizleme, ardından flood mesaj listesini arayüzden okuma",olay bağı
-0xB2094,23,dogrudan,btnChatSelectedClick,,,,0,,,,olay: flood listesinde seçili satırı forma alma,gövde okundu
+0xB2094,23,dogrudan,btnChatSelectedClick,,,,0,,,,olay: flood listesinde seçili mesajı hemen gönderme,gövde okundu
 0xB20D8,108,dogrudan,btnAddFloodListClick,,,,0,,,,olay: flood listesine mesaj ekleme,gövde okundu
 0xB221C,13,dogrudan,btnAutoFloodClick,,,,0,,,,olay: otomatik flood başlatma/durdurma,olay bağı
 0xB2238,14,dogrudan,cmbMerchantScanGosterChange,,,,0,,,,olay: tarama sonuçlarını süzgece göre listeleme,olay bağı
@@ -1933,23 +1933,23 @@
 0xB4978,110,dogrudan,btnPusPathos2EquipClick,,,,0,,,,olay: PUS pathos yuvası 2 eşyasını giydirme,gövde okundu
 0xB4AFC,206,dogrudan,btnPusWingEquipClick,,,,0,,,,olay: PUS kanat eşyasını giydirme,gövde okundu
 0xB4E18,173,dogrudan,btnAddStatClick,,,,0,,,,arayüz olayı: 1–255 arası stat satırı ekleyip Genel ayarlarını yeniden okur,gövde okundu
-0xB5048,16,dogrudan,btnClearStatClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
+0xB5048,16,dogrudan,btnClearStatClick,,,,0,,,,arayüz olayı: stat listesini temizleyip Genel ayarlarını yeniden okur,gövde okundu
 0xB5074,176,dogrudan,btnAddSkillClick,,,,0,,,,arayüz olayı: 1–83 arası skill puanı satırı ekleyip Genel ayarlarını yeniden okur,gövde okundu
-0xB52A4,16,dogrudan,btnClearSkillClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
+0xB52A4,16,dogrudan,btnClearSkillClick,,,,0,,,,arayüz olayı: skill puanı listesini temizleyip Genel ayarlarını yeniden okur,gövde okundu
 0xB52D0,14,dogrudan,chAutoStatClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xB52F4,14,dogrudan,chAutoSkillClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xB5318,12,dogrudan,btnMiningRoutesClick,,,,0,,,,olay: MiningRoutes penceresini açma,olay bağı
 0xB5334,16,dogrudan,btnClearInfoLogClick,,,,0,,,,olay: bilgi günlüğünü temizleme,gövde okundu
 0xB5358,14,dogrudan,chChatInfoLogClick,,,,0,,,,arayüz olayı: Chat ayarlarını yeniden okur,kalıp
 0xB537C,13,dogrudan,btnRefreshQuestsClick,,,,0,,,,olay: bölgedeki görevleri tarayıp listeleme,olay bağı
-0xB5398,18,dogrudan,btnTakeQuestClick,,,,0,,,,olay: görev alma paketleri,olay bağı
+0xB5398,18,dogrudan,btnTakeQuestClick,,,,0,,,,"olay: görev alma: NPC yakınsa 64 07 ve iki 55 paketi, değilse 64 06",olay bağı
 0xB53C8,18,dogrudan,LwZoneQuestsClick,,,,0,,,,olay: seçili görevin ayrıntısını gösterme,olay bağı
 0xB53F8,18,dogrudan,cmbQuestNPCListChange,,,,0,,,,olay: görevleri seçili NPC'ye göre listeleme,olay bağı
 0xB5428,13,dogrudan,btnTakeAllQuestsClick,,,,0,,,,olay: listedeki bütün görevleri alma,olay bağı
-0xB5444,18,dogrudan,btnCancelQuestClick,,,,0,,,,olay: seçili görevi bırakma paketi,olay bağı
+0xB5444,18,dogrudan,btnCancelQuestClick,,,,0,,,,olay: seçili görevi bırakma paketi (64 05),olay bağı
 0xB5474,13,dogrudan,btnCancelAllQuestsClick,,,,0,,,,olay: listedeki bütün görevleri bırakma,olay bağı
 0xB5490,18,dogrudan,Button22Click,,,,0,,,,olay: görev teslim etme paketleri,olay bağı
-0xB54C0,70,dogrudan,LwZoneQuestsCompare,,,,0,,,,olay: görev listesini sıralama,gövde okundu
+0xB54C0,70,dogrudan,LwZoneQuestsCompare,,,,0,,,,olay: görev listesinde iki satırı sayısal karşılaştırma (sıralama için),gövde okundu
 0xB557C,14,dogrudan,chPriRouteNotSupportClick,,,,0,,,,arayüz olayı: Priest ayarlarını yeniden okur,kalıp
 0xB55A0,14,dogrudan,chNoLootedItemAlarmClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xB55C4,14,dogrudan,LwKurianBasicClick,,,,0,,,,arayüz olayı: Kurian ayarlarını yeniden okur,kalıp
@@ -1977,7 +1977,7 @@
 0xB5F14,20,dolayli,,,,,1,,,,C++ şablon kodu: 8 baytlık elemanları aynı değerle doldurma,kalıp
 0xB5F40,19,dolayli,,,,,1,,,,C++ şablon kodu: 8 baytlık elemanları sondan başa kopyalama,kalıp
 0xB5F70,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xB5F76),gövde okundu
-0xB5F76,108,dogrudan,,,ili Hedef Bulunamadi !,,0,,,,istisna temizleme/yeniden fırlatma sarmalayıcısı (komşu dize kullanılmıyor),gövde okundu
+0xB5F76,108,dogrudan,,,ili Hedef Bulunamadi !,,0,,,,aralığı yeni belleğe kopyalama (uninitialized_copy),gövde okundu
 0xB6098,24,dolayli,,,,,0,,,,VCL: form sınıfı yıkıcısı,kalıp
 0xB60E4,10,dolayli,,,,,1,,,,paketten sıradaki 1 baytlık alanı okuma,kalıp
 0xB60F7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
@@ -2490,10 +2490,10 @@
 0xDAE84,99,dolayli,,,,,2,,,,görev tablosuna satır ekleme,gövde okundu
 0xDAFB4,167,dogrudan,,,HEPSI,,1,,,,görevleri seçili NPC'ye göre listeleme,gövde okundu
 0xDB1B0,256,dogrudan,,,Level :  / NPC: / Görev / Ödül,,1,,,,seçili görevin ayrıntısını gösterme,gövde okundu
-0xDB504,316,dogrudan,,,,evet,2,,,,görev alma paketleri,gövde okundu
-0xDB92C,97,dogrudan,,,,evet,1,,,,görev bırakma paketi,gövde okundu
+0xDB504,316,dogrudan,,,,evet,2,,,,"görev alma: NPC yakınsa 64 07 ve iki 55 paketi, değilse 64 06",gövde okundu
+0xDB92C,97,dogrudan,,,,evet,1,,,,"görev alma paketi, NPC üzerinden alınamayınca (64 06)",gövde okundu
 0xDBA54,24,dolayli,,,,,1,,,,listedeki bütün görevleri alma,gövde okundu
-0xDBA94,99,dogrudan,,,,evet,2,,,,seçili görevi bırakma paketi,gövde okundu
+0xDBA94,99,dogrudan,,,,evet,2,,,,seçili görevi bırakma paketi (64 05),gövde okundu
 0xDBBC4,24,dolayli,,,,,1,,,,listedeki bütün görevleri bırakma,gövde okundu
 0xDBC04,303,dogrudan,,,,evet,1,,,,görev teslim etme paketleri,gövde okundu
 0xDBFF0,212,dolayli,,,,,4,,,,görev aralığında uygun görevi arama,gövde okundu
@@ -2655,7 +2655,7 @@
 0xEDDA8,76,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0xEDE74,112,dolayli,,,,,1,Tedarik,,,alışveriş listesine eşya ekleme,gövde okundu
 0xEDFE0,13,dolayli,,,,,1,Tedarik,,,alışveriş listesinden satır silme,gövde okundu
-0xEE004,114,yok,,,,,3,Tedarik,VCL/RTL sarmalayıcı,,alışveriş listesini arayüze yazma,gövde okundu
+0xEE004,114,yok,,,,,3,Tedarik,VCL/RTL sarmalayıcı,,alışveriş listesindeki adetleri arayüzden okuma,gövde okundu
 0xEE168,385,dolayli,,,,,37,Tedarik,,,tedarik ayarlarını arayüzden okuma,gövde okundu
 0xEE704,49,dolayli,,,,,5,Tedarik,,,supply listesinde arama,önceki bölümler
 0xEE77C,65,dolayli,,,,,5,Tedarik,,,korunan item listesinde arama,önceki bölümler
@@ -2859,7 +2859,7 @@
 0x1016A0,456,yok,,,,,1,,kapsayıcı/bellek,,denetim sunucusundan gelen komutları işleme,gövde okundu
 0x101CA0,79,yok,,,,,1,,bot durumu (global),,denetim paketi zaman sırası kontrolü,gövde okundu
 0x101DD0,123,yok,,,,,1,,bot durumu (global),,denetim paketi tekrar kontrolü,gövde okundu
-0x101F74,35,yok,,,,,1,,bot durumu (global),,kalan süre değeri tutarlı mı,gövde okundu
+0x101F74,35,yok,,,,,1,,bot durumu (global),,kalan süre denetimi: süre bittiyse veya 5 kez üst üste azalmadıysa oturum durumunu değiştirme,gövde okundu
 0x101FE4,17,yok,,,,,0,,oyun belleği okuyucu,,oturum bitince ana döngünün yerine konan fonksiyon,gövde okundu
 0x102014,43,yok,,,,,1,,ağ/lisans,,sistem saatini Unix zamanına çevirme (KUSER_SHARED_DATA),önceki bölümler
 0x102090,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
@@ -2876,7 +2876,7 @@
 0x1022BE,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0x1022E0,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0x102321,15,yok,,,,,1,,ağ/lisans,0x70118,"deneme sırasına göre bekleme süresi: 1, 2, sonra 5 dakika",önceki bölümler
-0x102352,19,yok,,,,,0,,bot durumu (global),,bayrak sıfırlama,gövde okundu
+0x102352,19,yok,,,,,0,,bot durumu (global),,çıkışta statik metni (0x57D558) silme,gövde okundu
 0x102394,687,dogrudan,,,ºÇÌ,,1,,,,denetim bağlantısı nesnesinin kurucusu,gövde okundu
 0x102D7C,586,dolayli,,,,,1,,,,geçersiz oturumda botu durdurup şifreli uyarı metnini gösterme,gövde okundu
 0x1035BC,518,yok,,,,,1,,ağ/lisans,0x70118,karşılama ve kalan süre mesajı (kodlanmış metinler),önceki bölümler
@@ -2890,7 +2890,7 @@
 0x105A88,28,dogrudan,,,,,19,,,,VIP depo penceresi açık mı,gövde okundu
 0x105AC8,34,yok,,,,,2,,oyun belleği okuyucu,,VIP deposu dolu mu,önceki bölümler
 0x105B24,49,yok,,,,,1,,oyun belleği okuyucu,,VIP penceresinde çanta dolu mu,önceki bölümler
-0x105BA4,106,yok,,,,,1,,oyun belleği okuyucu,,VIP depodaki eşya adını oluşturma,gövde okundu
+0x105BA4,106,yok,,,,,1,,oyun belleği okuyucu,,VIP depo penceresinde çantadaki eşyanın adedini kimliğe göre bulma,gövde okundu
 0x105CDC,207,dogrudan,,,Mysterious gold mine / Mysterious Ore,,1,,,,VIP 4: cevher koyma,önceki bölümler
 0x105F2C,207,dogrudan,,,Mysterious gold mine / Mysterious Ore,,1,,,,VIP 5: cevher alma,önceki bölümler
 0x10617C,255,yok,,,,,1,,oyun belleği okuyucu,,VIP 6: kırma ürünlerini koyma,önceki bölümler

@@ -13,7 +13,7 @@ her satırın ayrıntısı (kanıt, çağıran sayısı, okuduğu ayar, paket al
 | Gövdesi incelenmedi | 49 |
 | **Toplam** | **3373** |
 
-Çözüm kaynağı dağılımı: kalıp 1421, gövde okundu 1036, önceki bölümler 384, kütüphane sınıfı 229, çağrı bağı 138, olay bağı 99, incelenmedi 47, aynı gövde 19.
+Çözüm kaynağı dağılımı: kalıp 1415, gövde okundu 1043, önceki bölümler 384, kütüphane sınıfı 229, çağrı bağı 137, olay bağı 99, incelenmedi 47, aynı gövde 19.
 
 ## Botun kendi fonksiyonları (2440) — tek tek
 
@@ -259,14 +259,14 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x5CFDC` — VCL: form sınıfı yıkıcısı _(kalıp)_
 - `0x5D028` — form sınıfı kurucusu (TCustomForm) _(kalıp)_
 - `0x5D11C` — VCL: form sınıfı yıkıcısı _(kalıp)_
-- `0x5D168` — flood kanal adını koda çevirme _(gövde okundu)_
+- `0x5D168` — flood mesajını adı verilen kanala gönderme _(gövde okundu)_
 - `0x5D68C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0x5D6B0` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0x5D6D4` — vector: aralık silme (erase) _(önceki bölümler)_
 - `0x5D784` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
 - `0x5D7AC` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
 - `0x5D7D4` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
-- `0x5D960` — sarmalayıcı: flood kanal adını koda çevirme _(çağrı bağı)_
+- `0x5D960` — flood listesindeki satırı kendi kanalına gönderme _(gövde okundu)_
 - `0x5D990` — flood listesine satır ekleme _(gövde okundu)_
 - `0x5DB1C` — otomatik flood başlatma/durdurma _(gövde okundu)_
 - `0x5DC58` — flood döngüsü: süresi gelen mesajı sırayla gönderme _(gövde okundu)_
@@ -324,7 +324,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x60BF0` — tabloyu dosyadan yükleme _(gövde okundu)_
 - `0x6119C` — listeyi dosyadan yükleme _(gövde okundu)_
 - `0x61274` — başka süreçten metin okuma _(gövde okundu)_
-- `0x612C4` — iki varlık arasındaki uzaklığı ölçme _(gövde okundu)_
+- `0x612C4` — kendi konumunun verilen noktaya 2B uzaklığı _(gövde okundu)_
 - `0x61348` — iki nokta arası uzaklık (tam sayı koordinat) _(gövde okundu)_
 - `0x613B8` — sayıyı binlik ayraçlı metne çevirme _(gövde okundu)_
 - `0x61D20` — ayraçlı metni sayıya çevirme _(gövde okundu)_
@@ -413,7 +413,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x66B24` — /Sit/Stand ile oturma _(gövde okundu)_
 - `0x66B94` — /Sit/Stand ile kalkma _(gövde okundu)_
 - `0x66C74` — oyunun yürüme fonksiyonuna köprü _(gövde okundu)_
-- `0x66C9C` — elde kullanılacak normal menzil değerini seçme _(gövde okundu)_
+- `0x66C9C` — temel saldırı aralığının alt sınırı: okçuda 1250, diğerlerinde 950 ms _(gövde okundu)_
 - `0x66D60` — listede ad var mı _(gövde okundu)_
 - `0x66E88` — kimliği verilen oyuncunun adını okuma _(gövde okundu)_
 - `0x670C0` — milisaniyeyi gün/saat/dakika metnine çevirme _(gövde okundu)_
@@ -606,7 +606,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xA88E8` — yıkıcı: çalışma zamanı: AnsiString yıkıcısı _(çağrı bağı)_
 - `0xA892C` — yıkıcı: çalışma zamanı: AnsiString yıkıcısı _(çağrı bağı)_
 - `0xA8970` — yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv _(çağrı bağı)_
-- `0xA8C45` — pencerenin yeniden giriş bayraklarını sıfırlama _(gövde okundu)_
+- `0xA8C45` — çıkışta form olaylarının yedi statik metnini silme _(gövde okundu)_
 - `0xA8D58` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
 - `0xA8DC8` — olay: pencere ilk açılışı, görev çubuğu biçimi _(gövde okundu)_
 - `0xA8EFC` — olay: onay isteyip oyunu kapatma _(gövde okundu)_
@@ -645,7 +645,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xADA80` — olay: PMList penceresini açma _(olay bağı)_
 - `0xADAE4` — olay: NoticeNickList penceresini açma _(olay bağı)_
 - `0xADB00` — olay: çantadaki yedek silahları listeleme _(olay bağı)_
-- `0xADB1C` — olay: yedek silah listesini sıralama _(gövde okundu)_
+- `0xADB1C` — olay: yedek silah listesinde iki satırı sayısal karşılaştırma (sıralama için) _(gövde okundu)_
 - `0xADBE0` — olay: yedek silah seçimini kaydetme _(olay bağı)_
 - `0xAE518` — olay: pencereyi üstte tutma _(gövde okundu)_
 - `0xAE5E8` — olay: çalışma modunu seçilen değere değiştirme _(gövde okundu)_
@@ -666,7 +666,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB1FB0` — olay: upgrade başlatma: işaretli gözleri listeye alma _(olay bağı)_
 - `0xB1FD8` — olay: upgrade başlatma: işaretli gözleri listeye alma _(olay bağı)_
 - `0xB2000` — olay: upgrade için NPC'den armor alma (10 birim içinde) _(olay bağı)_
-- `0xB2094` — olay: flood listesinde seçili satırı forma alma _(gövde okundu)_
+- `0xB2094` — olay: flood listesinde seçili mesajı hemen gönderme _(gövde okundu)_
 - `0xB20D8` — olay: flood listesine mesaj ekleme _(gövde okundu)_
 - `0xB221C` — olay: otomatik flood başlatma/durdurma _(olay bağı)_
 - `0xB2238` — olay: tarama sonuçlarını süzgece göre listeleme _(olay bağı)_
@@ -699,7 +699,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB53F8` — olay: görevleri seçili NPC'ye göre listeleme _(olay bağı)_
 - `0xB5428` — olay: listedeki bütün görevleri alma _(olay bağı)_
 - `0xB5474` — olay: listedeki bütün görevleri bırakma _(olay bağı)_
-- `0xB54C0` — olay: görev listesini sıralama _(gövde okundu)_
+- `0xB54C0` — olay: görev listesinde iki satırı sayısal karşılaştırma (sıralama için) _(gövde okundu)_
 - `0xB5708` — olay: boş (yalnızca döner) _(gövde okundu)_
 - `0xB5718` — olay: boş (yalnızca döner) _(gövde okundu)_
 - `0xB572E` — n elemanı aynı değerle yerinde kurma (uninitialized_fill_n) _(önceki bölümler)_
@@ -708,7 +708,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB5E68` — 8 baytlık elemanı yerinde kurma _(kalıp)_
 - `0xB5EAC` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
 - `0xB5EE0` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
-- `0xB5F76` — istisna temizleme/yeniden fırlatma sarmalayıcısı (komşu dize kullanılmıyor) _(gövde okundu)_
+- `0xB5F76` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(gövde okundu)_
 - `0xB6098` — VCL: form sınıfı yıkıcısı _(kalıp)_
 - `0xB9320` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xB9540` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
@@ -1028,11 +1028,11 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x1013E4` — QueryPerformanceCounter ile geçen süre _(önceki bölümler)_
 - `0x101484` — sunucudan gelen kısa kodu (en çok 15 karakter) giriş ekranı için saklama _(gövde okundu)_
 - `0x1016A0` — denetim sunucusundan gelen komutları işleme _(gövde okundu)_
-- `0x101F74` — kalan süre değeri tutarlı mı _(gövde okundu)_
+- `0x101F74` — kalan süre denetimi: süre bittiyse veya 5 kez üst üste azalmadıysa oturum durumunu değiştirme _(gövde okundu)_
 - `0x101FE4` — oturum bitince ana döngünün yerine konan fonksiyon _(gövde okundu)_
 - `0x102014` — sistem saatini Unix zamanına çevirme (KUSER_SHARED_DATA) _(önceki bölümler)_
 - `0x102321` — deneme sırasına göre bekleme süresi: 1, 2, sonra 5 dakika _(önceki bölümler)_
-- `0x102352` — bayrak sıfırlama _(gövde okundu)_
+- `0x102352` — çıkışta statik metni (0x57D558) silme _(gövde okundu)_
 - `0x102394` — denetim bağlantısı nesnesinin kurucusu _(gövde okundu)_
 - `0x102D7C` — geçersiz oturumda botu durdurup şifreli uyarı metnini gösterme _(gövde okundu)_
 - `0x1035BC` — karşılama ve kalan süre mesajı (kodlanmış metinler) _(önceki bölümler)_
@@ -1046,7 +1046,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x105A88` — VIP depo penceresi açık mı _(gövde okundu)_
 - `0x105AC8` — VIP deposu dolu mu _(önceki bölümler)_
 - `0x105B24` — VIP penceresinde çanta dolu mu _(önceki bölümler)_
-- `0x105BA4` — VIP depodaki eşya adını oluşturma _(gövde okundu)_
+- `0x105BA4` — VIP depo penceresinde çantadaki eşyanın adedini kimliğe göre bulma _(gövde okundu)_
 - `0x105CDC` — VIP 4: cevher koyma _(önceki bölümler)_
 - `0x105F2C` — VIP 5: cevher alma _(önceki bölümler)_
 - `0x10617C` — VIP 6: kırma ürünlerini koyma _(önceki bölümler)_
@@ -1219,8 +1219,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x529C8` — pazar ayarlarını INI dosyasına yazma/okuma _(gövde okundu)_
 - `0x545EC` — bütün ayar nesnelerini arayüzden yeniden okuma _(gövde okundu)_
 - `0x5C494` — arayüz olayı: bulunulan koordinatı gezinti listesine ekleyip Bot ayarlarını yeniden okur _(gövde okundu)_
-- `0x5C564` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
-- `0x5C59C` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0x5C564` — arayüz olayı: gezinti koordinat listesini temizleyip Bot ayarlarını yeniden okur _(gövde okundu)_
+- `0x5C59C` — arayüz olayı: gezinti listesinde seçili koordinatı silip Bot ayarlarını yeniden okur _(gövde okundu)_
 - `0x5C5D4` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0x5CF2C` — olay: DC listesini okuyup pencereyi kapatma _(gövde okundu)_
 - `0x60138` — INI dosyasından metin okuma (en çok 100 bayt) _(gövde okundu)_
@@ -1236,9 +1236,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xAA1A8` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xAA1CC` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xAA1F0` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
-- `0xAA2FC` — arayüz olayı: saldırılacak mob listesini yeniden okur _(gövde okundu)_
+- `0xAA2FC` — arayüz olayı: saldırılacak mob listesini temizleyip yeniden okur _(gövde okundu)_
 - `0xAA328` — arayüz olayı: mob listesinden satır silip listeyi yeniden okur _(gövde okundu)_
-- `0xAA374` — arayüz olayı: saldırılacak mob listesini yeniden okur _(gövde okundu)_
+- `0xAA374` — arayüz olayı: mob listesinde seçili satırı silip listeyi yeniden okur _(gövde okundu)_
 - `0xAA3A0` — arayüz olayı: saldırılacak mob listesini yeniden okur _(gövde okundu)_
 - `0xAA5A0` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xAA5C4` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
@@ -1575,9 +1575,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB43DC` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
 - `0xB4400` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
 - `0xB4E18` — arayüz olayı: 1–255 arası stat satırı ekleyip Genel ayarlarını yeniden okur _(gövde okundu)_
-- `0xB5048` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB5048` — arayüz olayı: stat listesini temizleyip Genel ayarlarını yeniden okur _(gövde okundu)_
 - `0xB5074` — arayüz olayı: 1–83 arası skill puanı satırı ekleyip Genel ayarlarını yeniden okur _(gövde okundu)_
-- `0xB52A4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xB52A4` — arayüz olayı: skill puanı listesini temizleyip Genel ayarlarını yeniden okur _(gövde okundu)_
 - `0xB52D0` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xB52F4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xB557C` — arayüz olayı: Priest ayarlarını yeniden okur _(kalıp)_
@@ -1713,8 +1713,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xA8C04` — pakete metin ekleme _(kalıp)_
 - `0xAF4B8` — olay: Button42 düğmesinin sabit skill paketleri (31 01 ve 31 03, skill 500117) _(olay bağı)_
 - `0xB4424` — olay: bir kez kırma paketi gönderme _(olay bağı)_
-- `0xB5398` — olay: görev alma paketleri _(olay bağı)_
-- `0xB5444` — olay: seçili görevi bırakma paketi _(olay bağı)_
+- `0xB5398` — olay: görev alma: NPC yakınsa 64 07 ve iki 55 paketi, değilse 64 06 _(olay bağı)_
+- `0xB5444` — olay: seçili görevi bırakma paketi (64 05) _(olay bağı)_
 - `0xB5490` — olay: görev teslim etme paketleri _(olay bağı)_
 - `0xB60E4` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
 - `0xB60F7` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
@@ -1850,9 +1850,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xDA950` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xDA972` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xDA994` — pakete metin ekleme _(kalıp)_
-- `0xDB504` — görev alma paketleri _(gövde okundu)_
-- `0xDB92C` — görev bırakma paketi _(gövde okundu)_
-- `0xDBA94` — seçili görevi bırakma paketi _(gövde okundu)_
+- `0xDB504` — görev alma: NPC yakınsa 64 07 ve iki 55 paketi, değilse 64 06 _(gövde okundu)_
+- `0xDB92C` — görev alma paketi, NPC üzerinden alınamayınca (64 06) _(gövde okundu)_
+- `0xDBA94` — seçili görevi bırakma paketi (64 05) _(gövde okundu)_
 - `0xDBC04` — görev teslim etme paketleri _(gövde okundu)_
 - `0xDDC10` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
 - `0xDDC23` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
@@ -1981,7 +1981,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xEC750` — tedarik için NPC eşya tablosunu kurma _(gövde okundu)_
 - `0xEDE74` — alışveriş listesine eşya ekleme _(gövde okundu)_
 - `0xEDFE0` — alışveriş listesinden satır silme _(gövde okundu)_
-- `0xEE004` — alışveriş listesini arayüze yazma _(gövde okundu)_
+- `0xEE004` — alışveriş listesindeki adetleri arayüzden okuma _(gövde okundu)_
 - `0xEE168` — tedarik ayarlarını arayüzden okuma _(gövde okundu)_
 - `0xEE704` — supply listesinde arama _(önceki bölümler)_
 - `0xEE77C` — korunan item listesinde arama _(önceki bölümler)_
@@ -2489,10 +2489,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xADF1C` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
 - `0xADF40` — arayüz olayı: partideki diğer üyeleri izin listesine ekleyip Party ayarlarını yeniden okur _(gövde okundu)_
 - `0xAE0CC` — arayüz olayı: yazılan adı listede yoksa ekleyip Party ayarlarını yeniden okur _(gövde okundu)_
-- `0xAE240` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
+- `0xAE240` — arayüz olayı: parti izin listesini temizleyip Party ayarlarını yeniden okur _(gövde okundu)_
 - `0xAE26C` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
 - `0xAE290` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
-- `0xAE2B4` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
+- `0xAE2B4` — arayüz olayı: parti izin listesinde seçili adı silip Party ayarlarını yeniden okur _(gövde okundu)_
 
 ### Kurian (7)
 
@@ -2536,7 +2536,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 ### parti (4)
 
 - `0x65360` — partideki kişi sayısı _(gövde okundu)_
-- `0xADA9C` — parti bilgisini arayüze yazma _(gövde okundu)_
+- `0xADA9C` — parti üyelerini okuma, ardından Ban Notice ad listesini arayüzden okuma _(gövde okundu)_
 - `0xADED4` — sarmalayıcı: parti ayarlarını arayüzden okuma _(çağrı bağı)_
 - `0xB169C` — olay: partideki herkese yeniden buff/AC verilmesini isteme _(gövde okundu)_
 

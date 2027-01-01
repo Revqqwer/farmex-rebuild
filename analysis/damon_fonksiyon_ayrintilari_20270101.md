@@ -352,5 +352,26 @@ Katalogda 13 bot fonksiyonu yanlışlıkla kütüphane bölümündeydi; botun ke
 38 küçük şablon fonksiyonunda (ör. `0x10078` ve `0x1007E`) dizin tek fonksiyonu iki satıra bölmüş: ilk satır yalnızca üç komutluk
 giriş parçası. Katalogda "giriş parçası" diye işaretlendi; 3.373 sayısı bu satırları da içeriyor.
 
-Kanıtı "doğrudan" olan veya ayar, metin ve paket bağlantısı bulunmayan fonksiyonlar bu denetimin dışında kaldı; aralarından
-yalnızca aynı kalıptaki etiketler düzeltildi.
+### İkinci tur: kanıtı "doğrudan" olan veya bağlantısı bulunmayan fonksiyonlar
+
+Etiketi gövde okunarak ya da önceki bölümlerden verilmiş 1.055 fonksiyon aynı yolla denetlendi: 616'sı çağrı, sabit ve alan
+özetinden, 439 genel C++ kodu yalnızca kalıp benzerliğinden. Şüpheli görülenler komut komut okundu; paket kuran fonksiyonların
+etiketleri gömülü başlık baytlarıyla karşılaştırıldı. Anlamı değişen etiketler:
+
+| Fonksiyon | Eski etiket | Gövdenin yaptığı |
+|---|---|---|
+| `0xDB92C` | görev bırakma paketi | görev alma: NPC üzerinden alınamayınca `64 06` gönderme |
+| `0x5D168`, `0x5D960` | flood kanal adını koda çevirme | flood mesajını kanala gönderme |
+| `0xB2094` | flood satırını forma alma | seçili flood mesajını hemen gönderme |
+| `0xEE004` | alışveriş listesini arayüze yazma | adetleri arayüzden okuma |
+| `0x66C9C` | normal menzil seçme | temel saldırı aralığının alt sınırı (okçuda 1250, diğerlerinde 950 ms) |
+| `0x105BA4` | VIP depodaki eşya adını oluşturma | VIP penceresinde çantadaki eşyanın adedini bulma |
+| `0xADA9C` | parti bilgisini arayüze yazma | parti üyelerini ve Ban Notice ad listesini okuma |
+| `0x612C4` | iki varlık arası uzaklık | kendi konumunun verilen noktaya uzaklığı |
+| `0x101F74` | kalan süre tutarlı mı | süre bittiyse veya 5 kez azalmadıysa oturum durumunu değiştirme |
+| `0xADB1C`, `0xB54C0` | listeyi sıralama | sıralama için iki satırı karşılaştırma |
+| `0xA8C45`, `0x102352` | bayrak sıfırlama | program kapanırken statik metinleri silme |
+| `0xB5F76` | istisna temizleme sarmalayıcısı | vector elemanlarını yeni belleğe kopyalama |
+
+Ayrıca sekiz liste olayının etiketine temizleme veya seçili satırı silme adımı eklendi. Uzun fonksiyonlarda özet yalnızca baştaki
+sabitleri ve çağrıları gösterdiği için ayrıntı düzeyindeki hatalar gözden kaçmış olabilir. Captcha zinciri incelenmedi; eksik.

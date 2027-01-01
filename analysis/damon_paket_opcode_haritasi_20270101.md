@@ -182,7 +182,7 @@ Alt opcode'lar: `01` hazırlık, `02` uçuş, `03` vuruş, `04` bitiş, `06` ipt
 | RVA | Paket ve işlev |
 |---|---|
 | `0xDB504` | `64 07` + iki kez `55 00`, görev alma |
-| `0xDB92C` | `64 06`, görev bırakma |
+| `0xDB92C` | `64 06`, görev alma; `0xDB504` NPC üzerinden alamayınca çağırıyor |
 | `0xDBA94` | `64 05`, seçili görevi bırakma |
 | `0xDBC04` | `64 07` + `55 00`, görev teslimi |
 

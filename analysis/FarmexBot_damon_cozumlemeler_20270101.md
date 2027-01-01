@@ -255,6 +255,8 @@ Alımda para sınırı `0x63308`'den, boş slot sayısı `0x20E40`'tan geliyor.
 - **`64 xx`:** `[2]` word quest ID'si, `[4]=0`. ID, `64 07` paketlerinde `0xDBFF0` aramasından geliyor.
 - **`55`:** `[1]=0`, `[2]` uzunluk, `[3…]` lua adı.
 - **`0xDB504`** `55` paketini iki kez yolluyor: 1000 ms'de düz, 1500 ms'de sonuna `FF` ekli.
+- **`0xDB92C`** yalnızca `0xDB504` içinden çağrılıyor: NPC 80 birim içinde bulunamazsa, uzaktaysa veya görevin durumu uygun değilse görev
+  `64 06` ile isteniyor. ID, `0xDBFF0` sonucunun bir eksiği.
 - **`0xDBC04`** sonuna `02` ekleyip 2000 ms ile yolluyor.
 
 #### Pet ve Genie
