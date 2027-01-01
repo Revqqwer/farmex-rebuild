@@ -1,5 +1,33 @@
 # Güncel durum — 27 Aralık 2026
 
+**EN SON (1 Oca): "TAM ANİMASYONSUZ" KESİN ÇÖZÜLDÜ + FARMEX SALDIRI AKIŞI.**
+- **Animasyonsuz skill mekanizması** (üç ajan + canlı doğrulama): animasyonsuz mod `0x896F80`'i
+  (animasyonlu dispatch) ÇAĞIRMAZ; dört ham paketi (31 01/02/03/04) doğrudan `0x708700` send'e
+  gönderir. Dark Pursuer = Rogue kolu (`0x4E4098`), skill ID = `class*1000+570 = 208570`.
+  Eski `0x58C340`/`0x4655E8` "skill wrapper" yaklaşımı **ÇÜRÜTÜLDÜ** (adres +0xA00 kayması +
+  "efekt motoru" yanlış yorumu). Doğru kod: `animationless_cast.py` (5 test OK).
+- **Canlı test**: `send_animationless_cast` 4 paket `ok`; MP düştü (skill sunucu tarafından
+  işlendi), animasyon oynamadı, karakter donmadı. Yürürken "casting failed"in sebebi: Farmex
+  `0x4E3E78`'de paketlerden **önce karakteri durdurur** (`0x827F80(0,1)`) — reproduce'a eklendi.
+- **Farmex "Bot Başlat" akışı** çözüldü: bayrak `0x56F454`/`0x56F460` set → tick `0x470118` →
+  `0x46FA0C` → hedef `0x40D308`/`0x40BC20` → hareket `0x40E3AC` → cast `0x40D63C` (bayrak
+  `0x56F48C` = bot+0x64; 0=paket/animasyonsuz, 1=legal/`0x896F80`) → cooldown `0x56F483/484/488`.
+- **Oto Join FT** çözüldü: `chFTJoin` → `0x56F701`; event algılama yok, ~200ms periyodik deneme;
+  NPC diyalog paketi (`0x4C8E8C`) + `55 00 0E "13015_Iris.lua"`. Captcha = 2Captcha (reproduce
+  edilmiyor — anti-bot bypass).
+- Ayrıntı: `DARK_PURSUER_ANIMASYONSUZ.md` (kesin bulgular), `UC_OZELLIK_CANLI_DURUM.md`.
+
+**EN SON (31 Ara): ÜÇ ÖNCELİKLİ ÖZELLİK KOD OLARAK TAMAMLANDI.**
+- Animasyonsuz skill mekanizması (Farmex `0x58C340` motoru vs normal `0x896F80`) kod seviyesinde
+  çözüldü; `animationless_skill.py` (`use_skill_animationless`) eklendi.
+- Oto join FT'nin gönderim zinciri (`0x708700` send, connection `0x1135af4`) çözüldü;
+  `event_join_live.py` (`send_ft_join`, Farmex'siz) eklendi.
+- Wall hack (`0x561f5c` mode DWORD) `wall_hack_live.py` (`set_wallhack`) eklendi.
+- 8 yeni unit test geçti; `compileall` OK. Ayrıntılar `UC_OZELLIK_CANLI_DURUM.md`.
+- Farmex'i ham enjekte etme denemesi KO'yu çökertti + XIGNCODE tespiti (`E019101A`) — bu yol
+  güvenli değil; canlı reproduce için KO kendi Launcher'ımızla (XIGNCODE'siz) açık olmalı.
+- Canlı test script'i: `default-workspace\test_live_features.py`.
+
 **EN SON (27 Ara 14:05): OTOMATİK TEST/ÇİFTLİK DÖNGÜSÜ CANLI DOĞRULANDI.**
 - Ev noktası kaydedildi: `495.574249/664.940125`
   (`C:\Temp\farmex_live_20261225\home_point.json`); her tur başında/sonunda

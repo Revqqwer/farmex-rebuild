@@ -284,6 +284,23 @@ def inject_agent_via_launcher(launcher_pid, dump_path, ko_addrs,
             f"toplam={len(blob)} B)")
         ko_bridge.run_code_at(launcher_pid, base, wait=False)
         log("kopru calistirildi (pid bekliyor)")
+        # RPC koprusunu de enjekte et (canli test icin; launcher korumasizken)
+        try:
+            import os as _os
+            _tmp = _os.path.join(_os.environ.get("TEMP", r"C:\Temp"), "opencode")
+            _cmd = _os.path.join(_tmp, "rpc_cmd.bin")
+            _res = _os.path.join(_tmp, "rpc_res.bin")
+            rpc_blob, _rinfo = ko_bridge.build_rpc_bridge(k32_api, _cmd, _res)
+            rpc_base = k.VirtualAllocEx(h, None, len(rpc_blob) + 0x1000,
+                                        0x3000, 0x40)
+            if rpc_base:
+                mm._write(k, h, rpc_base, rpc_blob)
+                ko_bridge.run_code_at(launcher_pid, rpc_base, wait=False)
+                log(f"RPC koprusu enjekte edildi (base=0x{rpc_base:x})")
+            else:
+                log("RPC koprusu icin bellek ayrilamadi")
+        except Exception as _e:
+            log(f"RPC kopru enjeksiyonu hatasi: {type(_e).__name__}: {_e}")
         return base
     finally:
         k.CloseHandle(h)
