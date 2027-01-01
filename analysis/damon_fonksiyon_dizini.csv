@@ -1109,7 +1109,7 @@
 0x9A02C,105,dolayli,,,,,2,Mage,,,Mage: sohbetten istenen TP'yi yapma,gövde okundu
 0x9A190,360,dogrudan,,chMageConTP; chMageHPTP; txtMageHPTP,,,2,Mage,,,Mage: HP'ye göre veya sürekli otomatik TP,gövde okundu
 0x9A6F8,648,dogrudan,,Absolute Power; Endure Cold; Endure Fire; Endure Lightning; Fire Armor; Frozen Armor; Frozen Shell; Ice Armor; Ice Barrier; Immunity Cold; Immunity Fire; Immunity Lightning,Stone of Mage / Absolute Power Scroll,,2,Mage,,,"Mage destek skilleri: direnç, zırh ve kalkanlar",gövde okundu
-0x9B0D4,872,dogrudan,,Burn; Charge; Charged Blade; Cold Wave; Discharge; Fire Ball; Fire Blade; Fire Blast; Fire Impact; Fire Spear; Fire Staff; Fire Thorn,,,1,Mage,,,Mage yakın dövüş (staff) skilli seçimi,gövde okundu
+0x9B0D4,872,dogrudan,,Burn; Charge; Charged Blade; Cold Wave; Discharge; Fire Ball; Fire Blade; Fire Blast; Fire Impact; Fire Spear; Fire Staff; Fire Thorn,,,1,Mage,,,Mage tek hedef skill seçimi: büyüler ve staff vuruşları,gövde okundu
 0x9BE88,388,dogrudan,,chUseSCombo; chUseWCombo; chratak,,,1,Mage,,,"Mage yakın dövüş komboları (R/W/S), legal yol",gövde okundu
 0x9C498,117,dogrudan,,rdmanuelsec,,,1,Mage,,,"Mage saldırı döngüsü, legal yol",gövde okundu
 0x9C640,123,dogrudan,,rdmanuelsec,,,1,Mage,,,"Mage saldırı döngüsü, paket yolu",gövde okundu

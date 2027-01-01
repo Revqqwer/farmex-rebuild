@@ -810,7 +810,7 @@ Durum `+0x600` alanında:
 | Durum | İş |
 |---|---|
 | 1-2 | NPC'yi bul, adına göre ne yapılacağını seç |
-| 3 | onarım: giyili item'lar, sonra çanta (`3B 01`, `3B 02`) |
+| 3 | onarım: giyili item'lar, sonra çanta (`3B 01`, `3B 02`); yuva 4 denetimi hatalı, [ayrıntı](damon_fonksiyon_ayrintilari_20270101.md) |
 | 4 | satış (`0xF5710`, paket `0xC9068`) |
 | 5 | VIP depodan geri al; item kaldıysa 4'e dön |
 | 6 | alışveriş (`0xF65A0`, paket `0xC94B4`; ağırlık, coin ve adet denetimli) |
@@ -823,7 +823,7 @@ NPC grup ID'leri: Sundries 255000, Armor 202001, Weapon 201001, Potion 253000, A
 
 ### Supply ne zaman başlıyor (`0xF3EA0`)
 
-- Çanta dolu ya da ağırlık %85 ve üstüyse, 60 sn'de bir otomatik banka ve silme.
+- Çantada en çok 3 boş göz kaldıysa ya da ağırlık %85 ve üstüyse, 60 sn'de bir işaretli eşyaları silme ([ayrıntı](damon_fonksiyon_ayrintilari_20270101.md)).
 - Silah kırıldıysa çantadaki sağlam yedeğe geçiş.
 - Kırık zırh, ayardaki ağırlık sınırı, dolu çanta veya eksik supply item'ında VIP depo ya da supply rotası.
 - İstenirse bunun yerine bot duruyor, `/Town` atıyor ve alarm çalıyor.

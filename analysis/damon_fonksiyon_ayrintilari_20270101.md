@@ -120,13 +120,92 @@ birinin** dayanıklılığı 0 olunca çalışıyor. Magic Hammer seçiliyse ski
 |---|---|
 | Warrior `0x108594` | menzil ile 8'in küçüğü |
 | Hançer `0xE33D4` | menzil ile 12'nin küçüğü |
-| Mage staff `0x9B0D4` | menzil 8'den küçükse menzil, değilse 45; skill grupları 9,5, 29 ve 38 birimde ayrılıyor |
+| Mage tek hedef `0x9B0D4` | menzil 8'den küçükse menzil, değilse 45; skill grupları 9,5, 29 ve 38 birimde ayrılıyor |
 
 Seçiciler skilleri sabit sırayla deniyor; skill puanı veya seviye, MP ve bekleme süresi tutan ilk skill atılıyor.
 
 **Hata (Warrior, Leg Cutting 520):** bekleme denetimi `+0x68` sayacına bakıyor (`0x108C5E`), atıştan sonra zaman `+0x60`'a
 yazılıyor (`0x108C94`). `+0x68` Sever'in (530) sayacı. Sonuç: Leg Cutting kendi 5,1 sn'lik beklemesine uymuyor, yalnız son
 Sever'den 5,1 sn geçmiş mi diye bakıyor. Aynı hata, bakılan ve yazılan sayacı karşılaştırılabilen diğer skillerde bulunmadı.
+
+### Deneme sıraları
+
+Sayılar skill sonekidir; adları ve koşulları [skill tablosunda](damon_skill_tablosu.md).
+
+**Warrior `0x108594`:** 775, 760, 735, 725, 820, 815, 575, 802, 752, 554, 745, 540, 733, 530, 520, 510, 500, 9, 5, 3, 782,
+580, 570, 758, 560, 757, 557, 555, 545, 737, 535, 727, 525, 717, 515, 715, 707, 505, 1.
+
+**Mage `0x9B0D4`:** grup, hedef yazılı uzaklıkta veya daha yakındaysa deneniyor; gruplar yukarıdan aşağıya işleniyor.
+
+| Uzaklık | Sıra |
+|---:|---|
+| 29 | 674, 575, 670, 570, 770, 657, 557, 757, 554, 754, 651, 551, 751, 639, 539, 739 |
+| 38 | 635, 535, 735, 627, 527, 727, 615, 515, 715 |
+| 9,5 | 656, 556, 756, 643, 543, 743 |
+| 9,5 | 572, 672, 772, 542, 642, 742, 10, 1 (staff vuruşları) |
+| 29 | 618, 518, 718 |
+| 9,5 | 603, 503, 703 |
+| 29 | 9, 7, 5, 3, 2 |
+
+Yakındaki hedefte staff vuruşları, koşulu tutan büyülerden sonra deneniyor.
+
+## NPC'ye satış (`0xF5710`)
+
+Çanta gözleri tek tek geziliyor. Bir eşya aşağıdakilerin hepsinden geçerse satış listesine ekleniyor:
+
+1. `0x464554` süzgeci: gözün `+0x18` alanı 1, 2, 3, 4 veya 8 değil; eşya tablosunun `+0x53` alanı 12, 20, 50, 70, 73, 74
+   veya 76 değil; kimliğin 1.000.000.000'e bölümünden kalan 900.000.000'dan büyük değil.
+2. Korunan eşya listesinde ve supply listesinde yok.
+3. `chLootUpgradeBank` açıkken derecesi bankalık sınırın altında (tür 3 bu kuralın dışında).
+4. Ganimet tablosunda var ve "sat" sütunu EVET.
+
+Maden modunda 2–4 yerine maden tablosunun "sat" sütununa bakılıyor. Liste 14 eşyaya ulaşınca veya çanta bitince tek `21 02`
+paketiyle gönderiliyor. Paketler arası bekleme `0x55E5AC` bayrağı açıkken 1 sn, kapalıyken 2,4–2,9 sn. Sunucu cevabı denetlenmiyor.
+
+## NPC'den alış (`0xF65A0`, `0xC94B4`)
+
+- Alışveriş listesinden, o NPC'nin grubuna ait ve etkin satırlar en az 500 ms arayla toplanıyor; sonunda tek `21 01` paketi gidiyor.
+- Miktar = istenen − çantadaki. Çantada eşyanın **yalnız ilk gözü** sayılıyor; hiç yoksa ilk boş göz kullanılıyor.
+- Ağırlığı, parayı veya boş gözü tutmayan satır atlanıyor, diğerlerine devam ediliyor.
+
+## Onarım (`0xF4A50`)
+
+Önce giyili yuvalar (1, 4, 6, 8, 10, 12, 13), sonra silah değiştirme veya kazma seçenekleri açıksa çantadaki yedekler onarılıyor.
+Dayanıklılığı en yüksek değerin altında olan her eşya için `3B` paketi gidiyor ve **cevap beklenmeden sonrakine geçilmiyor**;
+cevap hiç gelmezse bu fonksiyonda bir zaman aşımı yok.
+
+**Hata:** "onarılacak eşya var mı" denetimi (`0xF475C`) yuva 1, **3**, 6, 8, 10, 12, 13'e bakıyor. Tedariğe çıkma denetimi
+(`0xFA324`) ve onarım adımları ise 1, **4**, 6, 8, 10, 12, 13'ü kullanıyor. Yalnız yuva 4'teki zırh yıprandıysa bot tedariğe
+gidiyor, NPC'de onarılacak bir şey bulmuyor ve zırh onarılmadan dönüyor. Başka bir parça da yıpranmışsa yuva 4 de onarılıyor.
+
+## Tedariğe çıkma sırası (`0xF3EA0`)
+
+VIP depo veya banka penceresi açıkken hiçbiri denenmiyor. İlk tutan koşul işleniyor:
+
+1. Çantada en çok 3 boş göz kalmışsa veya ağırlık %85 ve üstüyse: işaretli eşyaları silme turu, en çok 60 sn'de bir.
+2. Silah kırık ve `chweaponchange` açık: çantadaki sağlam yedeği giyme.
+3. `chMStoEXP`: Monster Stone'u EXP'ye çevirme, en az 500 ms arayla.
+4. `chrprgit`: giyili bir parçanın dayanıklılığı 0. `chnomh` da açıksa çantada 379099000 kimlikli eşya varken gidilmiyor.
+5. `chTedarikWeight`: ağırlık sınırı.
+6. Çanta dolu: önce VIP depo (`chvipstorageat`; son denemeden 1 sn geçtiyse), değilse `chinvfull` ile rota.
+7. Eksik alışveriş eşyası: önce VIP depodan alma, değilse `chitemal` ile rota.
+
+Rota gereken her durumda `chSupplyTownAlarm` açıksa rota yerine bot duruyor, `/Town` veriliyor ve alarm çalıyor.
+
+## Banka ve VIP depo
+
+| İşlem | Korunan eşya | Supply listesi | Yüksek derece kuralı | Ganimet tablosu |
+|---|---|---|---|---|
+| Bankaya koyma `0x7117C` | atlanıyor | atlanıyor | konuyor | "banka" EVET ise |
+| Satış için VIP'den alma `0x106778` | atlanıyor | bakılmıyor | alınmıyor | "sat" EVET ise |
+| Banka için VIP'den alma `0x106778` | atlanıyor | bakılmıyor | alınıyor | "banka" EVET ise |
+| VIP'ye koyma `0x106D04` | atlanıyor | **bakılmıyor** | **bakılmıyor** | "sat" veya "banka" EVET ise |
+| Silme `0xF50B0` | atlanıyor | atlanıyor | silinmiyor | "sil" EVET ise |
+
+- VIP'ye koymada derece kuralı olmadığı için, yalnız derecesi yüzünden bankalık sayılan eşya VIP'ye gitmiyor ve çantada kalıyor.
+- Supply listesindeki bir eşya ganimet tablosunda "sat" veya "banka" işaretliyse çanta dolunca VIP'ye konabiliyor.
+- Miktar penceresi açılırsa tam adet yazılıp onaylanıyor; pencere hâlâ açıksa yarısı deneniyor, yine açıksa kapatılıyor.
+- Silmeler arası bekleme `0x55E5AC` açıkken 0,5–1 sn, kapalıyken 1,3–2,5 sn arasında rastgele.
 
 ## Pazar taraması (`0xC07FC`)
 

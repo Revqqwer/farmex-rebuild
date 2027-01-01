@@ -2343,7 +2343,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x9A02C` — Mage: sohbetten istenen TP'yi yapma _(gövde okundu)_
 - `0x9A190` — Mage: HP'ye göre veya sürekli otomatik TP _(gövde okundu)_
 - `0x9A6F8` — Mage destek skilleri: direnç, zırh ve kalkanlar _(gövde okundu)_
-- `0x9B0D4` — Mage yakın dövüş (staff) skilli seçimi _(gövde okundu)_
+- `0x9B0D4` — Mage tek hedef skill seçimi: büyüler ve staff vuruşları _(gövde okundu)_
 - `0x9BE88` — Mage yakın dövüş komboları (R/W/S), legal yol _(gövde okundu)_
 - `0x9C498` — Mage saldırı döngüsü, legal yol _(gövde okundu)_
 - `0x9C640` — Mage saldırı döngüsü, paket yolu _(gövde okundu)_

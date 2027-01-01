@@ -33,7 +33,7 @@ Loader ──tip 7, AAD FARMEX-LOADER-1──► Stephan.slv çöz ──► ken
 | Ana döngü, hedef seçimi, mod dağıtımı | [çekirdek motor](damon_cekirdek_motor_20270101.md) |
 | Legal kol ve paket kolu | [legal / paket](damon_legal_paket_mekanigi_20270101.md) |
 | Maden, mod 2 (`0x47c36c`) | [maden](damon_maden_modu_20270101.md) |
-| Ganimet, pot, maden dönüşü, skill seçicileri, ölü kod | [fonksiyon ayrıntıları](damon_fonksiyon_ayrintilari_20270101.md) |
+| Ganimet, pot, satış, alış, onarım, banka, VIP depo, maden dönüşü, skill seçicileri, ölü kod | [fonksiyon ayrıntıları](damon_fonksiyon_ayrintilari_20270101.md) |
 | Upgrade, mod 3 (`0x4fee20`) | [upgrade](damon_upgrade_modu_20270101.md) |
 | Pazar, mod 4 (`0x46fdb0`) | [pazar](damon_pazar_modu_20270101.md) |
 | Eşya kırma, mod 5 (`0x471e7c`) | [eşya kırma](damon_esya_kirma_modu_20270101.md) |
