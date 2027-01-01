@@ -657,13 +657,17 @@ Sıra: dolu çanta/ağırlık temizliği, silah değiştirme, Monster Stone → 
 
 ### Arayüzde olup çalışmayan kutular
 
-38 alan yazılıyor ama okuyan kod bulamadım. Öne çıkanlar:
+36 alan yazılıyor ama okuyan kod bulamadım. Öne çıkanlar:
 
 - **Priest:** party cure curse/disease, resistance, malice HP kontrolü, boşta otur, beş temel skill.
 - **Mage:** çift skill, Blaze, Vampiric Fire, Chill, Counter Spell, Light Shock.
 - **Warrior:** Binding, Wall of Iron, Inevitable Murderous.
-- **Genel:** trade block, kendi ırkını gizle, obje gizle, merchant önizleme gizle, Anti Casting Failed, bot durunca genie kapat.
+- **Genel:** kendi ırkını gizle, obje gizle, merchant önizleme gizle, bot durunca genie kapat.
 - **Diğer:** bankadan al, Monster Stone Magic Bag, slotta all chat, Anti-CR speed hack kapat, rasgele slot merkezi.
+
+Trade Block ve Anti Casting Failed çalışıyor: `0x58228` ayarı okur okumaz ilkini oyun belleğine yazıyor (`0x679B8`), ikincisiyle
+oyunun skill tablosundaki `+0xA8` alanını 100 yapıyor veya geri alıyor (`0xFD054`). Mage'in Blaze, Vampiric Fire, Chill ve Counter Spell
+kutuları yalnızca "en az bir skill seçili" bayrağını (`Mage +0x1`) kurarken okunuyor; o bayrağı okuyan kod bulunamadı.
 
 Ban notice'taki "yalnızca listeden biri banlanırsa" kutusu da etkisiz: kutu `0x576654`'e yazıyor, kontrol `0x57663E`'ye bakıyor ve o alana yazan kod bulamadım.
 
@@ -671,7 +675,7 @@ Ban notice'taki "yalnızca listeden biri banlanırsa" kutusu da etkisiz: kutu `0
 
 - Sunucunun bu paketlere cevabı ve kabul kuralları.
 - Oyun offset'lerinin değerleri; bağlantı sonrası loader'dan geliyor.
-- Okuyanı bulunamayan 38 alan ikinci kez sınandı: kod bölümünde mutlak adresleri geçmiyor ve aynı nesneyi kullanan, toplayıcı dışındaki fonksiyonlarda o offset'i okuyan komut yok. Nesnenin bütün olarak kopyalanıp okunması ihtimali dışlanmadı.
+- Okuyanı bulunamayan 36 alan ikinci kez sınandı: kod bölümünde mutlak adresleri geçmiyor ve aynı nesneyi kullanan, toplayıcı dışındaki fonksiyonlarda o offset'i okuyan komut yok. Nesnenin bütün olarak kopyalanıp okunması ihtimali dışlanmadı.
 
 ## 10. Belirsiz kalan 345 fonksiyon
 

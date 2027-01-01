@@ -8,20 +8,20 @@ her satırın ayrıntısı (kanıt, çağıran sayısı, okuduğu ayar, paket al
 
 | Kategori | Adet |
 |---|---|
-| Botun kendi kodu (anlamlı) | 2427 |
-| C++Builder RTL/VCL/STL kütüphanesi | 897 |
+| Botun kendi kodu (anlamlı) | 2440 |
+| C++Builder RTL/VCL/STL kütüphanesi | 884 |
 | Gövdesi incelenmedi | 49 |
 | **Toplam** | **3373** |
 
-Çözüm kaynağı dağılımı: kalıp 1500, gövde okundu 933, önceki bölümler 394, kütüphane sınıfı 229, çağrı bağı 138, olay bağı 107, incelenmedi 47, aynı gövde 25.
+Çözüm kaynağı dağılımı: kalıp 1421, gövde okundu 1036, önceki bölümler 384, kütüphane sınıfı 229, çağrı bağı 138, olay bağı 99, incelenmedi 47, aynı gövde 19.
 
-## Botun kendi fonksiyonları (2427) — tek tek
+## Botun kendi fonksiyonları (2440) — tek tek
 
 CSV'deki `komut` sayısı, gövdenin ardından gelen tür verisini de içerebilir.
 
 Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
-### diğer (1176)
+### diğer (1185)
 
 - `0x26D1` — thread verisi ayırma _(önceki bölümler)_
 - `0x274F` — thread verisi bırakma _(önceki bölümler)_
@@ -133,15 +133,15 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x1334C` — yeniden giriş için karakter sırası ve sunucu bilgisini saklama _(gövde okundu)_
 - `0x13378` — yeniden giriş düğmesi işi: oyuna bağlıysa bağlantıyı kesme _(gövde okundu)_
 - `0x14138` — çalışma zamanı: AnsiString başlık adresi (veri - 12) _(gövde okundu)_
-- `0x14460` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0x14460` — nesnenin +4 alanında boş AnsiString kurma _(gövde okundu)_
 - `0x14494` — yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv _(çağrı bağı)_
 - `0x144DC` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
-- `0x14500` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0x14500` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
 - `0x1479C` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
 - `0x147C4` — vector: eleman sayısı veya kapasite (büyük yapılar) _(önceki bölümler)_
 - `0x147EC` — vector: n eleman ekleyip yeni sonu döndürme _(önceki bölümler)_
 - `0x14848` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
-- `0x1780C` — sarmalayıcı: 16 baytlık elemanları kopyalama _(gövde okundu)_
+- `0x1780C` — sarmalayıcı: 84 baytlık elemanları kopyalama _(gövde okundu)_
 - `0x1783C` — eleman aralığını yok etme sarmalayıcısı _(kalıp)_
 - `0x18D20` — C++ şablon kodu: adresi aynen döndürme _(gövde okundu)_
 - `0x18D7C` — çalışma zamanı: tutulan nesneyi yok etme _(gövde okundu)_
@@ -154,9 +154,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x1C758` — iterator kurucusu _(önceki bölümler)_
 - `0x1C7A0` — C++ şablon kodu: vector büyütme ve ekleme _(gövde okundu)_
 - `0x1CDA4` — üç alanlı nesneyi (iterator) kopyalama _(önceki bölümler)_
-- `0x1CDC8` — 24 baytlık elemanları kopyalama _(gövde okundu)_
+- `0x1CDC8` — 84 baytlık elemanları kopyalama _(gövde okundu)_
 - `0x1CE00` — eleman aralığını yok etme döngüsü _(önceki bölümler)_
-- `0x1CE50` — 24 baytlık elemanı yerinde kurma _(gövde okundu)_
+- `0x1CE50` — 84 baytlık elemanı yerinde kurma _(gövde okundu)_
 - `0x1CE90` — sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama _(çağrı bağı)_
 - `0x1CEC4` — sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma _(çağrı bağı)_
 - `0x1CEF8` — sarmalayıcı: eleman aralığını yok etme döngüsü _(çağrı bağı)_
@@ -189,6 +189,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x2423A` — aralığı yeni belleğe kopyalama (uninitialized_copy) _(önceki bölümler)_
 - `0x242DC` — form sınıfı kurucusu (TCustomForm) _(önceki bölümler)_
 - `0x24334` — VCL: form kurucusu (görev çubuğu biçimi değişir) _(gövde okundu)_
+- `0x2440C` — listeyi temizleyip ilgili ayarı yeniden okuma _(aynı gövde)_
 - `0x24740` — olay: yazılan adı beyaz listeye ekleme _(gövde okundu)_
 - `0x248B4` — olay: yazılan adı kara listeye ekleme _(gövde okundu)_
 - `0x24A28` — olay: pencereyi kapatma _(olay bağı)_
@@ -316,9 +317,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x602A8` — INI dosyasından doğru/yanlış okuma _(gövde okundu)_
 - `0x60394` — INI dosyasından sayı okuma _(gövde okundu)_
 - `0x60474` — sabit bayrak değerini döndürme _(gövde okundu)_
-- `0x60480` — tabloda hücre metnini değiştirme _(gövde okundu)_
-- `0x6051C` — tabloda hücre metnini yazma _(gövde okundu)_
-- `0x60594` — tablodan hücre metnini okuma _(gövde okundu)_
+- `0x60480` — tabloda alt sütun metnini okuma _(gövde okundu)_
+- `0x6051C` — tabloda alt sütun metnini yazma _(gövde okundu)_
+- `0x60594` — tabloda ilk sütun metnini okuma _(gövde okundu)_
 - `0x6061C` — tabloyu dosyaya kaydetme _(gövde okundu)_
 - `0x60BF0` — tabloyu dosyadan yükleme _(gövde okundu)_
 - `0x6119C` — listeyi dosyadan yükleme _(gövde okundu)_
@@ -377,9 +378,11 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x6483C` — çanta dolu mu _(gövde okundu)_
 - `0x6487C` — eşya kimliğinden ad ve derece metni _(gövde okundu)_
 - `0x64D40` — eldeki silah türü (okçu/hançer ayrımı) _(gövde okundu)_
+- `0x64E68` — etkin skill listesi uzunluğu _(aynı gövde)_
+- `0x64F50` — etkin skill listesinden kimlik okuma _(aynı gövde)_
 - `0x65174` — üzerinde zararlı etki var mı (1 bayt bayrak) _(gövde okundu)_
 - `0x651C0` — hastalık etkisi var mı _(gövde okundu)_
-- `0x653CC` — oyun fonksiyonuna köprü (yürütme/hareket nesnesi) _(gövde okundu)_
+- `0x653CC` — oyunun parti nesnesi fonksiyonuna köprü: üye sırası vererek çağırma _(gövde okundu)_
 - `0x653F4` — duvarlardan geçme (WH) bayrağını açma/kapama _(gövde okundu)_
 - `0x65430` — koordinata yürüme isteğini oyuna yazma _(gövde okundu)_
 - `0x65490` — yürümeyi durdurma _(gövde okundu)_
@@ -417,14 +420,15 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x676D0` — sürecin bütün threadlerini devam ettirme (ResumeThread) _(önceki bölümler)_
 - `0x6773C` — Base64 kodlama _(gövde okundu)_
 - `0x678EC` — Genie aç/kapat düğmesini oyuna uygulama _(gövde okundu)_
-- `0x67978` — oyun bayrağını açma/kapama _(gövde okundu)_
-- `0x679B8` — oyun bayrağını açma/kapama _(gövde okundu)_
+- `0x67978` — Party Block ayarını oyun belleğine yazma _(gövde okundu)_
+- `0x679B8` — Trade Block ayarını oyun belleğine yazma _(gövde okundu)_
 - `0x679EC` — tarih-saat metni oluşturma _(gövde okundu)_
 - `0x68010` — saat metni oluşturma _(gövde okundu)_
 - `0x68418` — oyun fonksiyonuna köprü: kazma durumu _(gövde okundu)_
 - `0x68530` — eşya adını derece ve ekiyle oluşturma _(gövde okundu)_
 - `0x688EC` — aralıktan rastgele sayı _(gövde okundu)_
 - `0x6891C` — metin birleştirme yardımcısı _(önceki bölümler)_
+- `0x689B8` — listede ad var mı _(aynı gövde)_
 - `0x68AE0` — oyunun para mesajı fonksiyonuna köprü _(gövde okundu)_
 - `0x68B04` — oyunun para mesajı fonksiyonuna köprü _(gövde okundu)_
 - `0x68B38` — onarım sonucunu yuvadaki dayanıklılığa yazma _(gövde okundu)_
@@ -468,8 +472,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x6F9A8` — denetim bağlantısı hazır mı; ilk seferde karşılama yazısı _(gövde okundu)_
 - `0x70118` — oyunun her karesinde çalışan ana döngü: yeniden giriş, NPC işleri, moda yönlendirme _(gövde okundu)_
 - `0x70730` — NPC seçip tıklama _(önceki bölümler)_
-- `0x70804` — oyun penceresi sanal fonksiyonunu çağırma (banka) _(gövde okundu)_
-- `0x70870` — banka yuvasındaki eşya alanını okuma _(gövde okundu)_
+- `0x70804` — NPC menüsünde [0x55E854] düğmesine basma (olay 1) _(gövde okundu)_
+- `0x70870` — banka penceresinde çanta gözündeki eşyaya 0x4000000 olayı gönderme (yatırma) _(gövde okundu)_
+- `0x708FC` — banka penceresinde depo gözündeki eşyaya 0x4000000 olayı gönderme (çekme) _(gövde okundu)_
 - `0x709F0` — banka sayfası değiştirme _(önceki bölümler)_
 - `0x70A88` — banka penceresi açık mı _(gövde okundu)_
 - `0x70AD0` — banka yuvasındaki eşyanın kimliği _(gövde okundu)_
@@ -513,11 +518,13 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xA1BEC` — program klasörünü bulma _(gövde okundu)_
 - `0xA1D10` — geçici klasörde Settings.ini yolunu oluşturma _(gövde okundu)_
 - `0xA1DF4` — INI değerini okuma _(gövde okundu)_
+- `0xA1F30` — geçici klasörde \update\ klasörünün yolunu oluşturma _(gövde okundu)_
 - `0xA2014` — kullanıcı klasörünü bulma (SHGetFolderPath) _(gövde okundu)_
 - `0xA20B0` — INI dosyasında anahtar var mı _(gövde okundu)_
+- `0xA229C` — INI dosyasından sayı okuma _(aynı gövde)_
 - `0xA237C` — oyun türünü bulma: steam_api.dll var mı _(gövde okundu)_
-- `0xA25F0` — nesne alanlarına başlangıç değeri verme _(gövde okundu)_
-- `0xA2618` — Genel nesnesinin kurucusu, varsayılan hız ve mesafeler _(gövde okundu)_
+- `0xA25F0` — 0x56F448 nesnesinin +0x1A bayrağını 1 yapma _(gövde okundu)_
+- `0xA2618` — Bot saldırı ayarlarının (0x56F4D0) kurucusu, varsayılan hız ve mesafeler _(gövde okundu)_
 - `0xA27C0` — C++ şablon kodu: vector kurucu/temizleme _(gövde okundu)_
 - `0xA2A60` — C++ metin: boş metin kurucusu _(gövde okundu)_
 - `0xA2C50` — bir ayar nesnesinin alanlarını sıfırlayan kurucu (komut sayısına ardındaki tür verisi de girmiş) _(gövde okundu)_
@@ -527,10 +534,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xA5344` — çalışma zamanı: nesne yıkıcısı _(gövde okundu)_
 - `0xA59F4` — denetim bağlantısı nesnesinin yıkıcısı _(gövde okundu)_
 - `0xA5BC0` — geçici klasörü bulma (LOCALAPPDATA\FBTemp) _(gövde okundu)_
-- `0xA5E88` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xA5E88` — 0x10C734 ile metin nesnesi kurma (sarmalayıcı) _(gövde okundu)_
 - `0xA5EC8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
 - `0xA5EEC` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
-- `0xA5F78` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xA5F78` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
 - `0xA60D4` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
 - `0xA60F8` — C++ şablon kodu: vector kurucusu _(gövde okundu)_
 - `0xA6160` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
@@ -621,14 +628,14 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xAA3C0` — olay: merkez olarak başlangıç noktasını seçme _(gövde okundu)_
 - `0xAA420` — olay: merkezi elle girme _(gövde okundu)_
 - `0xAA480` — olay: bulunulan yeri merkez yapma _(gövde okundu)_
-- `0xAA7F0` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
-- `0xAA898` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
-- `0xAA91C` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
-- `0xAA9A0` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
-- `0xAAA48` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
-- `0xAAAF0` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
-- `0xAAB74` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
-- `0xAABF8` — olay: alandaki sayıyı düzeltip geri yazma _(olay bağı)_
+- `0xAA7F0` — olay: alana kayıtlı ayar değerini geri yazma _(gövde okundu)_
+- `0xAA898` — olay: alana kayıtlı ayar değerini geri yazma _(gövde okundu)_
+- `0xAA91C` — olay: alana kayıtlı ayar değerini geri yazma _(gövde okundu)_
+- `0xAA9A0` — olay: alana kayıtlı ayar değerini geri yazma _(gövde okundu)_
+- `0xAAA48` — olay: alana kayıtlı ayar değerini geri yazma _(gövde okundu)_
+- `0xAAAF0` — olay: alana kayıtlı ayar değerini geri yazma _(gövde okundu)_
+- `0xAAB74` — olay: alana kayıtlı ayar değerini geri yazma _(gövde okundu)_
+- `0xAABF8` — olay: alana kayıtlı ayar değerini geri yazma _(gövde okundu)_
 - `0xAACDC` — olay: botu başlat/durdur düğmesi _(gövde okundu)_
 - `0xAAFD0` — olay: ok yağmuru uyarısını gösterme _(gövde okundu)_
 - `0xAB138` — olay: 3lü/5li ok bilgisini gösterme _(gövde okundu)_
@@ -705,11 +712,11 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB6098` — VCL: form sınıfı yıkıcısı _(kalıp)_
 - `0xB9320` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xB9540` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
-- `0xB9564` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xB9564` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
 - `0xB96A0` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
 - `0xB9800` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
 - `0xB995C` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
-- `0xB9980` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xB9980` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
 - `0xB9DC4` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xB9DE8` — iterator çifti döndürme (begin/end) _(önceki bölümler)_
 - `0xBA04C` — tabloda sıralama sütununu seçme _(gövde okundu)_
@@ -880,6 +887,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xDA9D8` — görevin sınıf koşulu kendi sınıfına uyuyor mu _(gövde okundu)_
 - `0xDAC3C` — oyunun görev tablosu fonksiyonuna köprü _(gövde okundu)_
 - `0xDAC68` — oyunun tablo arama fonksiyonuna köprü _(gövde okundu)_
+- `0xDACBC` — oyunun görev tablosu fonksiyonuna köprü _(aynı gövde)_
 - `0xDACE4` — oyunun tablo arama fonksiyonuna köprü _(gövde okundu)_
 - `0xDAD38` — görev adını okuma _(gövde okundu)_
 - `0xDAE84` — görev tablosuna satır ekleme _(gövde okundu)_
@@ -926,13 +934,13 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xEBC5C` — olay: pencereyi kapatma _(olay bağı)_
 - `0xEBD0C` — VCL: form sınıfı yıkıcısı _(kalıp)_
 - `0xEC1B8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
-- `0xEC1DC` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xEC1DC` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
 - `0xEC318` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
-- `0xEC33C` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xEC33C` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
 - `0xEC478` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
-- `0xEC49C` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xEC49C` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
 - `0xEC5D8` — C++ şablon kodu: ayırıcı kurucusu _(gövde okundu)_
-- `0xEC5FC` — bileşen ya da metin nesnesi kuran küçük sarmalayıcı _(önceki bölümler)_
+- `0xEC5FC` — C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu _(gövde okundu)_
 - `0xEDD84` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xF6328` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
 - `0xF634C` — sarmalayıcı: iterator kurucusu _(çağrı bağı)_
@@ -1033,7 +1041,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x104744` — oyun adreslerini loader/sunucu verisinden doldurma (1. oyun türü) _(gövde okundu)_
 - `0x1058C8` — VIP depo: oyun nesnesinin sanal fonksiyonunu çağırma _(gövde okundu)_
 - `0x105920` — VIP depo: oyun nesnesinin sanal fonksiyonunu çağırma _(gövde okundu)_
-- `0x105978` — VIP depo yuvasındaki eşya alanını okuma _(gövde okundu)_
+- `0x105978` — VIP depo penceresinde depo gözündeki eşyaya 0x4000000 olayı gönderme (alma) _(gövde okundu)_
+- `0x105A00` — VIP depo penceresinde çanta gözündeki eşyaya 0x4000000 olayı gönderme (koyma) _(gövde okundu)_
 - `0x105A88` — VIP depo penceresi açık mı _(gövde okundu)_
 - `0x105AC8` — VIP deposu dolu mu _(önceki bölümler)_
 - `0x105B24` — VIP penceresinde çanta dolu mu _(önceki bölümler)_
@@ -1209,7 +1218,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x2AB30` — ayar listesinde ada göre seçim yapma _(gövde okundu)_
 - `0x529C8` — pazar ayarlarını INI dosyasına yazma/okuma _(gövde okundu)_
 - `0x545EC` — bütün ayar nesnelerini arayüzden yeniden okuma _(gövde okundu)_
-- `0x5C494` — arayüz olayı: Bot ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0x5C494` — arayüz olayı: bulunulan koordinatı gezinti listesine ekleyip Bot ayarlarını yeniden okur _(gövde okundu)_
 - `0x5C564` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0x5C59C` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0x5C5D4` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
@@ -1227,14 +1236,14 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xAA1A8` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xAA1CC` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xAA1F0` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
-- `0xAA2FC` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
-- `0xAA328` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
-- `0xAA374` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
-- `0xAA3A0` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAA2FC` — arayüz olayı: saldırılacak mob listesini yeniden okur _(gövde okundu)_
+- `0xAA328` — arayüz olayı: mob listesinden satır silip listeyi yeniden okur _(gövde okundu)_
+- `0xAA374` — arayüz olayı: saldırılacak mob listesini yeniden okur _(gövde okundu)_
+- `0xAA3A0` — arayüz olayı: saldırılacak mob listesini yeniden okur _(gövde okundu)_
 - `0xAA5A0` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xAA5C4` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
-- `0xAA5E8` — arayüz olayı: Bot ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
-- `0xAA674` — arayüz olayı: Bot ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xAA5E8` — arayüz olayı: Bot ayarlarını yeniden okur ve yarıçap kaydırıcısını eşitler _(gövde okundu)_
+- `0xAA674` — arayüz olayı: kaydırıcı değerini alana yazıp Bot ayarlarını yeniden okur _(gövde okundu)_
 - `0xAA6F4` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xAA718` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xAA73C` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
@@ -1252,15 +1261,15 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xAAACC` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xAAB50` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
 - `0xAABD4` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
-- `0xAAC58` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
-- `0xAAC84` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
-- `0xAACB0` — arayüz olayı: Bot ayarlarını yeniden okur _(kalıp)_
+- `0xAAC58` — arayüz olayı: yazılan adı mob listesine ekleme _(gövde okundu)_
+- `0xAAC84` — arayüz olayı: hedefin adını mob listesine ekleme _(gövde okundu)_
+- `0xAACB0` — arayüz olayı: hedefin kimliğini mob listesine ekleme _(gövde okundu)_
 - `0xAAD90` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
 - `0xAADB4` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
 - `0xAADD8` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
 - `0xAADFC` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
 - `0xAAE20` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
-- `0xAAE44` — arayüz olayı: ayarları yeniden okur _(gövde okundu)_
+- `0xAAE44` — arayüz olayı: Rogue ayarlarını yeniden okur _(gövde okundu)_
 - `0xAAE68` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
 - `0xAAE8C` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
 - `0xAAEB0` — arayüz olayı: Rogue ayarlarını yeniden okur _(kalıp)_
@@ -1369,7 +1378,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xAE57C` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
 - `0xAE5A0` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
 - `0xAE5C4` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
-- `0xAE6E8` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
+- `0xAE6E8` — arayüz olayı: WH bayrağını değiştirip Genel ayarlarını yeniden okur _(gövde okundu)_
 - `0xAE724` — olay: ayarları Default adıyla kaydetme _(gövde okundu)_
 - `0xAE784` — olay: ayarları yeni adla kaydetme _(gövde okundu)_
 - `0xAEAC4` — olay: onay alıp seçilen ayarı yükleme _(gövde okundu)_
@@ -1441,10 +1450,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xAF804` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xAF828` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xAF84C` — arayüz olayı: Tedarik ayarlarını yeniden okur _(kalıp)_
-- `0xB0274` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
-- `0xB0358` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
-- `0xB0450` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
-- `0xB04D0` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB0274` — arayüz olayı: satış listesine eşya ekleyip SellMerchant ayarlarını yeniden okur _(gövde okundu)_
+- `0xB0358` — arayüz olayı: satış listesindeki satırı güncelleyip SellMerchant ayarlarını yeniden okur _(gövde okundu)_
+- `0xB0450` — arayüz olayı: satış fiyatlarını artırıp SellMerchant ayarlarını yeniden okur _(gövde okundu)_
+- `0xB04D0` — arayüz olayı: satış fiyatlarını azaltıp SellMerchant ayarlarını yeniden okur _(gövde okundu)_
 - `0xB07BC` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB0808` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB0854` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
@@ -1452,9 +1461,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB089C` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB08C0` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB08E4` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
-- `0xB0908` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB0908` — arayüz olayı: çantadaki parayı alana yazıp SellMerchant ayarlarını yeniden okur _(gövde okundu)_
 - `0xB09C0` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
-- `0xB09E4` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB09E4` — arayüz olayı: para alanını binlik ayraçla yazıp SellMerchant ayarlarını yeniden okur _(gövde okundu)_
 - `0xB0E4C` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB0E70` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB0E94` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
@@ -1553,10 +1562,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB33E0` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB3404` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
 - `0xB3428` — arayüz olayı: SellMerchant ayarlarını yeniden okur _(kalıp)_
-- `0xB34FC` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
-- `0xB35E0` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
-- `0xB36D8` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
-- `0xB3758` — arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB34FC` — arayüz olayı: alış listesine eşya ekleyip SellMerchant ayarlarını yeniden okur _(gövde okundu)_
+- `0xB35E0` — arayüz olayı: alış listesindeki satırı güncelleyip SellMerchant ayarlarını yeniden okur _(gövde okundu)_
+- `0xB36D8` — arayüz olayı: alış fiyatlarını artırıp SellMerchant ayarlarını yeniden okur _(gövde okundu)_
+- `0xB3758` — arayüz olayı: alış fiyatlarını azaltıp SellMerchant ayarlarını yeniden okur _(gövde okundu)_
 - `0xB3DF8` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xB3F48` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xB434C` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
@@ -1565,9 +1574,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xB43B8` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
 - `0xB43DC` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
 - `0xB4400` — arayüz olayı: ItemKir ayarlarını yeniden okur _(kalıp)_
-- `0xB4E18` — arayüz olayı: Genel ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB4E18` — arayüz olayı: 1–255 arası stat satırı ekleyip Genel ayarlarını yeniden okur _(gövde okundu)_
 - `0xB5048` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
-- `0xB5074` — arayüz olayı: Genel ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xB5074` — arayüz olayı: 1–83 arası skill puanı satırı ekleyip Genel ayarlarını yeniden okur _(gövde okundu)_
 - `0xB52A4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xB52D0` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
 - `0xB52F4` — arayüz olayı: Genel ayarlarını yeniden okur _(kalıp)_
@@ -1591,160 +1600,160 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
 ### paket (320)
 
-- `0x546F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x5485` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x549B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x54B1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x54C7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x546F` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x5485` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x549B` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x54B1` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x54C7` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0x54DD` — paketten metin okuma _(kalıp)_
-- `0x5603` — pakete alan ekleme _(kalıp)_
-- `0x5624` — pakete alan ekleme _(kalıp)_
-- `0x5646` — pakete alan ekleme _(kalıp)_
-- `0x5668` — pakete alan ekleme _(kalıp)_
-- `0x568A` — pakete alan ekleme _(kalıp)_
+- `0x5603` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0x5624` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x5646` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x5668` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0x568A` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0x56AC` — pakete metin ekleme _(kalıp)_
-- `0x124B0` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x124C3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x124D9` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x124EF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x12505` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1251B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x124B0` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0x124C3` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x124D9` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x124EF` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x12505` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x1251B` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0x12531` — paketten metin okuma _(kalıp)_
-- `0x12657` — pakete alan ekleme _(kalıp)_
-- `0x12678` — pakete alan ekleme _(kalıp)_
-- `0x1269A` — pakete alan ekleme _(kalıp)_
-- `0x126BC` — pakete alan ekleme _(kalıp)_
-- `0x126DE` — pakete alan ekleme _(kalıp)_
+- `0x12657` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0x12678` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x1269A` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x126BC` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0x126DE` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0x12700` — pakete metin ekleme _(kalıp)_
-- `0x14148` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1415B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x14171` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x14187` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1419D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x141B3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x14148` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0x1415B` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x14171` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x14187` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x1419D` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x141B3` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0x141C9` — paketten metin okuma _(kalıp)_
-- `0x142EF` — pakete alan ekleme _(kalıp)_
-- `0x14310` — pakete alan ekleme _(kalıp)_
-- `0x14332` — pakete alan ekleme _(kalıp)_
-- `0x14354` — pakete alan ekleme _(kalıp)_
-- `0x14376` — pakete alan ekleme _(kalıp)_
+- `0x142EF` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0x14310` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x14332` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x14354` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0x14376` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0x14398` — pakete metin ekleme _(kalıp)_
-- `0x1D9B8` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1D9CB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1D9E1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1D9F7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1DA0D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1DA23` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x1D9B8` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0x1D9CB` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x1D9E1` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x1D9F7` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x1DA0D` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x1DA23` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0x1DA39` — paketten metin okuma _(kalıp)_
-- `0x1DB5F` — pakete alan ekleme _(kalıp)_
-- `0x1DB80` — pakete alan ekleme _(kalıp)_
-- `0x1DBA2` — pakete alan ekleme _(kalıp)_
-- `0x1DBC4` — pakete alan ekleme _(kalıp)_
-- `0x1DBE6` — pakete alan ekleme _(kalıp)_
+- `0x1DB5F` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0x1DB80` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x1DBA2` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x1DBC4` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0x1DBE6` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0x1DC08` — pakete metin ekleme _(kalıp)_
-- `0x25164` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x25177` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x2518D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x251A3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x251B9` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x251CF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x25164` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0x25177` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x2518D` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x251A3` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x251B9` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x251CF` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0x251E5` — paketten metin okuma _(kalıp)_
-- `0x55558` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x5556B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x55581` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x55597` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x555AD` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x555C3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x55558` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0x5556B` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x55581` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x55597` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x555AD` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x555C3` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0x555D9` — paketten metin okuma _(kalıp)_
-- `0x556FF` — pakete alan ekleme _(kalıp)_
-- `0x55720` — pakete alan ekleme _(kalıp)_
-- `0x55742` — pakete alan ekleme _(kalıp)_
-- `0x55764` — pakete alan ekleme _(kalıp)_
-- `0x55786` — pakete alan ekleme _(kalıp)_
+- `0x556FF` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0x55720` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x55742` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x55764` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0x55786` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0x557A8` — pakete metin ekleme _(kalıp)_
 - `0x65C70` — 3F 02 item silme paketi _(önceki bölümler)_
-- `0x73BF8` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x73C0B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x73C21` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x73C37` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x73C4D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x73C63` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x73BF8` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0x73C0B` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x73C21` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x73C37` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x73C4D` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x73C63` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0x73C79` — paketten metin okuma _(kalıp)_
-- `0x73D9F` — pakete alan ekleme _(kalıp)_
-- `0x73DC0` — pakete alan ekleme _(kalıp)_
-- `0x73DE2` — pakete alan ekleme _(kalıp)_
-- `0x73E04` — pakete alan ekleme _(kalıp)_
-- `0x73E26` — pakete alan ekleme _(kalıp)_
+- `0x73D9F` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0x73DC0` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x73DE2` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x73E04` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0x73E26` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0x73E48` — pakete metin ekleme _(kalıp)_
-- `0x9F940` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x9F953` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x9F969` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x9F97F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x9F995` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x9F9AB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x9F940` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0x9F953` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x9F969` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x9F97F` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x9F995` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x9F9AB` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0x9F9C1` — paketten metin okuma _(kalıp)_
-- `0x9FAE7` — pakete alan ekleme _(kalıp)_
-- `0x9FB08` — pakete alan ekleme _(kalıp)_
-- `0x9FB2A` — pakete alan ekleme _(kalıp)_
-- `0x9FB4C` — pakete alan ekleme _(kalıp)_
-- `0x9FB6E` — pakete alan ekleme _(kalıp)_
+- `0x9FAE7` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0x9FB08` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x9FB2A` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x9FB4C` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0x9FB6E` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0x9FB90` — pakete metin ekleme _(kalıp)_
-- `0xA89B4` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xA89C7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xA89DD` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xA89F3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xA8A09` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xA8A1F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xA89B4` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0xA89C7` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xA89DD` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xA89F3` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xA8A09` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xA8A1F` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xA8A35` — paketten metin okuma _(kalıp)_
-- `0xA8B5B` — pakete alan ekleme _(kalıp)_
-- `0xA8B7C` — pakete alan ekleme _(kalıp)_
-- `0xA8B9E` — pakete alan ekleme _(kalıp)_
-- `0xA8BC0` — pakete alan ekleme _(kalıp)_
-- `0xA8BE2` — pakete alan ekleme _(kalıp)_
+- `0xA8B5B` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xA8B7C` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xA8B9E` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xA8BC0` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xA8BE2` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xA8C04` — pakete metin ekleme _(kalıp)_
 - `0xAF4B8` — olay: Button42 düğmesinin sabit skill paketleri (31 01 ve 31 03, skill 500117) _(olay bağı)_
 - `0xB4424` — olay: bir kez kırma paketi gönderme _(olay bağı)_
 - `0xB5398` — olay: görev alma paketleri _(olay bağı)_
 - `0xB5444` — olay: seçili görevi bırakma paketi _(olay bağı)_
 - `0xB5490` — olay: görev teslim etme paketleri _(olay bağı)_
-- `0xB60E4` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xB60F7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xB610D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xB6123` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xB6139` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xB614F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xB60E4` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0xB60F7` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xB610D` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xB6123` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xB6139` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xB614F` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xB6165` — paketten metin okuma _(kalıp)_
-- `0xB628B` — pakete alan ekleme _(kalıp)_
-- `0xB62AC` — pakete alan ekleme _(kalıp)_
-- `0xB62CE` — pakete alan ekleme _(kalıp)_
-- `0xB62F0` — pakete alan ekleme _(kalıp)_
-- `0xB6312` — pakete alan ekleme _(kalıp)_
+- `0xB628B` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xB62AC` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xB62CE` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xB62F0` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xB6312` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xB6334` — pakete metin ekleme _(kalıp)_
-- `0xC5A9C` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xC5AAF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xC5AC5` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xC5ADB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xC5AF1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xC5B07` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC5A9C` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0xC5AAF` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xC5AC5` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xC5ADB` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xC5AF1` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xC5B07` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xC5B1D` — paketten metin okuma _(kalıp)_
-- `0xC5C43` — pakete alan ekleme _(kalıp)_
-- `0xC5C64` — pakete alan ekleme _(kalıp)_
-- `0xC5C86` — pakete alan ekleme _(kalıp)_
-- `0xC5CA8` — pakete alan ekleme _(kalıp)_
-- `0xC5CCA` — pakete alan ekleme _(kalıp)_
+- `0xC5C43` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xC5C64` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xC5C86` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xC5CA8` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xC5CCA` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xC5CEC` — pakete metin ekleme _(kalıp)_
-- `0xC738C` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xC739F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xC73B5` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xC73CB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xC73E1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xC73F7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xC738C` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0xC739F` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xC73B5` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xC73CB` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xC73E1` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xC73F7` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xC740D` — paketten metin okuma _(kalıp)_
-- `0xC7533` — pakete alan ekleme _(kalıp)_
-- `0xC7554` — pakete alan ekleme _(kalıp)_
-- `0xC7576` — pakete alan ekleme _(kalıp)_
-- `0xC7598` — pakete alan ekleme _(kalıp)_
-- `0xC75BA` — pakete alan ekleme _(kalıp)_
+- `0xC7533` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xC7554` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xC7576` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xC7598` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xC75BA` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xC75DC` — pakete metin ekleme _(kalıp)_
 - `0xC7620` — paketi gecikmeli gönderme kuyruğuna ekleme _(gövde okundu)_
 - `0xC78B0` — kuyrukta süresi gelen paketleri gönderme _(gövde okundu)_
@@ -1777,103 +1786,103 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xCA810` — Monster Stone kullanma paketi (5F 06) _(gövde okundu)_
 - `0xCA868` — başarım ödülü alma paketi (99 02) _(gövde okundu)_
 - `0xCA8C0` — eşya kırma paketleri (64 07, sonra NPC iletişim kutusu) _(gövde okundu)_
-- `0xCB2A4` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xCB2B7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xCB2CD` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xCB2E3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xCB2F9` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xCB30F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCB2A4` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0xCB2B7` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xCB2CD` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xCB2E3` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xCB2F9` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xCB30F` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xCB325` — paketten metin okuma _(kalıp)_
-- `0xCB44B` — pakete alan ekleme _(kalıp)_
-- `0xCB46C` — pakete alan ekleme _(kalıp)_
-- `0xCB48E` — pakete alan ekleme _(kalıp)_
-- `0xCB4B0` — pakete alan ekleme _(kalıp)_
-- `0xCB4D2` — pakete alan ekleme _(kalıp)_
+- `0xCB44B` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xCB46C` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xCB48E` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xCB4B0` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xCB4D2` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xCB4F4` — pakete metin ekleme _(kalıp)_
-- `0xCD428` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xCD43B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xCD451` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xCD467` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xCD47D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xCD493` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xCD428` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0xCD43B` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xCD451` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xCD467` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xCD47D` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xCD493` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xCD4A9` — paketten metin okuma _(kalıp)_
-- `0xCD5CF` — pakete alan ekleme _(kalıp)_
-- `0xCD5F0` — pakete alan ekleme _(kalıp)_
-- `0xCD612` — pakete alan ekleme _(kalıp)_
-- `0xCD634` — pakete alan ekleme _(kalıp)_
-- `0xCD656` — pakete alan ekleme _(kalıp)_
+- `0xCD5CF` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xCD5F0` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xCD612` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xCD634` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xCD656` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xCD678` — pakete metin ekleme _(kalıp)_
-- `0xD1E8B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xD1EA1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xD1EB7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xD1ECD` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xD1EE3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD1E8B` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xD1EA1` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xD1EB7` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xD1ECD` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xD1EE3` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xD1EF9` — paketten metin okuma _(kalıp)_
-- `0xD201F` — pakete alan ekleme _(kalıp)_
-- `0xD2040` — pakete alan ekleme _(kalıp)_
-- `0xD2062` — pakete alan ekleme _(kalıp)_
-- `0xD2084` — pakete alan ekleme _(kalıp)_
-- `0xD20A6` — pakete alan ekleme _(kalıp)_
+- `0xD201F` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xD2040` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xD2062` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xD2084` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xD20A6` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xD20C8` — pakete metin ekleme _(kalıp)_
-- `0xD9230` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xD9243` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xD9259` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xD926F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xD9285` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xD929B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xD9230` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0xD9243` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xD9259` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xD926F` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xD9285` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xD929B` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xD92B1` — paketten metin okuma _(kalıp)_
-- `0xD93D7` — pakete alan ekleme _(kalıp)_
-- `0xD93F8` — pakete alan ekleme _(kalıp)_
-- `0xD941A` — pakete alan ekleme _(kalıp)_
-- `0xD943C` — pakete alan ekleme _(kalıp)_
-- `0xD945E` — pakete alan ekleme _(kalıp)_
+- `0xD93D7` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xD93F8` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xD941A` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xD943C` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xD945E` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xD9480` — pakete metin ekleme _(kalıp)_
-- `0xDA744` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xDA757` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xDA76D` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xDA783` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xDA799` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xDA7AF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDA744` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0xDA757` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xDA76D` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xDA783` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xDA799` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xDA7AF` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xDA7C5` — paketten metin okuma _(kalıp)_
-- `0xDA8EB` — pakete alan ekleme _(kalıp)_
-- `0xDA90C` — pakete alan ekleme _(kalıp)_
-- `0xDA92E` — pakete alan ekleme _(kalıp)_
-- `0xDA950` — pakete alan ekleme _(kalıp)_
-- `0xDA972` — pakete alan ekleme _(kalıp)_
+- `0xDA8EB` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xDA90C` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xDA92E` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xDA950` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xDA972` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xDA994` — pakete metin ekleme _(kalıp)_
 - `0xDB504` — görev alma paketleri _(gövde okundu)_
 - `0xDB92C` — görev bırakma paketi _(gövde okundu)_
 - `0xDBA94` — seçili görevi bırakma paketi _(gövde okundu)_
 - `0xDBC04` — görev teslim etme paketleri _(gövde okundu)_
-- `0xDDC10` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xDDC23` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xDDC39` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xDDC4F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xDDC65` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xDDC7B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xDDC10` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0xDDC23` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xDDC39` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xDDC4F` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xDDC65` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xDDC7B` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xDDC91` — paketten metin okuma _(kalıp)_
-- `0xDDDB7` — pakete alan ekleme _(kalıp)_
-- `0xDDDD8` — pakete alan ekleme _(kalıp)_
-- `0xDDDFA` — pakete alan ekleme _(kalıp)_
-- `0xDDE1C` — pakete alan ekleme _(kalıp)_
-- `0xDDE3E` — pakete alan ekleme _(kalıp)_
+- `0xDDDB7` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xDDDD8` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xDDDFA` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xDDE1C` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xDDE3E` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xDDE60` — pakete metin ekleme _(kalıp)_
 - `0xDDEA4` — oyuna gelen paketleri işleme: saldırı, sohbet, ölüm, ganimet, pazar, bölge _(gövde okundu)_
 - `0xDEEB0` — gelen paket kancasını kurma (oyun sunucusu) _(gövde okundu)_
 - `0xDEF10` — gelen paketleri işleme (giriş ekranı) _(gövde okundu)_
 - `0xDEFAC` — gelen paket kancasını kurma (giriş ekranı) _(gövde okundu)_
-- `0xE8F4C` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xE8F5F` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xE8F75` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xE8F8B` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xE8FA1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xE8FB7` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xE8F4C` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0xE8F5F` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xE8F75` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xE8F8B` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xE8FA1` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xE8FB7` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xE8FCD` — paketten metin okuma _(kalıp)_
-- `0xE90F3` — pakete alan ekleme _(kalıp)_
-- `0xE9114` — pakete alan ekleme _(kalıp)_
-- `0xE9136` — pakete alan ekleme _(kalıp)_
-- `0xE9158` — pakete alan ekleme _(kalıp)_
-- `0xE917A` — pakete alan ekleme _(kalıp)_
+- `0xE90F3` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xE9114` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xE9136` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xE9158` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xE917A` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xE919C` — pakete metin ekleme _(kalıp)_
 - `0xE91E0` — giden paket kancası (1. oyun türü) _(gövde okundu)_
 - `0xE9264` — giden paket kancası (2. oyun türü) _(gövde okundu)_
@@ -1881,35 +1890,35 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xE9394` — giden paketleri inceleme: hareket, bölge geçişi, rota kaydı, Genie _(gövde okundu)_
 - `0xFDCA0` — 5B 02 01 upgrade paketi _(önceki bölümler)_
 - `0xFDD64` — 21 01 satın alma paketi _(önceki bölümler)_
-- `0xFFD9C` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xFFDAF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xFFDC5` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xFFDDB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xFFDF1` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0xFFE07` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0xFFD9C` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0xFFDAF` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xFFDC5` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0xFFDDB` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xFFDF1` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0xFFE07` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0xFFE1D` — paketten metin okuma _(kalıp)_
-- `0xFFF43` — pakete alan ekleme _(kalıp)_
-- `0xFFF64` — pakete alan ekleme _(kalıp)_
-- `0xFFF86` — pakete alan ekleme _(kalıp)_
-- `0xFFFA8` — pakete alan ekleme _(kalıp)_
-- `0xFFFCA` — pakete alan ekleme _(kalıp)_
+- `0xFFF43` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0xFFF64` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xFFF86` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0xFFFA8` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0xFFFCA` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0xFFFEC` — pakete metin ekleme _(kalıp)_
 - `0x100684` — denetim sunucusuna ilk tanıtım paketi _(gövde okundu)_
 - `0x101384` — denetim bağlantısını canlı tutma paketi _(gövde okundu)_
 - `0x101CA0` — denetim paketi zaman sırası kontrolü _(gövde okundu)_
 - `0x101DD0` — denetim paketi tekrar kontrolü _(gövde okundu)_
-- `0x102090` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1020A3` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1020B9` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1020CF` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1020E5` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
-- `0x1020FB` — paketten sıradaki 2/4/1 baytlık alanı okuma _(kalıp)_
+- `0x102090` — paketten sıradaki 1 baytlık alanı okuma _(kalıp)_
+- `0x1020A3` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x1020B9` — paketten sıradaki 2 baytlık alanı okuma _(kalıp)_
+- `0x1020CF` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x1020E5` — paketten sıradaki 4 baytlık alanı okuma _(kalıp)_
+- `0x1020FB` — paketten sıradaki 8 baytlık alanı okuma _(kalıp)_
 - `0x102111` — paketten metin okuma _(kalıp)_
-- `0x102237` — pakete alan ekleme _(kalıp)_
-- `0x102258` — pakete alan ekleme _(kalıp)_
-- `0x10227A` — pakete alan ekleme _(kalıp)_
-- `0x10229C` — pakete alan ekleme _(kalıp)_
-- `0x1022BE` — pakete alan ekleme _(kalıp)_
+- `0x102237` — pakete 1 baytlık alan ekleme _(kalıp)_
+- `0x102258` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x10227A` — pakete 2 baytlık alan ekleme _(kalıp)_
+- `0x10229C` — pakete 4 baytlık alan ekleme _(kalıp)_
+- `0x1022BE` — pakete 4 baytlık alan ekleme _(kalıp)_
 - `0x1022E0` — pakete metin ekleme _(kalıp)_
 
 ### rota (50)
@@ -2134,7 +2143,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x73F4` — karakter resmini sınıf ve ırka göre seçme _(gövde okundu)_
 - `0x7F38` — etkin mod resmini yükleme _(gövde okundu)_
 - `0x8244` — çalışma modunu değiştirme (saldırı, maden, upgrade, pazar, kırma); yapım aşamasındaki modlarda uyarı _(gövde okundu)_
-- `0x9838` — HP/MP/EXP/hedef metnini oluşturup arayüze yazma _(gövde okundu)_
+- `0x9838` — mob listesine satır ekleme: yazılan ad, hedefin adı veya hedefin kimliği _(gövde okundu)_
 - `0x9C70` — saldırılacak mob listesini arayüzden okuma _(gövde okundu)_
 - `0xA100` — metin alanını sayıya çevirip okuma, boşsa varsayılan değer _(gövde okundu)_
 - `0xA2F4` — merkez koordinatını kaydetme ve arayüze yazma _(gövde okundu)_
@@ -2142,9 +2151,9 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xAB70` — legal/normal moda göre etkin hız ve mesafe değerlerini seçme _(gövde okundu)_
 - `0xAC30` — bot başlatma öncesi durumu sıfırlama, düğme yazısını değiştirme _(gövde okundu)_
 - `0xAE2C` — botu başlatma/durdurma _(gövde okundu)_
-- `0xB2B4` — seçili mob listesi uzunluğunu ve hedef kimliğini hazırlama _(gövde okundu)_
-- `0xB5D8` — hedef adı mob listesinde var mı _(gövde okundu)_
-- `0xB8B4` — mob listesi boşsa her hedefi kabul, doluysa ada göre eleme _(gövde okundu)_
+- `0xB2B4` — atlanan hedefler listesinden 5 sn'si dolanları silme _(gövde okundu)_
+- `0xB5D8` — hedefi atlananlar listesine zamanıyla ekleme _(gövde okundu)_
+- `0xB8B4` — hedef atlananlar listesinde değil mi _(gövde okundu)_
 - `0xBA68` — mevcut hedef bırakılsın mı: ölüm, görünmezlik, kutu bekleme, mesafe _(gövde okundu)_
 - `0xBC20` — en yakın uygun mobu arama (sandık, tutsak ve korumaları ayrı eler) _(gövde okundu)_
 - `0xD308` — hedef bulma: elle, en yakın, parti liderinin hedefi kipleri _(gövde okundu)_
@@ -2152,7 +2161,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xDB4C` — mesafe ve süre uygunsa temel vuruş (R) paketi gönderme _(gövde okundu)_
 - `0xDD74` — gezinti koordinat listesini arayüzden okuma _(gövde okundu)_
 - `0xE178` — koordinat listesinde sıradaki noktaya yürüme _(gövde okundu)_
-- `0xE2EC` — merkez koordinatına dönüş yürüyüşü _(gövde okundu)_
+- `0xE2EC` — verilen koordinata yürüme; yürüyüş durumu biteli en az 150 ms olmalı _(gövde okundu)_
 - `0xE3AC` — hareket: koordinat dolaşma, moba koşma, merkeze dönüş, takip _(gövde okundu)_
 - `0xE898` — POT/HP/MP/çekiç kullanımı döngüsü _(gövde okundu)_
 - `0xF2F0` — NPC işi yokken POT döngüsünü çağırma _(gövde okundu)_
@@ -2166,7 +2175,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 ### pazar (32)
 
 - `0x6FDB0` — pazar modu ana döngüsü _(önceki bölümler)_
-- `0x70988` — banka işlevinde oyun nesnesinin sanal fonksiyonunu çağırma _(gövde okundu)_
+- `0x70988` — banka işi bitince penceredeki [0x55E830] düğmesine basma (olay 1) _(gövde okundu)_
 - `0xA5690` — pazar tarama nesnesinin yıkıcısı _(gövde okundu)_
 - `0xB2478` — olay: pazar tablosunda tıklanan sütuna göre satıcıya PM atma veya yanına yürüme _(olay bağı)_
 - `0xB24BC` — olay: pazar tablosunda satır karşılaştırma (sıralama) _(olay bağı)_
@@ -2287,7 +2296,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xD9108` — sarmalayıcı: Priest hazırlıklı skill paketi (1,5 sn) _(çağrı bağı)_
 - `0xD9124` — Priest sınıf+004 skill paketi (1,5 sn) _(gövde okundu)_
 
-### SellMerchant (22)
+### SellMerchant (25)
 
 - `0x1DC4C` — pazar kurma onayı (oyun fonksiyonu) _(önceki bölümler)_
 - `0x1DCB4` — oyundaki alış pazarının eşyalarını bot listesine aktarma _(gövde okundu)_
@@ -2299,7 +2308,10 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0x1EEEC` — alış listesine eşya ekleme: kimlik, fiyat, adet denetimi _(gövde okundu)_
 - `0x1F4E8` — satış listesindeki satırı güncelleme _(gövde okundu)_
 - `0x1F958` — alış listesindeki satırı güncelleme _(gövde okundu)_
-- `0x1FDC8` — pazar listesinde toplu fiyat değiştirme _(gövde okundu)_
+- `0x1FDC8` — satış pazarı listesinde işaretli satırların fiyatını artırma _(gövde okundu)_
+- `0x1FFCC` — alış pazarı listesinde işaretli satırların fiyatını artırma _(gövde okundu)_
+- `0x201D0` — satış pazarı listesinde işaretli satırların fiyatını azaltma _(gövde okundu)_
+- `0x203D4` — alış pazarı listesinde işaretli satırların fiyatını azaltma _(gövde okundu)_
 - `0x205D8` — pazar modu ayarlarını arayüzden okuma _(gövde okundu)_
 - `0x20B18` — satış toplamı hesabı _(önceki bölümler)_
 - `0x20D40` — satış ön kontrolü ve coin sınırı _(önceki bölümler)_
@@ -2372,7 +2384,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xA9C1C` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
 - `0xA9C40` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
 - `0xA9C64` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
-- `0xA9C88` — arayüz olayı: Loot ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xA9C88` — arayüz olayı: NPC fiyatını binlik ayraçla yazıp Loot ayarlarını yeniden okur _(gövde okundu)_
 - `0xAA0F4` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
 - `0xAA118` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
 - `0xB56E4` — arayüz olayı: Loot ayarlarını yeniden okur _(kalıp)_
@@ -2395,10 +2407,11 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xC6F3C` — olay: seçili hedefi Ban Notice listesine ekleme _(gövde okundu)_
 - `0xCCFF0` — olay: seçili hedefi PM listesine ekleme _(gövde okundu)_
 
-### Koruma (13)
+### Koruma (14)
 
 - `0x6C550` — koruma (AntiCR, enemy) ayarlarını arayüzden okuma _(gövde okundu)_
 - `0x6CDC8` — ad beyaz/kara listede var mı _(gövde okundu)_
+- `0x6CED4` — ad beyaz/kara listede var mı _(aynı gövde)_
 - `0x6CFE0` — AntiCR beyaz ve kara listesini arayüzden okuma _(gövde okundu)_
 - `0x6D2FC` — PM listesini arayüzden okuma _(gövde okundu)_
 - `0x6D4AC` — Ban Notice ad listesini arayüzden okuma _(gövde okundu)_
@@ -2474,8 +2487,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xADEB0` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
 - `0xADEF8` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
 - `0xADF1C` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
-- `0xADF40` — arayüz olayı: Party ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
-- `0xAE0CC` — arayüz olayı: Party ayarlarını yeniden okur ve ek iş yapar _(kalıp)_
+- `0xADF40` — arayüz olayı: partideki diğer üyeleri izin listesine ekleyip Party ayarlarını yeniden okur _(gövde okundu)_
+- `0xAE0CC` — arayüz olayı: yazılan adı listede yoksa ekleyip Party ayarlarını yeniden okur _(gövde okundu)_
 - `0xAE240` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
 - `0xAE26C` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
 - `0xAE290` — arayüz olayı: Party ayarlarını yeniden okur _(kalıp)_
@@ -2553,7 +2566,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 
 - `0x613A0` — yüzde hesabı (sıfıra bölme korumalı) _(gövde okundu)_
 
-## Kütüphane kodu (897) — gruplu
+## Kütüphane kodu (884) — gruplu
 
 | İşlev | Adet |
 |---|---|
@@ -2569,11 +2582,8 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | C++ şablon kodu: vector: araya eleman ekleme (insert) | 21 |
 | boş işlev | 21 |
 | C++ şablon kodu: vector: elemanları silip belleği bırakma | 21 |
-| C++ şablon kodu: n elemanı aynı değerle kurma | 19 |
-| C++ şablon kodu: aralığı yeni belleğe kopyalama | 19 |
 | metin uzunluğu | 17 |
 | C++ şablon kodu: iterator karşılaştırma | 17 |
-| C++ şablon kodu: metin nesnesi kurucusu | 15 |
 | vector: eleman sayısı veya kapasite (büyük yapılar) | 13 |
 | C++ şablon kodu: vector: kapasite ayırma (reserve) | 12 |
 | vector: eleman sayısı veya kapasite | 11 |
@@ -2584,6 +2594,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | C++ şablon kodu: vector: çoklu ekleme (insert_n) | 7 |
 | çalışma zamanı: göreli adresi modül tabanına (0x400000) ekleme | 7 |
 | C++ şablon kodu: bellek bloğu kaydırma (memmove) | 6 |
+| C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu | 5 |
 | C++ şablon kodu: değeri aynen döndürme | 5 |
 | C++ şablon kodu: 8 baytlık elemanları aynı değerle doldurma | 5 |
 | C++ şablon kodu: 8 baytlık elemanları sondan başa kopyalama | 5 |
@@ -2595,10 +2606,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | üç alanlı nesneyi (iterator) kopyalama | 4 |
 | her zaman sabit değer döndüren boş işlev | 4 |
 | C++ şablon kodu: aynı değeri yazma | 3 |
-| pazar listesinde toplu fiyat değiştirme | 3 |
 | C++ şablon kodu: vector büyütme ve ekleme | 3 |
-| C++ şablon kodu: 24 baytlık elemanları aynı değerle doldurma | 2 |
-| C++ şablon kodu: 24 baytlık elemanları sondan başa kopyalama | 2 |
 | içe aktarılan fonksiyon köprüsü: _System__LStrAsg_qqrr27System__AnsiStringT_us_i0__ | 2 |
 | içe aktarılan fonksiyon köprüsü: _System__LStrCat_qqrr27System__AnsiStringT_us_i0__ | 2 |
 | içe aktarılan fonksiyon köprüsü: _System__LStrCat3_qqrr27System__AnsiStringT_us_i0_ | 2 |
@@ -2609,16 +2617,21 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 | içe aktarılan fonksiyon köprüsü: _System__LStrFromPWCharLen_qqrr27System__AnsiStrin | 2 |
 | içe aktarılan fonksiyon köprüsü: _System_Sysutils_Exception__bctr_qqrp20System_TRes | 2 |
 | çalışma zamanı: C++Builder başlangıç kodu işareti (0xBCB05000) | 1 |
+| AnsiString kurucusu: C metninden | 1 |
 | çalışma zamanı: boş AnsiString kurucusu | 1 |
+| AnsiString kurucusu: tam sayıdan (%i) | 1 |
+| AnsiString kurucusu: UnicodeString'den | 1 |
+| AnsiString kurucusu: 64 bit sayıdan (%lli) | 1 |
 | C++ şablon kodu: vector başlangıç/bitiş erişimi | 1 |
+| C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x1007E) | 1 |
+| C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x11052) | 1 |
+| C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x1226A) | 1 |
+| C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x12312) | 1 |
 | çalışma zamanı: AnsiString başlık adresi (veri - 12) | 1 |
-| C++ şablon kodu: 16 baytlık elemanları aynı değerle doldurma | 1 |
-| C++ şablon kodu: 16 baytlık elemanları sondan başa kopyalama | 1 |
-| listeyi temizleyip ilgili ayarı yeniden okuma | 1 |
-| çalışma zamanı: arayüz nesnesi tutucusunun yıkıcısı | 1 |
-| C++ metin: biçimli metin (printf) üretme | 1 |
+| C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x1C6A2) | 1 |
+| C++ şablon kodu: 84 baytlık elemanları aynı değerle doldurma | 1 |
 
-(+ 202 ek tür.) Bu fonksiyonlar Embarcadero RTL/VCL/Indy ve C++ STL şablon kodudur; botun davranışını taşımazlar.
+(+ 239 ek tür.) Bu fonksiyonlar Embarcadero RTL/VCL/Indy ve C++ STL şablon kodudur; botun davranışını taşımazlar.
 
 ## İncelenmedi (49)
 

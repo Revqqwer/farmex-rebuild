@@ -327,3 +327,30 @@ NPC seçilip tıklandıktan sonra adımlar en az 500 ms arayla 21 baytlık `55` 
 | Moradon | `31508_NEnchant.lua` |
 
 Seçim baytı adıma göre değişiyor; bir kolda seviye 35 ve altı için 0, üstü için 1.
+
+## Katalog etiketlerinin denetimi
+
+Kanıtı "dolaylı" olan 938 fonksiyon, etiketleriyle gövdeleri karşılaştırılarak denetlendi. Şablon, sarmalayıcı ve arayüz
+olaylarında çağrılan fonksiyon, eleman boyutu ve ayar nesnesi betikle; oyunla ilgili 287 fonksiyon çağrı, sabit ve alan
+özetinden, uyuşmayanlar komut komut kontrol edildi. Kütüphane sınıfı olarak işaretli 77 fonksiyon ile genel C++ metin ve
+kapsayıcı kodunda yalnızca kalıp benzerliğine bakıldı. Anlamı değişen başlıca etiketler:
+
+| Fonksiyon | Eski etiket | Gövdenin yaptığı |
+|---|---|---|
+| `0x9838` | HP/MP/EXP metnini yazma | mob listesine yazılan adı, hedefin adını veya kimliğini ekleme |
+| `0xB2B4`, `0xB5D8`, `0xB8B4` | mob listesi ve ada göre eleme | 5 sn'lik atlanan hedefler listesi: süresi dolanı silme, ekleme, sorgulama |
+| `0x60480` | tabloda hücre metnini değiştirme | alt sütun metnini okuma |
+| `0x70870`, `0x708FC` | banka gözündeki alanı okuma | oyunun banka penceresine, göz için `0x4000000` olayı gönderme |
+| `0x105978`, `0x105A00` | VIP gözündeki alanı okuma | aynı olayı VIP depo penceresine gönderme |
+| `0x67978`, `0x679B8` | oyun bayrağını açma/kapama | Party Block ve Trade Block ayarını oyun belleğine yazma |
+| `0x1CDC8` ve dört komşusu | 16 / 24 baytlık eleman | 84 baytlık eleman |
+| `0xA1F30` | `Settings.ini` yolunu oluşturma | `\update\` klasörünün yolunu oluşturma |
+| `0xAA7F0` ve yedi benzeri | alandaki sayıyı düzeltme | alana kayıtlı ayar değerini geri yazma |
+
+Katalogda 13 bot fonksiyonu yanlışlıkla kütüphane bölümündeydi; botun kendi fonksiyonlarına taşındı.
+
+38 küçük şablon fonksiyonunda (ör. `0x10078` ve `0x1007E`) dizin tek fonksiyonu iki satıra bölmüş: ilk satır yalnızca üç komutluk
+giriş parçası. Katalogda "giriş parçası" diye işaretlendi; 3.373 sayısı bu satırları da içeriyor.
+
+Kanıtı "doğrudan" olan veya ayar, metin ve paket bağlantısı bulunmayan fonksiyonlar bu denetimin dışında kaldı; aralarından
+yalnızca aynı kalıptaki etiketler düzeltildi.

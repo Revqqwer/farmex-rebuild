@@ -103,8 +103,8 @@
     },
     {
       "path": "analysis/damon_ayar_haritasi.md",
-      "size": 63685,
-      "sha256": "2631a48dcadc7d80b9386fde0cc29bfd113442b88a3c1d7adafb7ccf033bf973"
+      "size": 63773,
+      "sha256": "71fa31130219f0e33e19c47c581754512d92288a0617f3ac20fabe946d49fcc6"
     },
     {
       "path": "analysis/damon_cekirdek_motor_20270101.md",
@@ -118,18 +118,18 @@
     },
     {
       "path": "analysis/damon_fonksiyon_ayrintilari_20270101.md",
-      "size": 18008,
-      "sha256": "f8d62eec43f75945c8f2d9d328c09102b431715ea852c9cf874e797f53e72beb"
+      "size": 20113,
+      "sha256": "0c632c5c43ca4e2efcdec82d725bcdf35f00c8743af3c6a1bc36f29a099fe920"
     },
     {
       "path": "analysis/damon_fonksiyon_dizini.csv",
-      "size": 342859,
-      "sha256": "57c370f380fead2b8ab4075245c216a6101bf453160ba67e13491c3d5973d262"
+      "size": 346365,
+      "sha256": "afa51b6f4c6313eb2e20b5b565a17f0bc8d721290c50d2a058dc01516938a547"
     },
     {
       "path": "analysis/damon_fonksiyon_katalogu_20270101.md",
-      "size": 194111,
-      "sha256": "ee9de7cebf1cdf6e0a705ab00e02f587a4834d3c67c3f95f8b9e1b31554e11d5"
+      "size": 196859,
+      "sha256": "50a14cf914c3994500eb14a0bd76c3dafbf570bd2060cd44776d5c6b5c68991f"
     },
     {
       "path": "analysis/damon_gelen_paket_isleyici_20270101.md",
@@ -188,8 +188,8 @@
     },
     {
       "path": "analysis/FarmexBot_damon_cozumlemeler_20270101.md",
-      "size": 52202,
-      "sha256": "d563ffba82e503129dc03c90b9011c19e68edf4eb06e86c00750ece5d45652b9"
+      "size": 52574,
+      "sha256": "175a9cfc239e48ff24abd1bbda13a29e370052cbad4b376af71cbb9aa4038676"
     },
     {
       "path": "analysis/FarmexBot_dosya_baglanti_haritasi_20270101.md",
@@ -203,8 +203,8 @@
     },
     {
       "path": "analysis/FarmexBot_REA_statik_20270101.md",
-      "size": 9636,
-      "sha256": "a1809a9a167fb258e59b4f64b7b32ff5f3746982c090f9958665ba5925043266"
+      "size": 9719,
+      "sha256": "b95e4dbbf0e946041d8cc6dd2c8c0ac977fcdcaf61e6726875af305572c17664"
     },
     {
       "path": "analysis/FarmexBot_salvatore_injector_20270101.md",
@@ -5344,7 +5344,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 28665,
-      "sha256": "b695fbba801a8429a199387c0f623b174cb5cfcb9468ce48da678f3626489001"
+      "sha256": "6545c82813edf6d107f33df847a255e6a06cfc10ab171fe61692d550d087a576"
     },
     {
       "path": "farmex_rebuild/source_bank_item.py",

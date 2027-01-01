@@ -110,15 +110,15 @@ Form kaynakları (DFM), RTTI ve toplayıcı fonksiyonlardan otomatik çıkarıld
 | `0x56F785` | Genel `+0xED` | `chAnyPMAlarm` | PM Gelirse Alarm | Kontrol > Alarm Secenekleri | `0x569FC` |
 | `0x56F786` | Genel `+0xEE` | `chNoLootedItemAlarm` | 10 Dakika Kutu Gelmezse | Kontrol > Alarm Secenekleri | `0x59AD4` |
 | `0x56F790` | Genel `+0xF8` | `chwh` | Wall Hack | Genel > Genel | `0x6DF34`, `0x70118` |
-| `0x56F791` | Genel `+0xF9` | `chPartyBlock` | Party Block | Genel > Genel | `0xCBEBC` |
-| `0x56F792` | Genel `+0xFA` | `chTradeBlock` | Trade Block | Genel > Genel | okuyan kod yok |
+| `0x56F791` | Genel `+0xF9` | `chPartyBlock` | Party Block | Genel > Genel | `0xCBEBC`, `0x58228` (oyun belleğine yazıyor) |
+| `0x56F792` | Genel `+0xFA` | `chTradeBlock` | Trade Block | Genel > Genel | `0x58228` (oyun belleğine yazıyor) |
 | `0x56F793` | Genel `+0xFB` | `chCombatBlock` | Combat Block | Genel > Genel | `0xDDEA4` |
 | `0x56F794` | Genel `+0xFC` | `chClanBlock` | Clan Block | Genel > Genel | `0xDDEA4` |
 | `0x56F795` | Genel `+0xFD` | `chHideUsers` | Userleri Gizle | Genel > Genel | `0xDDEA4` |
 | `0x56F796` | Genel `+0xFE` | `chHideMyNT` | Kendi Irkını Gizle | Genel > Genel | okuyan kod yok |
 | `0x56F797` | Genel `+0xFF` | `chHideMerchantPre` | Merchant Önizlemeleri Gizle | Genel > Genel | okuyan kod yok |
 | `0x56F798` | Genel `+0x100` | `chHideObject` | Objeleri Gizle | Genel > Genel | okuyan kod yok |
-| `0x56F799` | Genel `+0x101` | `chTBLNoCastingFailed` | Anti Casting Failed | Genel > Genel | okuyan kod yok |
+| `0x56F799` | Genel `+0x101` | `chTBLNoCastingFailed` | Anti Casting Failed | Genel > Genel | `0x58228` (skill tablosunu değiştiriyor) |
 | `0x56F79A` | Genel `+0x102` | `chFreeGenie` | Free Genie | Genel > Genel | `0xDDEA4`, `0xE9394` (ölü kod) |
 | `0x56F79B` | Genel `+0x103` | `chHelpChatBuff` | Buff yok ise | Diğer > Party Chat ' e Yaz | `0x59AD4` |
 | `0x56F79C` | Genel `+0x104` | `chHelpChatAC` | AC yok ise | Diğer > Party Chat ' e Yaz | `0x59AD4` |

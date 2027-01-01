@@ -52,7 +52,7 @@
 0x37E8,9,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: gecikmeli yükleme adres hesabı,kalıp
 0x37F8,17,yok,,,,,1,,küçük yardımcı,,çalışma zamanı: gecikmeli yükleme adres hesabı,kalıp
 0x3820,14,dolayli,,,,,68,,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
-0x3844,19,dolayli,,,,,72,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0x3844,19,dolayli,,,,,72,,,,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0x3878,48,dogrudan,,chkmttown,,,85,Chat,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
 0x38FC,54,dolayli,,,,,62,Chat,,,derleyici/çalışma zamanı kütüphanesi,kütüphane sınıfı
 0x398C,5,yok,,,,,21,,küçük yardımcı,,C++ şablon kodu: değeri aynen döndürme,kalıp
@@ -64,7 +64,7 @@
 0x3C74,92,yok,,,,,1,,kapsayıcı/bellek,,VCL: alarm oynatıcı penceresi nesnesini sıfırlayıp kurma,gövde okundu
 0x3D9C,59,dolayli,,,,,100,,,,çalışma zamanı: AnsiString'i UnicodeString'e çevirme,gövde okundu
 0x3E2C,220,dogrudan,,,DefaultAlarm.mp3 / DCAlarm.mp3 / DevilAlarm.mp3 / PMKontrolAlarm.mp3,,1,,,,"alarm adına göre ses dosyasını seçme (Default, DC, Devil...) ve çalma; dosya yoksa DefaultAlarm.mp3",gövde okundu
-0x40D4,20,dolayli,,,,,154,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0x40D4,20,dolayli,,,,,154,,,,AnsiString kurucusu: C metninden,gövde okundu
 0x4110,24,dolayli,,,,,333,,,,çalışma zamanı: AnsiString yıkıcısı,gövde okundu
 0x4160,16,dolayli,,,,,156,Tedarik Maden,,,çalışma zamanı: boş AnsiString kurucusu,gövde okundu
 0x4190,90,dolayli,,,,,41,,,,çalışma zamanı: iki AnsiString'i birleştirme,gövde okundu
@@ -88,32 +88,32 @@
 0x4E88,144,dolayli,,,,,1,,,,C++ şablon kodu: bellek ayırma,kalıp
 0x4FC0,371,dolayli,,,,,36,,,,C++ şablon kodu: 9 metin alanlı yapının yıkıcısı,gövde okundu
 0x52FC,173,yok,,,,,0,,kapsayıcı/bellek,,çalışma zamanı: arayüz nesnesi tutucusunun yıkıcısı,gövde okundu
-0x546F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x5485,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x549B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x54B1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x54C7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0x546F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x5485,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x549B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x54B1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x54C7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0x54DD,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0x5603,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x5624,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x5646,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x5668,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x568A,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0x5603,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0x5624,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x5646,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x5668,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0x568A,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0x56AC,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0x56ED,26,yok,,,,,0,,derleyici/çalışma zamanı,,global metinleri çıkışta silme,önceki bölümler
 0x5750,244,dogrudan,,,success / warning / danger,,7,Bot,,,bilgi günlüğüne saatli ve renkli satır ekleme (success/warning/danger),gövde okundu
 0x5A70,1580,dogrudan,,,Speed Hack / 50 Defence (Free) / Scroll of Atack (Free) / % 5 Atack (Free),,1,Bot,,,"ana pencerenin ilk doldurulması: karakter adı, seviye, ırk, resim, bölge ve ayarlar",gövde okundu
-0x7378,20,dolayli,,,,,56,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
-0x73B8,20,dolayli,,,,,128,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0x7378,20,dolayli,,,,,56,,,,AnsiString kurucusu: tam sayıdan (%i),gövde okundu
+0x73B8,20,dolayli,,,,,128,,,,AnsiString kurucusu: UnicodeString'den,gövde okundu
 0x73F4,777,dogrudan,,,human / human_barbar.png / Rogue / human_male.png,,1,Bot,,,karakter resmini sınıf ve ırka göre seçme,gövde okundu
 0x7F38,246,dogrudan,,,mode_atack.png / mode_chaos.png / mode_mining.png / mode_upgrade.png,,1,Bot,,,etkin mod resmini yükleme,gövde okundu
 0x8244,489,dogrudan,,,Uyari !,,2,Bot,,,"çalışma modunu değiştirme (saldırı, maden, upgrade, pazar, kırma); yapım aşamasındaki modlarda uyarı",gövde okundu
 0x8A6C,13,dolayli,,,,,1,,,,oturum istatistiklerini sıfırlama,gövde okundu
 0x8AA4,101,dolayli,,,,,1,,,,HP/MP çubuklarını güncelleme,gövde okundu
 0x8BF8,381,dogrudan,,,Hesaplanıyor..,,1,,,,"ana penceredeki istatistikleri 200 ms'de bir güncelleme (kazanılan para, EXP, süre)",gövde okundu
-0x9160,21,dogrudan,,,%lli,,8,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0x9160,21,dogrudan,,,%lli,,8,,,,AnsiString kurucusu: 64 bit sayıdan (%lli),gövde okundu
 0x91A4,417,dolayli,,,,,12,Pot,,,POT ayarlarını arayüzden okuma,gövde okundu
-0x9838,341,dolayli,,,,,3,Bot,,,HP/MP/EXP/hedef metnini oluşturup arayüze yazma,gövde okundu
+0x9838,341,dolayli,,,,,3,Bot,,,"mob listesine satır ekleme: yazılan ad, hedefin adı veya hedefin kimliği",gövde okundu
 0x9C70,171,dolayli,,,,,8,Bot,,,saldırılacak mob listesini arayüzden okuma,gövde okundu
 0x9E8C,17,dolayli,,,,,10,,,,C++ şablon kodu: vector başlangıç/bitiş erişimi,gövde okundu
 0x9EB0,17,dolayli,,,,,9,,,,C++ şablon kodu: vector başlangıç/bitiş erişimi,aynı gövde
@@ -128,19 +128,19 @@
 0xAB70,56,dogrudan,,chLManuelAtackSpeed; chNManuelAtackSpeed; txtLAtackDistance; txtLMobSelectDistance; txtLMobSelectSpeed; txtLiManuelAtackSpeed; txtNAtackDistance; txtNMobSelectDistance; txtNMobSelectSpeed; txtNiManuelAtackSpeed,,,2,Bot,,,legal/normal moda göre etkin hız ve mesafe değerlerini seçme,gövde okundu
 0xAC30,146,dogrudan,,,Bot Durdur [ F11 ] / success / Bot Baslatildi ! / Bot Başlat [ F11 ],,2,Bot,,,"bot başlatma öncesi durumu sıfırlama, düğme yazısını değiştirme",gövde okundu
 0xAE2C,308,dogrudan,,,,,26,Bot,,,botu başlatma/durdurma,gövde okundu
-0xB2B4,166,dolayli,,,,,2,Bot,,,seçili mob listesi uzunluğunu ve hedef kimliğini hazırlama,gövde okundu
+0xB2B4,166,dolayli,,,,,2,Bot,,,atlanan hedefler listesinden 5 sn'si dolanları silme,gövde okundu
 0xB4BC,21,yok,,,,,2,,C++ şablon kodu,0xD308,iterator kurucusu,önceki bölümler
 0xB4F0,23,yok,,,,,2,,C++ şablon kodu,0xD308,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
 0xB520,9,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: iterator ilerletme,kalıp
 0xB534,33,yok,,,,,1,,kapsayıcı/bellek,,C++ şablon kodu: bellek bloğu kaydırma (memmove),kalıp
 0xB58C,29,yok,,,,,2,,C++ şablon kodu,0xD308,eleman aralığını yok etme sarmalayıcısı,önceki bölümler
-0xB5D8,111,dolayli,,,,,1,Bot,,,hedef adı mob listesinde var mı,gövde okundu
+0xB5D8,111,dolayli,,,,,1,Bot,,,hedefi atlananlar listesine zamanıyla ekleme,gövde okundu
 0xB714,17,yok,,,,,1,,C++ şablon kodu,0xBA68,vector: eleman sayısı veya kapasite,önceki bölümler
 0xB73C,17,yok,,,,,1,,C++ şablon kodu,0xBA68,vector: eleman sayısı veya kapasite,önceki bölümler
 0xB764,37,yok,,,,,1,,C++ şablon kodu,0xBA68,vector: n eleman ekleyip yeni sonu döndürme,önceki bölümler
 0xB7C4,17,dolayli,,,,,2,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xB7E8,75,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
-0xB8B4,77,dolayli,,,,,2,Bot,,,"mob listesi boşsa her hedefi kabul, doluysa ada göre eleme",gövde okundu
+0xB8B4,77,dolayli,,,,,2,Bot,,,hedef atlananlar listesinde değil mi,gövde okundu
 0xB998,17,dolayli,,,,,1,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0xB9BC,63,dolayli,,,,,1,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
 0xBA68,141,dogrudan,,chRunMobBoxWait; chrunmob,,,2,Bot,,,"mevcut hedef bırakılsın mı: ölüm, görünmezlik, kutu bekleme, mesafe",gövde okundu
@@ -160,7 +160,7 @@
 0xE0AC,75,dolayli,,,,,1,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0xE178,82,dogrudan,,Label43,,,1,Bot,,,koordinat listesinde sıradaki noktaya yürüme,gövde okundu
 0xE290,36,yok,,,,,1,,oyun belleği okuyucu,,kendi koordinatı hazır mı (sıfırdan farklı),gövde okundu
-0xE2EC,60,dolayli,,,,,1,Bot,,,merkez koordinatına dönüş yürüyüşü,gövde okundu
+0xE2EC,60,dolayli,,,,,1,Bot,,,verilen koordinata yürüme; yürüyüş durumu biteli en az 150 ms olmalı,gövde okundu
 0xE3AC,348,dogrudan,,chFollow; chkorddolas; chmerkezedon; chrunmob; rdFollowPartyLeader,,,1,Bot,,,"hareket: koordinat dolaşma, moba koşma, merkeze dönüş, takip",gövde okundu
 0xE898,724,dogrudan,,chhp; chmp; chotohammer; cmbhppot; cmbmppot; rdmagichammer; txthp; txtmp,Magic Hammer,,1,Bot,,,POT/HP/MP/çekiç kullanımı döngüsü,gövde okundu
 0xF2F0,34,dolayli,,,,,1,Bot,,,NPC işi yokken POT döngüsünü çağırma,gövde okundu
@@ -174,7 +174,7 @@
 0x10008,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
 0x10024,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x10054,15,yok,,,,,3,,C++ şablon kodu,0x5A4AC,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0x10078,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0x10078,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x1007E),gövde okundu
 0x1007E,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0x10118,21,yok,,,,,2,,C++ şablon kodu,0x5A4AC,iterator kurucusu,önceki bölümler
 0x1014C,13,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -197,7 +197,7 @@
 0x10FDC,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
 0x10FF8,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x11028,15,yok,,,,,2,,C++ şablon kodu,0xA3B4,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0x1104C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0x1104C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x11052),gövde okundu
 0x11052,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0x110EC,21,yok,,,,,1,,C++ şablon kodu,0xA3B4,iterator kurucusu,önceki bölümler
 0x11120,13,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -237,22 +237,22 @@
 0x11F34,15,yok,,,,,2,,kapsayıcı/bellek,,C++ şablon kodu: hata sınıfı tablosunu geri yazma,gövde okundu
 0x11F60,86,dolayli,,,,,3,,,,C++ metin: kopya kurucusu,gövde okundu
 0x12064,180,dolayli,,,,,2,,,,C++ metin: C metninden atama,gövde okundu
-0x12264,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0x12264,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x1226A),gövde okundu
 0x1226A,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
-0x1230C,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0x1230C,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x12312),gövde okundu
 0x12312,159,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
-0x124B0,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x124C3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x124D9,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x124EF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x12505,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1251B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0x124B0,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0x124C3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x124D9,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x124EF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x12505,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x1251B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0x12531,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0x12657,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x12678,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x1269A,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x126BC,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x126DE,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0x12657,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0x12678,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x1269A,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x126BC,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0x126DE,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0x12700,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0x12741,16,yok,,,,,0,,derleyici/çalışma zamanı,,temizlik parçası,önceki bölümler
 0x1277B,15,yok,,,,,0,,derleyici/çalışma zamanı,,temizlik parçası,önceki bölümler
@@ -273,24 +273,24 @@
 0x13378,21,dolayli,,,,,1,,,,yeniden giriş düğmesi işi: oyuna bağlıysa bağlantıyı kesme,gövde okundu
 0x133C4,886,dogrudan,,,,,,,,,"giriş ayarlarını (USKO, STEAMLOGIN, OTP) INI dosyasından okuma; captcha anahtarları incelenmedi",gövde okundu
 0x14138,10,dolayli,,,,,20,,,,çalışma zamanı: AnsiString başlık adresi (veri - 12),gövde okundu
-0x14148,10,yok,,,,,2,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1415B,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x14171,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x14187,10,yok,,,,,3,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1419D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x141B3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0x14148,10,yok,,,,,2,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0x1415B,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x14171,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x14187,10,yok,,,,,3,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x1419D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x141B3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0x141C9,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0x142EF,15,dolayli,,,,,1,,,,pakete alan ekleme,kalıp
-0x14310,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x14332,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x14354,15,dolayli,,,,,1,,,,pakete alan ekleme,kalıp
-0x14376,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0x142EF,15,dolayli,,,,,1,,,,pakete 1 baytlık alan ekleme,kalıp
+0x14310,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x14332,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x14354,15,dolayli,,,,,1,,,,pakete 4 baytlık alan ekleme,kalıp
+0x14376,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0x14398,30,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0x143DC,41,dolayli,,,,,1,Loot,,,sarmalayıcı: C++ şablon kodu: ayırıcı kurucusu,çağrı bağı
-0x14460,20,yok,,,,,0,,C++ şablon kodu,,bileşen ya da metin nesnesi kuran küçük sarmalayıcı,önceki bölümler
+0x14460,20,yok,,,,,0,,C++ şablon kodu,,nesnenin +4 alanında boş AnsiString kurma,gövde okundu
 0x14494,25,yok,,,,,0,,kapsayıcı/bellek,,yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv,çağrı bağı
 0x144DC,14,dogrudan,,,hXQ,,1,,,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0x14500,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,bileşen ya da metin nesnesi kuran küçük sarmalayıcı,önceki bölümler
+0x14500,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0x14534,98,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0x1464C,111,dolayli,,,,,1,Loot,,,yere düşen kutuyu (paket 0x23) ganimet listesine ekleme,gövde okundu
 0x1479C,18,yok,,,,,1,,C++ şablon kodu,0xDDEA4,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
@@ -309,7 +309,7 @@
 0x17794,21,dolayli,,,,,2,,,,iterator kurucusu,kalıp
 0x177C8,23,dolayli,,,,,2,,,,üç alanlı nesneyi (iterator) kopyalama,kalıp
 0x177F8,10,dolayli,,,,,2,,,,C++ şablon kodu: iterator ilerletme,kalıp
-0x1780C,19,dolayli,,,,,1,,,,sarmalayıcı: 16 baytlık elemanları kopyalama,gövde okundu
+0x1780C,19,dolayli,,,,,1,,,,sarmalayıcı: 84 baytlık elemanları kopyalama,gövde okundu
 0x1783C,29,dolayli,,,,,2,,,,eleman aralığını yok etme sarmalayıcısı,kalıp
 0x17888,103,dolayli,,,,,1,Loot,,,JSON değerini okuma yardımcısı,gövde okundu
 0x179C4,102,dolayli,,,,,1,Loot,,,JSON değerini okuma yardımcısı,gövde okundu
@@ -337,23 +337,23 @@
 0x1C630,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
 0x1C654,19,dolayli,,,,,2,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
 0x1C68C,8,dolayli,,,,,2,,,,C++ şablon kodu: bellek ayırma,kalıp
-0x1C69C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0x1C69C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x1C6A2),gövde okundu
 0x1C6A2,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0x1C73C,14,dolayli,,,,,3,,,,C++ şablon kodu: iterator alma,kalıp
 0x1C758,17,yok,,,,,1,,C++ şablon kodu,0xDDEA4,iterator kurucusu,önceki bölümler
 0x1C784,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
 0x1C7A0,430,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector büyütme ve ekleme,gövde okundu
 0x1CDA4,15,yok,,,,,1,,C++ şablon kodu,0xDDEA4,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0x1CDC8,26,yok,,,,,1,,C++ şablon kodu,0x17344,24 baytlık elemanları kopyalama,gövde okundu
+0x1CDC8,26,yok,,,,,1,,C++ şablon kodu,0x17344,84 baytlık elemanları kopyalama,gövde okundu
 0x1CE00,37,yok,,,,,2,,C++ şablon kodu,0x17344,eleman aralığını yok etme döngüsü,önceki bölümler
-0x1CE50,27,yok,,,,,2,,C++ şablon kodu,,24 baytlık elemanı yerinde kurma,gövde okundu
+0x1CE50,27,yok,,,,,2,,C++ şablon kodu,,84 baytlık elemanı yerinde kurma,gövde okundu
 0x1CE88,7,yok,,,,,3,,küçük yardımcı,,boş işlev,kalıp
 0x1CE90,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama,çağrı bağı
 0x1CEC4,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma,çağrı bağı
 0x1CEF8,19,dolayli,,,,,2,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
-0x1CF28,23,dolayli,,,,,1,,,,C++ şablon kodu: 24 baytlık elemanları aynı değerle doldurma,gövde okundu
-0x1CF58,26,dolayli,,,,,1,,,,C++ şablon kodu: 24 baytlık elemanları sondan başa kopyalama,gövde okundu
-0x1CF90,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0x1CF28,23,dolayli,,,,,1,,,,C++ şablon kodu: 84 baytlık elemanları aynı değerle doldurma,gövde okundu
+0x1CF58,26,dolayli,,,,,1,,,,C++ şablon kodu: 84 baytlık elemanları sondan başa kopyalama,gövde okundu
+0x1CF90,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x1CF96),gövde okundu
 0x1CF96,206,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
 0x1D18C,24,yok,,,,,1,,C++ şablon kodu,,sanal yıkıcıyı çağırma,önceki bölümler
 0x1D1D8,210,yok,,,,,0,,kapsayıcı/bellek,,C++ şablon kodu: yıkıcı,kalıp
@@ -365,22 +365,22 @@
 0x1D75C,18,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: dinamik dizi sayacını azaltma,gövde okundu
 0x1D784,35,yok,,,,,1,,VCL/RTL sarmalayıcı,,çalışma zamanı: dinamik dizi belleğini bırakma,gövde okundu
 0x1D7DC,203,yok,,,,,1,,metin/akış yardımcısı,,çalışma zamanı: dinamik dizi uzunluğu,gövde okundu
-0x1D9B8,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1D9CB,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1D9E1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1D9F7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1DA0D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1DA23,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0x1D9B8,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0x1D9CB,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x1D9E1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x1D9F7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x1DA0D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x1DA23,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0x1DA39,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0x1DB5F,15,dolayli,,,,,1,,,,pakete alan ekleme,kalıp
-0x1DB80,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x1DBA2,15,dolayli,,,,,1,,,,pakete alan ekleme,kalıp
-0x1DBC4,15,dolayli,,,,,1,,,,pakete alan ekleme,kalıp
-0x1DBE6,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0x1DB5F,15,dolayli,,,,,1,,,,pakete 1 baytlık alan ekleme,kalıp
+0x1DB80,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x1DBA2,15,dolayli,,,,,1,,,,pakete 2 baytlık alan ekleme,kalıp
+0x1DBC4,15,dolayli,,,,,1,,,,pakete 4 baytlık alan ekleme,kalıp
+0x1DBE6,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0x1DC08,30,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0x1DC4C,35,dolayli,,,,,1,SellMerchant,,,pazar kurma onayı (oyun fonksiyonu),önceki bölümler
 0x1DCB4,364,dogrudan,,,NULL / Hata !,,1,SellMerchant,,,oyundaki alış pazarının eşyalarını bot listesine aktarma,gövde okundu
-0x1E13C,20,dolayli,,,,,14,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0x1E13C,20,dolayli,,,,,14,,,,AnsiString kurucusu: işaretsiz sayıdan (%lu),gövde okundu
 0x1E17C,168,dolayli,,,,,1,SellMerchant,,,satış pazarı listesini arayüzden okuma,gövde okundu
 0x1E388,17,yok,,,,,2,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x1E3AC,17,yok,,,,,2,,küçük yardımcı,,sarmalayıcı: iterator kurucusu,çağrı bağı
@@ -396,10 +396,10 @@
 0x1EEEC,481,dogrudan,,,Hata ! / Item Ekleme Başarısız ! Fiyat Kontrol Ediniz !,,2,SellMerchant,,,"alış listesine eşya ekleme: kimlik, fiyat, adet denetimi",gövde okundu
 0x1F4E8,350,dogrudan,,,"Hata ! / Item Ekleme Başarısız ! Fiyat Kontrol Ediniz ! / Item ID Hatası / ID , Fiyat , Adet Guncellenecek Itemi Listeden Seçiniz !",,1,SellMerchant,,,satış listesindeki satırı güncelleme,gövde okundu
 0x1F958,350,dogrudan,,,"Hata ! / Item Ekleme Başarısız ! Fiyat Kontrol Ediniz ! / Item ID Hatası / ID , Fiyat , Adet Guncellenecek Itemi Listeden Seçiniz !",,1,SellMerchant,,,alış listesindeki satırı güncelleme,gövde okundu
-0x1FDC8,145,dolayli,,,,,1,SellMerchant,,,pazar listesinde toplu fiyat değiştirme,gövde okundu
-0x1FFCC,145,dolayli,,,,,1,SellMerchant,,,pazar listesinde toplu fiyat değiştirme,aynı gövde
-0x201D0,145,dolayli,,,,,1,SellMerchant,,,pazar listesinde toplu fiyat değiştirme,aynı gövde
-0x203D4,145,dolayli,,,,,1,SellMerchant,,,pazar listesinde toplu fiyat değiştirme,aynı gövde
+0x1FDC8,145,dolayli,,,,,1,SellMerchant,,,satış pazarı listesinde işaretli satırların fiyatını artırma,gövde okundu
+0x1FFCC,145,dolayli,,,,,1,SellMerchant,,,alış pazarı listesinde işaretli satırların fiyatını artırma,gövde okundu
+0x201D0,145,dolayli,,,,,1,SellMerchant,,,satış pazarı listesinde işaretli satırların fiyatını azaltma,gövde okundu
+0x203D4,145,dolayli,,,,,1,SellMerchant,,,alış pazarı listesinde işaretli satırların fiyatını azaltma,gövde okundu
 0x205D8,380,dolayli,,,,,33,SellMerchant,,,pazar modu ayarlarını arayüzden okuma,gövde okundu
 0x20B18,170,dogrudan,,chSellMBotInvSort,,,1,SellMerchant,,,satış toplamı hesabı,önceki bölümler
 0x20D40,78,dogrudan,,,Dikkat !,,1,SellMerchant,,,satış ön kontrolü ve coin sınırı,önceki bölümler
@@ -417,7 +417,7 @@
 0x238EC,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
 0x23908,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x23938,15,yok,,,,,2,,C++ şablon kodu,0x20D40,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0x2395C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0x2395C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x23962),gövde okundu
 0x23962,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0x239FC,21,yok,,,,,1,,C++ şablon kodu,0x20D40,iterator kurucusu,önceki bölümler
 0x23A30,13,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -433,7 +433,7 @@
 0x24198,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma,çağrı bağı
 0x241CC,23,dolayli,,,,,1,,,,C++ şablon kodu: 16 baytlık elemanları aynı değerle doldurma,gövde okundu
 0x241FC,26,dolayli,,,,,1,,,,C++ şablon kodu: 16 baytlık elemanları sondan başa kopyalama,gövde okundu
-0x24234,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0x24234,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x2423A),gövde okundu
 0x2423A,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
 0x242DC,27,yok,,,,,0,,VCL,,form sınıfı kurucusu (TCustomForm),önceki bölümler
 0x24334,59,dolayli,,,,,11,,,,VCL: form kurucusu (görev çubuğu biçimi değişir),gövde okundu
@@ -459,12 +459,12 @@
 0x24FF0,16,dogrudan,,,GetForegroundWindow / User32.dll,,1,,,,GetForegroundWindow üzerine kanca kurma,gövde okundu
 0x25020,27,dogrudan,,,Knight OnLine Client,,1,,,,oyun penceresi bu sürece mi ait,gövde okundu
 0x25064,74,dolayli,,,,,0,,,,"başlatma iş parçacığı: pencereyi bekler, kancaları kurar, ana döngüyü bağlar",gövde okundu
-0x25164,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x25177,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x2518D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x251A3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x251B9,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x251CF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0x25164,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0x25177,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x2518D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x251A3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x251B9,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x251CF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0x251E5,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
 0x2530B,15,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x2532C,15,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
@@ -513,8 +513,8 @@
 0x2A8A8,201,dogrudan,,,Default,,1,,,,kayıtlı ayar dosyalarını listeye doldurma,gövde okundu
 0x2AB30,123,dolayli,,,,,3,,,,ayar listesinde ada göre seçim yapma,gövde okundu
 0x2ACA4,13876,incelenmedi,,,,,,,,,ayarları INI dosyasına kaydetme; captcha bölümü incelenmedi,çağrı bağı
-0x3847C,22,dolayli,,,,,11,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
-0x384C0,23,dogrudan,,,%lli,,4,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0x3847C,22,dolayli,,,,,11,,,,C++ metin: tam sayıdan metin üretme (%i),gövde okundu
+0x384C0,23,dogrudan,,,%lli,,4,,,,C++ metin: 64 bit sayıdan metin üretme (%lli),gövde okundu
 0x38508,17,dolayli,,,,,6,,,,vector: eleman sayısı veya kapasite,kalıp
 0x38530,60,dogrudan,,,invalid vector<T> subscript,,5,,,,C++ şablon kodu: vector sınır dışı hatası,kalıp
 0x385E0,17,dolayli,,,,,6,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
@@ -523,7 +523,7 @@
 0x38650,11962,incelenmedi,,,,,,,,,ayarları INI dosyasından yükleme; captcha bölümü incelenmedi,çağrı bağı
 0x44298,17,dolayli,,,,,3,,,,sarmalayıcı: iterator kurucusu,çağrı bağı
 0x442BC,67,dolayli,,,,,3,,,,C++ şablon kodu: vector: aralık silme (erase),kalıp
-0x4436C,22,dolayli,,,,,2,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0x4436C,22,dolayli,,,,,2,,,,AnsiString kurucusu: 2 baytlık sayıdan (%hu),gövde okundu
 0x443B0,17,dolayli,,,,,3,,,,vector: eleman sayısı veya kapasite,kalıp
 0x443D8,37,dolayli,,,,,3,,,,vector: n eleman ekleyip yeni sonu döndürme,kalıp
 0x44438,75,dolayli,,,,,3,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
@@ -543,7 +543,7 @@
 0x54B4C,19,yok,,,,,1,,C++ şablon kodu,0xEE82C,8 baytlık elemanları kopyalama,önceki bölümler
 0x54B7C,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
 0x54B98,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
-0x54BC8,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0x54BC8,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x54BCE),gövde okundu
 0x54BCE,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0x54C68,21,yok,,,,,1,,C++ şablon kodu,0xEE82C,iterator kurucusu,önceki bölümler
 0x54C9C,13,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -559,20 +559,20 @@
 0x55420,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma,çağrı bağı
 0x55454,20,dolayli,,,,,1,,,,C++ şablon kodu: 8 baytlık elemanları aynı değerle doldurma,kalıp
 0x55480,19,dolayli,,,,,1,,,,C++ şablon kodu: 8 baytlık elemanları sondan başa kopyalama,kalıp
-0x554B0,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0x554B0,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x554B6),gövde okundu
 0x554B6,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
-0x55558,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x5556B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x55581,10,dolayli,,,,,1,,,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x55597,10,dolayli,,,,,1,,,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x555AD,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x555C3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0x55558,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0x5556B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x55581,10,dolayli,,,,,1,,,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x55597,10,dolayli,,,,,1,,,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x555AD,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x555C3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0x555D9,99,dolayli,,,,,1,,,,paketten metin okuma,kalıp
-0x556FF,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x55720,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x55742,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x55764,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x55786,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0x556FF,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0x55720,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x55742,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x55764,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0x55786,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0x557A8,30,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0x557EC,1145,dogrudan,,,Rogue / Mage / Priest,,40,Chat,,,sohbet komutu ve otomatik mesaj ayarlarını arayüzden okuma,gövde okundu
 0x56948,82,dogrudan,,Clan; Merchant; Noah Knight; Normal; Party; Shout; Tümü,,,1,Chat,,,gelen sohbet türü kullanıcı süzgecinde kapalı mı,gövde okundu
@@ -605,7 +605,7 @@
 0x5B730,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
 0x5B74C,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x5B77C,15,yok,,,,,2,,C++ şablon kodu,0x58228,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0x5B7A0,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0x5B7A0,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x5B7A6),gövde okundu
 0x5B7A6,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0x5B840,21,yok,,,,,1,,C++ şablon kodu,0x58228,iterator kurucusu,önceki bölümler
 0x5B874,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -622,15 +622,15 @@
 0x5C19C,13,dolayli,,,,,1,,,,C++ şablon kodu: bellek ayırma,kalıp
 0x5C1B4,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: aralığı yeni belleğe kopyalama,çağrı bağı
 0x5C1E8,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma,çağrı bağı
-0x5C21C,17,dolayli,,,,,14,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0x5C21C,17,dolayli,,,,,14,,,,AnsiString kopya kurucusu,gövde okundu
 0x5C254,28,dolayli,,,,,1,,,,C++ şablon kodu: 12 baytlık elemanlara aynı değeri atama,gövde okundu
 0x5C29C,33,dolayli,,,,,1,,,,C++ şablon kodu: 12 baytlık elemanları sondan başa atama,gövde okundu
 0x5C2F4,24,dolayli,,,,,3,,,,boş işlev,kalıp
-0x5C31C,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0x5C31C,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x5C322),gövde okundu
 0x5C322,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
 0x5C3C4,22,yok,,,,,0,,kapsayıcı/bellek,,yıkıcı: çalışma zamanı: AnsiString yıkıcısı,çağrı bağı
 0x5C408,51,yok,,,,,0,,VCL,,form sınıfı kurucusu (TCustomForm),önceki bölümler
-0x5C494,64,dogrudan,btnAddKoordinatDolasClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur ve ek iş yapar,kalıp
+0x5C494,64,dogrudan,btnAddKoordinatDolasClick,,,,0,,,,arayüz olayı: bulunulan koordinatı gezinti listesine ekleyip Bot ayarlarını yeniden okur,gövde okundu
 0x5C564,21,dogrudan,btnClearKoordinatDolasClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0x5C59C,21,dogrudan,Button12Click,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0x5C5D4,78,dogrudan,txtkorddolasbeklemeChange,,ili Hedef Bulunamadi ! / jßP,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
@@ -663,7 +663,7 @@
 0x5DDDC,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
 0x5DDF8,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x5DE28,15,yok,,,,,2,,C++ şablon kodu,0x545EC,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0x5DE4C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0x5DE4C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x5DE52),gövde okundu
 0x5DE52,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0x5DEEC,21,yok,,,,,1,,C++ şablon kodu,0x545EC,iterator kurucusu,önceki bölümler
 0x5DF20,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -679,7 +679,7 @@
 0x5E87C,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma,çağrı bağı
 0x5E8B0,34,dolayli,,,,,1,,,,C++ şablon kodu: 12 baytlık elemanlara aynı değeri atama,gövde okundu
 0x5E904,51,dolayli,,,,,1,,,,C++ şablon kodu: 12 baytlık elemanları sondan başa atama,gövde okundu
-0x5E984,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0x5E984,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x5E98A),gövde okundu
 0x5E98A,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
 0x5EA2C,32,yok,,,,,0,,kapsayıcı/bellek,,C++ şablon kodu: yıkıcı,kalıp
 0x5EA88,17,dolayli,,,,,4,,,,başka süreçten 4 bayt okuma,gövde okundu
@@ -701,7 +701,7 @@
 0x5F4CC,21,dolayli,,,,,3,,,,klasör var mı,gövde okundu
 0x5F4F4,21,dolayli,,,,,2,,,,dosya var mı (açmayı deneyerek),gövde okundu
 0x5F524,270,dolayli,,,,,1,,,,metni tek karakterlik ayraçla bölüp istenen parçayı döndürme,gövde okundu
-0x5F858,38,dolayli,,,,,6,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0x5F858,38,dolayli,,,,,6,,,,AnsiString kurucusu: tek karakterden (%c),gövde okundu
 0x5F8C0,116,yok,,,,,2,,VCL/RTL sarmalayıcı,,metni ayraçla parçalara bölme,gövde okundu
 0x5FA18,9,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: küçük sarmalayıcı,kütüphane sınıfı
 0x5FA2C,54,yok,,,,,1,,metin/akış yardımcısı,0x70118,metin birleştirme yardımcısı,önceki bölümler
@@ -716,9 +716,9 @@
 0x602A8,82,dolayli,,,,,12,,,,INI dosyasından doğru/yanlış okuma,gövde okundu
 0x60394,76,dolayli,,,,,13,,,,INI dosyasından sayı okuma,gövde okundu
 0x60474,8,dolayli,,,,,9,,,,sabit bayrak değerini döndürme,gövde okundu
-0x60480,52,dolayli,,,,,26,,,,tabloda hücre metnini değiştirme,gövde okundu
-0x6051C,39,dolayli,,,,,13,,,,tabloda hücre metnini yazma,gövde okundu
-0x60594,41,dolayli,,,,,30,,,,tablodan hücre metnini okuma,gövde okundu
+0x60480,52,dolayli,,,,,26,,,,tabloda alt sütun metnini okuma,gövde okundu
+0x6051C,39,dolayli,,,,,13,,,,tabloda alt sütun metnini yazma,gövde okundu
+0x60594,41,dolayli,,,,,30,,,,tabloda ilk sütun metnini okuma,gövde okundu
 0x6061C,463,dogrudan,,,ITEMCOUNT / INFO / SUBITEMCOUNT / CAPTION,,2,,,,tabloyu dosyaya kaydetme,gövde okundu
 0x60BF0,440,dogrudan,,,ITEMCOUNT / INFO / SUBITEMCOUNT / CHECKED,,4,,,,tabloyu dosyadan yükleme,gövde okundu
 0x6119C,70,dolayli,,,,,2,,,,listeyi dosyadan yükleme,gövde okundu
@@ -800,7 +800,7 @@
 0x65280,39,dolayli,,,,,1,,,,skill bekleme süresinde mi (ikinci biçim),gövde okundu
 0x652E0,35,dolayli,,,,,1,,,,36 skilllik listeden etkin olan ilkini bulma,gövde okundu
 0x65360,37,dolayli,,,,,18,,,,partideki kişi sayısı,gövde okundu
-0x653CC,15,dolayli,,,,,5,,,,oyun fonksiyonuna köprü (yürütme/hareket nesnesi),gövde okundu
+0x653CC,15,dolayli,,,,,5,,,,oyunun parti nesnesi fonksiyonuna köprü: üye sırası vererek çağırma,gövde okundu
 0x653F4,20,dolayli,,,,,3,,,,duvarlardan geçme (WH) bayrağını açma/kapama,gövde okundu
 0x65430,32,dolayli,,,,,14,,,,koordinata yürüme isteğini oyuna yazma,gövde okundu
 0x65490,18,dogrudan,,,,,21,,,,yürümeyi durdurma,gövde okundu
@@ -845,8 +845,8 @@
 0x676D0,36,yok,,,,,1,,bot mantığı,,sürecin bütün threadlerini devam ettirme (ResumeThread),önceki bölümler
 0x6773C,141,dolayli,,,,,1,,,,Base64 kodlama,gövde okundu
 0x678EC,48,dolayli,,,,,2,,,,Genie aç/kapat düğmesini oyuna uygulama,gövde okundu
-0x67978,25,dolayli,,,,,1,,,,oyun bayrağını açma/kapama,gövde okundu
-0x679B8,23,dolayli,,,,,1,,,,oyun bayrağını açma/kapama,gövde okundu
+0x67978,25,dolayli,,,,,1,,,,Party Block ayarını oyun belleğine yazma,gövde okundu
+0x679B8,23,dolayli,,,,,1,,,,Trade Block ayarını oyun belleğine yazma,gövde okundu
 0x679EC,487,dolayli,,,,,1,,,,tarih-saat metni oluşturma,gövde okundu
 0x68010,326,dolayli,,,,,1,,,,saat metni oluşturma,gövde okundu
 0x68418,21,dolayli,,,,,3,,,,oyun fonksiyonuna köprü: kazma durumu,gövde okundu
@@ -961,7 +961,7 @@
 0x6EBC8,14,dolayli,,,,,4,,,,C++ şablon kodu: iterator alma,kalıp
 0x6EBE4,19,dolayli,,,,,3,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x6EC14,15,yok,,,,,2,,C++ şablon kodu,0x545EC,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0x6EC38,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0x6EC38,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x6EC3E),gövde okundu
 0x6EC3E,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0x6ECD8,21,yok,,,,,1,,C++ şablon kodu,0x545EC,iterator kurucusu,önceki bölümler
 0x6ED0C,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -977,7 +977,7 @@
 0x6F668,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma,çağrı bağı
 0x6F69C,20,dolayli,,,,,1,,,,sarmalayıcı: C++ metin: başka metinden atama,çağrı bağı
 0x6F6CC,25,dolayli,,,,,1,,,,sarmalayıcı: C++ metin: başka metinden atama,çağrı bağı
-0x6F70C,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0x6F70C,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x6F712),gövde okundu
 0x6F712,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
 0x6F7B4,23,yok,,,,,1,,bot durumu (global),,ortam doğrulama bayraklarından biri eksik mi,gövde okundu
 0x6F7F8,60,dolayli,,,,,2,,,,denetim bağlantısının durumu uygun mu,gövde okundu
@@ -994,10 +994,10 @@
 0x6FF34,123,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0x70118,393,dogrudan,,chDCControlStartBot; chRelogAfterReturnSlot; chwh,Relog,,0,,,,"oyunun her karesinde çalışan ana döngü: yeniden giriş, NPC işleri, moda yönlendirme",gövde okundu
 0x70730,71,dolayli,,,,,7,,,,NPC seçip tıklama,önceki bölümler
-0x70804,38,dolayli,,,,,1,,,,oyun penceresi sanal fonksiyonunu çağırma (banka),gövde okundu
-0x70870,51,dolayli,,,,,1,,,,banka yuvasındaki eşya alanını okuma,gövde okundu
-0x708FC,51,dolayli,,,,,1,,,,banka yuvasındaki eşya alanını okuma,aynı gövde
-0x70988,35,dolayli,,,,,1,,,,banka işlevinde oyun nesnesinin sanal fonksiyonunu çağırma,gövde okundu
+0x70804,38,dolayli,,,,,1,,,,NPC menüsünde [0x55E854] düğmesine basma (olay 1),gövde okundu
+0x70870,51,dolayli,,,,,1,,,,banka penceresinde çanta gözündeki eşyaya 0x4000000 olayı gönderme (yatırma),gövde okundu
+0x708FC,51,dolayli,,,,,1,,,,banka penceresinde depo gözündeki eşyaya 0x4000000 olayı gönderme (çekme),gövde okundu
+0x70988,35,dolayli,,,,,1,,,,banka işi bitince penceredeki [0x55E830] düğmesine basma (olay 1),gövde okundu
 0x709F0,54,dolayli,,,,,1,,,,banka sayfası değiştirme,önceki bölümler
 0x70A88,29,dogrudan,,,,,19,,,,banka penceresi açık mı,gövde okundu
 0x70AD0,56,yok,,,,,1,,oyun belleği okuyucu,,banka yuvasındaki eşyanın kimliği,gövde okundu
@@ -1020,18 +1020,18 @@
 0x73274,375,dogrudan,,Bleeding; Blow; Counter Attack; Critical Bleeding; Critical Hunter; Critical Smash; Critical Thunder; Cutting; Flyer; Hammer Ledge; Hunger; Power Smash,,,1,Kurian,,,"Kurian saldırı skilli seçimi, legal yol",gövde okundu
 0x73788,117,dogrudan,,Drakey's Curse; Drakey's Nemesis; Drakey's Power,,,1,Kurian,,,"Kurian Drakey skilleri, legal yol",gövde okundu
 0x73918,235,dogrudan,,,FarmexUS_ST_Loader.exe,,1,,,,loader'ın yeni kopyası varsa eski süreci kapatıp üzerine kopyalama,gövde okundu
-0x73BF8,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x73C0B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x73C21,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x73C37,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x73C4D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x73C63,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0x73BF8,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0x73C0B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x73C21,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x73C37,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x73C4D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x73C63,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0x73C79,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0x73D9F,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x73DC0,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x73DE2,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x73E04,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x73E26,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0x73D9F,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0x73DC0,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x73DE2,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x73E04,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0x73E26,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0x73E48,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0x73E89,19,yok,,,,,0,,derleyici/çalışma zamanı,,temizlik parçası,önceki bölümler
 0x73ECB,21,yok,,,,,0,,derleyici/çalışma zamanı,,temizlik parçası,önceki bölümler
@@ -1042,7 +1042,7 @@
 0x75228,79,dogrudan,,,ENABLED / MAC / GetAdaptersInfo / Iphlpapi.dll,,1,,,,MAC değiştirme açıksa GetAdaptersInfo kancasını kurma,gövde okundu
 0x75338,1496,dogrudan,,,Mysterious Ore / Mysterious gold mine / MP Rice Cake / Fragment of Avarice,,1,Maden,,,maden eşya tablosunu kurma,gövde okundu
 0x76A88,14,dolayli,,,,,1,,,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0x76AAC,19,dolayli,,,,,1,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0x76AAC,19,dolayli,,,,,1,,,,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0x76AE0,91,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0x76BE8,37,dolayli,,,,,2,Bot,,,C++ şablon kodu: boş vector kurucusu,kalıp
 0x76C48,17,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite,kalıp
@@ -1074,7 +1074,7 @@
 0x7CE94,11,dolayli,,,,,2,,,,C++ şablon kodu: bellek ayırma,kalıp
 0x7CEA8,14,yok,,,,,3,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
 0x7CECC,47,yok,,,,,2,Bot,küçük yardımcı,,C++ şablon kodu: vector kurucusu,gövde okundu
-0x7CF34,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0x7CF34,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0x7CF3A),gövde okundu
 0x7CF3A,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0x7CFD4,14,dolayli,,,,,3,,,,C++ şablon kodu: iterator alma,kalıp
 0x7CFF0,17,yok,,,,,1,,C++ şablon kodu,0x75338,iterator kurucusu,önceki bölümler
@@ -1091,7 +1091,7 @@
 0x7D970,19,dolayli,,,,,2,,,,sarmalayıcı: eleman aralığını yok etme döngüsü,çağrı bağı
 0x7D9A0,40,dolayli,,,,,1,,,,C++ şablon kodu: 16 baytlık elemanlara aynı değeri atama,gövde okundu
 0x7DA0C,58,dolayli,,,,,1,,,,C++ şablon kodu: 16 baytlık elemanları sondan başa atama,gövde okundu
-0x7DAA0,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0x7DAA0,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0x7DAA6),gövde okundu
 0x7DAA6,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
 0x7DB48,89,yok,,,,,2,,C++ şablon kodu,0x7D06C,eleman aralığını yok etme döngüsü,önceki bölümler
 0x7DC0C,79,yok,,,,,1,Maden,kapsayıcı/bellek,,çalışma zamanı: üç metin dizisini yok etme,gövde okundu
@@ -1123,18 +1123,18 @@
 0x9F39C,55,dogrudan,,,,evet,2,Mage,,,Mage kendine skill paketi (sınıf+802),gövde okundu
 0x9F438,112,dogrudan,,,,evet,2,Mage,,,"Mage: üye çekme (TP) skill paketi (sınıf+004, 1,5 sn)",gövde okundu
 0x9F58C,220,dolayli,,,,,1,Mage,,,Mage skill kimliğine göre paket biçimini seçme,gövde okundu
-0x9F940,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x9F953,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x9F969,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x9F97F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x9F995,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x9F9AB,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0x9F940,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0x9F953,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x9F969,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x9F97F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x9F995,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x9F9AB,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0x9F9C1,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0x9FAE7,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x9FB08,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x9FB2A,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x9FB4C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x9FB6E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0x9FAE7,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0x9FB08,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x9FB2A,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x9FB4C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0x9FB6E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0x9FB90,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0x9FBD1,1104,dogrudan,,,LOADERPATH / SETTINGS / Settings.ini / FarmexUS_ST_Loader.exe,,0,,,,"modül genel kurucusu: yollar, ayarlar ve bütün bot nesneleri",gövde okundu
 0xA0E34,802,yok,,,,,0,,oyun belleği okuyucu,,modül genel yıkıcısı,gövde okundu
@@ -1143,14 +1143,14 @@
 0xA1BEC,96,dolayli,,,,,1,,,,program klasörünü bulma,gövde okundu
 0xA1D10,71,dolayli,,,,,1,,,,geçici klasörde Settings.ini yolunu oluşturma,gövde okundu
 0xA1DF4,101,dolayli,,,,,1,,,,INI değerini okuma,gövde okundu
-0xA1F30,71,dolayli,,,,,1,,,,geçici klasörde Settings.ini yolunu oluşturma,aynı gövde
+0xA1F30,71,dolayli,,,,,1,,,,geçici klasörde \update\ klasörünün yolunu oluşturma,gövde okundu
 0xA2014,49,dolayli,,,,,1,,,,kullanıcı klasörünü bulma (SHGetFolderPath),gövde okundu
 0xA20B0,166,dolayli,,,,,1,,,,INI dosyasında anahtar var mı,gövde okundu
 0xA229C,76,dolayli,,,,,1,,,,INI dosyasından sayı okuma,aynı gövde
 0xA237C,179,dogrudan,,,steam_api.dll,,1,,,,oyun türünü bulma: steam_api.dll var mı,gövde okundu
 0xA2590,37,dolayli,,,,,1,,,,C++ şablon kodu: boş vector kurucusu,kalıp
-0xA25F0,13,dolayli,,,,,1,,,,nesne alanlarına başlangıç değeri verme,gövde okundu
-0xA2618,54,dolayli,,,,,1,,,,"Genel nesnesinin kurucusu, varsayılan hız ve mesafeler",gövde okundu
+0xA25F0,13,dolayli,,,,,1,,,,0x56F448 nesnesinin +0x1A bayrağını 1 yapma,gövde okundu
+0xA2618,54,dolayli,,,,,1,,,,"Bot saldırı ayarlarının (0x56F4D0) kurucusu, varsayılan hız ve mesafeler",gövde okundu
 0xA26CC,15,dolayli,,,,,1,,,,pet ayarlarının kurucusu,gövde okundu
 0xA2700,37,dolayli,,,,,1,,,,C++ şablon kodu: boş vector kurucusu,kalıp
 0xA2760,37,dolayli,,,,,1,,,,C++ şablon kodu: boş vector kurucusu,kalıp
@@ -1195,10 +1195,10 @@
 0xA5690,337,yok,,,,,0,,kapsayıcı/bellek,,pazar tarama nesnesinin yıkıcısı,gövde okundu
 0xA59F4,159,yok,,,,,0,,kapsayıcı/bellek,,denetim bağlantısı nesnesinin yıkıcısı,gövde okundu
 0xA5BC0,227,dogrudan,,,LOCALAPPDATA / TEMP / FBTemp,,2,,,,geçici klasörü bulma (LOCALAPPDATA\FBTemp),gövde okundu
-0xA5E88,22,yok,,,,,1,,C++ şablon kodu,0x9FBD1,bileşen ya da metin nesnesi kuran küçük sarmalayıcı,önceki bölümler
+0xA5E88,22,yok,,,,,1,,C++ şablon kodu,0x9FBD1,0x10C734 ile metin nesnesi kurma (sarmalayıcı),gövde okundu
 0xA5EC8,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
 0xA5EEC,71,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: vector kurucusu,gövde okundu
-0xA5F78,19,yok,,,,,2,,C++ şablon kodu,0x9FBD1,bileşen ya da metin nesnesi kuran küçük sarmalayıcı,önceki bölümler
+0xA5F78,19,yok,,,,,2,,C++ şablon kodu,0x9FBD1,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0xA5FAC,107,dogrudan,,,vector<T> too long,,2,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0xA60D4,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
 0xA60F8,47,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: vector kurucusu,gövde okundu
@@ -1328,18 +1328,18 @@
 0xA88E8,22,yok,,,,,0,,kapsayıcı/bellek,,yıkıcı: çalışma zamanı: AnsiString yıkıcısı,çağrı bağı
 0xA892C,22,yok,,,,,0,,kapsayıcı/bellek,,yıkıcı: çalışma zamanı: AnsiString yıkıcısı,çağrı bağı
 0xA8970,23,yok,,,,,0,,kapsayıcı/bellek,,yıkıcı: içe aktarılan fonksiyon köprüsü: __bdele_qpv,çağrı bağı
-0xA89B4,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xA89C7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xA89DD,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xA89F3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xA8A09,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xA8A1F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xA89B4,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0xA89C7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xA89DD,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xA89F3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xA8A09,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xA8A1F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xA8A35,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0xA8B5B,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xA8B7C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xA8B9E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xA8BC0,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xA8BE2,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xA8B5B,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0xA8B7C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xA8B9E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xA8BC0,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0xA8BE2,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xA8C04,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0xA8C45,67,yok,,,,,0,,bot durumu (global),,pencerenin yeniden giriş bayraklarını sıfırlama,gövde okundu
 0xA8D58,39,yok,,,,,0,,VCL,,form sınıfı kurucusu (TCustomForm),önceki bölümler
@@ -1371,7 +1371,7 @@
 0xA9C1C,14,dogrudan,chLootUpgradeBankClick,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
 0xA9C40,14,dogrudan,chLootUniqueClick,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
 0xA9C64,14,dogrudan,chLootCountableClick,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
-0xA9C88,359,dogrudan,txtLootNpcPriceChange,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xA9C88,359,dogrudan,txtLootNpcPriceChange,,,,0,,,,arayüz olayı: NPC fiyatını binlik ayraçla yazıp Loot ayarlarını yeniden okur,gövde okundu
 0xAA0F4,14,dogrudan,txtLootUpgradeChange,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
 0xAA118,14,dogrudan,txtLootUpgradeBankChange,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
 0xAA13C,14,dogrudan,rdmanuelsecClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
@@ -1382,17 +1382,17 @@
 0xAA1F0,14,dogrudan,chcounteratakClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAA214,35,dogrudan,chOnlyPlayerSelectClick,,,,0,,,,"olay: yalnız oyuncu seçeneği, yalnız mob seçeneğini kapatır",gövde okundu
 0xAA288,35,dogrudan,chOnlyMobSelectClick,,,,0,,,,"olay: yalnız mob seçeneği, yalnız oyuncu seçeneğini kapatır",gövde okundu
-0xAA2FC,16,dogrudan,Button19Click,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAA328,23,dogrudan,Button7Click,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAA374,16,dogrudan,lwMobListDblClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAA3A0,14,dogrudan,lwMobListItemChecked,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
+0xAA2FC,16,dogrudan,Button19Click,,,,0,,,,arayüz olayı: saldırılacak mob listesini yeniden okur,gövde okundu
+0xAA328,23,dogrudan,Button7Click,,,,0,,,,arayüz olayı: mob listesinden satır silip listeyi yeniden okur,gövde okundu
+0xAA374,16,dogrudan,lwMobListDblClick,,,,0,,,,arayüz olayı: saldırılacak mob listesini yeniden okur,gövde okundu
+0xAA3A0,14,dogrudan,lwMobListItemChecked,,,,0,,,,arayüz olayı: saldırılacak mob listesini yeniden okur,gövde okundu
 0xAA3C0,32,dogrudan,rdMerkezBotStartClick,,,,0,,,,olay: merkez olarak başlangıç noktasını seçme,gövde okundu
 0xAA420,32,dogrudan,rdMerkezManuelClick,,,,0,,,,olay: merkezi elle girme,gövde okundu
 0xAA480,90,dogrudan,btnMerkezGetXYClick,,,,0,,,,olay: bulunulan yeri merkez yapma,gövde okundu
 0xAA5A0,14,dogrudan,chmagetpmerkezClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAA5C4,14,dogrudan,chrandommerkezmobClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAA5E8,43,dogrudan,txtrandommerkezmobChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur ve ek iş yapar,kalıp
-0xAA674,38,dogrudan,UpDown1Click,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xAA5E8,43,dogrudan,txtrandommerkezmobChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur ve yarıçap kaydırıcısını eşitler,gövde okundu
+0xAA674,38,dogrudan,UpDown1Click,,,,0,,,,arayüz olayı: kaydırıcı değerini alana yazıp Bot ayarlarını yeniden okur,gövde okundu
 0xAA6F4,14,dogrudan,chratakClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAA718,14,dogrudan,chUseWComboClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAA73C,14,dogrudan,chUseSComboClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
@@ -1400,34 +1400,34 @@
 0xAA784,14,dogrudan,chmerkezedonClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAA7A8,14,dogrudan,rdUseNormalSkillClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAA7CC,14,dogrudan,txtNMobSelectSpeedChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAA7F0,29,dogrudan,txtNMobSelectSpeedExit,txtNMobSelectSpeed,,,0,,,,olay: alandaki sayıyı düzeltip geri yazma,olay bağı
+0xAA7F0,29,dogrudan,txtNMobSelectSpeedExit,txtNMobSelectSpeed,,,0,,,,olay: alana kayıtlı ayar değerini geri yazma,gövde okundu
 0xAA850,14,dogrudan,chNManuelAtackSpeedClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAA874,14,dogrudan,txtNiManuelAtackSpeedChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAA898,29,dogrudan,txtNiManuelAtackSpeedExit,txtNiManuelAtackSpeed,,,0,,,,olay: alandaki sayıyı düzeltip geri yazma,olay bağı
+0xAA898,29,dogrudan,txtNiManuelAtackSpeedExit,txtNiManuelAtackSpeed,,,0,,,,olay: alana kayıtlı ayar değerini geri yazma,gövde okundu
 0xAA8F8,14,dogrudan,txtNMobSelectDistanceChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAA91C,29,dogrudan,txtNMobSelectDistanceExit,txtNMobSelectDistance,,,0,,,,olay: alandaki sayıyı düzeltip geri yazma,olay bağı
+0xAA91C,29,dogrudan,txtNMobSelectDistanceExit,txtNMobSelectDistance,,,0,,,,olay: alana kayıtlı ayar değerini geri yazma,gövde okundu
 0xAA97C,14,dogrudan,txtNAtackDistanceChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAA9A0,29,dogrudan,txtNAtackDistanceExit,txtNAtackDistance,,,0,,,,olay: alandaki sayıyı düzeltip geri yazma,olay bağı
+0xAA9A0,29,dogrudan,txtNAtackDistanceExit,txtNAtackDistance,,,0,,,,olay: alana kayıtlı ayar değerini geri yazma,gövde okundu
 0xAAA00,14,dogrudan,rdUseLegalSkillClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAAA24,14,dogrudan,txtLMobSelectSpeedChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAAA48,29,dogrudan,txtLMobSelectSpeedExit,txtLMobSelectSpeed,,,0,,,,olay: alandaki sayıyı düzeltip geri yazma,olay bağı
+0xAAA48,29,dogrudan,txtLMobSelectSpeedExit,txtLMobSelectSpeed,,,0,,,,olay: alana kayıtlı ayar değerini geri yazma,gövde okundu
 0xAAAA8,14,dogrudan,chLManuelAtackSpeedClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
 0xAAACC,14,dogrudan,txtLiManuelAtackSpeedChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAAAF0,29,dogrudan,txtLiManuelAtackSpeedExit,txtLiManuelAtackSpeed,,,0,,,,olay: alandaki sayıyı düzeltip geri yazma,olay bağı
+0xAAAF0,29,dogrudan,txtLiManuelAtackSpeedExit,txtLiManuelAtackSpeed,,,0,,,,olay: alana kayıtlı ayar değerini geri yazma,gövde okundu
 0xAAB50,14,dogrudan,txtLMobSelectDistanceChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAAB74,29,dogrudan,txtLMobSelectDistanceEnter,txtLMobSelectDistance,,,0,,,,olay: alandaki sayıyı düzeltip geri yazma,olay bağı
+0xAAB74,29,dogrudan,txtLMobSelectDistanceEnter,txtLMobSelectDistance,,,0,,,,olay: alana kayıtlı ayar değerini geri yazma,gövde okundu
 0xAABD4,14,dogrudan,txtLAtackDistanceChange,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAABF8,29,dogrudan,txtLAtackDistanceExit,txtLAtackDistance,,,0,,,,olay: alandaki sayıyı düzeltip geri yazma,olay bağı
-0xAAC58,18,dogrudan,btnAddMobClick,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAAC84,18,dogrudan,Button6Click,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
-0xAACB0,18,dogrudan,Button2Click,,,,0,,,,arayüz olayı: Bot ayarlarını yeniden okur,kalıp
+0xAABF8,29,dogrudan,txtLAtackDistanceExit,txtLAtackDistance,,,0,,,,olay: alana kayıtlı ayar değerini geri yazma,gövde okundu
+0xAAC58,18,dogrudan,btnAddMobClick,,,,0,,,,arayüz olayı: yazılan adı mob listesine ekleme,gövde okundu
+0xAAC84,18,dogrudan,Button6Click,,,,0,,,,arayüz olayı: hedefin adını mob listesine ekleme,gövde okundu
+0xAACB0,18,dogrudan,Button2Click,,,,0,,,,arayüz olayı: hedefin kimliğini mob listesine ekleme,gövde okundu
 0xAACDC,60,dogrudan,bBotAktifClick,,Bot Başlat [ F11 ],,0,,,,olay: botu başlat/durdur düğmesi,gövde okundu
 0xAAD90,14,dogrudan,LwRogueArcheryClick,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
 0xAADB4,14,dogrudan,lwRogueAssasinClick,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
 0xAADD8,14,dogrudan,LwRogueSupportClick,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
 0xAADFC,14,dogrudan,chmnrClick,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
 0xAAE20,14,dogrudan,txtminorChange,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
-0xAAE44,14,dolayli,,,,,0,,,,arayüz olayı: ayarları yeniden okur,gövde okundu
+0xAAE44,14,dolayli,,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,gövde okundu
 0xAAE68,14,dogrudan,chDisableMinorCDClick,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
 0xAAE8C,14,dogrudan,chroguecureClick,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
 0xAAEB0,14,dogrudan,chroguediseaseClick,,,,0,,,,arayüz olayı: Rogue ayarlarını yeniden okur,kalıp
@@ -1578,9 +1578,9 @@
 0xADED4,14,yok,,,,,0,,küçük yardımcı,,sarmalayıcı: parti ayarlarını arayüzden okuma,çağrı bağı
 0xADEF8,14,dogrudan,chpartyredClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
 0xADF1C,14,dogrudan,chDisablePtBugClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
-0xADF40,36,dogrudan,btnAddPartyListClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xADF40,36,dogrudan,btnAddPartyListClick,,,,0,,,,arayüz olayı: partideki diğer üyeleri izin listesine ekleyip Party ayarlarını yeniden okur,gövde okundu
 0xADFB4,85,dogrudan,btnAddPartyListUserClick,,Secili Hedef Bulunamadi ! / Listeye eklemek icin hedef seciniz !,,0,,,,arayüz olayı: listeye hedef ekle butonu — hedef seçili değilse 'Seçili Hedef Bulunamadı!' uyarısı (Party),gövde okundu
-0xAE0CC,122,dogrudan,btnAddTextPartyListClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xAE0CC,122,dogrudan,btnAddTextPartyListClick,,,,0,,,,arayüz olayı: yazılan adı listede yoksa ekleyip Party ayarlarını yeniden okur,gövde okundu
 0xAE240,16,dogrudan,btnClearPartyListClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
 0xAE26C,14,dogrudan,rdAllPartyAcceptClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
 0xAE290,14,dogrudan,rdListPartyAcceptClick,,,,0,,,,arayüz olayı: Party ayarlarını yeniden okur,kalıp
@@ -1607,7 +1607,7 @@
 0xAE684,14,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0xAE6A8,14,incelenmedi,,,,,,,,,captcha zinciri; incelenmedi,incelenmedi
 0xAE6CC,13,dogrudan,btnResetStaticsClick,,,,0,,,,olay: oturum istatistiklerini sıfırlama,olay bağı
-0xAE6E8,21,dogrudan,chwhClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
+0xAE6E8,21,dogrudan,chwhClick,,,,0,,,,arayüz olayı: WH bayrağını değiştirip Genel ayarlarını yeniden okur,gövde okundu
 0xAE724,30,dogrudan,btnSaveSettingsClick,,Default,,0,,,,olay: ayarları Default adıyla kaydetme,gövde okundu
 0xAE784,135,dogrudan,btnSaveAsSettingsClick,,MonsterStone / Ayarları Farklı Kaydet,,0,,,,olay: ayarları yeni adla kaydetme,gövde okundu
 0xAE938,125,dogrudan,btnGameHideShowClick,,Oyunu Gizle / Oyunu Göster,,0,,,,olay: oyun penceresini gizleme/gösterme,gövde okundu
@@ -1695,10 +1695,10 @@
 0xAF928,54,dogrudan,btnSlot1IDAlSellClick,,,,0,,,,olay: ilk yuvadaki eşyayı satış formuna alma,gövde okundu
 0xAF9CC,354,dogrudan,txtAddSellMPriceChange,,,,0,,,,olay: yazılan fiyatı binlik ayraçla biçimleme,gövde okundu
 0xAFE20,354,dogrudan,txtSellMPriceChangeChange,,,,0,,,,olay: yazılan fiyatı binlik ayraçla biçimleme,gövde okundu
-0xB0274,72,dogrudan,btnAddSellMListClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar,kalıp
-0xB0358,79,dogrudan,btnUpdateSellMListClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar,kalıp
-0xB0450,41,dogrudan,btnSellFiyatArttirClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar,kalıp
-0xB04D0,41,dogrudan,btnSellFiyatEksiltClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xB0274,72,dogrudan,btnAddSellMListClick,,,,0,,,,arayüz olayı: satış listesine eşya ekleyip SellMerchant ayarlarını yeniden okur,gövde okundu
+0xB0358,79,dogrudan,btnUpdateSellMListClick,,,,0,,,,arayüz olayı: satış listesindeki satırı güncelleyip SellMerchant ayarlarını yeniden okur,gövde okundu
+0xB0450,41,dogrudan,btnSellFiyatArttirClick,,,,0,,,,arayüz olayı: satış fiyatlarını artırıp SellMerchant ayarlarını yeniden okur,gövde okundu
+0xB04D0,41,dogrudan,btnSellFiyatEksiltClick,,,,0,,,,arayüz olayı: satış fiyatlarını azaltıp SellMerchant ayarlarını yeniden okur,gövde okundu
 0xB0550,92,dogrudan,LwAutoSellMerchantClick,,,,0,,,,olay: satış listesinde tıklanan satırı forma alma,gövde okundu
 0xB067C,99,dogrudan,LwAutoSellMerchantSelectItem,,,,0,,,,olay: satış listesinde seçilen satırı forma alma,gövde okundu
 0xB07BC,25,dogrudan,chStartSellMBotClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
@@ -1708,9 +1708,9 @@
 0xB089C,14,dogrudan,txtSellMBotReMerchantTimeChange,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
 0xB08C0,14,dogrudan,txtSellMBotExtraWaitChange,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
 0xB08E4,14,dogrudan,chSellMBotChangeCoinAlarmClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
-0xB0908,60,dogrudan,btnSellLastCoinClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xB0908,60,dogrudan,btnSellLastCoinClick,,,,0,,,,arayüz olayı: çantadaki parayı alana yazıp SellMerchant ayarlarını yeniden okur,gövde okundu
 0xB09C0,14,dogrudan,chSellMBotManuelRouteClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
-0xB09E4,359,dogrudan,txtSellMLastCoinChange,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xB09E4,359,dogrudan,txtSellMLastCoinChange,,,,0,,,,arayüz olayı: para alanını binlik ayraçla yazıp SellMerchant ayarlarını yeniden okur,gövde okundu
 0xB0E4C,14,dogrudan,rdSellMAnyItemStopClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
 0xB0E70,14,dogrudan,rdSellMAnyItemDCClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
 0xB0E94,14,dogrudan,chSellMAnyItemAlarmClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
@@ -1900,10 +1900,10 @@
 0xB3428,14,dogrudan,cmbBuyMBotManuelRouteChange,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur,kalıp
 0xB344C,16,dogrudan,cmbBuyMBotManuelRouteDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
 0xB3474,38,dogrudan,btnBuyMnewRouteClick,,,,0,,,,olay: rota düzenleyiciyi açıp konumlandırma,olay bağı
-0xB34FC,72,dogrudan,btnAddBuyMListClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar,kalıp
-0xB35E0,79,dogrudan,btnUpdateBuyMListClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar,kalıp
-0xB36D8,41,dogrudan,btnBuyFiyatArttirClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar,kalıp
-0xB3758,41,dogrudan,btnBuyFiyatEksiltClick,,,,0,,,,arayüz olayı: SellMerchant ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xB34FC,72,dogrudan,btnAddBuyMListClick,,,,0,,,,arayüz olayı: alış listesine eşya ekleyip SellMerchant ayarlarını yeniden okur,gövde okundu
+0xB35E0,79,dogrudan,btnUpdateBuyMListClick,,,,0,,,,arayüz olayı: alış listesindeki satırı güncelleyip SellMerchant ayarlarını yeniden okur,gövde okundu
+0xB36D8,41,dogrudan,btnBuyFiyatArttirClick,,,,0,,,,arayüz olayı: alış fiyatlarını artırıp SellMerchant ayarlarını yeniden okur,gövde okundu
+0xB3758,41,dogrudan,btnBuyFiyatEksiltClick,,,,0,,,,arayüz olayı: alış fiyatlarını azaltıp SellMerchant ayarlarını yeniden okur,gövde okundu
 0xB37D8,354,dogrudan,txtBuyMPriceChangeChange,,,,0,,,,olay: yazılan fiyatı binlik ayraçla biçimleme,gövde okundu
 0xB3C2C,53,dogrudan,TrayDblClick,,,,0,,,,olay: simgeye çift tıklayınca oyun penceresini öne getirme,gövde okundu
 0xB3CD4,17,dogrudan,btnReLoadSellListClick,,,,0,,,,olay: tabloyu dosyadan yükleme,olay bağı
@@ -1932,9 +1932,9 @@
 0xB47F4,110,dogrudan,btnPusPathos1EquipClick,,,,0,,,,olay: PUS pathos yuvası 1 eşyasını giydirme,gövde okundu
 0xB4978,110,dogrudan,btnPusPathos2EquipClick,,,,0,,,,olay: PUS pathos yuvası 2 eşyasını giydirme,gövde okundu
 0xB4AFC,206,dogrudan,btnPusWingEquipClick,,,,0,,,,olay: PUS kanat eşyasını giydirme,gövde okundu
-0xB4E18,173,dogrudan,btnAddStatClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xB4E18,173,dogrudan,btnAddStatClick,,,,0,,,,arayüz olayı: 1–255 arası stat satırı ekleyip Genel ayarlarını yeniden okur,gövde okundu
 0xB5048,16,dogrudan,btnClearStatClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
-0xB5074,176,dogrudan,btnAddSkillClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur ve ek iş yapar,kalıp
+0xB5074,176,dogrudan,btnAddSkillClick,,,,0,,,,arayüz olayı: 1–83 arası skill puanı satırı ekleyip Genel ayarlarını yeniden okur,gövde okundu
 0xB52A4,16,dogrudan,btnClearSkillClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xB52D0,14,dogrudan,chAutoStatClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
 0xB52F4,14,dogrudan,chAutoSkillClick,,,,0,,,,arayüz olayı: Genel ayarlarını yeniden okur,kalıp
@@ -1963,7 +1963,7 @@
 0xB56E4,14,dogrudan,chOreadClick,,,,0,,,,arayüz olayı: Loot ayarlarını yeniden okur,kalıp
 0xB5708,9,dogrudan,FormShow,,,,0,,,,olay: boş (yalnızca döner),gövde okundu
 0xB5718,9,dogrudan,FormDestroy,,,,0,,,,olay: boş (yalnızca döner),gövde okundu
-0xB5728,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0xB5728,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0xB572E),gövde okundu
 0xB572E,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0xB57C8,17,yok,,,,,1,,C++ şablon kodu,0xB445C,iterator kurucusu,önceki bölümler
 0xB57F4,13,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -1976,21 +1976,21 @@
 0xB5EE0,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma,çağrı bağı
 0xB5F14,20,dolayli,,,,,1,,,,C++ şablon kodu: 8 baytlık elemanları aynı değerle doldurma,kalıp
 0xB5F40,19,dolayli,,,,,1,,,,C++ şablon kodu: 8 baytlık elemanları sondan başa kopyalama,kalıp
-0xB5F70,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0xB5F70,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xB5F76),gövde okundu
 0xB5F76,108,dogrudan,,,ili Hedef Bulunamadi !,,0,,,,istisna temizleme/yeniden fırlatma sarmalayıcısı (komşu dize kullanılmıyor),gövde okundu
 0xB6098,24,dolayli,,,,,0,,,,VCL: form sınıfı yıkıcısı,kalıp
-0xB60E4,10,dolayli,,,,,1,,,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xB60F7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xB610D,10,dolayli,,,,,1,,,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xB6123,10,dolayli,,,,,1,,,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xB6139,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xB614F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xB60E4,10,dolayli,,,,,1,,,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0xB60F7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xB610D,10,dolayli,,,,,1,,,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xB6123,10,dolayli,,,,,1,,,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xB6139,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xB614F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xB6165,99,dolayli,,,,,1,,,,paketten metin okuma,kalıp
-0xB628B,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xB62AC,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xB62CE,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xB62F0,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xB6312,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xB628B,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0xB62AC,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xB62CE,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xB62F0,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0xB6312,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xB6334,30,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0xB6378,3392,yok,,,,,1,,ayar dosyası işleyicisinin alt fonksiyonu (çıkarım),,pazar eşya adı listesini kurma,gövde okundu
 0xB9270,17,dolayli,,,,,4,,,,vector: eleman sayısı veya kapasite,kalıp
@@ -2000,16 +2000,16 @@
 0xB9344,75,dolayli,,,,,2,,,,C++ şablon kodu: vector: araya eleman ekleme (insert),kalıp
 0xB9410,98,dolayli,,,,,1,,,,pazar tarama nesnesinin kurucusu,gövde okundu
 0xB9540,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0xB9564,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,bileşen ya da metin nesnesi kuran küçük sarmalayıcı,önceki bölümler
+0xB9564,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0xB9598,91,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0xB96A0,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0xB96C4,19,dolayli,,,,,1,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0xB96C4,19,dolayli,,,,,1,,,,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0xB96F8,89,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0xB9800,14,dogrudan,,,tÕT,,1,,,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0xB9824,19,dolayli,,,,,1,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0xB9824,19,dolayli,,,,,1,,,,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0xB9858,88,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0xB995C,14,dogrudan,,,àÕT,,1,,,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0xB9980,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,bileşen ya da metin nesnesi kuran küçük sarmalayıcı,önceki bölümler
+0xB9980,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0xB99B4,97,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0xB9ACC,50,dolayli,,,,,5,,,,pazar tarama ayarlarını arayüzden okuma,gövde okundu
 0xB9B70,137,dolayli,,,,,1,,,,pazar tarama için hazır koordinatları yükleme,gövde okundu
@@ -2069,7 +2069,7 @@
 0xC054C,23,dolayli,,,,,2,,,,üç alanlı nesneyi (iterator) kopyalama,kalıp
 0xC057C,206,dolayli,,,,,1,,,,pazar tarayıcı,önceki bölümler
 0xC07FC,2001,dogrudan,,, (Reverse),,1,,,,çevredeki pazarları tek seferde tarama,gövde okundu
-0xC25BC,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0xC25BC,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0xC25C2),gövde okundu
 0xC25C2,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0xC265C,17,yok,,,,,2,,C++ şablon kodu,0xBF27C,iterator kurucusu,önceki bölümler
 0xC2688,21,yok,,,,,1,,C++ şablon kodu,0xBF27C,iterator kurucusu,önceki bölümler
@@ -2100,7 +2100,7 @@
 0xC3214,78,yok,,,,,1,,kapsayıcı/bellek,,C++ iostream: akış yıkıcısı,gövde okundu
 0xC32D0,17,yok,,,,,2,,C++ şablon kodu,0xBB8BC,iterator kurucusu,önceki bölümler
 0xC32FC,15,yok,,,,,3,,C++ şablon kodu,0xBB8BC,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0xC3320,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0xC3320,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0xC3326),gövde okundu
 0xC3326,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0xC33C0,21,yok,,,,,1,,C++ şablon kodu,0xBD1F0,iterator kurucusu,önceki bölümler
 0xC33F4,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -2119,7 +2119,7 @@
 0xC3E14,19,yok,,,,,1,,C++ şablon kodu,0xBF27C,8 baytlık elemanları kopyalama,önceki bölümler
 0xC3E44,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0xC3E5C,73,yok,,,,,1,,C++ şablon kodu,0xBF27C,44 baytlık elemanları kopyalama,önceki bölümler
-0xC3F2C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0xC3F2C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0xC3F32),gövde okundu
 0xC3F32,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0xC3FCC,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
 0xC3FE8,455,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector büyütme ve ekleme,gövde okundu
@@ -2150,11 +2150,11 @@
 0xC527C,24,dolayli,,,,,1,,,,sarmalayıcı: n kez aynı değeri yazma (fill_n),çağrı bağı
 0xC52B8,18,dolayli,,,,,1,,,,C++ şablon kodu: aynı değeri yazma,kalıp
 0xC52E0,28,dolayli,,,,,1,,,,C++ şablon kodu: 2 baytlık elemanları kaydırma,gövde okundu
-0xC5318,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0xC5318,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xC531E),gövde okundu
 0xC531E,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
-0xC53C0,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0xC53C0,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xC53C6),gövde okundu
 0xC53C6,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
-0xC5468,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0xC5468,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xC546E),gövde okundu
 0xC546E,153,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
 0xC5610,90,dogrudan,,,üVL,,0,,,,C++ iostream: dosya akışı yıkıcısı,gövde okundu
 0xC5708,39,dogrudan,,,lunamadi !,,0,,,,form sınıfı kurucusu (TCustomForm),kalıp
@@ -2165,18 +2165,18 @@
 0xC581C,16,dogrudan,cmbAddMiningRoutesDropDown,,,,0,,,,olay: rota seçim kutusunu doldurma,olay bağı
 0xC5844,187,dogrudan,btnAddRandomMiningRouteClick,,,,0,,,,olay: yazılan rotayı rastgele maden listesine ekleme,gövde okundu
 0xC5A50,24,dolayli,,,,,0,,,,VCL: form sınıfı yıkıcısı,kalıp
-0xC5A9C,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xC5AAF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xC5AC5,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xC5ADB,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xC5AF1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xC5B07,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xC5A9C,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0xC5AAF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xC5AC5,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xC5ADB,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xC5AF1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xC5B07,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xC5B1D,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0xC5C43,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xC5C64,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xC5C86,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xC5CA8,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xC5CCA,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xC5C43,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0xC5C64,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xC5C86,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xC5CA8,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0xC5CCA,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xC5CEC,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0xC5D2D,95,dogrudan,,,BCryptOpenAlgorithmProvider / BCryptCloseAlgorithmProvider / BCryptSetProperty / BCryptGetProperty,,1,,,,bcrypt.dll fonksiyon adreslerini alma,gövde okundu
 0xC5E88,305,dogrudan,,,RSA / RSA1 / RSAPUBLICBLOB / AES,,1,,,,bcrypt hazırlığı: gömülü RSA açık anahtarı ve AES-GCM,gövde okundu
@@ -2199,18 +2199,18 @@
 0xC7260,16,dogrudan,lstbancheckDblClick,,,,0,,,,"olay: seçili satırı silme, ardından Ban Notice listesini okuma",gövde okundu
 0xC728C,82,dogrudan,Button84Click,,,,0,,,,olay: pencereyi kapatma,olay bağı
 0xC7340,24,dolayli,,,,,0,,,,VCL: form sınıfı yıkıcısı,kalıp
-0xC738C,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xC739F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xC73B5,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xC73CB,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xC73E1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xC73F7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xC738C,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0xC739F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xC73B5,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xC73CB,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xC73E1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xC73F7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xC740D,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0xC7533,15,dolayli,,,,,6,,,,pakete alan ekleme,kalıp
-0xC7554,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xC7576,15,dolayli,,,,,6,,,,pakete alan ekleme,kalıp
-0xC7598,15,dolayli,,,,,2,,,,pakete alan ekleme,kalıp
-0xC75BA,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xC7533,15,dolayli,,,,,6,,,,pakete 1 baytlık alan ekleme,kalıp
+0xC7554,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xC7576,15,dolayli,,,,,6,,,,pakete 2 baytlık alan ekleme,kalıp
+0xC7598,15,dolayli,,,,,2,,,,pakete 4 baytlık alan ekleme,kalıp
+0xC75BA,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xC75DC,30,dolayli,,,,,4,,,,pakete metin ekleme,kalıp
 0xC7620,86,dogrudan,,,,,95,,,,paketi gecikmeli gönderme kuyruğuna ekleme,gövde okundu
 0xC770C,18,yok,,,,,2,,C++ şablon kodu,0xC7620,vector: eleman sayısı veya kapasite (büyük yapılar),önceki bölümler
@@ -2267,7 +2267,7 @@
 0xCA810,29,dogrudan,,,,evet,1,,,,Monster Stone kullanma paketi (5F 06),gövde okundu
 0xCA868,29,dogrudan,,,,evet,1,,,,başarım ödülü alma paketi (99 02),gövde okundu
 0xCA8C0,50,dogrudan,,,,evet,2,,,,"eşya kırma paketleri (64 07, sonra NPC iletişim kutusu)",gövde okundu
-0xCA95C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0xCA95C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0xCA962),gövde okundu
 0xCA962,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0xCA9FC,17,yok,,,,,2,,C++ şablon kodu,0xC7620,iterator kurucusu,önceki bölümler
 0xCAA28,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -2280,20 +2280,20 @@
 0xCB160,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma,çağrı bağı
 0xCB194,23,dolayli,,,,,1,,,,C++ şablon kodu: 24 baytlık elemanları aynı değerle doldurma,gövde okundu
 0xCB1C4,26,dolayli,,,,,1,,,,C++ şablon kodu: 24 baytlık elemanları sondan başa kopyalama,gövde okundu
-0xCB1FC,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0xCB1FC,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xCB202),gövde okundu
 0xCB202,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
-0xCB2A4,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xCB2B7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xCB2CD,10,dolayli,,,,,1,,,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xCB2E3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xCB2F9,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xCB30F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xCB2A4,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0xCB2B7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xCB2CD,10,dolayli,,,,,1,,,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xCB2E3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xCB2F9,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xCB30F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xCB325,99,dolayli,,,,,1,,,,paketten metin okuma,kalıp
-0xCB44B,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xCB46C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xCB48E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xCB4B0,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xCB4D2,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xCB44B,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0xCB46C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xCB48E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xCB4B0,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0xCB4D2,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xCB4F4,30,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0xCB538,190,dolayli,,,,,12,Party,,,parti ayarlarını arayüzden okuma,gövde okundu
 0xCB7A8,24,dolayli,,,,,2,Party,,,kimliğe göre parti üyesini bulma,gövde okundu
@@ -2310,18 +2310,18 @@
 0xCD314,16,dogrudan,PMListBoxDblClick,,,,0,,,,"olay: seçili satırı silme, ardından PM listesini arayüzden okuma",olay bağı
 0xCD340,65,dogrudan,btnPMListSaveClick,,jßP,,0,,,,olay: pencereyi kapatma,olay bağı
 0xCD3DC,24,dolayli,,,,,0,,,,VCL: form sınıfı yıkıcısı,kalıp
-0xCD428,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xCD43B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xCD451,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xCD467,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xCD47D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xCD493,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xCD428,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0xCD43B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xCD451,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xCD467,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xCD47D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xCD493,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xCD4A9,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0xCD5CF,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xCD5F0,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xCD612,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xCD634,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xCD656,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xCD5CF,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0xCD5F0,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xCD612,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xCD634,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0xCD656,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xCD678,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0xCD6B9,15,yok,,,,,0,,bot durumu (global),,C++ map kütüphanesi,kütüphane sınıfı
 0xCD6EC,18,yok,,,,,0,,bot durumu (global),,C++ map kütüphanesi,kütüphane sınıfı
@@ -2399,17 +2399,17 @@
 0xD13E4,131,yok,,,,,1,,C++ şablon kodu,,map: önceki düğüm,önceki bölümler
 0xD1520,428,dolayli,,,,,1,,,,C++ map kütüphanesi: düğüm ekleme,gövde okundu
 0xD1930,554,yok,,,,,1,,kapsayıcı/bellek,,C++ map kütüphanesi: düğüm silme,gövde okundu
-0xD1E8B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xD1EA1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xD1EB7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xD1ECD,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xD1EE3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xD1E8B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xD1EA1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xD1EB7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xD1ECD,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xD1EE3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xD1EF9,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0xD201F,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xD2040,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xD2062,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xD2084,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xD20A6,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xD201F,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0xD2040,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xD2062,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xD2084,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0xD20A6,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xD20C8,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0xD2109,26,yok,,,,,1,,hook/pil,,metni XOR 0x5A ile çözme,önceki bölümler
 0xD2146,20,yok,,,,,1,,hook/pil,,belleği sıfırlama,önceki bölümler
@@ -2446,18 +2446,18 @@
 0xD90EC,12,dolayli,,,,,2,Priest,,,"sarmalayıcı: Priest hazırlıklı skill paketi (1,5 sn)",çağrı bağı
 0xD9108,12,dolayli,,,,,2,Priest,,,"sarmalayıcı: Priest hazırlıklı skill paketi (1,5 sn)",çağrı bağı
 0xD9124,92,dogrudan,,,,evet,2,Priest,,,"Priest sınıf+004 skill paketi (1,5 sn)",gövde okundu
-0xD9230,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xD9243,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xD9259,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xD926F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xD9285,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xD929B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xD9230,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0xD9243,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xD9259,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xD926F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xD9285,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xD929B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xD92B1,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0xD93D7,15,dolayli,,,,,1,,,,pakete alan ekleme,kalıp
-0xD93F8,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xD941A,15,dolayli,,,,,1,,,,pakete alan ekleme,kalıp
-0xD943C,15,dolayli,,,,,1,,,,pakete alan ekleme,kalıp
-0xD945E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xD93D7,15,dolayli,,,,,1,,,,pakete 1 baytlık alan ekleme,kalıp
+0xD93F8,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xD941A,15,dolayli,,,,,1,,,,pakete 2 baytlık alan ekleme,kalıp
+0xD943C,15,dolayli,,,,,1,,,,pakete 4 baytlık alan ekleme,kalıp
+0xD945E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xD9480,27,dolayli,,,,,1,,,,pakete metin ekleme,kalıp
 0xD94C1,23,yok,,,,,0,,bot durumu (global),,sarmalayıcı: çalışma zamanı: boş AnsiString kurucusu,çağrı bağı
 0xD9512,28,yok,,,,,0,,bot durumu (global),,sarmalayıcı: çalışma zamanı: AnsiString yıkıcısı,çağrı bağı
@@ -2468,18 +2468,18 @@
 0xD9D34,414,dogrudan,,,Proxy Hatası ! / Proxy Yonlendirme Hatası ! / Proxy sunucusu yanıt vermiyor !,,2,,,,SOCKS5 ile proxy bağlantısı,gövde okundu
 0xDA2CC,117,dogrudan,,,Proxy Hatası !,,0,,,,connect yerine geçen fonksiyon (1. oyun türü),gövde okundu
 0xDA464,213,dogrudan,,,Proxy Hatası !,,0,,,,connect yerine geçen fonksiyon (2. oyun türü),gövde okundu
-0xDA744,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xDA757,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xDA76D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xDA783,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xDA799,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xDA7AF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xDA744,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0xDA757,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xDA76D,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xDA783,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xDA799,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xDA7AF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xDA7C5,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0xDA8EB,15,dolayli,,,,,2,,,,pakete alan ekleme,kalıp
-0xDA90C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xDA92E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xDA950,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xDA972,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xDA8EB,15,dolayli,,,,,2,,,,pakete 1 baytlık alan ekleme,kalıp
+0xDA90C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xDA92E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xDA950,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0xDA972,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xDA994,30,dolayli,,,,,2,,,,pakete metin ekleme,kalıp
 0xDA9D8,210,dogrudan,,,Warrior / Kurian / Rogue / Mage,,2,,,,görevin sınıf koşulu kendi sınıfına uyuyor mu,gövde okundu
 0xDAC3C,20,dolayli,,,,,2,,,,oyunun görev tablosu fonksiyonuna köprü,gövde okundu
@@ -2509,7 +2509,7 @@
 0xDCEA8,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0xDCEC0,57,yok,,,,,1,,C++ şablon kodu,0xDC268,28 baytlık elemanları kopyalama,önceki bölümler
 0xDCF60,15,yok,,,,,2,,C++ şablon kodu,0xDC268,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0xDCF84,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0xDCF84,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0xDCF8A),gövde okundu
 0xDCF8A,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0xDD024,21,yok,,,,,1,,C++ şablon kodu,0xDC268,iterator kurucusu,önceki bölümler
 0xDD058,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -2522,20 +2522,20 @@
 0xDD9EC,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma,çağrı bağı
 0xDDA20,58,dolayli,,,,,1,,,,C++ şablon kodu: 28 baytlık elemanlara aynı değeri atama,gövde okundu
 0xDDABC,63,dolayli,,,,,1,,,,C++ şablon kodu: 28 baytlık elemanları sondan başa atama,gövde okundu
-0xDDB68,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0xDDB68,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xDDB6E),gövde okundu
 0xDDB6E,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
-0xDDC10,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xDDC23,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xDDC39,10,dolayli,,,,,1,,,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xDDC4F,10,dolayli,,,,,1,,,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xDDC65,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xDDC7B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xDDC10,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0xDDC23,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xDDC39,10,dolayli,,,,,1,,,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xDDC4F,10,dolayli,,,,,1,,,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xDDC65,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xDDC7B,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xDDC91,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0xDDDB7,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xDDDD8,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xDDDFA,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xDDE1C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xDDE3E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xDDDB7,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0xDDDD8,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xDDDFA,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xDDE1C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0xDDE3E,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xDDE60,30,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0xDDEA4,1160,dogrudan,,chAutoLoot; chClanBlock; chCombatBlock; chFreeGenie; chHideUsers; chZoneChangeBotStop; chcounteratak; chdchkapatlist; chhapiskapat; chtpkontrol; rdtpkontrolstop,Karakter öldü ! / danger / Karakter GM Tarafından TP Edildi !,,0,,,,"oyuna gelen paketleri işleme: saldırı, sohbet, ölüm, ganimet, pazar, bölge",gövde okundu
 0xDEEB0,33,yok,,,,,1,,kapsayıcı/bellek,,gelen paket kancasını kurma (oyun sunucusu),gövde okundu
@@ -2573,7 +2573,7 @@
 0xE5690,272,dogrudan,,,,evet,1,Rogue,,,okçu tek ok paketi,gövde okundu
 0xE59D4,361,dogrudan,,,,evet,2,Rogue,,,"hançer skill paketleri (610, 630, 650, 656, 685…)",gövde okundu
 0xE5E88,644,dogrudan,,Arc Shot; Archery; Blinding Strafe; Blow Arrow; Counter Strike; Dark Pursuer; Explosive Shot; Fire Arrow; Fire Shot; Guided Arrow; Ice Shot; Lighting Shot,,,1,Rogue,,,ok yağmuru: çevredeki hedeflere sırayla atış,gövde okundu
-0xE6934,19,dolayli,,,,,1,,,,C++ şablon kodu: metin nesnesi kurucusu,kalıp
+0xE6934,19,dolayli,,,,,1,,,,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0xE6968,91,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0xE6A70,54,dogrudan,,,,evet,1,Rogue,,,Rogue sınıf+002 skill paketi,gövde okundu
 0xE6B08,85,dogrudan,,,,evet,2,Rogue,,,"Swift paketi (sınıf+010, 1,5 sn)",gövde okundu
@@ -2599,18 +2599,18 @@
 0xE8CD4,6,yok,,,,,0,,küçük yardımcı,,her zaman sabit değer döndüren boş işlev,kalıp
 0xE8CDC,115,yok,,,,,2,,Win32/ağ,,"ortam doğrulama kodunu çalışmadan önce açma, sonra yeniden karıştırma",gövde okundu
 0xE8E1C,97,dolayli,,,,,2,,,,ortam doğrulamalarını iki grup halinde sırayla çalıştırma,gövde okundu
-0xE8F4C,10,dolayli,,,,,1,,,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xE8F5F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xE8F75,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xE8F8B,10,dolayli,,,,,1,,,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xE8FA1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xE8FB7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xE8F4C,10,dolayli,,,,,1,,,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0xE8F5F,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xE8F75,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xE8F8B,10,dolayli,,,,,1,,,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xE8FA1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xE8FB7,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xE8FCD,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0xE90F3,15,dolayli,,,,,1,,,,pakete alan ekleme,kalıp
-0xE9114,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xE9136,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xE9158,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xE917A,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xE90F3,15,dolayli,,,,,1,,,,pakete 1 baytlık alan ekleme,kalıp
+0xE9114,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xE9136,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xE9158,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0xE917A,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xE919C,30,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0xE91E0,45,dolayli,,,,,0,,,,giden paket kancası (1. oyun türü),gövde okundu
 0xE9264,66,dolayli,,,,,0,,,,giden paket kancası (2. oyun türü),gövde okundu
@@ -2636,16 +2636,16 @@
 0xEBD0C,24,dolayli,,,,,0,,,,VCL: form sınıfı yıkıcısı,kalıp
 0xEBD58,358,dolayli,,,,,1,Tedarik,,,rota/tedarik nesnesinin kurucusu,gövde okundu
 0xEC1B8,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0xEC1DC,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,bileşen ya da metin nesnesi kuran küçük sarmalayıcı,önceki bölümler
+0xEC1DC,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0xEC210,89,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0xEC318,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0xEC33C,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,bileşen ya da metin nesnesi kuran küçük sarmalayıcı,önceki bölümler
+0xEC33C,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0xEC370,91,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0xEC478,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0xEC49C,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,bileşen ya da metin nesnesi kuran küçük sarmalayıcı,önceki bölümler
+0xEC49C,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0xEC4D0,89,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0xEC5D8,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
-0xEC5FC,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,bileşen ya da metin nesnesi kuran küçük sarmalayıcı,önceki bölümler
+0xEC5FC,19,yok,,,,,1,,C++ şablon kodu,0x9FBD1,C++ şablon kodu: ayırıcıyı +8 alanına kuran taban kurucu,gövde okundu
 0xEC630,104,dogrudan,,,vector<T> too long,,1,,,,C++ şablon kodu: vector: kapasite ayırma (reserve),kalıp
 0xEC750,1463,dogrudan,,,Water of Life (90 HP) / Water of Love (180 HP) / Water of Grace (360 HP) / Water of Fav. (720 HP),,1,Tedarik,,,tedarik için NPC eşya tablosunu kurma,gövde okundu
 0xEDCD0,18,dolayli,,,,,1,,,,vector: eleman sayısı veya kapasite (büyük yapılar),kalıp
@@ -2714,7 +2714,7 @@
 0xFA690,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: ayırıcı kurucusu,gövde okundu
 0xFA6B4,19,dolayli,,,,,2,,,,C++ şablon kodu: vector en büyük eleman sayısı,gövde okundu
 0xFA6EC,13,dolayli,,,,,2,,,,C++ şablon kodu: bellek ayırma,kalıp
-0xFA704,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0xFA704,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0xFA70A),gövde okundu
 0xFA70A,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0xFA7A4,17,yok,,,,,1,,C++ şablon kodu,0xEC750,iterator kurucusu,önceki bölümler
 0xFA7D0,21,yok,,,,,1,,C++ şablon kodu,0xEC750,iterator kurucusu,önceki bölümler
@@ -2727,7 +2727,7 @@
 0xFB0A8,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0xFB0C0,33,yok,,,,,1,,C++ şablon kodu,0xF5710,12 baytlık elemanları kopyalama,önceki bölümler
 0xFB11C,15,yok,,,,,2,,C++ şablon kodu,0xF5710,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0xFB140,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0xFB140,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0xFB146),gövde okundu
 0xFB146,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0xFB1E0,21,yok,,,,,1,,C++ şablon kodu,0xF5710,iterator kurucusu,önceki bölümler
 0xFB214,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -2738,7 +2738,7 @@
 0xFB9E0,11,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iterator karşılaştırma,kalıp
 0xFB9F8,45,yok,,,,,1,,C++ şablon kodu,0xF65A0,20 baytlık elemanları kopyalama,önceki bölümler
 0xFBA78,15,yok,,,,,2,,C++ şablon kodu,0xF65A0,üç alanlı nesneyi (iterator) kopyalama,önceki bölümler
-0xFBA9C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0xFBA9C,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0xFBAA2),gövde okundu
 0xFBAA2,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0xFBB3C,21,yok,,,,,1,,C++ şablon kodu,0xF65A0,iterator kurucusu,önceki bölümler
 0xFBB70,14,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: iki iterator arası eleman sayısı,kalıp
@@ -2760,11 +2760,11 @@
 0xFC878,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma,çağrı bağı
 0xFC8AC,46,dolayli,,,,,1,,,,C++ şablon kodu: 20 baytlık elemanlara aynı değeri atama,gövde okundu
 0xFC928,51,dolayli,,,,,1,,,,C++ şablon kodu: 20 baytlık elemanları sondan başa atama,gövde okundu
-0xFC9B4,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0xFC9B4,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xFC9BA),gövde okundu
 0xFC9BA,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
-0xFCA5C,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0xFCA5C,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xFCA62),gövde okundu
 0xFCA62,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
-0xFCB04,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0xFCB04,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xFCB0A),gövde okundu
 0xFCB0A,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
 0xFCBAC,88,yok,,,,,2,,bot mantığı,0x5A70,sınıfın 0-1000 arası skill soneklerini tarayıp var olanları listeye ekleme,önceki bölümler
 0xFCCAC,17,yok,,,,,3,,C++ şablon kodu,0x5A70,vector: eleman sayısı veya kapasite,önceki bölümler
@@ -2778,7 +2778,7 @@
 0xFD008,24,yok,,,,,2,,C++ şablon kodu,0x5A70,iterator çifti döndürme (begin/end),önceki bölümler
 0xFD048,7,yok,,,,,2,,küçük yardımcı,,metin uzunluğu,kalıp
 0xFD054,167,dolayli,,,,,1,,,,skill tablosundaki +0xA8 alanını 100 yapma veya geri alma,gövde okundu
-0xFD240,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma,kalıp
+0xFD240,3,yok,,,,,2,,küçük yardımcı,,C++ şablon kodu: n elemanı aynı değerle kurma (giriş parçası; gövde 0xFD246),gövde okundu
 0xFD246,51,yok,,,,,0,,C++ şablon kodu,,n elemanı aynı değerle yerinde kurma (uninitialized_fill_n),önceki bölümler
 0xFD2E0,17,yok,,,,,2,,C++ şablon kodu,0x5A70,iterator kurucusu,önceki bölümler
 0xFD30C,21,yok,,,,,1,,C++ şablon kodu,0x5A70,iterator kurucusu,önceki bölümler
@@ -2793,7 +2793,7 @@
 0xFDA5C,21,dolayli,,,,,1,,,,sarmalayıcı: C++ şablon kodu: n elemanı aynı değerle kurma,çağrı bağı
 0xFDA90,20,dolayli,,,,,1,,,,C++ şablon kodu: 8 baytlık elemanları aynı değerle doldurma,kalıp
 0xFDABC,19,dolayli,,,,,1,,,,C++ şablon kodu: 8 baytlık elemanları sondan başa kopyalama,kalıp
-0xFDAEC,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama,kalıp
+0xFDAEC,3,yok,,,,,1,,küçük yardımcı,,C++ şablon kodu: aralığı yeni belleğe kopyalama (giriş parçası; gövde 0xFDAF2),gövde okundu
 0xFDAF2,54,yok,,,,,0,,C++ şablon kodu,,aralığı yeni belleğe kopyalama (uninitialized_copy),önceki bölümler
 0xFDB94,88,dolayli,,,,,2,,,,çantada adı eşleşen scroll gözünü bulma,önceki bölümler
 0xFDCA0,74,dogrudan,,,,evet,1,,,,5B 02 01 upgrade paketi,önceki bölümler
@@ -2832,18 +2832,18 @@
 0xFFCFC,24,dolayli,,,,,1,,,,sarmalayıcı: n kez aynı değeri yazma (fill_n),çağrı bağı
 0xFFD38,20,dolayli,,,,,1,,,,C++ şablon kodu: aynı değeri yazma,kalıp
 0xFFD60,28,dolayli,,,,,1,,,,C++ şablon kodu: 4 baytlık elemanları kaydırma,aynı gövde
-0xFFD9C,10,yok,,,,,2,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xFFDAF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xFFDC5,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xFFDDB,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xFFDF1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0xFFE07,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0xFFD9C,10,yok,,,,,2,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0xFFDAF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xFFDC5,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0xFFDDB,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xFFDF1,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0xFFE07,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0xFFE1D,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0xFFF43,15,dolayli,,,,,4,,,,pakete alan ekleme,kalıp
-0xFFF64,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xFFF86,15,dolayli,,,,,3,,,,pakete alan ekleme,kalıp
-0xFFFA8,15,yok,,,,,2,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0xFFFCA,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0xFFF43,15,dolayli,,,,,4,,,,pakete 1 baytlık alan ekleme,kalıp
+0xFFF64,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0xFFF86,15,dolayli,,,,,3,,,,pakete 2 baytlık alan ekleme,kalıp
+0xFFFA8,15,yok,,,,,2,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0xFFFCA,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0xFFFEC,27,yok,,,,,2,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0x10002D,125,dolayli,,,,,1,,,,bilgisayarın yerel IP adresini okuma,gövde okundu
 0x1001D8,80,dolayli,,,,,1,,,,bilgisayar adını okuma,gövde okundu
@@ -2862,18 +2862,18 @@
 0x101F74,35,yok,,,,,1,,bot durumu (global),,kalan süre değeri tutarlı mı,gövde okundu
 0x101FE4,17,yok,,,,,0,,oyun belleği okuyucu,,oturum bitince ana döngünün yerine konan fonksiyon,gövde okundu
 0x102014,43,yok,,,,,1,,ağ/lisans,,sistem saatini Unix zamanına çevirme (KUSER_SHARED_DATA),önceki bölümler
-0x102090,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1020A3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1020B9,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1020CF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1020E5,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
-0x1020FB,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2/4/1 baytlık alanı okuma,kalıp
+0x102090,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 1 baytlık alanı okuma,kalıp
+0x1020A3,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x1020B9,10,yok,,,,,1,,küçük yardımcı,,paketten sıradaki 2 baytlık alanı okuma,kalıp
+0x1020CF,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x1020E5,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 4 baytlık alanı okuma,kalıp
+0x1020FB,10,yok,,,,,0,,küçük yardımcı,,paketten sıradaki 8 baytlık alanı okuma,kalıp
 0x102111,99,dolayli,,,,,0,,,,paketten metin okuma,kalıp
-0x102237,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x102258,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x10227A,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x10229C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
-0x1022BE,15,yok,,,,,0,,kapsayıcı/bellek,,pakete alan ekleme,kalıp
+0x102237,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 1 baytlık alan ekleme,kalıp
+0x102258,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x10227A,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 2 baytlık alan ekleme,kalıp
+0x10229C,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
+0x1022BE,15,yok,,,,,0,,kapsayıcı/bellek,,pakete 4 baytlık alan ekleme,kalıp
 0x1022E0,27,yok,,,,,0,,kapsayıcı/bellek,,pakete metin ekleme,kalıp
 0x102321,15,yok,,,,,1,,ağ/lisans,0x70118,"deneme sırasına göre bekleme süresi: 1, 2, sonra 5 dakika",önceki bölümler
 0x102352,19,yok,,,,,0,,bot durumu (global),,bayrak sıfırlama,gövde okundu
@@ -2885,8 +2885,8 @@
 0x104744,1138,yok,,,,,1,,adla çözülen adres tablosunu doldurma,,oyun adreslerini loader/sunucu verisinden doldurma (1. oyun türü),gövde okundu
 0x1058C8,30,yok,,,,,1,,oyun belleği okuyucu,,VIP depo: oyun nesnesinin sanal fonksiyonunu çağırma,gövde okundu
 0x105920,30,yok,,,,,1,,oyun belleği okuyucu,,VIP depo: oyun nesnesinin sanal fonksiyonunu çağırma,gövde okundu
-0x105978,47,dolayli,,,,,3,,,,VIP depo yuvasındaki eşya alanını okuma,gövde okundu
-0x105A00,47,dolayli,,,,,3,,,,VIP depo yuvasındaki eşya alanını okuma,aynı gövde
+0x105978,47,dolayli,,,,,3,,,,VIP depo penceresinde depo gözündeki eşyaya 0x4000000 olayı gönderme (alma),gövde okundu
+0x105A00,47,dolayli,,,,,3,,,,VIP depo penceresinde çanta gözündeki eşyaya 0x4000000 olayı gönderme (koyma),gövde okundu
 0x105A88,28,dogrudan,,,,,19,,,,VIP depo penceresi açık mı,gövde okundu
 0x105AC8,34,yok,,,,,2,,oyun belleği okuyucu,,VIP deposu dolu mu,önceki bölümler
 0x105B24,49,yok,,,,,1,,oyun belleği okuyucu,,VIP penceresinde çanta dolu mu,önceki bölümler
