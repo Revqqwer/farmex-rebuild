@@ -580,25 +580,24 @@ Kaynak: gömülü formlar (DFM), RTTI, Capstone ve Ghidra. Adresler RVA, `0x56�
 |---|---|
 | Doğrudan (olay adı, ayar, dize veya paket) | 1.069 |
 | Dolaylı (etiketli bir fonksiyonun komşusu) | 938 |
-| Etiket yok (çoğu küçük RTL/kapsayıcı kodu) | 1.313 |
-| Kapsam dışı (captcha) | 53 |
+| Ayar, metin veya paket bağlantısı yok (türleri aşağıda) | 1.312 |
+| Kapsam dışı (captcha) | 54 |
 
-Etiketsiz 1.313 fonksiyonun otomatik tür ayrımı (dizinde `tur` sütunu):
+Bağlantısı olmayan 1.313 fonksiyonun (`0x60138` dahil) otomatik tür ayrımı (dizinde `tur` sütunu):
 
 | Tür | Fonksiyon |
 |---|---|
 | küçük yardımcı | 452 |
 | kapsayıcı/bellek | 283 |
-| işlevi belirsiz, üst fonksiyonu belli | 209 |
+| elle okunan (bkz. 10. bölüm) | 345 |
 | VCL/RTL sarmalayıcı | 144 |
-| işlevi belirsiz | 136 |
 | oyun belleği okuyucu | 39 |
 | Win32/ağ | 23 |
 | bot durumu (global) | 19 |
 | istisna/temizlik | 4 |
 | elle tanınan | 4 |
 
-Tür ayrımı desen eşleştirmesine dayanır; işlevin çözüldüğü anlamına gelmez. Dosyanın tamamı %100 çözülmüş değil. Dizindeki komut sayısı, fonksiyondan sonra gelen veri de komut gibi okunduğunda olduğundan büyük çıkabilir.
+Elle okunanlar dışında tür ayrımı desen eşleştirmesine dayanır; işlevin çözüldüğü anlamına gelmez. Dosyanın tamamı %100 çözülmüş değil. Dizindeki komut sayısı, fonksiyondan sonra gelen veri de komut gibi okunduğunda olduğundan büyük çıkabilir.
 
 ### Durum bayrakları (gelen paket işleyicisi `0xDDEA4`)
 
@@ -673,3 +672,28 @@ Ban notice'taki "yalnızca listeden biri banlanırsa" kutusu da etkisiz: kutu `0
 - Sunucunun bu paketlere cevabı ve kabul kuralları.
 - Oyun offset'lerinin değerleri; bağlantı sonrası loader'dan geliyor.
 - Okuyanı bulunamayan 38 alan ikinci kez sınandı: kod bölümünde mutlak adresleri geçmiyor ve aynı nesneyi kullanan, toplayıcı dışındaki fonksiyonlarda o offset'i okuyan komut yok. Nesnenin bütün olarak kopyalanıp okunması ihtimali dışlanmadı.
+
+## 10. Belirsiz kalan 345 fonksiyon
+
+9. bölümde işlevi belirsiz kalan 345 fonksiyon 109 farklı gövdeye iniyor. Her gövdenin decompile çıktısı okundu, aynı gövdeli üyelerin çağırdığı yardımcılar karşılaştırıldı. Sonuçlar [damon_fonksiyon_dizini.csv](damon_fonksiyon_dizini.csv) dosyasının `islev` sütununda. C++ şablon adları (vector, map) davranıştan çıkarımdır; binary'de sembol yok.
+
+| Tür | Fonksiyon |
+|---|---|
+| C++ şablon kodu | 273 |
+| derleyici/çalışma zamanı | 26 |
+| metin/akış yardımcısı | 22 |
+| VCL | 7 |
+| ağ/lisans | 7 |
+| hook/pil | 5 |
+| bot mantığı | 4 |
+| kapsam dışı | 1 |
+
+### Öne çıkanlar
+
+- **Pil hook'u:** `0xD2E64`, XOR `0x5A` ile gizlenmiş `ntdll` / `NtPowerInformation` adlarını çözüyor. Bilgisayarda pil yoksa `0xD296E` ile hook kuruyor. Hook işlevi `0xD2D9B`, pil durumu sorgusuna (sınıf 5) prizde, 48000 kapasiteli ve 45000 dolu bir pil varmış gibi yanıt veriyor. Amacı kodda yazmıyor; pil bilgisine bakan bir kontrolü yanıltmak olabilir. Yardımcıları: `0xD2285`, `0xD2171`, `0xD2201` (x86 komut uzunluğu).
+- **Karşılama mesajı:** `0x1035BC` kodlanmış metinleri çözüp "Merhaba", "Hosgeldiniz !" ve "Kalan Süre" mesajını gösteriyor.
+- **Bağlantı:** `0xEA894` soketi kapatıyor, `0x102321` bekleme süresini (1, 2, sonra 5 dakika) seçiyor, `0x103CAC` 30 dakikalık bir süre kontrolü yapıyor.
+- **Loot:** `0x14938` kutudaki item'ın hangi gözde (1-8) olduğunu buluyor.
+- **Skill listesi:** `0xFCBAC` sınıf kodu × 1000 + 0-1000 aralığını tarayıp var olan skilleri topluyor.
+
+`0x60138` yalnızca captcha zincirinden çağrılıyor; işlevi incelenmedi ve kapsam dışı sayısı 54 oldu.
