@@ -118,18 +118,18 @@
     },
     {
       "path": "analysis/damon_fonksiyon_ayrintilari_20270101.md",
-      "size": 30923,
-      "sha256": "145d5dc14ed642c61c1efc7e3dd07e9f51b266af141a2f2816d0742f059ca35c"
+      "size": 34902,
+      "sha256": "f6b495c99a08b04e393356fdda8f7592ce5a4b75cff8d46335d1a8f782a902e8"
     },
     {
       "path": "analysis/damon_fonksiyon_dizini.csv",
       "size": 350805,
-      "sha256": "096a3a4b9845c0c0b78a45e24f5fdee5b20dcbf1170175460bfe8288468d6ee9"
+      "sha256": "a49452d2d4cfa4f717e50afa629b2eafe77daf0d1dbfab4ca340e51bda3a60d3"
     },
     {
       "path": "analysis/damon_fonksiyon_katalogu_20270101.md",
       "size": 199270,
-      "sha256": "68038b32b22dd463169723ce3f47a934b956703700ba073adc5352a1839b90eb"
+      "sha256": "dfc2e0fa90fec0a8ccc23a690de87f78759a25657b578d076efc42490ec15d50"
     },
     {
       "path": "analysis/damon_gelen_paket_isleyici_20270101.md",
@@ -149,7 +149,7 @@
     {
       "path": "analysis/damon_maden_modu_20270101.md",
       "size": 2656,
-      "sha256": "e8ec3a1749ed45dc9e2785d1049050e8f2ddfd3b6e1959fe6edfd81fd481a279"
+      "sha256": "1ce7374832192823924570c189958ea25a557829c64488384f922dcb341a9856"
     },
     {
       "path": "analysis/damon_oyun_bellek_haritasi_20270101.md",
@@ -178,8 +178,8 @@
     },
     {
       "path": "analysis/damon_skill_tablosu.md",
-      "size": 10895,
-      "sha256": "b5540fcb2fde566b051959543405ad32c97103cad10edad2e48ff938a9d124fe"
+      "size": 11011,
+      "sha256": "312b1dd707971fe7e704cb38da93b9bcdf0347f42faaa0ae34eda8165b291b32"
     },
     {
       "path": "analysis/damon_upgrade_modu_20270101.md",
@@ -5344,7 +5344,7 @@
     {
       "path": "farmex_rebuild/SNAPSHOT_MANIFEST_VALIDATION.json",
       "size": 28665,
-      "sha256": "02b8785cd51559e72df1697121fcf6dd638d0e8fd97f76ebc2c4ee4cba13afd0"
+      "sha256": "198a304887d443acd8800215c9aa1be01a091eeb4805b3927949615aed639c73"
     },
     {
       "path": "farmex_rebuild/source_bank_item.py",

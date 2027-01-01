@@ -20,7 +20,7 @@
 
 - **`86 01`** kazmaya başlama: yalnızca kazmıyorken. **`86 03`** durdurma: yalnızca kazarken; kırma
   kolu başlarken (`0x47854C`) ve mod başlat/durdur kodundan çağrılır.
-- **Skill 500010** (`0x4C81A0`): `31 03` (30 bayt), ardından 100–500 ms rastgele gecikmeyle `31 06`
+- **Skill 501002** (`0x4C81A0`): `31 03` (30 bayt), ardından 100–500 ms rastgele gecikmeyle `31 06`
   (38 bayt). **Düzeltme:** bu bir kazma skilli değildir; yalnızca "MP Rice Cake" koşuluyla kullanılır
   ve kazı bitince değil hemen ardından iptal edilir.
 

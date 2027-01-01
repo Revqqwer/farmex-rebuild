@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2027-01-01T17:30:36.355134+00:00",
+  "verified_at_utc": "2027-01-01T17:42:46.766996+00:00",
   "scope": "Farmex lisans, profil, kalici oturum, launcher/RPC, heartbeat semasi, 30 sn istege bagli heartbeat araligi, tip-6 zamanlayici, tip-201 ACK ayristirma/siniflama, keepalive_cycle, kullanici degeri olmadan otomatik root imza taramasi (dar + gevsek yedek + RPC dogrulama), observed_session akis yardimcilari, canli X/Y koordinat okuma, hedef ID okuma, KO ici uzak cagri ajani, atomik hareket ajani, yuksek seviye hareket/rota surucusu ve tek oturum surucusu (session_driver), arka plan heartbeat thread'i, eszamanli hareket, salt-okunur oyun durumu ozeti (game_state), skill kaydi arama + hedefe Dark Pursuer kullanimi (skill_runner), menzil bekleyen hareket etmeyen savas dongusu, hedef olene kadar tekrarli cast, yururken cast sonrasi hareketi surdurme, ev noktasina donme + en yakin canavari secme + otomatik oldurme dongusu (combat_runner/farm_runner/session_driver) canli dogrulandi. Loot/NPC ve animasyonsuz dogrudan paket yolu henuz kanitlanmadi; ayrintilar analysis/arsiv/FarmexBot_birebir_giris_20261224.md ve devir promptundadir.",
   "tests": 5258,
   "new_tests": 197,

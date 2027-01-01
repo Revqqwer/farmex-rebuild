@@ -85,9 +85,9 @@ Adlar arayüz listelerinden (`ItemData`), numaralar ve koşullar seçim fonksiyo
 | Blade of Hell (60) | 760 | 3. ağaç ≥ 60, MP ≥ 400 |
 | Berserk Echo (75) | 775 | 3. ağaç ≥ 75, MP ≥ 500 |
 | Cry Echo (83) | 782 | 3. ağaç ≥ 83, MP ≥ 500 |
-| Scream (2) | 802 | 3. ağaç ≥ 2, MP ≥ 300 |
-| Exceed Break (15) | 815 | 3. ağaç ≥ 15, MP ≥ 400 |
-| Shock Stun (20) | 820 | 3. ağaç ≥ 20, MP ≥ 250 |
+| Scream (2) | 802 | paket yolunda usta ≥ 2, legal yolda 3. ağaç ≥ 2; MP ≥ 300 |
+| Exceed Break (15) | 815 | paket yolunda usta ≥ 15, legal yolda 3. ağaç ≥ 15; MP ≥ 400 |
+| Shock Stun (20) | 820 | paket yolunda usta ≥ 20, legal yolda 3. ağaç ≥ 20; MP ≥ 250 |
 
 Leg Cutting'in bekleme sayacı hatalı: [ayrıntı](damon_fonksiyon_ayrintilari_20270101.md).
 

@@ -126,7 +126,7 @@ Seçiciler skilleri sabit sırayla deniyor; skill puanı veya seviye, MP ve bekl
 
 **Hata (Warrior, Leg Cutting 520):** bekleme denetimi `+0x68` sayacına bakıyor (`0x108C5E`), atıştan sonra zaman `+0x60`'a
 yazılıyor (`0x108C94`). `+0x68` Sever'in (530) sayacı. Sonuç: Leg Cutting kendi 5,1 sn'lik beklemesine uymuyor, yalnız son
-Sever'den 5,1 sn geçmiş mi diye bakıyor. Aynı hata, bakılan ve yazılan sayacı karşılaştırılabilen diğer skillerde bulunmadı.
+Sever'den 5,1 sn geçmiş mi diye bakıyor. Diğer sınıflardaki sayaç hataları: [Skill seçiminde bulunan hatalar](#skill-seçiminde-bulunan-hatalar).
 
 ### Deneme sıraları
 
@@ -318,7 +318,7 @@ Başlatma iş parçacığı (`0x25064`) ile bağlantı durum makinesi (`0x103CF8
 
 1'den 5000'e kadar her varlık kimliği aranıyor. Pazar bayrağı (`0x55E8B0`) açık olan karakterin türü, konumu, adı ve
 üstünde görünen en çok **dört** eşya kimliği oyun belleğinden okunuyor. Bu tarama paket göndermiyor ve pazarın fiyatını veya
-geri kalan eşyalarını okumuyor.
+geri kalan eşyalarını okumuyor. Kayda yazılan eşya kimliğindeki hata [aşağıda](#pazar-taramasında-eşya-kimliği).
 
 Sonuçları `0xBB8BC` listeliyor: önce satış veya alış pazarı, sonra eşya türü (Magic 1, Rare 2, Craft 3, Unique 4, Upgrade 5,
 Rebirth 11, Rebirth Unique 12), en son yazılan metin aranıyor. `0xBA598` görünen listeyi tarih ve karakter adını taşıyan bir
@@ -431,7 +431,17 @@ Okuma, komutlardan betikle üretilen sözde kod üzerinden yapıldı; şüpheli 
 | `0x6891C`, `0xBD154` | metin birleştirme, sunucu adını büyütme | genel küçük ve büyük harfe çevirme |
 | `0x10C734` | sayıdan metin | geniş karakterli metinden AnsiString |
 
-Daha önce belgelenmiş büyük karar fonksiyonlarının tamamı bu turda baştan sona okunmadı. Captcha zinciri incelenmedi; eksik.
+### Beşinci tur: önceden belgelenmiş büyük fonksiyonlar
+
+Belgelerde en az iki kez geçen 331 bot fonksiyonu (89.484 komut) baştan sona okundu ve belgelerle karşılaştırıldı. Yöntem dördüncü
+turdakiyle aynı: betikle üretilen sözde kod, şüpheli yerlerde ham komutlar. Adres tablosu dolduran `0xEA91C` ve `0x104744` daha önce
+ayrıca çözüldüğü için yeniden okunmadı.
+
+- Yanlış çıkan tek etiket `0xC81A0`: skill numarası 500010 değil **501002** (`0xC81BA`, `0x7A50A`).
+- Skill tablosunda Scream, Exceed Break ve Shock Stun koşulu yalnız legal yolu anlatıyordu; iki yol ayrıldı.
+- Yeni bulunan hatalar ve davranışlar [aşağıda](#komut-komut-okumada-çıkan-davranışlar).
+
+Captcha zinciri incelenmedi; eksik. Sonuçlar statik okumaya dayanıyor; oyunda denenmedi.
 
 ## Ana nesneler ve gerçek sınıf adları
 
@@ -498,8 +508,43 @@ Mesaj çerçevesi (`0x1002E0` kurar, `0x10051C` açar):
 - `0xC6AF4` 81, 82 ve 83. bölgelerde çalışıyor; hedef yoksa (55, 55) noktasına dönüyor. `0xC6CA8` taşı en sık saniyede bir kullanıyor,
   taş bitince bot duruyor.
 - `0xF2F0` POT döngüsü, pot kullandıysa 3 sn, kullanmadıysa 50 ms sonra yeniden bakıyor; banka ve VIP penceresi açıkken çalışmıyor.
-- `0xE01BC` sohbetten istenen Swift için seviye 10, Light Feet için seviye 30 arıyor.
+- `0xE01BC` sohbetten istenen Swift için seviye 10, Light Feet için seviye 30 arıyor. Light Feet legal yolda isteyene atılıyor; paket
+  yolundaki fonksiyon (`0xE7264`) isteyenin kimliğini almıyor ve skilli botun kendi karakterine gönderiyor.
 - `0xEA300` hız alanını normalde 45, geri giderken `0xF1FF` yapıyor; durum değişmedikçe en sık 200 ms'de bir.
+
+### Skill seçiminde bulunan hatalar
+
+| Yer | Koddaki durum | Sonuç |
+|---|---|---|
+| Warrior destek, paket yolu `0x107DE8` | Battle Cry (781) için `0x10AA20` çağrılıyor; bu fonksiyon 781'i ayırıyor ama ona ait gönderme kolu yok (`0x10AAE7`–`0x10ABFF`) | Paket gitmiyor, 1,5 sn meşgul bayrağı kuruluyor. Skill etkin olmadığı için deneme yineleniyor; koşullar tuttukça vuruş ve saldırı skillerine sıra gelmiyor |
+| Warrior seçici, legal yol `0x109640` | Usta ağacı yerine 3. ağaç puanı okunuyor (`0x10966E`) | 802, 815 ve 820 usta puanı yetmese de deneniyor. Paket yolu usta puanına bakıyor |
+| Warrior destek, iki yol | 731'de MP denetimi yok | MP yetmese de deneniyor |
+| Mage üye çekme, paket yolu `0x9A190` | 3 sn'lik bekleme üyenin sayacından okunuyor (`0x9A403`), zaman bir önceki üyenin sayacına yazılıyor (`0x9A6CE`) | Çekilen üye için 3 sn beklenmiyor; yalnız 1,5 sn'lik meşgul süresi kalıyor. Legal yolda sayaç doğru |
+| Priest destek, paket yolu `0xD6928` | Past Restore (580) önce genel kola giriyor (`0xD700E`); kendi 120 sn sayacını yazan kola (`0xD70BC`) ulaşılamıyor | 120 sn'lik bekleme uygulanmıyor |
+| Priest `0xD710C`, `0xD815C` | Tilt (712) için 3. ağaç yerine 2. ağaç puanına bakılıyor | 3. ağaç puanı yetse de 2. ağaç 12'nin altındaysa atılmıyor |
+| Rogue HP emme, paket yolu `0xE2F34` | Throwing Knife (656) 10,3 sn'lik sayaca bakıyor (`0xE31F0`), sayacı yazan komut yok | Bekleme uygulanmıyor; diğer koşullar tuttukça yeniden deneniyor |
+
+### Pazar taramasında eşya kimliği
+
+`0xC07FC` bir pazarın dört eşyasını ayrı ayrı okuyor; ad ve derece doğru eşyadan geliyor. Kayıttaki kimlik alanına ise dördünde de
+**ilk eşyanın** kimliği yazılıyor (`0xC10AD`, `0xC172F`, `0xC1DC3`, `0xC2457`).
+
+### Hedef, pet ve rota
+
+- `0xBC20` ada veya listeye göre seçim dışında şu adları hedef almıyor: `<Suspicious Chest>`, `Mine Guard`, `<Captured Girl>`,
+  `<Captured Karus Warrior>`, `[Monster Strategist]`, `[Sundries]Ghost`, `<Girl's Father>`, `<Girl's Mother>`, `<Scorpion King>`,
+  `<Princess of El Morad>`, `<Forgotten Royal Knight>`.
+- `0xBA68` kutusu beklenen ölü hedefi, pet loot kipindeyse hemen, değilse hedef durumu 5 olunca bırakıyor.
+- `0xFD0C` peti skill 500117 ile çağırıyor ve 10,5 sn meşgul sayıyor; pet kipi istenenden farklıysa en sık saniyede bir düzeltiyor.
+- `0xF360` dönüşümü saniyede bir denetliyor; dönüşüm bitince ayardaki süre kadar bekleyip yineliyor.
+- Rotada `Town` ve `Change Camp`, HP en az %50 olana kadar bekliyor.
+- `0xF7CBC` Moradon'da (409, 555) noktasının yakınında Inn Hostess yerine adı `Kronil` geçen NPC'yi arıyor.
+
+### Warrior yakın dövüş döngüsü (`0x10A350`)
+
+Sıra: skill, 50 ms, R, 200 ms, ikinci R (W ve S kapalıysa), W veya S ile 20 ms kısa yürüme, 20 ms sonra R. Döngü skillden 900 ms sonra
+başa dönüyor. W ve S birlikte açıksa ikisi dönüşümlü kullanılıyor. Yalnız S açıkken uzaklığa göre W de
+kullanılabiliyor.
 
 ### Ağ
 

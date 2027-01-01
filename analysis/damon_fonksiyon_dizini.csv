@@ -2235,7 +2235,7 @@
 0xC7EF4,47,dogrudan,,,,evet,1,,,,pet davranış kipi paketi (76 01 05),gövde okundu
 0xC7F7C,41,dogrudan,,,,evet,3,,,,86 01/03 kazı paketi,önceki bölümler
 0xC7FF4,143,dogrudan,,,Mysterious gold mine / Mysterious Ore,evet,1,,,,64 07 + 55 kırma paketleri,önceki bölümler
-0xC81A0,88,dogrudan,,,,evet,1,,,,"maden modunda skill kullanma (31 03, skill 500010) ve iptal (31 06) paketi",gövde okundu
+0xC81A0,88,dogrudan,,,,evet,1,,,,"maden modunda skill kullanma (31 03, skill 501002) ve iptal (31 06) paketi",gövde okundu
 0xC8298,49,dogrudan,,,,evet,2,,,,etkin skilli iptal paketi (31 06),gövde okundu
 0xC831C,50,dogrudan,,,,evet,1,,,,"dönüşüm döngüsündeki sabit skill paketi (31 03, skill 472001)",gövde okundu
 0xC83A8,30,dolayli,,,,,1,,,,etkin skilli iptal etme (kimlik veya kimlik+2000),gövde okundu

@@ -1773,7 +1773,7 @@ Nesne/konuya göre gruplu; her satır `RVA — işlev (kaynak)`.
 - `0xC7EF4` — pet davranış kipi paketi (76 01 05) _(gövde okundu)_
 - `0xC7F7C` — 86 01/03 kazı paketi _(önceki bölümler)_
 - `0xC7FF4` — 64 07 + 55 kırma paketleri _(önceki bölümler)_
-- `0xC81A0` — maden modunda skill kullanma (31 03, skill 500010) ve iptal (31 06) paketi _(gövde okundu)_
+- `0xC81A0` — maden modunda skill kullanma (31 03, skill 501002) ve iptal (31 06) paketi _(gövde okundu)_
 - `0xC8298` — etkin skilli iptal paketi (31 06) _(gövde okundu)_
 - `0xC831C` — dönüşüm döngüsündeki sabit skill paketi (31 03, skill 472001) _(gövde okundu)_
 - `0xC83F4` — kendine skill paketi (31 03) _(gövde okundu)_
